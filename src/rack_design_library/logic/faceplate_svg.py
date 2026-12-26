@@ -259,22 +259,141 @@ def _draw_chassis_and_ears(root: ET.Element, u_height: int) -> None:
     )
 
 
-def _draw_subwidth_chassis(parent: ET.Element, revision: DeviceRevision) -> None:
+def _subwidth_chassis_x(revision: DeviceRevision, face: ViewFace) -> float | None:
     if revision.width_mm is None or revision.width_mm >= CLEAR_OPENING_MM:
-        return
-    panel_h = revision.u_height * U_HEIGHT_MM
-    clear_h = panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM
+        return None
     chassis_w = revision.width_mm
     kit = revision.mount_kit
     ear_side = kit.ear_side if kit is not None else None
     style = kit.style if kit is not None else "rack-ears"
 
-    if ear_side == "left":
-        chassis_x = EAR_WIDTH_MM + 2.0
-    elif ear_side == "right":
-        chassis_x = EAR_WIDTH_MM + CLEAR_OPENING_MM - chassis_w - 2.0
+    if style == "extended-ear":
+        # For extended-ear kits, ear_side names the side occupied by the extended accessory ear
+        # from the front, so the switch chassis sits flush against the opposite rail.
+        if ear_side == "right":
+            side = "left"
+        elif ear_side == "left":
+            side = "right"
+        else:
+            side = "center"
     else:
-        chassis_x = (PANEL_WIDTH_MM - chassis_w) / 2.0
+        side = ear_side if ear_side in ("left", "right") else "center"
+
+    if face == "rear":
+        if side == "left":
+            side = "right"
+        elif side == "right":
+            side = "left"
+
+    if style == "extended-ear":
+        if side == "left":
+            return EAR_WIDTH_MM
+        if side == "right":
+            return EAR_WIDTH_MM + CLEAR_OPENING_MM - chassis_w
+        return (PANEL_WIDTH_MM - chassis_w) / 2.0
+
+    if side == "left":
+        return EAR_WIDTH_MM + 2.0
+    if side == "right":
+        return EAR_WIDTH_MM + CLEAR_OPENING_MM - chassis_w - 2.0
+    return (PANEL_WIDTH_MM - chassis_w) / 2.0
+
+
+def _draw_extended_ear_segment(
+    parent: ET.Element,
+    *,
+    seg_x: float,
+    seg_w: float,
+    chassis_y: float,
+    chassis_h: float,
+    face: ViewFace,
+    seg_id: str,
+) -> None:
+    if face == "front":
+        # Flush flat solid faceplate spanning between the rack rail and switch chassis
+        _el(
+            parent,
+            "rect",
+            {
+                "id": seg_id,
+                "x": f"{seg_x:.2f}",
+                "y": f"{chassis_y:.2f}",
+                "width": f"{seg_w:.2f}",
+                "height": f"{chassis_h:.2f}",
+                "rx": "1.2",
+                "fill": "#1e293b",
+                "stroke": "#94a3b8",
+                "stroke-width": "0.8",
+            },
+        )
+        return
+
+    # Rear view: hollow recessed cavity behind the flat front faceplate with power-adapter tray
+    cavity_g = _el(parent, "g", {"id": seg_id})
+    _el(
+        cavity_g,
+        "rect",
+        {
+            "x": f"{seg_x:.2f}",
+            "y": f"{chassis_y:.2f}",
+            "width": f"{seg_w:.2f}",
+            "height": f"{chassis_h:.2f}",
+            "rx": "1.2",
+            "fill": "#090d16",
+            "stroke": "#475569",
+            "stroke-width": "0.7",
+            "stroke-dasharray": "3 2",
+        },
+    )
+    if seg_w >= 24.0:
+        pad_x = min(8.0, seg_w * 0.12)
+        pad_y = min(5.5, chassis_h * 0.18)
+        tray_w = seg_w - 2.0 * pad_x
+        tray_h = chassis_h - 2.0 * pad_y
+        _el(
+            cavity_g,
+            "rect",
+            {
+                "x": f"{seg_x + pad_x:.2f}",
+                "y": f"{chassis_y + pad_y:.2f}",
+                "width": f"{tray_w:.2f}",
+                "height": f"{tray_h:.2f}",
+                "rx": "1.4",
+                "fill": "#111827",
+                "stroke": "#64748b",
+                "stroke-width": "0.6",
+            },
+        )
+        # Subtle inner retention ribs inside hollow adapter cavity
+        for frac in (0.33, 0.67):
+            rib_x = seg_x + pad_x + tray_w * frac
+            _el(
+                cavity_g,
+                "line",
+                {
+                    "x1": f"{rib_x:.2f}",
+                    "y1": f"{chassis_y + pad_y + 1.5:.2f}",
+                    "x2": f"{rib_x:.2f}",
+                    "y2": f"{chassis_y + pad_y + tray_h - 1.5:.2f}",
+                    "stroke": "#334155",
+                    "stroke-width": "0.5",
+                },
+            )
+
+
+def _draw_subwidth_chassis(
+    parent: ET.Element, revision: DeviceRevision, face: ViewFace = "front"
+) -> float | None:
+    chassis_x = _subwidth_chassis_x(revision, face)
+    if chassis_x is None or revision.width_mm is None:
+        return None
+    panel_h = revision.u_height * U_HEIGHT_MM
+    clear_h = panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM
+    chassis_w = revision.width_mm
+    chassis_y = IMAGE_VERTICAL_INSET_MM + 1.0
+    chassis_h = clear_h - 2.0
+    kit = revision.mount_kit
+    style = kit.style if kit is not None else "rack-ears"
 
     sub_g = _el(parent, "g", {"id": "subwidth-chassis"})
 
@@ -295,6 +414,9 @@ def _draw_subwidth_chassis(parent: ET.Element, revision: DeviceRevision) -> None
     )
 
     # Mount kit bridge hardware
+    left_gap = chassis_x - EAR_WIDTH_MM
+    right_start = chassis_x + chassis_w
+    right_gap = (EAR_WIDTH_MM + CLEAR_OPENING_MM) - right_start
     if style == "shelf":
         tray_h = 3.0
         _el(
@@ -310,9 +432,31 @@ def _draw_subwidth_chassis(parent: ET.Element, revision: DeviceRevision) -> None
                 "stroke-width": "0.4",
             },
         )
+    elif style == "extended-ear":
+        has_both = left_gap > 1.0 and right_gap > 1.0
+        base_id = "extended-ear-faceplate" if face == "front" else "extended-ear-cavity"
+        if left_gap > 1.0:
+            _draw_extended_ear_segment(
+                sub_g,
+                seg_x=EAR_WIDTH_MM,
+                seg_w=left_gap,
+                chassis_y=chassis_y,
+                chassis_h=chassis_h,
+                face=face,
+                seg_id=f"{base_id}-left" if has_both else base_id,
+            )
+        if right_gap > 1.0:
+            _draw_extended_ear_segment(
+                sub_g,
+                seg_x=right_start,
+                seg_w=right_gap,
+                chassis_y=chassis_y,
+                chassis_h=chassis_h,
+                face=face,
+                seg_id=f"{base_id}-right" if has_both else base_id,
+            )
     else:
         bar_y = panel_h / 2.0 - 4.0
-        left_gap = chassis_x - EAR_WIDTH_MM
         if left_gap > 1.0:
             _el(
                 sub_g,
@@ -327,8 +471,6 @@ def _draw_subwidth_chassis(parent: ET.Element, revision: DeviceRevision) -> None
                     "stroke-width": "0.5",
                 },
             )
-        right_start = chassis_x + chassis_w
-        right_gap = (EAR_WIDTH_MM + CLEAR_OPENING_MM) - right_start
         if right_gap > 1.0:
             _el(
                 sub_g,
@@ -349,16 +491,18 @@ def _draw_subwidth_chassis(parent: ET.Element, revision: DeviceRevision) -> None
         sub_g,
         "rect",
         {
+            "id": "subwidth-chassis-body",
             "x": f"{chassis_x:.2f}",
-            "y": f"{IMAGE_VERTICAL_INSET_MM + 1.0:.2f}",
+            "y": f"{chassis_y:.2f}",
             "width": f"{chassis_w:.2f}",
-            "height": f"{clear_h - 2.0:.2f}",
+            "height": f"{chassis_h:.2f}",
             "rx": "1.5",
             "fill": "#1e293b",
             "stroke": "#94a3b8",
             "stroke-width": "0.8",
         },
     )
+    return chassis_x
 
 
 def _draw_pcie_slots(parent: ET.Element, revision: DeviceRevision, face: ViewFace) -> None:
@@ -892,7 +1036,7 @@ def render_faceplate_svg(
         _draw_bezel_cover(root, device, revision.u_height, face)
     else:
         details_g = _el(root, "g", {"id": f"{face}-details"})
-        _draw_subwidth_chassis(details_g, revision)
+        chassis_x = _draw_subwidth_chassis(details_g, revision, face)
         _draw_rack_shelf(details_g, revision)
         _draw_module_bays(details_g, revision, face)
         _draw_pcie_slots(details_g, revision, face)
@@ -905,12 +1049,13 @@ def render_faceplate_svg(
             if port.face == face:
                 _draw_port(ports_g, port, revision.u_height)
 
-        # Status LEDs & subtle device label in top-left clear opening
+        # Status LEDs & subtle device label in top-left of the active chassis opening
+        label_origin_x = chassis_x if chassis_x is not None else EAR_WIDTH_MM
         _el(
             details_g,
             "circle",
             {
-                "cx": f"{EAR_WIDTH_MM + 5.5:.2f}",
+                "cx": f"{label_origin_x + 5.5:.2f}",
                 "cy": f"{IMAGE_VERTICAL_INSET_MM + 5.5:.2f}",
                 "r": "1.4",
                 "fill": "#22c55e",
@@ -920,7 +1065,7 @@ def render_faceplate_svg(
             details_g,
             "text",
             {
-                "x": f"{EAR_WIDTH_MM + 10.0:.2f}",
+                "x": f"{label_origin_x + 10.0:.2f}",
                 "y": f"{IMAGE_VERTICAL_INSET_MM + 7.2:.2f}",
                 "font-family": "sans-serif",
                 "font-size": "5.0",

@@ -5,10 +5,12 @@ release_year: 2024
 part_numbers:
 - USW-Pro-Max-16
 - UACC-Pro-Max-16-RM
-notes: Sub-width 325.1 mm 1U Layer 3 Etherlighting switch mounted in a 19-inch rack
-  via the official UACC-Pro-Max-16-RM rack-mount kit (extended rack ears plus integrated
-  AC/DC power adapter bracket). Features 12x 1GbE RJ45, 4x 2.5GbE RJ45, and 2x 10G
-  SFP+ ports with rear USB-C 5V/5A (25W) power input.
+notes: Sub-width 325.1 mm 1U Layer 3 Etherlighting switch mounted flush left in a
+  19-inch rack via the official UACC-Pro-Max-16-RM rack-mount kit. The right-side
+  extended ear presents a flat, flush solid faceplate from the front while remaining
+  hollow behind the face to house the AC/DC power adapter tray (visible on the left
+  when viewed from the rear). Features a single front row of 12x 1GbE RJ45, 4x 2.5GbE
+  RJ45, and 2x 10G SFP+ ports with rear USB-C 5V/5A (25W) power input.
 u_height: 1
 is_full_depth: false
 depth_mm: 160.0
@@ -19,7 +21,7 @@ mount_kit:
   name: Ubiquiti UACC-Pro-Max-16-RM Rack Mount Kit
   style: extended-ear
   spans_full_width: true
-  ear_side: both
+  ear_side: right
 airflow: passive
 crop_frame: panel
 variants:
@@ -38,8 +40,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 140.0
-  dy_mm: 15.0
+  dx_mm: 60.0
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 1
   max_speed_gbps: 1.0
@@ -50,8 +52,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 140.0
-  dy_mm: 29.0
+  dx_mm: 74.5
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 2
   max_speed_gbps: 1.0
@@ -62,8 +64,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 158.0
-  dy_mm: 15.0
+  dx_mm: 89.0
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 3
   max_speed_gbps: 1.0
@@ -74,8 +76,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 158.0
-  dy_mm: 29.0
+  dx_mm: 103.5
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 4
   max_speed_gbps: 1.0
@@ -86,8 +88,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 176.0
-  dy_mm: 15.0
+  dx_mm: 118.0
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 5
   max_speed_gbps: 1.0
@@ -98,8 +100,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 176.0
-  dy_mm: 29.0
+  dx_mm: 132.5
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 6
   max_speed_gbps: 1.0
@@ -110,8 +112,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 194.0
-  dy_mm: 15.0
+  dx_mm: 147.0
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 7
   max_speed_gbps: 1.0
@@ -122,8 +124,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 194.0
-  dy_mm: 29.0
+  dx_mm: 161.5
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 8
   max_speed_gbps: 1.0
@@ -134,8 +136,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 212.0
-  dy_mm: 15.0
+  dx_mm: 180.0
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 9
   max_speed_gbps: 1.0
@@ -146,8 +148,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 212.0
-  dy_mm: 29.0
+  dx_mm: 194.5
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 10
   max_speed_gbps: 1.0
@@ -158,8 +160,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 230.0
-  dy_mm: 15.0
+  dx_mm: 209.0
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 11
   max_speed_gbps: 1.0
@@ -170,8 +172,8 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 230.0
-  dy_mm: 29.0
+  dx_mm: 223.5
+  dy_mm: 24.0
   exit_dir: out
   label: 1G 12
   max_speed_gbps: 1.0
@@ -182,8 +184,8 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 262.0
-  dy_mm: 15.0
+  dx_mm: 238.0
+  dy_mm: 24.0
   exit_dir: out
   label: 2.5G 13
   max_speed_gbps: 2.5
@@ -194,8 +196,8 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 262.0
-  dy_mm: 29.0
+  dx_mm: 252.5
+  dy_mm: 24.0
   exit_dir: out
   label: 2.5G 14
   max_speed_gbps: 2.5
@@ -206,8 +208,8 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 280.0
-  dy_mm: 15.0
+  dx_mm: 267.0
+  dy_mm: 24.0
   exit_dir: out
   label: 2.5G 15
   max_speed_gbps: 2.5
@@ -218,8 +220,8 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 280.0
-  dy_mm: 29.0
+  dx_mm: 281.5
+  dy_mm: 24.0
   exit_dir: out
   label: 2.5G 16
   max_speed_gbps: 2.5
@@ -230,8 +232,8 @@ ports:
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 324.0
-  dy_mm: 22.0
+  dx_mm: 303.0
+  dy_mm: 24.0
   exit_dir: out
   label: SFP+ 1
   max_speed_gbps: 10.0
@@ -242,8 +244,8 @@ ports:
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 346.0
-  dy_mm: 22.0
+  dx_mm: 321.0
+  dy_mm: 24.0
   exit_dir: out
   label: SFP+ 2
   max_speed_gbps: 10.0
@@ -255,8 +257,8 @@ ports:
   physical_connector: usb-c
   category: power
   role: power
-  dx_mm: 241.3
-  dy_mm: 22.0
+  dx_mm: 185.0
+  dy_mm: 24.0
   exit_dir: out
   label: USB-C Power In (5V 5A)
   max_power_watts: 25.0

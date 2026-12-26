@@ -232,6 +232,67 @@ def test_render_subwidth_pcie_module_bays_and_rack_shelf_svgs() -> None:
     assert sanitize_svg(shelf_svg).startswith("<svg ")
 
 
+def test_extended_ear_right_mount_flush_left_and_mirrored_rear() -> None:
+    import xml.etree.ElementTree as ET
+
+    from rack_design_library.commands._helpers import load_device_and_revision
+    from rack_design_library.models import EAR_WIDTH_MM
+
+    repo_root = Path(__file__).resolve().parent.parent
+    rev_path = (
+        repo_root
+        / "library"
+        / "ubiquiti"
+        / "ubiquiti-usw-pro-max-16"
+        / "revisions"
+        / "rev-a"
+        / "revision.yaml"
+    )
+    device, revision = load_device_and_revision(rev_path)
+
+    assert revision.mount_kit is not None
+    assert revision.mount_kit.style == "extended-ear"
+    assert revision.mount_kit.spans_full_width is True
+    assert revision.mount_kit.ear_side == "right"
+
+    front_svg = render_faceplate_svg(device, revision, face="front")
+    rear_svg = render_faceplate_svg(device, revision, face="rear")
+    assert sanitize_svg(front_svg).startswith("<svg ")
+    assert sanitize_svg(rear_svg).startswith("<svg ")
+
+    ns = {"svg": "http://www.w3.org/2000/svg"}
+    front_root = ET.fromstring(front_svg)
+    front_body = front_root.find(".//svg:rect[@id='subwidth-chassis-body']", ns)
+    front_ear = front_root.find(".//svg:rect[@id='extended-ear-faceplate']", ns)
+    assert front_body is not None and front_ear is not None
+    # Switch chassis flush left, flat extended ear faceplate on the right (not centered)
+    assert float(front_body.attrib["x"]) == pytest.approx(EAR_WIDTH_MM, abs=0.05)
+    assert float(front_ear.attrib["x"]) == pytest.approx(EAR_WIDTH_MM + 325.1, abs=0.05)
+    assert float(front_ear.attrib["width"]) == pytest.approx(CLEAR_OPENING_MM - 325.1, abs=0.05)
+
+    # All front ports stay inside the flush-left switch chassis bounds
+    for port in revision.ports:
+        if port.face == "front":
+            assert EAR_WIDTH_MM < port.dx_mm < EAR_WIDTH_MM + 325.1
+
+    rear_root = ET.fromstring(rear_svg)
+    rear_body = rear_root.find(".//svg:rect[@id='subwidth-chassis-body']", ns)
+    rear_cavity = rear_root.find(".//svg:g[@id='extended-ear-cavity']", ns)
+    assert rear_body is not None and rear_cavity is not None
+    # Mirrored on rear: hollow extended ear cavity on the left, switch chassis flush right
+    cavity_rect = rear_cavity.find("svg:rect", ns)
+    assert cavity_rect is not None
+    assert float(cavity_rect.attrib["x"]) == pytest.approx(EAR_WIDTH_MM, abs=0.05)
+    assert float(cavity_rect.attrib["width"]) == pytest.approx(CLEAR_OPENING_MM - 325.1, abs=0.05)
+    rear_chassis_left = EAR_WIDTH_MM + CLEAR_OPENING_MM - 325.1
+    assert float(rear_body.attrib["x"]) == pytest.approx(rear_chassis_left, abs=0.05)
+
+    # Rear power port stays inside the flush-right rear switch chassis bounds
+    for port in revision.ports:
+        if port.face == "rear":
+            assert rear_chassis_left < port.dx_mm < EAR_WIDTH_MM + CLEAR_OPENING_MM
+
+
 def test_all_committed_library_svgs_pass_strict_sanitizer() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     svg_files = sorted((repo_root / "library").rglob("*.svg"))

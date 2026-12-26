@@ -297,6 +297,7 @@ def test_faceplate_render_svg_rasterize_and_export_rack_design(tmp_path: Path) -
     assert pro_max_payload["metadata"]["widthMm"] == 325.1
     assert pro_max_payload["metadata"]["mountKit"]["slug"] == "uacc-pro-max-16-rm"
     assert pro_max_payload["metadata"]["mountKit"]["style"] == "extended-ear"
+    assert pro_max_payload["metadata"]["mountKit"]["earSide"] == "right"
 
     dell_payload = json.loads(
         (bundle_dir / "devices" / "dell-poweredge-r740xd--rev-a-12lff.json").read_text(
