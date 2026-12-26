@@ -465,3 +465,100 @@
 .rdl-swatch--amber-deep { background-color: #d97706; }
 .rdl-swatch--indigo-bright { background-color: #818cf8; }
 .rdl-swatch--indigo-deep { background-color: #4f46e5; }
+
+/* Categorical Device Catalog Landing & Category Pages */
+.rdl-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.75rem;
+}
+
+.rdl-catalog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rdl-border);
+  border-radius: 10px;
+  background: var(--rdl-surface-alt);
+}
+
+.rdl-catalog-card > p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--rdl-muted);
+}
+
+.rdl-catalog-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rdl-border);
+}
+
+.rdl-catalog-card-header > p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--rdl-text);
+}
+
+.rdl-catalog-card-header a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rdl-pill-list > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rdl-pill-list > ul > li {
+  margin: 0;
+  padding: 0;
+}
+
+.rdl-pill-list > ul > li > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--rdl-border);
+  background: var(--rdl-surface);
+  color: var(--rdl-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.rdl-pill-list > ul > li > a:hover,
+.rdl-pill-list > ul > li > a:focus-visible {
+  border-color: var(--rdl-accent);
+  background: var(--rdl-accent-soft);
+  color: var(--rdl-text);
+}
+
+.rdl-catalog-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  min-height: 26px;
+  padding: 3px;
+  border-radius: 4px;
+  background: var(--rdl-svg-bg);
+  border: 1px solid var(--rdl-border);
+  vertical-align: middle;
+}
+
+.rdl-catalog-thumb .rdl-thumb-svg {
+  max-height: 36px;
+}

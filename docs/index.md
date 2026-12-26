@@ -6,7 +6,7 @@ EIA-310 19-inch rack hardware device library with multi-revision specifications,
 
 ## Quick Links
 
-- [Device Catalog](devices/index.md) — Browse and compare multi-revision faceplates
+- [Device Catalog](devices/index.md) — Browse by [Manufacturer](devices/manufacturers/index.md) or [Device Type](devices/types/index.md), or compare multi-revision faceplates
 - [Component Catalog](catalog/index.md) — Reusable storage drives, PCIe cards, modules, shelf items, and cable adapters
 - [Standards & Architecture](standards.md) — NetBox, Redfish, EIA-310-D, and copyright boundary
 - [CLI Reference](cli.md) — Recursive async `rack-lib` commands

@@ -29,6 +29,77 @@ _VARIANT_ORDER: tuple[tuple[str, str], ...] = (
     ("without-cover", "Without Cover / Exposed"),
 )
 
+_DEVICE_TYPE_TAGS: tuple[tuple[str, str, str], ...] = (
+    ("server", "servers", "Servers"),
+    ("switch", "switches", "Switches"),
+    ("router", "routers", "Routers"),
+    ("firewall", "firewalls", "Firewalls"),
+    ("pdu", "pdus", "PDUs"),
+    ("ups", "ups", "UPS"),
+    ("patch-panel", "patch-panels", "Patch Panels"),
+    ("kvm", "kvms", "KVMs"),
+    ("storage", "storage", "Storage"),
+)
+
+
+def _classify_device_type(loaded: LoadedDevice) -> tuple[str, str]:
+    """Deterministically classify a device into a (type_slug, display_title) pair."""
+    default_rev = loaded.revisions[loaded.device.default_revision]
+    tags = set(loaded.device.tags)
+    if default_rev.shelf is not None or "shelf" in tags:
+        return ("shelves", "Shelves")
+    if default_rev.module_bays or "carrier-tray" in tags or "module-tray" in tags:
+        return ("module-trays", "Module Trays")
+    for tag, type_slug, type_title in _DEVICE_TYPE_TAGS:
+        if tag in tags:
+            return (type_slug, type_title)
+    return ("other", "Other")
+
+
+def _default_front_thumb_svg(loaded: LoadedDevice, *, single_line: bool = False) -> str:
+    """Return a sanitized inline front-faceplate SVG thumbnail for the default revision."""
+    default_rev = loaded.revisions[loaded.device.default_revision]
+    default_rev_dir = loaded.root_dir / "revisions" / loaded.device.default_revision
+    front_default = default_rev.variants.front.default
+    if front_default is None or front_default.svg is None:
+        return ""
+    svg_path = resolve_contained_path(default_rev_dir, front_default.svg)
+    if not svg_path.is_file():
+        return ""
+    svg = _prepare_inline_svg(
+        svg_path,
+        class_name="rdl-thumb-svg",
+        aria_hidden=True,
+        strip_ids=True,
+    )
+    if single_line:
+        return svg.replace("\r", " ").replace("\n", " ")
+    return svg
+
+
+def _group_by_manufacturer(
+    devices: list[LoadedDevice],
+) -> list[tuple[str, str, list[LoadedDevice]]]:
+    grouped: dict[str, list[LoadedDevice]] = {}
+    names: dict[str, str] = {}
+    for loaded in devices:
+        slug = loaded.device.manufacturer_slug
+        grouped.setdefault(slug, []).append(loaded)
+        names.setdefault(slug, loaded.device.manufacturer)
+    return [(slug, names[slug], grouped[slug]) for slug in sorted(grouped)]
+
+
+def _group_by_type(
+    devices: list[LoadedDevice],
+) -> list[tuple[str, str, list[LoadedDevice]]]:
+    grouped: dict[str, list[LoadedDevice]] = {}
+    titles: dict[str, str] = {}
+    for loaded in devices:
+        type_slug, type_title = _classify_device_type(loaded)
+        grouped.setdefault(type_slug, []).append(loaded)
+        titles.setdefault(type_slug, type_title)
+    return [(slug, titles[slug], grouped[slug]) for slug in sorted(grouped)]
+
 
 def _esc(text: str) -> str:
     return html.escape(text, quote=True)
@@ -103,18 +174,7 @@ def _render_revision_picker(loaded: LoadedDevice) -> str:
     rev_ids = sorted(loaded.revisions)
     default_id = device.default_revision
     default_rev = loaded.revisions[default_id]
-    default_rev_dir = loaded.root_dir / "revisions" / default_id
-
-    default_thumb = ""
-    if default_rev.variants.front.default and default_rev.variants.front.default.svg:
-        svg_path = resolve_contained_path(default_rev_dir, default_rev.variants.front.default.svg)
-        if svg_path.is_file():
-            default_thumb = _prepare_inline_svg(
-                svg_path,
-                class_name="rdl-thumb-svg",
-                aria_hidden=True,
-                strip_ids=True,
-            )
+    default_thumb = _default_front_thumb_svg(loaded)
 
     picker_id = f"rev-picker-{device.slug}"
     listbox_id = f"rev-listbox-{device.slug}"
@@ -584,24 +644,200 @@ def _render_device_markdown(loaded: LoadedDevice, docs_dir: Path) -> str:
 
 
 def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
+    mfr_groups = _group_by_manufacturer(devices)
+    type_groups = _group_by_type(devices)
+
+    mfr_pills = "\n".join(
+        f"- [{_esc_md(mfr_name)} ({len(items)})](manufacturers/{mfr_slug}.md)"
+        for mfr_slug, mfr_name, items in mfr_groups
+    )
+    type_pills = "\n".join(
+        f"- [{_esc_md(type_title)} ({len(items)})](types/{type_slug}.md)"
+        for type_slug, type_title, items in type_groups
+    )
+
     lines: list[str] = [
         "# Device Catalog",
         "",
         "Searchable catalog of EIA-310 19-inch rack hardware with multi-revision specs, "
         "port coordinates, drive-bay grids, and clean-room SVG faceplates.",
         "",
-        "| Manufacturer | Model | Slug | Revisions | Height | Tags |",
-        "|---|---|---|---|---|---|",
+        '<div class="rdl-catalog-grid" markdown="1">',
+        '<div class="rdl-catalog-card" markdown="1">',
+        '<div class="rdl-catalog-card-header" markdown="1">',
+        f"**Browse by Manufacturer** ({len(mfr_groups)})",
+        "",
+        "[All Manufacturers](manufacturers/index.md)",
+        "</div>",
+        "",
+        "Jump straight to hardware grouped by vendor.",
+        "",
+        '<div class="rdl-pill-list" markdown="1">',
+        "",
+        mfr_pills,
+        "",
+        "</div>",
+        "</div>",
+        '<div class="rdl-catalog-card" markdown="1">',
+        '<div class="rdl-catalog-card-header" markdown="1">',
+        f"**Browse by Device Type** ({len(type_groups)})",
+        "",
+        "[All Device Types](types/index.md)",
+        "</div>",
+        "",
+        "Filter hardware by rack role and form factor.",
+        "",
+        '<div class="rdl-pill-list" markdown="1">',
+        "",
+        type_pills,
+        "",
+        "</div>",
+        "</div>",
+        "</div>",
+        "",
+        "## All Devices",
+        "",
+        "| Manufacturer | Model | Type | Slug | Revisions | Height | Tags |",
+        "|---|---|---|---|---|---|---|",
     ]
     for loaded in devices:
         dev = loaded.device
+        type_slug, type_title = _classify_device_type(loaded)
         rel_link = f"{dev.manufacturer_slug}/{dev.slug}.md"
         rev_list = ", ".join(f"`{r}`" for r in sorted(loaded.revisions))
         heights = sorted({f"{r.u_height}U" for r in loaded.revisions.values()})
         tags = ", ".join(f"`{t}`" for t in dev.tags) if dev.tags else "—"
         lines.append(
-            f"| {_esc_md(dev.manufacturer)} | [{_esc_md(dev.model)}]({rel_link}) | `{dev.slug}` | "
-            f"{rev_list} | {', '.join(heights)} | {tags} |"
+            f"| [{_esc_md(dev.manufacturer)}](manufacturers/{dev.manufacturer_slug}.md) | "
+            f"[{_esc_md(dev.model)}]({rel_link}) | "
+            f"[{_esc_md(type_title)}](types/{type_slug}.md) | "
+            f"`{dev.slug}` | {rev_list} | {', '.join(heights)} | {tags} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _render_manufacturers_index_markdown(devices: list[LoadedDevice]) -> str:
+    mfr_groups = _group_by_manufacturer(devices)
+    lines: list[str] = [
+        "# Manufacturers",
+        "",
+        "[← Device Catalog](../index.md) · [Browse by Device Type](../types/index.md)",
+        "",
+        "Browse rack hardware organized by manufacturer.",
+        "",
+        "| Manufacturer | Devices | Revisions | Device Types |",
+        "|---|---|---|---|",
+    ]
+    for mfr_slug, mfr_name, items in mfr_groups:
+        rev_count = sum(len(d.revisions) for d in items)
+        type_links = ", ".join(
+            f"[{_esc_md(title)}](../types/{slug}.md)"
+            for slug, title in sorted({_classify_device_type(d) for d in items})
+        )
+        lines.append(
+            f"| [{_esc_md(mfr_name)}]({mfr_slug}.md) | {len(items)} | {rev_count} | {type_links} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _render_thumb_cell(loaded: LoadedDevice) -> str:
+    thumb_svg = _default_front_thumb_svg(loaded, single_line=True)
+    if not thumb_svg:
+        return "—"
+    return f'<span class="rdl-catalog-thumb" aria-hidden="true">{thumb_svg}</span>'
+
+
+def _render_manufacturer_page_markdown(
+    mfr_name: str,
+    devices: list[LoadedDevice],
+) -> str:
+    rev_total = sum(len(d.revisions) for d in devices)
+    lines: list[str] = [
+        f"# {_esc(mfr_name)}",
+        "",
+        "[← All Manufacturers](index.md) · [Device Catalog](../index.md)",
+        "",
+        f"{len(devices)} device(s) across {rev_total} hardware revision(s).",
+        "",
+        "| Preview | Model | Type | Height | Revisions | Summary |",
+        "|---|---|---|---|---|---|",
+    ]
+    for loaded in devices:
+        dev = loaded.device
+        type_slug, type_title = _classify_device_type(loaded)
+        rel_link = f"../{dev.manufacturer_slug}/{dev.slug}.md"
+        heights = ", ".join(sorted({f"{r.u_height}U" for r in loaded.revisions.values()}))
+        rev_count = len(loaded.revisions)
+        rev_label = "revision" if rev_count == 1 else "revisions"
+        thumb_cell = _render_thumb_cell(loaded)
+        summary_txt = _esc_md(dev.summary) if dev.summary else "—"
+        lines.append(
+            f"| {thumb_cell} | [{_esc_md(dev.model)}]({rel_link}) | "
+            f"[{_esc_md(type_title)}](../types/{type_slug}.md) | "
+            f"{heights} | {rev_count} {rev_label} | {summary_txt} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _render_types_index_markdown(devices: list[LoadedDevice]) -> str:
+    type_groups = _group_by_type(devices)
+    lines: list[str] = [
+        "# Device Types",
+        "",
+        "[← Device Catalog](../index.md) · [Browse by Manufacturer](../manufacturers/index.md)",
+        "",
+        "Browse rack hardware organized by device type and form factor.",
+        "",
+        "| Device Type | Devices | Revisions | Manufacturers |",
+        "|---|---|---|---|",
+    ]
+    for type_slug, type_title, items in type_groups:
+        rev_count = sum(len(d.revisions) for d in items)
+        mfr_links = ", ".join(
+            f"[{_esc_md(name)}](../manufacturers/{slug}.md)"
+            for slug, name in sorted(
+                {(d.device.manufacturer_slug, d.device.manufacturer) for d in items}
+            )
+        )
+        lines.append(
+            f"| [{_esc_md(type_title)}]({type_slug}.md) | {len(items)} | "
+            f"{rev_count} | {mfr_links} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _render_type_page_markdown(
+    type_title: str,
+    devices: list[LoadedDevice],
+) -> str:
+    rev_total = sum(len(d.revisions) for d in devices)
+    lines: list[str] = [
+        f"# {_esc(type_title)}",
+        "",
+        "[← All Device Types](index.md) · [Device Catalog](../index.md)",
+        "",
+        f"{len(devices)} device(s) across {rev_total} hardware revision(s).",
+        "",
+        "| Preview | Manufacturer | Model | Height | Revisions | Summary |",
+        "|---|---|---|---|---|---|",
+    ]
+    for loaded in devices:
+        dev = loaded.device
+        rel_link = f"../{dev.manufacturer_slug}/{dev.slug}.md"
+        heights = ", ".join(sorted({f"{r.u_height}U" for r in loaded.revisions.values()}))
+        rev_count = len(loaded.revisions)
+        rev_label = "revision" if rev_count == 1 else "revisions"
+        thumb_cell = _render_thumb_cell(loaded)
+        summary_txt = _esc_md(dev.summary) if dev.summary else "—"
+        lines.append(
+            f"| {thumb_cell} | "
+            f"[{_esc_md(dev.manufacturer)}](../manufacturers/{dev.manufacturer_slug}.md) | "
+            f"[{_esc_md(dev.model)}]({rel_link}) | "
+            f"{heights} | {rev_count} {rev_label} | {summary_txt} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -779,7 +1015,9 @@ def _render_home_index_markdown(
         "",
         "## Quick Links",
         "",
-        "- [Device Catalog](devices/index.md) — Browse and compare multi-revision faceplates",
+        "- [Device Catalog](devices/index.md) — Browse by "
+        "[Manufacturer](devices/manufacturers/index.md) or "
+        "[Device Type](devices/types/index.md), or compare multi-revision faceplates",
         "- [Component Catalog](catalog/index.md) — "
         "Reusable storage drives, PCIe cards, modules, shelf items, and cable adapters",
         (
@@ -834,12 +1072,15 @@ def build_docs_pages(
         page_path.write_text(_render_device_markdown(loaded, docs_dir), encoding="utf-8")
         generated_files.append(str(page_path))
 
+        type_slug, type_title = _classify_device_type(loaded)
         index_entries.append(
             {
                 "manufacturer": dev.manufacturer,
                 "manufacturer_slug": dev.manufacturer_slug,
                 "model": dev.model,
                 "slug": dev.slug,
+                "device_type": type_slug,
+                "device_type_title": type_title,
                 "default_revision": dev.default_revision,
                 "tags": dev.tags,
                 "page": f"devices/{dev.manufacturer_slug}/{dev.slug}.md",
@@ -863,6 +1104,32 @@ def build_docs_pages(
     catalog_path = devices_docs_dir / "index.md"
     catalog_path.write_text(_render_devices_index_markdown(devices), encoding="utf-8")
     generated_files.append(str(catalog_path))
+
+    manufacturers_dir = devices_docs_dir / "manufacturers"
+    manufacturers_dir.mkdir(parents=True, exist_ok=True)
+    mfr_index_path = manufacturers_dir / "index.md"
+    mfr_index_path.write_text(_render_manufacturers_index_markdown(devices), encoding="utf-8")
+    generated_files.append(str(mfr_index_path))
+    for mfr_slug, mfr_name, mfr_devices in _group_by_manufacturer(devices):
+        mfr_page = manufacturers_dir / f"{mfr_slug}.md"
+        mfr_page.write_text(
+            _render_manufacturer_page_markdown(mfr_name, mfr_devices),
+            encoding="utf-8",
+        )
+        generated_files.append(str(mfr_page))
+
+    types_dir = devices_docs_dir / "types"
+    types_dir.mkdir(parents=True, exist_ok=True)
+    types_index_path = types_dir / "index.md"
+    types_index_path.write_text(_render_types_index_markdown(devices), encoding="utf-8")
+    generated_files.append(str(types_index_path))
+    for type_slug, type_title, type_devices in _group_by_type(devices):
+        type_page = types_dir / f"{type_slug}.md"
+        type_page.write_text(
+            _render_type_page_markdown(type_title, type_devices),
+            encoding="utf-8",
+        )
+        generated_files.append(str(type_page))
 
     comp_catalog_page = catalog_docs_dir / "index.md"
     comp_catalog_page.write_text(_render_component_catalog_markdown(catalog), encoding="utf-8")

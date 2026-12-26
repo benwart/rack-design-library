@@ -81,6 +81,9 @@ def test_generated_docs_and_js_have_zero_script_or_innerhtml_hazards(
         assert "<foreignobject" not in lower, f"<foreignObject found in {md_file}"
         assert "javascript:" not in lower, f"javascript: found in {md_file}"
         assert not _EVENT_HANDLER_RE.search(content), f"on* handler found in {md_file}"
+        assert not re.search(r"\bstyle\s*=", content, re.IGNORECASE), (
+            f"inline style= found in {md_file}"
+        )
 
     js_source = DOCS_JS.read_text(encoding="utf-8")
     # Strip comments before checking for forbidden DOM sinks
@@ -163,12 +166,24 @@ def test_docs_gen_escapes_xss_payloads_in_yaml_metadata(tmp_path: Path) -> None:
         docs_dir / "index.md",
         docs_dir / "devices" / "index.md",
         docs_dir / "devices" / "acme" / "acme-xss.md",
+        docs_dir / "devices" / "manufacturers" / "index.md",
+        docs_dir / "devices" / "manufacturers" / "acme.md",
+        docs_dir / "devices" / "types" / "index.md",
+        docs_dir / "devices" / "types" / "other.md",
     ):
         text = md_path.read_text(encoding="utf-8")
         assert "<script>" not in text.lower()
         assert "<img src=x" not in text.lower()
-        assert "&lt;img src=x onerror=alert(1)&gt;" in text
         assert not re.search(r"<[^>]*\bon[a-z]+\s*=", text, re.IGNORECASE)
+
+    for md_path in (
+        docs_dir / "index.md",
+        docs_dir / "devices" / "index.md",
+        docs_dir / "devices" / "acme" / "acme-xss.md",
+        docs_dir / "devices" / "manufacturers" / "acme.md",
+        docs_dir / "devices" / "types" / "other.md",
+    ):
+        assert "&lt;img src=x onerror=alert(1)&gt;" in md_path.read_text(encoding="utf-8")
 
     dev_md = (docs_dir / "devices" / "acme" / "acme-xss.md").read_text(encoding="utf-8")
     assert "&lt;script&gt;" in dev_md
@@ -325,3 +340,65 @@ def test_docs_gen_renders_v1_4_device_sections_and_component_catalog(tmp_path: P
     cat_json = json.loads((docs_dir / "catalog" / "catalog-index.json").read_text(encoding="utf-8"))
     assert cat_json["counts"]["drives"] == 1
     assert cat_json["counts"]["adapters"] == 1
+
+
+def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pages(
+    tmp_path: Path,
+) -> None:
+    docs_dir = tmp_path / "docs"
+    build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
+
+    # 1. Categorical landing page (docs/devices/index.md)
+    landing_md = (docs_dir / "devices" / "index.md").read_text(encoding="utf-8")
+    assert "Browse by Manufacturer" in landing_md
+    assert "Browse by Device Type" in landing_md
+    assert "(manufacturers/index.md)" in landing_md
+    assert "(types/index.md)" in landing_md
+    for mfr_slug in ("dell", "generic", "supermicro", "ubiquiti"):
+        assert f"(manufacturers/{mfr_slug}.md)" in landing_md
+    for type_slug in ("module-trays", "servers", "shelves", "switches"):
+        assert f"(types/{type_slug}.md)" in landing_md
+    # All-devices table still present below jump cards
+    assert "(dell/dell-poweredge-r740xd.md)" in landing_md
+    assert "(ubiquiti/ubiquiti-usw-pro-max-16.md)" in landing_md
+
+    # 2. Manufacturers index and per-manufacturer pages
+    mfr_index = (docs_dir / "devices" / "manufacturers" / "index.md").read_text(encoding="utf-8")
+    assert "(dell.md)" in mfr_index
+    assert "(generic.md)" in mfr_index
+    assert "(supermicro.md)" in mfr_index
+    assert "(ubiquiti.md)" in mfr_index
+
+    ubiquiti_md = (docs_dir / "devices" / "manufacturers" / "ubiquiti.md").read_text(
+        encoding="utf-8"
+    )
+    assert "(../ubiquiti/ubiquiti-usw-pro-24-poe.md)" in ubiquiti_md
+    assert "(../ubiquiti/ubiquiti-usw-pro-max-16.md)" in ubiquiti_md
+    assert "dell-poweredge-r740xd" not in ubiquiti_md
+    assert "<svg" in ubiquiti_md
+    assert "Switches" in ubiquiti_md
+
+    # 3. Device types index and per-type pages
+    types_index = (docs_dir / "devices" / "types" / "index.md").read_text(encoding="utf-8")
+    assert "(servers.md)" in types_index
+    assert "(switches.md)" in types_index
+    assert "(shelves.md)" in types_index
+    assert "(module-trays.md)" in types_index
+
+    servers_md = (docs_dir / "devices" / "types" / "servers.md").read_text(encoding="utf-8")
+    assert "(../dell/dell-poweredge-r740xd.md)" in servers_md
+    assert "(../supermicro/supermicro-ssg-6029p.md)" in servers_md
+    assert "ubiquiti-usw-pro-24-poe" not in servers_md
+    assert "<svg" in servers_md
+
+    shelves_md = (docs_dir / "devices" / "types" / "shelves.md").read_text(encoding="utf-8")
+    assert "(../generic/generic-1u-cantilever-shelf.md)" in shelves_md
+
+    trays_md = (docs_dir / "devices" / "types" / "module-trays.md").read_text(encoding="utf-8")
+    assert "(../generic/generic-1u-module-tray-4bay.md)" in trays_md
+
+    # 4. Home page links remain consistent with categorical catalog
+    home_md = (docs_dir / "index.md").read_text(encoding="utf-8")
+    assert "(devices/index.md)" in home_md
+    assert "(devices/manufacturers/index.md)" in home_md
+    assert "(devices/types/index.md)" in home_md

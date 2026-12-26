@@ -9,6 +9,8 @@
       "manufacturer_slug": "dell",
       "model": "PowerEdge R740xd",
       "slug": "dell-poweredge-r740xd",
+      "device_type": "servers",
+      "device_type_title": "Servers",
       "default_revision": "rev-a-12lff",
       "tags": [
         "server",
@@ -53,6 +55,8 @@
       "manufacturer_slug": "generic",
       "model": "1U Vented Cantilever Rack Shelf",
       "slug": "generic-1u-cantilever-shelf",
+      "device_type": "shelves",
+      "device_type_title": "Shelves",
       "default_revision": "rev-a",
       "tags": [
         "shelf",
@@ -81,6 +85,8 @@
       "manufacturer_slug": "generic",
       "model": "1U 4-Bay Modular Carrier Tray",
       "slug": "generic-1u-module-tray-4bay",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
       "default_revision": "rev-a",
       "tags": [
         "modular",
@@ -109,6 +115,8 @@
       "manufacturer_slug": "supermicro",
       "model": "SuperStorage SSG-6029P-E1CR12L",
       "slug": "supermicro-ssg-6029p",
+      "device_type": "servers",
+      "device_type_title": "Servers",
       "default_revision": "rev-a-12lff",
       "tags": [
         "server",
@@ -152,6 +160,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi USW-Pro-24-PoE",
       "slug": "ubiquiti-usw-pro-24-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -194,6 +204,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi USW-Pro-Max-16",
       "slug": "ubiquiti-usw-pro-max-16",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
