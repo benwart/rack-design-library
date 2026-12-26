@@ -99,6 +99,8 @@ def test_render_faceplate_svg_all_faces_and_variants(face: str, variant: str) ->
     # Must pass sanitizer cleanly
     sanitized = sanitize_svg(svg)
     assert sanitized.startswith("<svg ")
+    # Outer canvas stays transparent (no opaque full-panel backdrop rect covering clearance gaps)
+    assert f'width="{PANEL_WIDTH_MM:.2f}" height="{2 * U_HEIGHT_MM:.2f}"' not in sanitized
 
 
 def test_with_cover_differs_from_without_cover() -> None:

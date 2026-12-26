@@ -402,3 +402,17 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
     assert "(devices/index.md)" in home_md
     assert "(devices/manufacturers/index.md)" in home_md
     assert "(devices/types/index.md)" in home_md
+
+
+def test_extra_css_switches_svg_stage_background_for_light_and_dark_themes() -> None:
+    css = (REPO_ROOT / "docs" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+    default_block = re.search(
+        r':root,\s*\[data-md-color-scheme="default"\]\s*\{([^}]*)\}', css, re.DOTALL
+    )
+    slate_block = re.search(r'\[data-md-color-scheme="slate"\]\s*\{([^}]*)\}', css, re.DOTALL)
+    assert default_block is not None
+    assert slate_block is not None
+    assert "--rdl-svg-bg: #f1f5f9;" in default_block.group(1)
+    assert "--rdl-svg-bg: #020617;" in slate_block.group(1)
+    # Branding dark preview card remains intentionally dark
+    assert ".rdl-brand-preview--dark" in css

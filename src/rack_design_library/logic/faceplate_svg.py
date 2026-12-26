@@ -188,20 +188,7 @@ def _draw_chassis_and_ears(root: ET.Element, u_height: int) -> None:
     panel_h = u_height * U_HEIGHT_MM
     chassis_g = _el(root, "g", {"id": "chassis-frame"})
 
-    # Full panel background
-    _el(
-        chassis_g,
-        "rect",
-        {
-            "x": "0",
-            "y": "0",
-            "width": f"{PANEL_WIDTH_MM:.2f}",
-            "height": f"{panel_h:.2f}",
-            "fill": "#0f172a",
-        },
-    )
-
-    # Left & right mounting ears
+    # Left & right mounting ears (outer canvas stays transparent for light/dark stage backgrounds)
     right_ear_x = PANEL_WIDTH_MM - EAR_WIDTH_MM
     for ear_x in (0.0, right_ear_x):
         _el(
