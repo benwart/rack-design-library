@@ -1,0 +1,490 @@
+"""Multi-revision hardware library storage, loading, validation, and scaffolding."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from rack_design_library.models import (
+    AssetRef,
+    DeviceDefinition,
+    DeviceRevision,
+    FaceVariants,
+    LoadedDevice,
+    make_export_slug,
+    validate_slug,
+)
+
+_NON_SLUG_CHARS = re.compile(r"[^a-z0-9_-]+")
+_MULTI_DASH = re.compile(r"-{2,}")
+
+
+class LibraryError(Exception):
+    """Raised when loading or initializing a library device fails."""
+
+
+class ValidationIssue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    severity: Literal["error", "warning"]
+    path: str
+    code: str
+    message: str
+
+
+class ValidationReport(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    devices_checked: int = 0
+    revisions_checked: int = 0
+    issues: list[ValidationIssue] = Field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not any(issue.severity == "error" for issue in self.issues)
+
+
+def slugify(text: str, *, max_length: int = 64) -> str:
+    """Convert arbitrary text to a valid lowercase slug matching SLUG_REGEX."""
+    normalized = _NON_SLUG_CHARS.sub("-", text.strip().lower())
+    normalized = _MULTI_DASH.sub("-", normalized).strip("-_")
+    if len(normalized) > max_length:
+        normalized = normalized[:max_length].rstrip("-_")
+    return validate_slug(normalized)
+
+
+def _safe_load_yaml_mapping(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        msg = f"Expected YAML file not found: {path}"
+        raise LibraryError(msg)
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        msg = f"Failed to parse YAML in {path}: {exc}"
+        raise LibraryError(msg) from exc
+    if not isinstance(raw, dict):
+        msg = f"YAML root must be a mapping in {path}"
+        raise LibraryError(msg)
+    return raw
+
+
+def resolve_contained_path(root: Path, rel_path: str) -> Path:
+    """Resolve ``rel_path`` inside ``root``, blocking traversal, absolutes, and escaping links."""
+    if not rel_path or rel_path.startswith("/") or "\\" in rel_path:
+        msg = f"Invalid relative asset path {rel_path!r}"
+        raise LibraryError(msg)
+
+    rel_parts = Path(rel_path).parts
+    if any(part in ("", ".", "..") for part in rel_parts):
+        msg = f"Asset path {rel_path!r} contains disallowed traversal segment"
+        raise LibraryError(msg)
+
+    resolved_root = root.resolve(strict=True)
+    candidate = root / rel_path
+    resolved_target = candidate.resolve(strict=False)
+    if not resolved_target.is_relative_to(resolved_root):
+        msg = f"Asset path {rel_path!r} escapes revision root {resolved_root}"
+        raise LibraryError(msg)
+    return resolved_target
+
+
+def iter_revision_asset_paths(revision: DeviceRevision) -> Iterator[tuple[str, str, str]]:
+    """Yield ``(face, variant_name, rel_path)`` for every SVG and raster path in a revision."""
+    faces: tuple[tuple[str, FaceVariants], ...] = (
+        ("front", revision.variants.front),
+        ("rear", revision.variants.rear),
+    )
+    for face_name, face_variants in faces:
+        variant_entries: tuple[tuple[str, AssetRef | None], ...] = (
+            ("default", face_variants.default),
+            ("with-cover", face_variants.with_cover),
+            ("without-cover", face_variants.without_cover),
+        )
+        for variant_name, asset_ref in variant_entries:
+            if asset_ref is None:
+                continue
+            if asset_ref.svg is not None:
+                yield (face_name, variant_name, asset_ref.svg)
+            if asset_ref.raster is not None:
+                yield (face_name, variant_name, asset_ref.raster)
+
+
+def _load_revision(device_slug: str, rev_dir: Path) -> DeviceRevision:
+    rev_yaml = rev_dir / "revision.yaml"
+    raw = _safe_load_yaml_mapping(rev_yaml)
+    try:
+        revision = DeviceRevision.model_validate(raw)
+    except ValidationError as exc:
+        msg = f"Invalid revision.yaml in {rev_yaml}: {exc}"
+        raise LibraryError(msg) from exc
+
+    if rev_dir.name != revision.rev_id:
+        msg = f"Revision directory {rev_dir.name!r} does not match rev_id {revision.rev_id!r}"
+        raise LibraryError(msg)
+
+    try:
+        make_export_slug(device_slug, revision.rev_id)
+    except ValueError as exc:
+        raise LibraryError(str(exc)) from exc
+
+    for _, _, rel_path in iter_revision_asset_paths(revision):
+        resolve_contained_path(rev_dir, rel_path)
+
+    return revision
+
+
+def load_device(device_dir: Path) -> LoadedDevice:
+    """Load and validate a single multi-revision device directory."""
+    device_yaml = device_dir / "device.yaml"
+    raw = _safe_load_yaml_mapping(device_yaml)
+    try:
+        device = DeviceDefinition.model_validate(raw)
+    except ValidationError as exc:
+        msg = f"Invalid device.yaml in {device_yaml}: {exc}"
+        raise LibraryError(msg) from exc
+
+    if device_dir.name != device.slug:
+        msg = f"Device directory {device_dir.name!r} does not match slug {device.slug!r}"
+        raise LibraryError(msg)
+    if device_dir.parent.name != device.manufacturer_slug:
+        msg = (
+            f"Manufacturer directory {device_dir.parent.name!r} does not match "
+            f"manufacturer_slug {device.manufacturer_slug!r}"
+        )
+        raise LibraryError(msg)
+
+    revisions_root = device_dir / "revisions"
+    if not revisions_root.is_dir():
+        msg = f"Missing revisions directory: {revisions_root}"
+        raise LibraryError(msg)
+
+    revisions: dict[str, DeviceRevision] = {}
+    for rev_dir in sorted(revisions_root.iterdir(), key=lambda p: p.name):
+        if rev_dir.name.startswith(".") or not rev_dir.is_dir():
+            continue
+        revision = _load_revision(device.slug, rev_dir)
+        revisions[revision.rev_id] = revision
+
+    try:
+        return LoadedDevice(device=device, revisions=revisions, root_dir=device_dir)
+    except ValidationError as exc:
+        msg = f"Invalid device aggregate in {device_dir}: {exc}"
+        raise LibraryError(msg) from exc
+
+
+def _iter_device_dirs(library_dir: Path) -> list[Path]:
+    if not library_dir.is_dir():
+        return []
+    device_dirs: list[Path] = []
+    for mfr_dir in sorted(library_dir.iterdir(), key=lambda p: p.name):
+        if mfr_dir.name.startswith(".") or not mfr_dir.is_dir():
+            continue
+        for dev_dir in sorted(mfr_dir.iterdir(), key=lambda p: p.name):
+            if dev_dir.name.startswith(".") or not dev_dir.is_dir():
+                continue
+            device_dirs.append(dev_dir)
+    return device_dirs
+
+
+def list_devices(
+    library_dir: Path,
+    *,
+    manufacturer: str | None = None,
+    tag: str | None = None,
+) -> list[LoadedDevice]:
+    """Return a deterministically sorted list of loaded devices from ``library_dir``."""
+    devices: list[LoadedDevice] = []
+    mfr_filter = manufacturer.strip().lower() if manufacturer else None
+    tag_filter = tag.strip().lower() if tag else None
+
+    for dev_dir in _iter_device_dirs(library_dir):
+        loaded = load_device(dev_dir)
+        if mfr_filter is not None and mfr_filter not in {
+            loaded.device.manufacturer_slug.lower(),
+            loaded.device.manufacturer.lower(),
+        }:
+            continue
+        if tag_filter is not None and tag_filter not in loaded.device.tags:
+            continue
+        devices.append(loaded)
+
+    devices.sort(key=lambda item: (item.device.manufacturer_slug, item.device.slug))
+    return devices
+
+
+def _validate_revision_dir(
+    device_slug: str,
+    rev_dir: Path,
+    *,
+    strict: bool,
+    issues: list[ValidationIssue],
+) -> DeviceRevision | None:
+    rev_yaml = rev_dir / "revision.yaml"
+    try:
+        raw = _safe_load_yaml_mapping(rev_yaml)
+    except LibraryError as exc:
+        issues.append(
+            ValidationIssue(
+                severity="error", path=str(rev_yaml), code="invalid_yaml", message=str(exc)
+            )
+        )
+        return None
+
+    try:
+        revision = DeviceRevision.model_validate(raw)
+    except ValidationError as exc:
+        issues.append(
+            ValidationIssue(
+                severity="error", path=str(rev_yaml), code="schema_error", message=str(exc)
+            )
+        )
+        return None
+
+    if rev_dir.name != revision.rev_id:
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                path=str(rev_dir),
+                code="rev_dir_mismatch",
+                message=f"Directory {rev_dir.name!r} != rev_id {revision.rev_id!r}",
+            )
+        )
+
+    try:
+        make_export_slug(device_slug, revision.rev_id)
+    except ValueError as exc:
+        issues.append(
+            ValidationIssue(
+                severity="error", path=str(rev_yaml), code="export_slug_invalid", message=str(exc)
+            )
+        )
+
+    for _, _, rel_path in iter_revision_asset_paths(revision):
+        try:
+            resolved = resolve_contained_path(rev_dir, rel_path)
+        except LibraryError as exc:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(rev_dir / rel_path),
+                    code="asset_path_escape",
+                    message=str(exc),
+                )
+            )
+            continue
+        if not resolved.is_file():
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(rev_dir / rel_path),
+                    code="missing_asset_file",
+                    message=f"Referenced asset file does not exist: {rel_path}",
+                )
+            )
+
+    strict_severity: Literal["error", "warning"] = "error" if strict else "warning"
+    front_default = revision.variants.front.default
+    if front_default is None or front_default.svg is None:
+        issues.append(
+            ValidationIssue(
+                severity=strict_severity,
+                path=str(rev_yaml),
+                code="missing_front_svg",
+                message=f"Revision {revision.rev_id!r} has no front default SVG faceplate",
+            )
+        )
+
+    for port in revision.ports:
+        if port.dx_mm is None and port.nx is None:
+            issues.append(
+                ValidationIssue(
+                    severity=strict_severity,
+                    path=str(rev_yaml),
+                    code="unpositioned_port",
+                    message=f"Port {port.port_id!r} in {revision.rev_id!r} has no coordinates",
+                )
+            )
+
+    return revision
+
+
+def validate_library(
+    library_dir: Path,
+    *,
+    device_slug: str | None = None,
+    strict: bool = False,
+) -> ValidationReport:
+    """Validate all (or one named) devices and revisions under ``library_dir``."""
+    report = ValidationReport()
+    if not library_dir.is_dir():
+        report.issues.append(
+            ValidationIssue(
+                severity="error",
+                path=str(library_dir),
+                code="missing_library_dir",
+                message=f"Library directory does not exist: {library_dir}",
+            )
+        )
+        return report
+
+    device_dirs = _iter_device_dirs(library_dir)
+    if device_slug is not None:
+        device_dirs = [d for d in device_dirs if d.name == device_slug]
+        if not device_dirs:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(library_dir),
+                    code="device_not_found",
+                    message=f"Device {device_slug!r} not found in {library_dir}",
+                )
+            )
+            return report
+
+    for dev_dir in device_dirs:
+        report.devices_checked += 1
+        device_yaml = dev_dir / "device.yaml"
+        try:
+            raw = _safe_load_yaml_mapping(device_yaml)
+        except LibraryError as exc:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error", path=str(device_yaml), code="invalid_yaml", message=str(exc)
+                )
+            )
+            continue
+
+        try:
+            device = DeviceDefinition.model_validate(raw)
+        except ValidationError as exc:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error", path=str(device_yaml), code="schema_error", message=str(exc)
+                )
+            )
+            continue
+
+        if dev_dir.name != device.slug:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(dev_dir),
+                    code="device_dir_mismatch",
+                    message=f"Directory {dev_dir.name!r} != slug {device.slug!r}",
+                )
+            )
+        if dev_dir.parent.name != device.manufacturer_slug:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(dev_dir.parent),
+                    code="manufacturer_dir_mismatch",
+                    message=(
+                        f"Directory {dev_dir.parent.name!r} != "
+                        f"manufacturer_slug {device.manufacturer_slug!r}"
+                    ),
+                )
+            )
+
+        revisions_root = dev_dir / "revisions"
+        if not revisions_root.is_dir():
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(revisions_root),
+                    code="missing_revisions_dir",
+                    message=f"Missing revisions directory for {device.slug!r}",
+                )
+            )
+            continue
+
+        found_revisions: set[str] = set()
+        for rev_dir in sorted(revisions_root.iterdir(), key=lambda p: p.name):
+            if rev_dir.name.startswith(".") or not rev_dir.is_dir():
+                continue
+            report.revisions_checked += 1
+            revision = _validate_revision_dir(
+                device.slug, rev_dir, strict=strict, issues=report.issues
+            )
+            if revision is not None:
+                found_revisions.add(revision.rev_id)
+
+        if device.default_revision not in found_revisions:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(device_yaml),
+                    code="missing_default_revision",
+                    message=(
+                        f"default_revision {device.default_revision!r} not found in "
+                        f"{sorted(found_revisions)}"
+                    ),
+                )
+            )
+
+    return report
+
+
+def init_revision(
+    *,
+    library_dir: Path,
+    manufacturer: str,
+    model: str,
+    slug: str,
+    rev_id: str,
+    label: str,
+    u_height: int,
+    manufacturer_slug: str | None = None,
+    tags: list[str] | None = None,
+    overwrite: bool = False,
+    device: DeviceDefinition | None = None,
+    revision: DeviceRevision | None = None,
+) -> Path:
+    """Scaffold ``device.yaml`` (if absent) and ``revisions/<rev_id>/revision.yaml``."""
+    mfr_slug = validate_slug(manufacturer_slug) if manufacturer_slug else slugify(manufacturer)
+    dev_slug = validate_slug(slug)
+    clean_rev_id = validate_slug(rev_id)
+    make_export_slug(dev_slug, clean_rev_id)
+
+    device_model = device or DeviceDefinition(
+        manufacturer=manufacturer,
+        manufacturer_slug=mfr_slug,
+        model=model,
+        slug=dev_slug,
+        default_revision=clean_rev_id,
+        tags=tags or [],
+    )
+    revision_model = revision or DeviceRevision(
+        rev_id=clean_rev_id,
+        label=label,
+        u_height=u_height,
+    )
+
+    device_dir = library_dir / device_model.manufacturer_slug / device_model.slug
+    rev_dir = device_dir / "revisions" / revision_model.rev_id
+    rev_yaml = rev_dir / "revision.yaml"
+
+    if rev_yaml.exists() and not overwrite:
+        msg = f"Revision already exists: {rev_yaml}"
+        raise FileExistsError(msg)
+
+    (rev_dir / "assets").mkdir(parents=True, exist_ok=True)
+    device_yaml = device_dir / "device.yaml"
+    if not device_yaml.exists() or overwrite:
+        device_payload = device_model.model_dump(mode="json", by_alias=True, exclude_none=True)
+        device_yaml.write_text(
+            yaml.safe_dump(device_payload, sort_keys=False, allow_unicode=True),
+            encoding="utf-8",
+        )
+
+    revision_payload = revision_model.model_dump(mode="json", by_alias=True, exclude_none=True)
+    rev_yaml.write_text(
+        yaml.safe_dump(revision_payload, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
+    return rev_yaml
