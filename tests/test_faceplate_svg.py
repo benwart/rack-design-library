@@ -1,0 +1,175 @@
+"""Tests for sanitized SVG faceplate generation and resvg_py rasterization."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+from rack_design_library.logic.extraction import build_drive_bay_array, stamp_port_grid
+from rack_design_library.logic.faceplate_svg import (
+    rasterize_svg_to_png,
+    render_faceplate_svg,
+    sanitize_svg,
+)
+from rack_design_library.logic.imaging import target_dimensions_px
+from rack_design_library.models import (
+    CLEAR_OPENING_MM,
+    PANEL_WIDTH_MM,
+    U_HEIGHT_MM,
+    DeviceDefinition,
+    DeviceRevision,
+    PortSpec,
+)
+
+
+def _sample_device_and_revision() -> tuple[DeviceDefinition, DeviceRevision]:
+    device = DeviceDefinition(
+        manufacturer="Dell",
+        manufacturer_slug="dell",
+        model='PowerEdge R740xd <Test & "Safe">',
+        slug="dell-poweredge-r740xd",
+        default_revision="rev-a-12lff",
+    )
+    front_bays = build_drive_bay_array(
+        array_id="front-lff",
+        form_factor="3.5",
+        rows=3,
+        cols=4,
+        u_height=2,
+        face="front",
+        media="sas",
+        populated=True,
+    )
+    rear_ports = stamp_port_grid(
+        rows=1,
+        cols=4,
+        start_x_mm=150.0,
+        start_y_mm=60.0,
+        pitch_x_mm=18.0,
+        pitch_y_mm=0.0,
+        u_height=2,
+        face="rear",
+        physical_connector="rj45",
+        name_pattern="nic-{index}",
+    ) + [
+        PortSpec(
+            port_id="psu-1",
+            face="rear",
+            physical_connector="c14",
+            category="power",
+            role="power",
+            dx_mm=60.0,
+            dy_mm=44.0,
+        ),
+        PortSpec(
+            port_id="psu-2",
+            face="rear",
+            physical_connector="c14",
+            category="power",
+            role="power",
+            dx_mm=420.0,
+            dy_mm=44.0,
+        ),
+    ]
+    revision = DeviceRevision(
+        rev_id="rev-a-12lff",
+        label='Rev A — 12x3.5" LFF',
+        u_height=2,
+        ports=rear_ports,
+        drive_bay_arrays=[front_bays],
+    )
+    return device, revision
+
+
+@pytest.mark.parametrize("face", ["front", "rear"])
+@pytest.mark.parametrize("variant", ["default", "with-cover", "without-cover"])
+def test_render_faceplate_svg_all_faces_and_variants(face: str, variant: str) -> None:
+    device, revision = _sample_device_and_revision()
+    svg = render_faceplate_svg(device, revision, face=face, variant=variant)  # type: ignore[arg-type]
+    assert svg.startswith("<svg ")
+    assert f'viewBox="0 0 {PANEL_WIDTH_MM} {2 * U_HEIGHT_MM:.2f}"' in svg
+    # XML escaping of < & "
+    assert "<Test" not in svg
+    # Must pass sanitizer cleanly
+    sanitized = sanitize_svg(svg)
+    assert sanitized.startswith("<svg ")
+
+
+def test_with_cover_differs_from_without_cover() -> None:
+    device, revision = _sample_device_and_revision()
+    with_cover = render_faceplate_svg(device, revision, face="front", variant="with-cover")
+    without_cover = render_faceplate_svg(device, revision, face="front", variant="without-cover")
+    assert with_cover != without_cover
+    assert "bezel-cover" in with_cover
+    assert "drive-bay-array" in without_cover
+
+
+@pytest.mark.parametrize(
+    "malicious_svg",
+    [
+        '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg">'
+            '<rect width="10" height="10" onload="alert(1)"/></svg>'
+        ),
+        '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><div>hi</div></foreignObject></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg"><use href="#x"/></svg>',
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
+            '<rect xlink:href="javascript:alert(1)"/></svg>'
+        ),
+        '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="javascript:alert(1)"/></svg>',
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg">'
+            '<rect fill="data:text/html;base64,PHNjcmlwdD4="/></svg>'
+        ),
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg">'
+            "<style>body{background:url(https://evil.test)}</style></svg>"
+        ),
+        (
+            '<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>'
+            '<svg xmlns="http://www.w3.org/2000/svg"/>'
+        ),
+    ],
+)
+def test_sanitize_svg_rejects_unsafe_constructs(malicious_svg: str) -> None:
+    with pytest.raises(ValueError):
+        sanitize_svg(malicious_svg)
+
+
+def test_sanitize_svg_allows_safe_svg_with_clip_path() -> None:
+    safe = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50">'
+        "<title>Safe &amp; Clean</title>"
+        '<defs><clipPath id="clip-1"><rect x="0" y="0" width="100" height="50"/></clipPath></defs>'
+        '<g clip-path="url(#clip-1)"><rect x="2" y="2" width="96" height="46" fill="#1e293b"/></g>'
+        "</svg>"
+    )
+    cleaned = sanitize_svg(safe)
+    assert "<title>Safe &amp; Clean</title>" in cleaned
+    assert 'clip-path="url(#clip-1)"' in cleaned
+
+
+def test_rasterize_svg_to_png_clear_opening_and_panel(tmp_path: Path) -> None:
+    device, revision = _sample_device_and_revision()
+    svg = render_faceplate_svg(device, revision, face="front", variant="default")
+    svg_path = tmp_path / "front.svg"
+    svg_path.write_text(svg, encoding="utf-8")
+
+    clear_png = tmp_path / "front-clear.png"
+    rasterize_svg_to_png(svg_path, clear_png, u_height=2, crop_frame="clear-opening", px_per_mm=4.0)
+    assert clear_png.exists() and clear_png.stat().st_size > 0
+    with Image.open(clear_png) as img:
+        assert img.format == "PNG"
+        assert img.size == (
+            round(CLEAR_OPENING_MM * 4.0),
+            round((2 * U_HEIGHT_MM - 4.0) * 4.0),
+        )
+
+    panel_png = tmp_path / "front-panel.png"
+    rasterize_svg_to_png(svg_path, panel_png, u_height=2, crop_frame="panel", px_per_mm=2.0)
+    with Image.open(panel_png) as img:
+        assert img.size == target_dimensions_px(2, "panel", 2.0)
