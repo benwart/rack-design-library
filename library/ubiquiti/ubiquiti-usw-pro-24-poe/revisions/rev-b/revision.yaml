@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 1.1.0
 rev_id: rev-b
 label: Rev B — Gen2 Pro Max (16x1G + 8x2.5G + USP-RPS)
 release_year: 2024
@@ -34,6 +34,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 1
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-2
   face: front
   physical_connector: 1000base-t
@@ -44,6 +49,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 2
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
@@ -54,6 +64,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 3
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-4
   face: front
   physical_connector: 1000base-t
@@ -64,6 +79,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 4
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
@@ -74,6 +94,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 5
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-6
   face: front
   physical_connector: 1000base-t
@@ -84,6 +109,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 6
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
@@ -94,6 +124,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 7
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-8
   face: front
   physical_connector: 1000base-t
@@ -104,6 +139,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 8
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-9
   face: front
   physical_connector: 1000base-t
@@ -114,6 +154,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 9
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-10
   face: front
   physical_connector: 1000base-t
@@ -124,6 +169,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 10
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-11
   face: front
   physical_connector: 1000base-t
@@ -134,6 +184,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 11
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-12
   face: front
   physical_connector: 1000base-t
@@ -144,6 +199,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 12
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-13
   face: front
   physical_connector: 1000base-t
@@ -154,6 +214,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 13
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-14
   face: front
   physical_connector: 1000base-t
@@ -164,6 +229,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 14
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-15
   face: front
   physical_connector: 1000base-t
@@ -174,6 +244,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 1G 15
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth-16
   face: front
   physical_connector: 1000base-t
@@ -184,6 +259,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 1G 16
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-17
   face: front
   physical_connector: rj45
@@ -194,6 +274,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 2.5G 17
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-18
   face: front
   physical_connector: rj45
@@ -204,6 +289,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 2.5G 18
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-19
   face: front
   physical_connector: rj45
@@ -214,6 +304,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 2.5G 19
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-20
   face: front
   physical_connector: rj45
@@ -224,6 +319,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 2.5G 20
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-21
   face: front
   physical_connector: rj45
@@ -234,6 +334,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 2.5G 21
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-22
   face: front
   physical_connector: rj45
@@ -244,6 +349,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 2.5G 22
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-23
   face: front
   physical_connector: rj45
@@ -254,6 +364,11 @@ ports:
   ny: 0.33745782
   exit_dir: out
   label: 2.5G 23
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: eth25g-24
   face: front
   physical_connector: rj45
@@ -264,6 +379,11 @@ ports:
   ny: 0.65241845
   exit_dir: out
   label: 2.5G 24
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: sfpp-1
   face: front
   physical_connector: sfp+
@@ -274,6 +394,10 @@ ports:
   ny: 0.49493813
   exit_dir: out
   label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
 - port_id: sfpp-2
   face: front
   physical_connector: sfp+
@@ -284,6 +408,10 @@ ports:
   ny: 0.49493813
   exit_dir: out
   label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -293,6 +421,9 @@ ports:
   dy_mm: 22.0
   exit_dir: out
   label: AC In
+  max_power_watts: 450.0
+  supported_cables:
+  - power-ac
 - port_id: usp-rps
   face: rear
   physical_connector: other

@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
-  "deviceCount": 3,
-  "revisionCount": 6,
+  "deviceCount": 6,
+  "revisionCount": 9,
+  "catalogItemCount": 13,
   "devices": [
     {
       "manufacturer": "Dell",
@@ -19,6 +20,7 @@
       "revisions": [
         {
           "rev_id": "rev-a-12lff",
+          "schema_version": "1.1.0",
           "label": "Rev A — 12x3.5\" LFF Front",
           "u_height": 2,
           "part_numbers": [
@@ -26,10 +28,13 @@
             "0W23H8"
           ],
           "port_count": 12,
-          "drive_bay_arrays": 1
+          "drive_bay_arrays": 1,
+          "pcie_slots": 2,
+          "module_bays": 0
         },
         {
           "rev_id": "rev-b-24sff",
+          "schema_version": "1.1.0",
           "label": "Rev B — 24x2.5\" SFF Front",
           "u_height": 2,
           "part_numbers": [
@@ -37,7 +42,65 @@
             "0K8R4J"
           ],
           "port_count": 12,
-          "drive_bay_arrays": 1
+          "drive_bay_arrays": 1,
+          "pcie_slots": 2,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Generic",
+      "manufacturer_slug": "generic",
+      "model": "1U Vented Cantilever Rack Shelf",
+      "slug": "generic-1u-cantilever-shelf",
+      "default_revision": "rev-a",
+      "tags": [
+        "shelf",
+        "cantilever",
+        "1u"
+      ],
+      "page": "devices/generic/generic-1u-cantilever-shelf.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U Vented Cantilever Shelf (20 kg)",
+          "u_height": 1,
+          "part_numbers": [
+            "SHELF-1U-CANT-250"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Generic",
+      "manufacturer_slug": "generic",
+      "model": "1U 4-Bay Modular Carrier Tray",
+      "slug": "generic-1u-module-tray-4bay",
+      "default_revision": "rev-a",
+      "tags": [
+        "modular",
+        "carrier-tray",
+        "1u"
+      ],
+      "page": "devices/generic/generic-1u-module-tray-4bay.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4x 108 mm Modular Front Bays",
+          "u_height": 1,
+          "part_numbers": [
+            "MOD-TRAY-1U-4B"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 4
         }
       ]
     },
@@ -57,16 +120,20 @@
       "revisions": [
         {
           "rev_id": "rev-a-12lff",
+          "schema_version": "1.1.0",
           "label": "Rev A — 12x3.5\" LFF + Dual 10GbE",
           "u_height": 2,
           "part_numbers": [
             "SSG-6029P-E1CR12L"
           ],
           "port_count": 7,
-          "drive_bay_arrays": 1
+          "drive_bay_arrays": 1,
+          "pcie_slots": 2,
+          "module_bays": 0
         },
         {
           "rev_id": "rev-b-12lff-nvme",
+          "schema_version": "1.1.0",
           "label": "Rev B — 12x3.5\" LFF + Rear 2x2.5\" NVMe & Dual SFP+",
           "u_height": 2,
           "part_numbers": [
@@ -74,7 +141,38 @@
             "MCP-220-82616-0N"
           ],
           "port_count": 9,
-          "drive_bay_arrays": 2
+          "drive_bay_arrays": 2,
+          "pcie_slots": 1,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Lite-16-PoE",
+      "slug": "ubiquiti-usw-lite-16-poe",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "sub-width"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-lite-16-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Compact 16xGbE (8x PoE+) + Extended Rack Ears",
+          "u_height": 1,
+          "part_numbers": [
+            "USW-Lite-16-PoE"
+          ],
+          "port_count": 17,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
         }
       ]
     },
@@ -94,23 +192,29 @@
       "revisions": [
         {
           "rev_id": "rev-a",
+          "schema_version": "1.0.0",
           "label": "Rev A — Gen2 24xGbE PoE + 2xSFP+",
           "u_height": 1,
           "part_numbers": [
             "USW-Pro-24-PoE"
           ],
           "port_count": 27,
-          "drive_bay_arrays": 0
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
         },
         {
           "rev_id": "rev-b",
+          "schema_version": "1.1.0",
           "label": "Rev B — Gen2 Pro Max (16x1G + 8x2.5G + USP-RPS)",
           "u_height": 1,
           "part_numbers": [
             "USW-Pro-Max-24-PoE"
           ],
           "port_count": 28,
-          "drive_bay_arrays": 0
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
         }
       ]
     }

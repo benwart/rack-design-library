@@ -1,0 +1,13 @@
+schema_version: 1.1.0
+manufacturer: Generic
+manufacturer_slug: generic
+model: 1U Vented Cantilever Rack Shelf
+slug: generic-1u-cantilever-shelf
+default_revision: rev-a
+summary: 1U 19-inch vented steel cantilever rack shelf for desktop mini-PCs, modems,
+  and non-rackmount appliances.
+tags:
+- shelf
+- cantilever
+- 1u
+sources: []

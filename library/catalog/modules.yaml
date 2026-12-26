@@ -1,0 +1,48 @@
+schema_version: 1.1.0
+items:
+- slug: jetkvm-compact-module
+  name: JetKVM Compact Rack Module
+  width_mm: 106.0
+  height_mm: 38.0
+  bay_span: 1
+  form_factor: compact-kvm
+  ports:
+  - port_id: eth0
+    face: front
+    physical_connector: 1000base-t
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: hdmi-in
+    face: front
+    physical_connector: hdmi
+    max_bandwidth_gbps: 18.0
+    supported_cables:
+    - hdmi
+  - port_id: usb-c-hid
+    face: front
+    physical_connector: usb-c
+    supported_cables:
+    - usb
+- slug: rpi5-compute-module
+  name: Raspberry Pi 5 Rack Carrier Sled
+  width_mm: 106.0
+  height_mm: 38.0
+  bay_span: 1
+  form_factor: mini-module
+  ports:
+  - port_id: eth0
+    face: front
+    physical_connector: 1000base-t
+    max_speed_gbps: 1.0
+    poe_watts: 25.5
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: usb-c-pwr
+    face: front
+    physical_connector: usb-c
+    max_power_watts: 27.0
+    supported_cables:
+    - usb

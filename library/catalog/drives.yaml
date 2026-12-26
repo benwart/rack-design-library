@@ -1,0 +1,25 @@
+schema_version: 1.1.0
+items:
+- slug: wd-red-pro-3.5-sata
+  name: WD Red Pro 3.5" SATA
+  form_factor: '3.5'
+  media: hdd
+  interface: sata
+  speed_gbps: 6.0
+  default_capacity: 18TB
+- slug: seagate-exos-3.5-sas
+  name: Seagate Exos X20 3.5" SAS
+  form_factor: '3.5'
+  media: sas
+  interface: sas
+  speed_gbps: 12.0
+  default_capacity: 20TB
+- slug: samsung-pm9a3-2.5-nvme
+  name: Samsung PM9A3 2.5" U.2 NVMe
+  form_factor: '2.5'
+  media: nvme
+  interface: nvme
+  speed_gbps: 32.0
+  pcie_gen: 4
+  pcie_lanes: 4
+  default_capacity: 3.84TB

@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 1.1.0
 rev_id: rev-b-24sff
 label: Rev B — 24x2.5" SFF Front
 release_year: 2019
@@ -50,6 +50,9 @@ ports:
   dy_mm: 58.0
   exit_dir: out
   label: PSU 1
+  max_power_watts: 1100.0
+  supported_cables:
+  - power-ac
 - port_id: psu-2
   face: rear
   physical_connector: c14
@@ -59,6 +62,9 @@ ports:
   dy_mm: 58.0
   exit_dir: out
   label: PSU 2
+  max_power_watts: 1100.0
+  supported_cables:
+  - power-ac
 - port_id: idrac
   face: rear
   physical_connector: rj45-mgmt
@@ -68,6 +74,10 @@ ports:
   dy_mm: 62.0
   exit_dir: out
   label: iDRAC9
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: serial-1
   face: rear
   physical_connector: de-9
@@ -136,6 +146,11 @@ ports:
   ny: 0.69741282
   exit_dir: out
   label: 25G 1
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
 - port_id: sfp28-2
   face: rear
   physical_connector: sfp28
@@ -146,6 +161,11 @@ ports:
   ny: 0.69741282
   exit_dir: out
   label: 25G 2
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
 drive_bay_arrays:
 - id: front-sff
   face: front
@@ -155,6 +175,13 @@ drive_bay_arrays:
   cols: 24
   orientation: vertical
   media: nvme
+  supported_interfaces:
+  - nvme
+  - sas
+  - sata
+  max_speed_gbps: 32.0
+  pcie_gen: 3
+  pcie_lanes: 4
   bbox:
     x_mm: 24.0
     y_mm: 12.0
@@ -257,3 +284,24 @@ drive_bay_arrays:
     populated: true
     media: nvme
     label: SFF 23
+pcie_slots:
+- id: riser1-slot1
+  height: full-height
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 16
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 240.0
+  dy_mm: 22.0
+- id: riser2-slot2
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 8
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 390.0
+  dy_mm: 22.0

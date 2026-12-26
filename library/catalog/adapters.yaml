@@ -1,0 +1,23 @@
+schema_version: 1.1.0
+items:
+- slug: usb-c-to-hdmi
+  name: USB-C to HDMI 2.1 Active Adapter
+  from: usb-c
+  to: hdmi
+  label: USB-C to HDMI 2.1
+  max_bandwidth_gbps: 48.0
+  manufacturer: Cable Matters
+- slug: sfp+-to-rj45
+  name: SFP+ 10GBASE-T Copper Transceiver
+  from: sfp+
+  to: rj45
+  label: SFP+ to 10GBASE-T
+  max_speed_gbps: 10.0
+  manufacturer: FS
+- slug: c14-to-c13-ext
+  name: IEC C14 to C13 Power Extension Adapter
+  from: c14
+  to: c13
+  label: C14 to C13
+  max_power_watts: 1800.0
+  manufacturer: Tripp Lite

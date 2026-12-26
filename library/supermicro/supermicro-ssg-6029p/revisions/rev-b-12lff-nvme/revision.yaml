@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 1.1.0
 rev_id: rev-b-12lff-nvme
 label: Rev B — 12x3.5" LFF + Rear 2x2.5" NVMe & Dual SFP+
 release_year: 2020
@@ -38,6 +38,9 @@ ports:
   dy_mm: 56.0
   exit_dir: out
   label: PSU 1
+  max_power_watts: 1200.0
+  supported_cables:
+  - power-ac
 - port_id: psu-2
   face: rear
   physical_connector: c14
@@ -47,6 +50,9 @@ ports:
   dy_mm: 56.0
   exit_dir: out
   label: PSU 2
+  max_power_watts: 1200.0
+  supported_cables:
+  - power-ac
 - port_id: ipmi
   face: rear
   physical_connector: rj45-mgmt
@@ -56,6 +62,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: IPMI
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: lan-1
   face: rear
   physical_connector: 10gbase-t
@@ -65,6 +75,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: 10GbE 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6a-utp
+  - cat6a-shielded
 - port_id: lan-2
   face: rear
   physical_connector: 10gbase-t
@@ -74,6 +88,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: 10GbE 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6a-utp
+  - cat6a-shielded
 - port_id: vga
   face: rear
   physical_connector: vga
@@ -101,6 +119,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
 - port_id: sfpp-2
   face: rear
   physical_connector: sfp+
@@ -110,6 +132,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
 drive_bay_arrays:
 - id: front-lff
   face: front
@@ -119,6 +145,10 @@ drive_bay_arrays:
   cols: 4
   orientation: horizontal
   media: sas
+  supported_interfaces:
+  - sas
+  - sata
+  max_speed_gbps: 12.0
   bbox:
     x_mm: 26.0
     y_mm: 12.0
@@ -181,6 +211,11 @@ drive_bay_arrays:
   cols: 1
   orientation: horizontal
   media: nvme
+  supported_interfaces:
+  - nvme
+  max_speed_gbps: 32.0
+  pcie_gen: 3
+  pcie_lanes: 4
   bbox:
     x_mm: 360.0
     y_mm: 28.0
@@ -195,3 +230,14 @@ drive_bay_arrays:
     populated: true
     media: nvme
     label: NVMe 1
+pcie_slots:
+- id: slot-1
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 16
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 220.0
+  dy_mm: 22.0

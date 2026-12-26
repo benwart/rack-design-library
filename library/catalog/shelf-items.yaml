@@ -1,0 +1,49 @@
+schema_version: 1.1.0
+items:
+- slug: apple-mac-mini-m4
+  name: Apple Mac mini (M4)
+  width_mm: 127.0
+  height_mm: 50.0
+  depth_mm: 127.0
+  weight_kg: 0.73
+  ports:
+  - port_id: eth0
+    face: rear
+    physical_connector: 10gbase-t
+    max_speed_gbps: 10.0
+    supported_cables:
+    - cat6a-utp
+    - cat6a-shielded
+  - port_id: hdmi
+    face: rear
+    physical_connector: hdmi
+    max_bandwidth_gbps: 48.0
+    supported_cables:
+    - hdmi
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    role: power
+    max_power_watts: 155.0
+    supported_cables:
+    - power-ac
+- slug: arris-s33-modem
+  name: ARRIS SURFboard S33 DOCSIS 3.1 Modem
+  width_mm: 133.4
+  height_mm: 133.4
+  depth_mm: 43.2
+  weight_kg: 0.45
+  ports:
+  - port_id: eth-2.5g
+    face: rear
+    physical_connector: rj45
+    max_speed_gbps: 2.5
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-1g
+    face: rear
+    physical_connector: 1000base-t
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6

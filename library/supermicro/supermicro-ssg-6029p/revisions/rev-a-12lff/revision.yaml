@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 1.1.0
 rev_id: rev-a-12lff
 label: Rev A — 12x3.5" LFF + Dual 10GbE
 release_year: 2018
@@ -37,6 +37,9 @@ ports:
   dy_mm: 56.0
   exit_dir: out
   label: PSU 1
+  max_power_watts: 1200.0
+  supported_cables:
+  - power-ac
 - port_id: psu-2
   face: rear
   physical_connector: c14
@@ -46,6 +49,9 @@ ports:
   dy_mm: 56.0
   exit_dir: out
   label: PSU 2
+  max_power_watts: 1200.0
+  supported_cables:
+  - power-ac
 - port_id: ipmi
   face: rear
   physical_connector: rj45-mgmt
@@ -55,6 +61,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: IPMI
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: lan-1
   face: rear
   physical_connector: 10gbase-t
@@ -64,6 +74,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: 10GbE 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6a-utp
+  - cat6a-shielded
 - port_id: lan-2
   face: rear
   physical_connector: 10gbase-t
@@ -73,6 +87,10 @@ ports:
   dy_mm: 60.0
   exit_dir: out
   label: 10GbE 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6a-utp
+  - cat6a-shielded
 - port_id: vga
   face: rear
   physical_connector: vga
@@ -100,6 +118,10 @@ drive_bay_arrays:
   cols: 4
   orientation: horizontal
   media: sas
+  supported_interfaces:
+  - sas
+  - sata
+  max_speed_gbps: 12.0
   bbox:
     x_mm: 26.0
     y_mm: 12.0
@@ -154,3 +176,24 @@ drive_bay_arrays:
     populated: true
     media: sas
     label: Drive 11
+pcie_slots:
+- id: slot-1
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 16
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 360.0
+  dy_mm: 22.0
+- id: slot-2
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 8
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 360.0
+  dy_mm: 46.0

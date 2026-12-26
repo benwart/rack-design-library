@@ -31,6 +31,7 @@
 <p class="rdl-rev-notes">1U 24-port 1GbE PoE+/PoE++ switch with 2x10G SFP+ uplinks and single AC C14 power input.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.0.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>285.4 mm</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>4.3 kg</dd></div>
@@ -55,37 +56,39 @@
 </div>
 </div>
 
+
+
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
+<thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>eth-1</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>142.0</td><td>15.0</td><td>out</td><td>Port 1</td></tr>
-<tr><td><code>eth-2</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>142.0</td><td>29.0</td><td>out</td><td>Port 2</td></tr>
-<tr><td><code>eth-3</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>160.5</td><td>15.0</td><td>out</td><td>Port 3</td></tr>
-<tr><td><code>eth-4</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>160.5</td><td>29.0</td><td>out</td><td>Port 4</td></tr>
-<tr><td><code>eth-5</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>179.0</td><td>15.0</td><td>out</td><td>Port 5</td></tr>
-<tr><td><code>eth-6</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>179.0</td><td>29.0</td><td>out</td><td>Port 6</td></tr>
-<tr><td><code>eth-7</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>197.5</td><td>15.0</td><td>out</td><td>Port 7</td></tr>
-<tr><td><code>eth-8</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>197.5</td><td>29.0</td><td>out</td><td>Port 8</td></tr>
-<tr><td><code>eth-9</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>216.0</td><td>15.0</td><td>out</td><td>Port 9</td></tr>
-<tr><td><code>eth-10</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>216.0</td><td>29.0</td><td>out</td><td>Port 10</td></tr>
-<tr><td><code>eth-11</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>234.5</td><td>15.0</td><td>out</td><td>Port 11</td></tr>
-<tr><td><code>eth-12</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>234.5</td><td>29.0</td><td>out</td><td>Port 12</td></tr>
-<tr><td><code>eth-13</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>253.0</td><td>15.0</td><td>out</td><td>Port 13</td></tr>
-<tr><td><code>eth-14</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>253.0</td><td>29.0</td><td>out</td><td>Port 14</td></tr>
-<tr><td><code>eth-15</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>271.5</td><td>15.0</td><td>out</td><td>Port 15</td></tr>
-<tr><td><code>eth-16</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>271.5</td><td>29.0</td><td>out</td><td>Port 16</td></tr>
-<tr><td><code>eth-17</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>290.0</td><td>15.0</td><td>out</td><td>Port 17</td></tr>
-<tr><td><code>eth-18</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>290.0</td><td>29.0</td><td>out</td><td>Port 18</td></tr>
-<tr><td><code>eth-19</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>308.5</td><td>15.0</td><td>out</td><td>Port 19</td></tr>
-<tr><td><code>eth-20</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>308.5</td><td>29.0</td><td>out</td><td>Port 20</td></tr>
-<tr><td><code>eth-21</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>327.0</td><td>15.0</td><td>out</td><td>Port 21</td></tr>
-<tr><td><code>eth-22</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>327.0</td><td>29.0</td><td>out</td><td>Port 22</td></tr>
-<tr><td><code>eth-23</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>345.5</td><td>15.0</td><td>out</td><td>Port 23</td></tr>
-<tr><td><code>eth-24</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>345.5</td><td>29.0</td><td>out</td><td>Port 24</td></tr>
-<tr><td><code>sfpp-1</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>390.0</td><td>22.0</td><td>out</td><td>SFP+ 1</td></tr>
-<tr><td><code>sfpp-2</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>412.0</td><td>22.0</td><td>out</td><td>SFP+ 2</td></tr>
-<tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>68.0</td><td>22.0</td><td>out</td><td>AC In</td></tr>
+<tr><td><code>eth-1</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>142.0</td><td>15.0</td><td>out</td><td>Port 1</td></tr>
+<tr><td><code>eth-2</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>142.0</td><td>29.0</td><td>out</td><td>Port 2</td></tr>
+<tr><td><code>eth-3</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>160.5</td><td>15.0</td><td>out</td><td>Port 3</td></tr>
+<tr><td><code>eth-4</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>160.5</td><td>29.0</td><td>out</td><td>Port 4</td></tr>
+<tr><td><code>eth-5</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>179.0</td><td>15.0</td><td>out</td><td>Port 5</td></tr>
+<tr><td><code>eth-6</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>179.0</td><td>29.0</td><td>out</td><td>Port 6</td></tr>
+<tr><td><code>eth-7</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>197.5</td><td>15.0</td><td>out</td><td>Port 7</td></tr>
+<tr><td><code>eth-8</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>197.5</td><td>29.0</td><td>out</td><td>Port 8</td></tr>
+<tr><td><code>eth-9</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>216.0</td><td>15.0</td><td>out</td><td>Port 9</td></tr>
+<tr><td><code>eth-10</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>216.0</td><td>29.0</td><td>out</td><td>Port 10</td></tr>
+<tr><td><code>eth-11</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>234.5</td><td>15.0</td><td>out</td><td>Port 11</td></tr>
+<tr><td><code>eth-12</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>234.5</td><td>29.0</td><td>out</td><td>Port 12</td></tr>
+<tr><td><code>eth-13</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>253.0</td><td>15.0</td><td>out</td><td>Port 13</td></tr>
+<tr><td><code>eth-14</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>253.0</td><td>29.0</td><td>out</td><td>Port 14</td></tr>
+<tr><td><code>eth-15</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>271.5</td><td>15.0</td><td>out</td><td>Port 15</td></tr>
+<tr><td><code>eth-16</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>271.5</td><td>29.0</td><td>out</td><td>Port 16</td></tr>
+<tr><td><code>eth-17</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>290.0</td><td>15.0</td><td>out</td><td>Port 17</td></tr>
+<tr><td><code>eth-18</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>290.0</td><td>29.0</td><td>out</td><td>Port 18</td></tr>
+<tr><td><code>eth-19</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>308.5</td><td>15.0</td><td>out</td><td>Port 19</td></tr>
+<tr><td><code>eth-20</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>308.5</td><td>29.0</td><td>out</td><td>Port 20</td></tr>
+<tr><td><code>eth-21</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>327.0</td><td>15.0</td><td>out</td><td>Port 21</td></tr>
+<tr><td><code>eth-22</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>327.0</td><td>29.0</td><td>out</td><td>Port 22</td></tr>
+<tr><td><code>eth-23</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>345.5</td><td>15.0</td><td>out</td><td>Port 23</td></tr>
+<tr><td><code>eth-24</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>345.5</td><td>29.0</td><td>out</td><td>Port 24</td></tr>
+<tr><td><code>sfpp-1</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>—</td><td>390.0</td><td>22.0</td><td>out</td><td>SFP+ 1</td></tr>
+<tr><td><code>sfpp-2</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>—</td><td>412.0</td><td>22.0</td><td>out</td><td>SFP+ 2</td></tr>
+<tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>—</td><td>68.0</td><td>22.0</td><td>out</td><td>AC In</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -95,6 +98,7 @@
 <p class="rdl-rev-notes">Updated Gen2 Pro Max port bank (16x1GbE + 8x2.5GbE Etherlighting PoE++ + 2x10G SFP+) with rear USP-RPS redundant DC input.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-b</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>325.1 mm</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>5.1 kg</dd></div>
@@ -119,38 +123,40 @@
 </div>
 </div>
 
+
+
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
+<thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>eth-1</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>132.0</td><td>15.0</td><td>out</td><td>1G 1</td></tr>
-<tr><td><code>eth-2</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>132.0</td><td>29.0</td><td>out</td><td>1G 2</td></tr>
-<tr><td><code>eth-3</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>150.0</td><td>15.0</td><td>out</td><td>1G 3</td></tr>
-<tr><td><code>eth-4</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>150.0</td><td>29.0</td><td>out</td><td>1G 4</td></tr>
-<tr><td><code>eth-5</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>168.0</td><td>15.0</td><td>out</td><td>1G 5</td></tr>
-<tr><td><code>eth-6</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>168.0</td><td>29.0</td><td>out</td><td>1G 6</td></tr>
-<tr><td><code>eth-7</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>186.0</td><td>15.0</td><td>out</td><td>1G 7</td></tr>
-<tr><td><code>eth-8</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>186.0</td><td>29.0</td><td>out</td><td>1G 8</td></tr>
-<tr><td><code>eth-9</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>204.0</td><td>15.0</td><td>out</td><td>1G 9</td></tr>
-<tr><td><code>eth-10</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>204.0</td><td>29.0</td><td>out</td><td>1G 10</td></tr>
-<tr><td><code>eth-11</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>222.0</td><td>15.0</td><td>out</td><td>1G 11</td></tr>
-<tr><td><code>eth-12</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>222.0</td><td>29.0</td><td>out</td><td>1G 12</td></tr>
-<tr><td><code>eth-13</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>240.0</td><td>15.0</td><td>out</td><td>1G 13</td></tr>
-<tr><td><code>eth-14</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>240.0</td><td>29.0</td><td>out</td><td>1G 14</td></tr>
-<tr><td><code>eth-15</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>258.0</td><td>15.0</td><td>out</td><td>1G 15</td></tr>
-<tr><td><code>eth-16</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>258.0</td><td>29.0</td><td>out</td><td>1G 16</td></tr>
-<tr><td><code>eth25g-17</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>290.0</td><td>15.0</td><td>out</td><td>2.5G 17</td></tr>
-<tr><td><code>eth25g-18</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>290.0</td><td>29.0</td><td>out</td><td>2.5G 18</td></tr>
-<tr><td><code>eth25g-19</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>308.5</td><td>15.0</td><td>out</td><td>2.5G 19</td></tr>
-<tr><td><code>eth25g-20</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>308.5</td><td>29.0</td><td>out</td><td>2.5G 20</td></tr>
-<tr><td><code>eth25g-21</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>327.0</td><td>15.0</td><td>out</td><td>2.5G 21</td></tr>
-<tr><td><code>eth25g-22</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>327.0</td><td>29.0</td><td>out</td><td>2.5G 22</td></tr>
-<tr><td><code>eth25g-23</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>345.5</td><td>15.0</td><td>out</td><td>2.5G 23</td></tr>
-<tr><td><code>eth25g-24</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>345.5</td><td>29.0</td><td>out</td><td>2.5G 24</td></tr>
-<tr><td><code>sfpp-1</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>384.0</td><td>22.0</td><td>out</td><td>SFP+ 1</td></tr>
-<tr><td><code>sfpp-2</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>406.0</td><td>22.0</td><td>out</td><td>SFP+ 2</td></tr>
-<tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>68.0</td><td>22.0</td><td>out</td><td>AC In</td></tr>
-<tr><td><code>usp-rps</code></td><td>rear</td><td><code>other</code></td><td><code>other</code></td><td>power</td><td>128.0</td><td>22.0</td><td>out</td><td>USP-RPS</td></tr>
+<tr><td><code>eth-1</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>132.0</td><td>15.0</td><td>out</td><td>1G 1</td></tr>
+<tr><td><code>eth-2</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>132.0</td><td>29.0</td><td>out</td><td>1G 2</td></tr>
+<tr><td><code>eth-3</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>150.0</td><td>15.0</td><td>out</td><td>1G 3</td></tr>
+<tr><td><code>eth-4</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>150.0</td><td>29.0</td><td>out</td><td>1G 4</td></tr>
+<tr><td><code>eth-5</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>168.0</td><td>15.0</td><td>out</td><td>1G 5</td></tr>
+<tr><td><code>eth-6</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>168.0</td><td>29.0</td><td>out</td><td>1G 6</td></tr>
+<tr><td><code>eth-7</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>186.0</td><td>15.0</td><td>out</td><td>1G 7</td></tr>
+<tr><td><code>eth-8</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>186.0</td><td>29.0</td><td>out</td><td>1G 8</td></tr>
+<tr><td><code>eth-9</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>204.0</td><td>15.0</td><td>out</td><td>1G 9</td></tr>
+<tr><td><code>eth-10</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>204.0</td><td>29.0</td><td>out</td><td>1G 10</td></tr>
+<tr><td><code>eth-11</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>222.0</td><td>15.0</td><td>out</td><td>1G 11</td></tr>
+<tr><td><code>eth-12</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>222.0</td><td>29.0</td><td>out</td><td>1G 12</td></tr>
+<tr><td><code>eth-13</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>240.0</td><td>15.0</td><td>out</td><td>1G 13</td></tr>
+<tr><td><code>eth-14</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>240.0</td><td>29.0</td><td>out</td><td>1G 14</td></tr>
+<tr><td><code>eth-15</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>258.0</td><td>15.0</td><td>out</td><td>1G 15</td></tr>
+<tr><td><code>eth-16</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 30W · cat6, cat6a-utp</td><td>258.0</td><td>29.0</td><td>out</td><td>1G 16</td></tr>
+<tr><td><code>eth25g-17</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>290.0</td><td>15.0</td><td>out</td><td>2.5G 17</td></tr>
+<tr><td><code>eth25g-18</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>290.0</td><td>29.0</td><td>out</td><td>2.5G 18</td></tr>
+<tr><td><code>eth25g-19</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>308.5</td><td>15.0</td><td>out</td><td>2.5G 19</td></tr>
+<tr><td><code>eth25g-20</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>308.5</td><td>29.0</td><td>out</td><td>2.5G 20</td></tr>
+<tr><td><code>eth25g-21</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>327.0</td><td>15.0</td><td>out</td><td>2.5G 21</td></tr>
+<tr><td><code>eth25g-22</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>327.0</td><td>29.0</td><td>out</td><td>2.5G 22</td></tr>
+<tr><td><code>eth25g-23</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>345.5</td><td>15.0</td><td>out</td><td>2.5G 23</td></tr>
+<tr><td><code>eth25g-24</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>2.5 Gbps · PoE 60W · cat6, cat6a-utp</td><td>345.5</td><td>29.0</td><td>out</td><td>2.5G 24</td></tr>
+<tr><td><code>sfpp-1</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>10 Gbps · dac-twinax, fiber-om3-om4</td><td>384.0</td><td>22.0</td><td>out</td><td>SFP+ 1</td></tr>
+<tr><td><code>sfpp-2</code></td><td>front</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>10 Gbps · dac-twinax, fiber-om3-om4</td><td>406.0</td><td>22.0</td><td>out</td><td>SFP+ 2</td></tr>
+<tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>450W · power-ac</td><td>68.0</td><td>22.0</td><td>out</td><td>AC In</td></tr>
+<tr><td><code>usp-rps</code></td><td>rear</td><td><code>other</code></td><td><code>other</code></td><td>power</td><td>—</td><td>128.0</td><td>22.0</td><td>out</td><td>USP-RPS</td></tr>
 </tbody>
 </table></div>
 </section>

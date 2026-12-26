@@ -1,0 +1,54 @@
+schema_version: 1.1.0
+items:
+- slug: intel-x710-2x10g-sfp+
+  name: Intel X710-DA2 Dual 10GbE SFP+
+  height: low-profile
+  slot_width: 1
+  lanes: 8
+  pcie_gen: 3
+  power_watts: 7.0
+  ports:
+  - port_id: sfp1
+    face: rear
+    physical_connector: sfp+
+    max_speed_gbps: 10.0
+    supported_cables:
+    - dac-twinax
+    - fiber-om3-om4
+    - fiber-os2
+  - port_id: sfp2
+    face: rear
+    physical_connector: sfp+
+    max_speed_gbps: 10.0
+    supported_cables:
+    - dac-twinax
+    - fiber-om3-om4
+    - fiber-os2
+- slug: broadcom-9500-8e-minisas
+  name: Broadcom HBA 9500-8e Tri-Mode
+  height: low-profile
+  slot_width: 1
+  lanes: 8
+  pcie_gen: 4
+  power_watts: 8.9
+  ports:
+  - port_id: sas-ext-1
+    face: rear
+    physical_connector: mini-sas-hd
+    max_speed_gbps: 48.0
+    supported_cables:
+    - sata-sas
+  - port_id: sas-ext-2
+    face: rear
+    physical_connector: mini-sas-hd
+    max_speed_gbps: 48.0
+    supported_cables:
+    - sata-sas
+- slug: nvidia-l4-lp-1slot
+  name: NVIDIA L4 24GB Low-Profile GPU
+  height: low-profile
+  slot_width: 1
+  lanes: 16
+  pcie_gen: 4
+  power_watts: 72.0
+  ports: []

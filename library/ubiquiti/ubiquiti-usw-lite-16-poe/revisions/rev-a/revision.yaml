@@ -1,0 +1,246 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — Compact 16xGbE (8x PoE+) + Extended Rack Ears
+release_year: 2021
+part_numbers:
+- USW-Lite-16-PoE
+notes: Sub-width 191.7 mm compact switch centered in a 19-inch rack via extended mounting
+  ears; ports 1-8 provide 802.3at PoE+ (45W total budget).
+u_height: 1
+is_full_depth: false
+depth_mm: 185.0
+weight_kg: 1.2
+width_mm: 191.7
+mount_kit:
+  slug: ubiquiti-ext-ear-kit
+  name: UniFi Extended Rack Ear Kit
+  style: extended-ear
+  spans_full_width: true
+  ear_side: both
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 162.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: PoE+ 1
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 162.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: PoE+ 2
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 182.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: PoE+ 3
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 182.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: PoE+ 4
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 202.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: PoE+ 5
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 202.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: PoE+ 6
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 222.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: PoE+ 7
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 222.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: PoE+ 8
+  max_speed_gbps: 1.0
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 248.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: Port 9
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-10
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 248.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: Port 10
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-11
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 268.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: Port 11
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-12
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 268.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: Port 12
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-13
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 288.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: Port 13
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-14
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 288.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: Port 14
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-15
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 308.0
+  dy_mm: 15.0
+  exit_dir: out
+  label: Port 15
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-16
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 308.0
+  dy_mm: 29.0
+  exit_dir: out
+  label: Port 16
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 241.3
+  dy_mm: 22.0
+  exit_dir: out
+  label: AC In
+  max_power_watts: 60.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "counts": {
+    "drives": 3,
+    "cards": 3,
+    "modules": 2,
+    "shelf_items": 2,
+    "adapters": 3
+  },
+  "drives": [
+    "samsung-pm9a3-2.5-nvme",
+    "seagate-exos-3.5-sas",
+    "wd-red-pro-3.5-sata"
+  ],
+  "cards": [
+    "broadcom-9500-8e-minisas",
+    "intel-x710-2x10g-sfp+",
+    "nvidia-l4-lp-1slot"
+  ],
+  "modules": [
+    "jetkvm-compact-module",
+    "rpi5-compute-module"
+  ],
+  "shelf_items": [
+    "apple-mac-mini-m4",
+    "arris-s33-modem"
+  ],
+  "adapters": [
+    "c14-to-c13-ext",
+    "sfp+-to-rj45",
+    "usb-c-to-hdmi"
+  ]
+}

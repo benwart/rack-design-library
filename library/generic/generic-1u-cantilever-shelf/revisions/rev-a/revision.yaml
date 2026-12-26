@@ -1,0 +1,35 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U Vented Cantilever Shelf (20 kg)
+release_year: 2025
+part_numbers:
+- SHELF-1U-CANT-250
+notes: Front-mounted 1U cantilever shelf with 3.0 mm steel deck, 440 mm usable width,
+  and 20 kg static load capacity.
+u_height: 1
+is_full_depth: false
+depth_mm: 254.0
+weight_kg: 2.1
+shelf:
+  mount_style: cantilever
+  support_direction: below
+  support_u: 1
+  deck_thickness_mm: 3.0
+  usable_width_mm: 440.0
+  clearance_u: 1
+  max_load_kg: 20.0
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports: []
+drive_bay_arrays: []
