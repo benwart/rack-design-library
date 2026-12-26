@@ -1,0 +1,296 @@
+schema_version: 1
+rev_id: rev-a
+label: Rev A — Gen2 24xGbE PoE + 2xSFP+
+release_year: 2020
+part_numbers:
+- USW-Pro-24-PoE
+notes: 1U 24-port 1GbE PoE+/PoE++ switch with 2x10G SFP+ uplinks and single AC C14
+  power input.
+u_height: 1
+is_full_depth: false
+depth_mm: 285.4
+weight_kg: 4.3
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 142.0
+  dy_mm: 15.0
+  nx: 0.29423954
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 1
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 142.0
+  dy_mm: 29.0
+  nx: 0.29423954
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 2
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 160.5
+  dy_mm: 15.0
+  nx: 0.33257356
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 3
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 160.5
+  dy_mm: 29.0
+  nx: 0.33257356
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 4
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 179.0
+  dy_mm: 15.0
+  nx: 0.37090758
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 5
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 179.0
+  dy_mm: 29.0
+  nx: 0.37090758
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 6
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 197.5
+  dy_mm: 15.0
+  nx: 0.40924161
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 7
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 197.5
+  dy_mm: 29.0
+  nx: 0.40924161
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 8
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 216.0
+  dy_mm: 15.0
+  nx: 0.44757563
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 9
+- port_id: eth-10
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 216.0
+  dy_mm: 29.0
+  nx: 0.44757563
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 10
+- port_id: eth-11
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 234.5
+  dy_mm: 15.0
+  nx: 0.48590966
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 11
+- port_id: eth-12
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 234.5
+  dy_mm: 29.0
+  nx: 0.48590966
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 12
+- port_id: eth-13
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 253.0
+  dy_mm: 15.0
+  nx: 0.52424368
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 13
+- port_id: eth-14
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 253.0
+  dy_mm: 29.0
+  nx: 0.52424368
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 14
+- port_id: eth-15
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 271.5
+  dy_mm: 15.0
+  nx: 0.5625777
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 15
+- port_id: eth-16
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 271.5
+  dy_mm: 29.0
+  nx: 0.5625777
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 16
+- port_id: eth-17
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 290.0
+  dy_mm: 15.0
+  nx: 0.60091173
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 17
+- port_id: eth-18
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 290.0
+  dy_mm: 29.0
+  nx: 0.60091173
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 18
+- port_id: eth-19
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 308.5
+  dy_mm: 15.0
+  nx: 0.63924575
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 19
+- port_id: eth-20
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 308.5
+  dy_mm: 29.0
+  nx: 0.63924575
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 20
+- port_id: eth-21
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 327.0
+  dy_mm: 15.0
+  nx: 0.67757978
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 21
+- port_id: eth-22
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 327.0
+  dy_mm: 29.0
+  nx: 0.67757978
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 22
+- port_id: eth-23
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 345.5
+  dy_mm: 15.0
+  nx: 0.7159138
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 23
+- port_id: eth-24
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 345.5
+  dy_mm: 29.0
+  nx: 0.7159138
+  ny: 0.65241845
+  exit_dir: out
+  label: Port 24
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 390.0
+  dy_mm: 22.0
+  nx: 0.80812267
+  ny: 0.49493813
+  exit_dir: out
+  label: SFP+ 1
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 412.0
+  dy_mm: 22.0
+  nx: 0.85370908
+  ny: 0.49493813
+  exit_dir: out
+  label: SFP+ 2
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 68.0
+  dy_mm: 22.0
+  exit_dir: out
+  label: AC In
+drive_bay_arrays: []

@@ -1,0 +1,16 @@
+schema_version: 1
+manufacturer: Supermicro
+manufacturer_slug: supermicro
+model: SuperStorage SSG-6029P-E1CR12L
+slug: supermicro-ssg-6029p
+default_revision: rev-a-12lff
+summary: 2U enterprise storage server with 12x3.5-inch LFF front bays and optional
+  rear NVMe flex bays.
+tags:
+- server
+- 2u
+- storage
+- supermicro
+sources:
+- label: Supermicro SSG-6029P-E1CR12L Product Page
+  url: https://www.supermicro.com/en/products/system/2U/6029/SSG-6029P-E1CR12L.cfm

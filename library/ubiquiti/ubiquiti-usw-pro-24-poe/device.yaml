@@ -1,0 +1,15 @@
+schema_version: 1
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-24-PoE
+slug: ubiquiti-usw-pro-24-poe
+default_revision: rev-a
+summary: 1U Layer 3 24-port PoE+/PoE++ managed rack switch with 10G SFP+ uplinks.
+tags:
+- switch
+- 1u
+- poe
+- ubiquiti
+sources:
+- label: Ubiquiti USW-Pro-24-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-24-poe

@@ -1,0 +1,16 @@
+schema_version: 1
+manufacturer: Dell
+manufacturer_slug: dell
+model: PowerEdge R740xd
+slug: dell-poweredge-r740xd
+default_revision: rev-a-12lff
+summary: 2U dual-socket rack server supporting 12x3.5-inch LFF or 24x2.5-inch SFF
+  front storage.
+tags:
+- server
+- 2u
+- storage
+- dell
+sources:
+- label: Dell PowerEdge R740xd Technical Guide
+  url: https://www.dell.com/support/manuals/en-us/poweredge-r740xd

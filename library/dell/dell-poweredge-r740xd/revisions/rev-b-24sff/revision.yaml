@@ -1,0 +1,259 @@
+schema_version: 1
+rev_id: rev-b-24sff
+label: Rev B — 24x2.5" SFF Front
+release_year: 2019
+part_numbers:
+- R740XD-24SFF
+- 0K8R4J
+notes: 24-bay 2.5-inch SFF vertical front chassis for high-density NVMe/SAS workloads.
+u_height: 2
+is_full_depth: true
+depth_mm: 715.5
+weight_kg: 31.4
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    with-cover:
+      svg: assets/front-with-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    without-cover:
+      svg: assets/front-without-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: front-usb
+  face: front
+  physical_connector: usb-a
+  category: av
+  role: front-port
+  dx_mm: 454.0
+  dy_mm: 68.0
+  exit_dir: out
+  label: USB
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 54.0
+  dy_mm: 58.0
+  exit_dir: out
+  label: PSU 1
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 104.0
+  dy_mm: 58.0
+  exit_dir: out
+  label: PSU 2
+- port_id: idrac
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  dx_mm: 164.0
+  dy_mm: 62.0
+  exit_dir: out
+  label: iDRAC9
+- port_id: serial-1
+  face: rear
+  physical_connector: de-9
+  category: data
+  role: console
+  dx_mm: 188.0
+  dy_mm: 62.0
+  exit_dir: out
+  label: Serial
+- port_id: vga-rear
+  face: rear
+  physical_connector: vga
+  category: av
+  role: rear-port
+  dx_mm: 214.0
+  dy_mm: 62.0
+  exit_dir: out
+  label: VGA
+- port_id: nic-1
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 248.0
+  dy_mm: 62.0
+  nx: 0.51388313
+  ny: 0.69741282
+  exit_dir: out
+  label: NDC 1
+- port_id: nic-2
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 266.0
+  dy_mm: 62.0
+  nx: 0.5511811
+  ny: 0.69741282
+  exit_dir: out
+  label: NDC 2
+- port_id: nic-3
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 284.0
+  dy_mm: 62.0
+  nx: 0.58847907
+  ny: 0.69741282
+  exit_dir: out
+  label: NDC 3
+- port_id: nic-4
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 302.0
+  dy_mm: 62.0
+  nx: 0.62577704
+  ny: 0.69741282
+  exit_dir: out
+  label: NDC 4
+- port_id: sfp28-1
+  face: rear
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 340.0
+  dy_mm: 62.0
+  nx: 0.7045172
+  ny: 0.69741282
+  exit_dir: out
+  label: 25G 1
+- port_id: sfp28-2
+  face: rear
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 360.0
+  dy_mm: 62.0
+  nx: 0.74595939
+  ny: 0.69741282
+  exit_dir: out
+  label: 25G 2
+drive_bay_arrays:
+- id: front-sff
+  face: front
+  form_factor: '2.5'
+  count: 24
+  rows: 1
+  cols: 24
+  orientation: vertical
+  media: nvme
+  bbox:
+    x_mm: 24.0
+    y_mm: 12.0
+    w_mm: 418.0
+    h_mm: 71.0
+  slots:
+  - bay: 0
+    populated: true
+    media: nvme
+    label: SFF 0
+  - bay: 1
+    populated: true
+    media: nvme
+    label: SFF 1
+  - bay: 2
+    populated: true
+    media: nvme
+    label: SFF 2
+  - bay: 3
+    populated: true
+    media: nvme
+    label: SFF 3
+  - bay: 4
+    populated: true
+    media: nvme
+    label: SFF 4
+  - bay: 5
+    populated: true
+    media: nvme
+    label: SFF 5
+  - bay: 6
+    populated: true
+    media: nvme
+    label: SFF 6
+  - bay: 7
+    populated: true
+    media: nvme
+    label: SFF 7
+  - bay: 8
+    populated: true
+    media: nvme
+    label: SFF 8
+  - bay: 9
+    populated: true
+    media: nvme
+    label: SFF 9
+  - bay: 10
+    populated: true
+    media: nvme
+    label: SFF 10
+  - bay: 11
+    populated: true
+    media: nvme
+    label: SFF 11
+  - bay: 12
+    populated: true
+    media: nvme
+    label: SFF 12
+  - bay: 13
+    populated: true
+    media: nvme
+    label: SFF 13
+  - bay: 14
+    populated: true
+    media: nvme
+    label: SFF 14
+  - bay: 15
+    populated: true
+    media: nvme
+    label: SFF 15
+  - bay: 16
+    populated: true
+    media: nvme
+    label: SFF 16
+  - bay: 17
+    populated: true
+    media: nvme
+    label: SFF 17
+  - bay: 18
+    populated: true
+    media: nvme
+    label: SFF 18
+  - bay: 19
+    populated: true
+    media: nvme
+    label: SFF 19
+  - bay: 20
+    populated: true
+    media: nvme
+    label: SFF 20
+  - bay: 21
+    populated: true
+    media: nvme
+    label: SFF 21
+  - bay: 22
+    populated: true
+    media: nvme
+    label: SFF 22
+  - bay: 23
+    populated: true
+    media: nvme
+    label: SFF 23

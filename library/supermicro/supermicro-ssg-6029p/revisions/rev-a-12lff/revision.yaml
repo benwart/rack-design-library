@@ -1,0 +1,156 @@
+schema_version: 1
+rev_id: rev-a-12lff
+label: Rev A — 12x3.5" LFF + Dual 10GbE
+release_year: 2018
+part_numbers:
+- SSG-6029P-E1CR12L
+notes: Standard 12-bay 3.5-inch LFF chassis with redundant 1200W PSUs, dedicated IPMI,
+  and dual 10GBase-T.
+u_height: 2
+is_full_depth: true
+depth_mm: 647.0
+weight_kg: 29.5
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    with-cover:
+      svg: assets/front-with-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 56.0
+  dy_mm: 56.0
+  exit_dir: out
+  label: PSU 1
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 106.0
+  dy_mm: 56.0
+  exit_dir: out
+  label: PSU 2
+- port_id: ipmi
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  dx_mm: 166.0
+  dy_mm: 60.0
+  exit_dir: out
+  label: IPMI
+- port_id: lan-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  dx_mm: 190.0
+  dy_mm: 60.0
+  exit_dir: out
+  label: 10GbE 1
+- port_id: lan-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  dx_mm: 210.0
+  dy_mm: 60.0
+  exit_dir: out
+  label: 10GbE 2
+- port_id: vga
+  face: rear
+  physical_connector: vga
+  category: av
+  role: rear-port
+  dx_mm: 236.0
+  dy_mm: 60.0
+  exit_dir: out
+  label: VGA
+- port_id: serial
+  face: rear
+  physical_connector: de-9
+  category: data
+  role: console
+  dx_mm: 260.0
+  dy_mm: 60.0
+  exit_dir: out
+  label: COM1
+drive_bay_arrays:
+- id: front-lff
+  face: front
+  form_factor: '3.5'
+  count: 12
+  rows: 3
+  cols: 4
+  orientation: horizontal
+  media: sas
+  bbox:
+    x_mm: 26.0
+    y_mm: 12.0
+    w_mm: 430.0
+    h_mm: 71.0
+  slots:
+  - bay: 0
+    populated: true
+    media: sas
+    label: Drive 0
+  - bay: 1
+    populated: true
+    media: sas
+    label: Drive 1
+  - bay: 2
+    populated: true
+    media: sas
+    label: Drive 2
+  - bay: 3
+    populated: true
+    media: sas
+    label: Drive 3
+  - bay: 4
+    populated: true
+    media: sas
+    label: Drive 4
+  - bay: 5
+    populated: true
+    media: sas
+    label: Drive 5
+  - bay: 6
+    populated: true
+    media: sas
+    label: Drive 6
+  - bay: 7
+    populated: true
+    media: sas
+    label: Drive 7
+  - bay: 8
+    populated: true
+    media: sas
+    label: Drive 8
+  - bay: 9
+    populated: true
+    media: sas
+    label: Drive 9
+  - bay: 10
+    populated: true
+    media: sas
+    label: Drive 10
+  - bay: 11
+    populated: true
+    media: sas
+    label: Drive 11
