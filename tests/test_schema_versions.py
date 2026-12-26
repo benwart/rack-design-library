@@ -302,3 +302,53 @@ def test_upgrade_library_files_dry_run_and_apply(tmp_path: Path) -> None:
         }
     )
     assert dev_model.schema_version == "1.0.0"
+
+
+def test_upgrade_rejects_symlinks_and_invalid_catalog_files(tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    victim_content = "secret_setting: true\n"
+    victim = outside / "victim.yaml"
+    victim.write_text(victim_content, encoding="utf-8")
+
+    # 1. Symlinked target file rejected
+    symlink_target = tmp_path / "linked-device.yaml"
+    symlink_target.symlink_to(victim)
+    with pytest.raises(SchemaVersionError, match="symlink"):
+        upgrade_library_files(symlink_target, to_version="1.1.0")
+    assert victim.read_text(encoding="utf-8") == victim_content
+
+    # 2. Symlinked device.yaml inside library rejected (external target untouched)
+    lib_dev = tmp_path / "lib-dev"
+    dev_dir = lib_dev / "acme" / "acme-box"
+    dev_dir.mkdir(parents=True)
+    (dev_dir / "device.yaml").symlink_to(victim)
+    with pytest.raises(SchemaVersionError, match="symlink"):
+        upgrade_library_files(lib_dev, to_version="1.1.0")
+    assert victim.read_text(encoding="utf-8") == victim_content
+
+    # 3. Symlinked revision.yaml inside library rejected (external target untouched)
+    lib_rev = tmp_path / "lib-rev"
+    rev_dir = lib_rev / "acme" / "acme-box" / "revisions" / "rev-a"
+    rev_dir.mkdir(parents=True)
+    (rev_dir / "revision.yaml").symlink_to(victim)
+    with pytest.raises(SchemaVersionError, match="symlink"):
+        upgrade_library_files(lib_rev, to_version="1.1.0")
+    assert victim.read_text(encoding="utf-8") == victim_content
+
+    # 4. Symlinked catalog/drives.yaml escaping target rejected (external target untouched)
+    lib_cat = tmp_path / "lib-cat"
+    (lib_cat / "catalog").mkdir(parents=True)
+    (lib_cat / "catalog" / "drives.yaml").symlink_to(victim)
+    with pytest.raises(SchemaVersionError, match="symlink"):
+        upgrade_library_files(lib_cat, to_version="1.1.0")
+    assert victim.read_text(encoding="utf-8") == victim_content
+
+    # 5. Invalid catalog YAML under catalog/drives.yaml rejected during upgrade
+    lib_bad_cat = tmp_path / "lib-bad-cat"
+    (lib_bad_cat / "catalog").mkdir(parents=True)
+    bad_drives = lib_bad_cat / "catalog" / "drives.yaml"
+    bad_drives.write_text(victim_content, encoding="utf-8")
+    with pytest.raises(SchemaVersionError, match="Unexpected keys"):
+        upgrade_library_files(lib_bad_cat, to_version="1.1.0")
+    assert bad_drives.read_text(encoding="utf-8") == victim_content

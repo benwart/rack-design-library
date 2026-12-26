@@ -15,12 +15,25 @@ from rack_design_library.models import (
     CURRENT_SCHEMA_VERSION,
     LEGACY_SCHEMA_VERSION,
     SUPPORTED_SCHEMA_VERSIONS,
+    AddInCardSpec,
+    CableAdapterCatalogSpec,
     DeviceDefinition,
     DeviceRevision,
+    ModuleSpec,
+    ShelfItemCatalogSpec,
+    StorageDriveSpec,
     SupportedSchemaVersion,
     normalize_schema_version,
     parse_semver,
 )
+
+_CATALOG_FILE_MODELS: dict[str, type[BaseModel]] = {
+    "drives.yaml": StorageDriveSpec,
+    "cards.yaml": AddInCardSpec,
+    "modules.yaml": ModuleSpec,
+    "shelf-items.yaml": ShelfItemCatalogSpec,
+    "adapters.yaml": CableAdapterCatalogSpec,
+}
 
 
 class SchemaVersionError(ValueError):
@@ -166,18 +179,53 @@ class UpgradeResult:
     changed: bool
 
 
+def _assert_contained_non_symlink(
+    root: Path,
+    candidate: Path,
+    resolved_root: Path,
+) -> None:
+    if candidate.is_symlink():
+        msg = f"Refusing to upgrade symlinked file: {candidate}"
+        raise SchemaVersionError(msg)
+    current = candidate.parent
+    while current != root and current != current.parent:
+        if current.is_symlink():
+            msg = f"Refusing to traverse symlinked directory {current} under {root}"
+            raise SchemaVersionError(msg)
+        current = current.parent
+    resolved_candidate = candidate.resolve(strict=True)
+    if not resolved_candidate.is_relative_to(resolved_root):
+        msg = f"Refusing to upgrade path escaping root {resolved_root}: {candidate}"
+        raise SchemaVersionError(msg)
+
+
 def _discover_upgrade_targets(target: Path) -> list[Path]:
+    if target.is_symlink():
+        msg = f"Refusing to upgrade symlinked path: {target}"
+        raise SchemaVersionError(msg)
     if target.is_file():
         return [target]
     if not target.is_dir():
         msg = f"Upgrade target path does not exist: {target}"
         raise FileNotFoundError(msg)
+
+    catalog_dir = target / "catalog"
+    if catalog_dir.is_symlink():
+        msg = f"Refusing to traverse symlinked catalog directory: {catalog_dir}"
+        raise SchemaVersionError(msg)
+
+    resolved_root = target.resolve(strict=True)
     found: list[Path] = []
     for candidate in sorted(target.rglob("*.yaml")):
         if any(part.startswith(".") for part in candidate.relative_to(target).parts):
             continue
-        if candidate.name in ("device.yaml", "revision.yaml") or candidate.parent.name == "catalog":
-            found.append(candidate)
+        is_known = candidate.name in ("device.yaml", "revision.yaml") or (
+            candidate.parent.name == "catalog" and candidate.name in _CATALOG_FILE_MODELS
+        )
+        if not is_known:
+            continue
+        _assert_contained_non_symlink(target, candidate, resolved_root)
+        found.append(candidate)
     return found
 
 
@@ -191,6 +239,9 @@ def upgrade_library_files(
     clean_target = normalize_schema_version(to_version)
     results: list[UpgradeResult] = []
     for yaml_path in _discover_upgrade_targets(target):
+        if yaml_path.is_symlink():
+            msg = f"Refusing to upgrade symlinked file: {yaml_path}"
+            raise SchemaVersionError(msg)
         raw = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
         if not isinstance(raw, dict):
             msg = f"YAML root must be a mapping in {yaml_path}"
@@ -202,14 +253,20 @@ def upgrade_library_files(
                 parse_and_upcast_device(raw)
             elif yaml_path.name == "revision.yaml":
                 parse_and_upcast_revision(raw)
+            elif yaml_path.name in _CATALOG_FILE_MODELS:
+                parse_and_upcast_catalog_file(raw, _CATALOG_FILE_MODELS[yaml_path.name])
             else:
-                resolve_declared_schema_version(raw)
+                msg = f"Unsupported YAML file for upgrade: {yaml_path}"
+                raise SchemaVersionError(msg)
         except ValidationError as exc:
             msg = f"Source file {yaml_path} failed validation before upgrade: {exc}"
             raise SchemaVersionError(msg) from exc
 
         upgraded, from_ver, to_ver, changed = upgrade_mapping(raw, target_version=clean_target)
         if changed and not dry_run:
+            if yaml_path.is_symlink():
+                msg = f"Refusing to write through symlink: {yaml_path}"
+                raise SchemaVersionError(msg)
             yaml_path.write_text(
                 yaml.safe_dump(upgraded, sort_keys=False, allow_unicode=True),
                 encoding="utf-8",
