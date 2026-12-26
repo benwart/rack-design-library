@@ -1,0 +1,41 @@
+"""Export library devices to a rack-design JSON + clear-opening PNG bundle."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import anyio
+
+from rack_design_library.logic.export import export_rack_design
+from rack_design_library.logic.faceplate_svg import rasterize_svg_to_png
+from rack_design_library.models import CropFrame
+
+
+async def default(
+    *,
+    out_dir: Path,
+    library_dir: Path = Path("library"),
+    device: str | None = None,
+    px_per_mm: float = 4.0,
+) -> None:
+    """Export library devices with auto-rasterized clear-opening PNG assets."""
+
+    def _rasterize(svg_path: Path, png_path: Path, u_height: int, crop_frame: CropFrame) -> None:
+        rasterize_svg_to_png(
+            svg_path,
+            png_path,
+            u_height,
+            crop_frame=crop_frame,
+            px_per_mm=px_per_mm,
+        )
+
+    index_payload = await anyio.to_thread.run_sync(
+        lambda: export_rack_design(
+            library_dir=library_dir,
+            out_dir=out_dir,
+            device_slug=device,
+            rasterize_svg_fn=_rasterize,
+        )
+    )
+    count = len(index_payload["devices"])
+    print(f"Exported {count} revision(s) to {out_dir}")
