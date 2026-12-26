@@ -1,0 +1,15 @@
+# AI Ingestion Skill (`rack-device-ingest`)
+
+The repository ships a reusable AI ingestion skill at `skills/rack-device-ingest/SKILL.md` that converts an eBay listing, vendor QuickSpecs PDF, or local rack photo into a verified, clean-room `rack-design-library` revision using deterministic CLI primitives.
+
+## 7-Step Pipeline
+
+1. **Research & Provenance Check:** Gather authoritative specs (U-height, depth, weight, airflow, part numbers, port inventory, drive-bay layout) from vendor technical guides or NetBox. Store any temporary reference photos strictly in gitignored `.cache/ingest/<slug>/`.
+2. **Scaffold Revision:** Run `rack-lib library import-netbox` or `rack-lib library init-revision`.
+3. **Offline Rectification:** Detect candidate corners with `rack-lib image auto-quad` and warp with `rack-lib image rectify` to exact EIA-310 dimensions.
+4. **Deterministic Port & Drive-Bay Placement:** Author `ports` and `drive_bay_arrays` in `revision.yaml` using `stamp_port_grid(...)` and `build_drive_bay_array(...)` in panel-frame millimeters.
+5. **Visual Alignment Verification:** Run `rack-lib image overlay-check` against the rectified reference photo and confirm every port crosshair and bay box aligns within `<= 2 mm`.
+6. **Clean-Room SVG Faceplates:** Generate sanitized SVGs for `front`/`rear` and `default`/`with-cover`/`without-cover` variants via `rack-lib faceplate render-svg`.
+7. **Validate, Export & Rebuild Docs:** Run `rack-lib library validate --strict`, `rack-lib export rack-design`, `rack-lib docs build-pages`, and `asdf exec make check`.
+
+See `skills/rack-device-ingest/SKILL.md` for the full promptable skill specification.

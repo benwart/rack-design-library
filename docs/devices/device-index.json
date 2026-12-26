@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "deviceCount": 3,
+  "revisionCount": 6,
+  "devices": [
+    {
+      "manufacturer": "Dell",
+      "manufacturer_slug": "dell",
+      "model": "PowerEdge R740xd",
+      "slug": "dell-poweredge-r740xd",
+      "default_revision": "rev-a-12lff",
+      "tags": [
+        "server",
+        "2u",
+        "storage",
+        "dell"
+      ],
+      "page": "devices/dell/dell-poweredge-r740xd.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a-12lff",
+          "label": "Rev A — 12x3.5\" LFF Front",
+          "u_height": 2,
+          "part_numbers": [
+            "R740XD-12LFF",
+            "0W23H8"
+          ],
+          "port_count": 12,
+          "drive_bay_arrays": 1
+        },
+        {
+          "rev_id": "rev-b-24sff",
+          "label": "Rev B — 24x2.5\" SFF Front",
+          "u_height": 2,
+          "part_numbers": [
+            "R740XD-24SFF",
+            "0K8R4J"
+          ],
+          "port_count": 12,
+          "drive_bay_arrays": 1
+        }
+      ]
+    },
+    {
+      "manufacturer": "Supermicro",
+      "manufacturer_slug": "supermicro",
+      "model": "SuperStorage SSG-6029P-E1CR12L",
+      "slug": "supermicro-ssg-6029p",
+      "default_revision": "rev-a-12lff",
+      "tags": [
+        "server",
+        "2u",
+        "storage",
+        "supermicro"
+      ],
+      "page": "devices/supermicro/supermicro-ssg-6029p.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a-12lff",
+          "label": "Rev A — 12x3.5\" LFF + Dual 10GbE",
+          "u_height": 2,
+          "part_numbers": [
+            "SSG-6029P-E1CR12L"
+          ],
+          "port_count": 7,
+          "drive_bay_arrays": 1
+        },
+        {
+          "rev_id": "rev-b-12lff-nvme",
+          "label": "Rev B — 12x3.5\" LFF + Rear 2x2.5\" NVMe & Dual SFP+",
+          "u_height": 2,
+          "part_numbers": [
+            "SSG-6029P-E1CR12L-NVME",
+            "MCP-220-82616-0N"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-24-PoE",
+      "slug": "ubiquiti-usw-pro-24-poe",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "label": "Rev A — Gen2 24xGbE PoE + 2xSFP+",
+          "u_height": 1,
+          "part_numbers": [
+            "USW-Pro-24-PoE"
+          ],
+          "port_count": 27,
+          "drive_bay_arrays": 0
+        },
+        {
+          "rev_id": "rev-b",
+          "label": "Rev B — Gen2 Pro Max (16x1G + 8x2.5G + USP-RPS)",
+          "u_height": 1,
+          "part_numbers": [
+            "USW-Pro-Max-24-PoE"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+[project]
+site_name = "Rack Design Library"
+site_description = "EIA-310 19-inch rack hardware device library with multi-revision specs, port coordinates, and clean-room SVG faceplates"
+site_url = "https://benwart.github.io/rack-design-library/"
+repo_url = "https://github.com/benwart/rack-design-library"
+repo_name = "benwart/rack-design-library"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Device Catalog" = [
+    { "All Devices" = "devices/index.md" },
+    { "Dell PowerEdge R740xd" = "devices/dell/dell-poweredge-r740xd.md" },
+    { "Supermicro SSG-6029P" = "devices/supermicro/supermicro-ssg-6029p.md" },
+    { "Ubiquiti USW-Pro-24-PoE" = "devices/ubiquiti/ubiquiti-usw-pro-24-poe.md" },
+  ] },
+  { "Standards" = "standards.md" },
+  { "CLI Reference" = "cli.md" },
+  { "AI Ingestion Skill" = "ingestion-skill.md" },
+]
+
+extra_css = [
+  "stylesheets/extra.css",
+]
+
+extra_javascript = [
+  "javascripts/revision-picker.js",
+]
+
+[project.theme]
+font = false
+features = [
+  "navigation.instant",
+  "navigation.tabs",
+  "navigation.top",
+  "content.code.copy",
+  "search.suggest",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "blue grey"
+accent = "teal"
+toggle = { icon = "material/brightness-4", name = "Switch to light mode" }
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "blue grey"
+accent = "teal"
+toggle = { icon = "material/brightness-7", name = "Switch to dark mode" }
+
+[project.markdown_extensions.admonition]
+
+[project.markdown_extensions.tables]
+
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+
+[project.markdown_extensions.pymdownx.superfences]
