@@ -14,6 +14,7 @@ from rack_design_library.models import (
     AirflowDirection,
     DeviceDefinition,
     DeviceRevision,
+    ModuleBaySpec,
     NetBoxProvenance,
     PortRole,
     PortSpec,
@@ -30,7 +31,27 @@ _WEIGHT_FACTORS_TO_KG: dict[str, float] = {
 }
 _VALID_AIRFLOWS: frozenset[str] = frozenset(get_args(AirflowDirection))
 _PORT_ID_DISALLOWED = re.compile(r"[^a-zA-Z0-9_.:/-]+")
+_BAY_ID_DISALLOWED = re.compile(r"[^a-zA-Z0-9_-]+")
 _MULTI_DASH = re.compile(r"-{2,}")
+_DEFAULT_MODULE_BAY_WIDTH_MM: float = 108.0
+
+_NETBOX_SPEED_GBPS_MAP: dict[str, float] = {
+    "100base-tx": 0.1,
+    "1000base-t": 1.0,
+    "1000base-x-sfp": 1.0,
+    "2.5gbase-t": 2.5,
+    "5gbase-t": 5.0,
+    "10gbase-t": 10.0,
+    "10gbase-x-sfpp": 10.0,
+    "25gbase-x-sfp28": 25.0,
+    "40gbase-x-qsfpp": 40.0,
+    "50gbase-x-sfp56": 50.0,
+    "50gbase-x-qsfp28": 50.0,
+    "100gbase-x-qsfp28": 100.0,
+    "200gbase-x-qsfp56": 200.0,
+    "400gbase-x-qsfpdd": 400.0,
+    "400gbase-x-osfp": 400.0,
+}
 
 # Maps NetBox component `type` values to valid library `physical_connector` strings
 # matching ^[a-z0-9+_-]{1,32}$ that downcast cleanly via models.downcast_connector.
@@ -165,6 +186,53 @@ def _sanitize_port_id(raw_name: str, seen: set[str], role: PortRole) -> tuple[st
     return candidate, label
 
 
+def _infer_max_speed_gbps(raw_type: Any) -> float | None:
+    if raw_type is None:
+        return None
+    return _NETBOX_SPEED_GBPS_MAP.get(str(raw_type).strip().lower())
+
+
+def _sanitize_bay_id(raw_name: str, seen: set[str]) -> str:
+    cleaned = _BAY_ID_DISALLOWED.sub("-", raw_name.strip())
+    cleaned = _MULTI_DASH.sub("-", cleaned).strip("-")
+    if not cleaned:
+        cleaned = "bay"
+    base = cleaned[:60]
+    candidate = base
+    suffix = 2
+    while candidate in seen:
+        tag = f"-{suffix}"
+        candidate = f"{base[: 64 - len(tag)]}{tag}"
+        suffix += 1
+    seen.add(candidate)
+    return candidate
+
+
+def _extract_module_bays(data: dict[str, Any]) -> list[ModuleBaySpec]:
+    entries = data.get("module-bays")
+    if not isinstance(entries, list):
+        return []
+    bays: list[ModuleBaySpec] = []
+    seen_ids: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        raw_name = str(entry.get("name", "")).strip()
+        if not raw_name:
+            continue
+        bay_id = _sanitize_bay_id(raw_name, seen_ids)
+        raw_width = entry.get("width_mm")
+        width_mm = (
+            float(raw_width)
+            if isinstance(raw_width, (int, float))
+            and not isinstance(raw_width, bool)
+            and raw_width > 0
+            else _DEFAULT_MODULE_BAY_WIDTH_MM
+        )
+        bays.append(ModuleBaySpec(id=bay_id, width_mm=width_mm, face="front"))
+    return bays
+
+
 def _extract_ports(data: dict[str, Any]) -> list[PortSpec]:
     ports: list[PortSpec] = []
     seen_ids: set[str] = set()
@@ -182,7 +250,9 @@ def _extract_ports(data: dict[str, Any]) -> list[PortSpec]:
             mgmt_only = bool(entry.get("mgmt_only", False))
             face: ViewFace = "rear" if (role == "interface" and mgmt_only) else default_face
             port_id, label = _sanitize_port_id(raw_name, seen_ids, role)
-            connector = _map_connector(entry.get("type"), role=role, mgmt_only=mgmt_only)
+            raw_type = entry.get("type")
+            connector = _map_connector(raw_type, role=role, mgmt_only=mgmt_only)
+            max_speed_gbps = _infer_max_speed_gbps(raw_type) if role == "interface" else None
             ports.append(
                 PortSpec(
                     port_id=port_id,
@@ -190,6 +260,7 @@ def _extract_ports(data: dict[str, Any]) -> list[PortSpec]:
                     physical_connector=connector,
                     role=role,
                     label=label,
+                    max_speed_gbps=max_speed_gbps,
                 )
             )
     return ports
@@ -249,6 +320,7 @@ def parse_netbox_yaml(
         weight_kg=weight_kg,
         airflow=airflow,
         ports=_extract_ports(data),
+        module_bays=_extract_module_bays(data),
         netbox=NetBoxProvenance(
             source_slug=str(data.get("slug") or device_slug),
             source_url=source_url,

@@ -27,6 +27,7 @@ def test_cli_discovers_all_expected_command_groups() -> None:
 
     assert "list" in cli["library"]
     assert "validate" in cli["library"]
+    assert "upgrade" in cli["library"]
     assert "import-netbox" in cli["library"]
     assert "init-revision" in cli["library"]
     assert "rectify" in cli["image"]
@@ -46,7 +47,10 @@ def test_library_list_and_validate_on_sample_library(
     slugs = [entry["slug"] for entry in payload]
     assert slugs == [
         "dell-poweredge-r740xd",
+        "generic-1u-cantilever-shelf",
+        "generic-1u-module-tray-4bay",
         "supermicro-ssg-6029p",
+        "ubiquiti-usw-lite-16-poe",
         "ubiquiti-usw-pro-24-poe",
     ]
 
@@ -62,11 +66,16 @@ def test_library_list_and_validate_on_sample_library(
     )
     out = capsys.readouterr().out
     assert "Dell PowerEdge R740xd" in out
+    assert "v1.1.0" in out
     assert "Supermicro" not in out
+
+    # Mixed-version sample library has rev-a on 1.0.0 and rev-b on 1.1.0
+    ubiq = next(entry for entry in payload if entry["slug"] == "ubiquiti-usw-pro-24-poe")
+    assert ubiq["revision_schema_versions"] == {"rev-a": "1.0.0", "rev-b": "1.1.0"}
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out
-    assert "Checked 3 device(s), 6 revision(s), 0 issue(s)." in val_out
+    assert "Checked 6 device(s), 9 revision(s), 13 catalog item(s), 0 issue(s)." in val_out
 
 
 def test_library_validate_exits_nonzero_on_invalid_library(tmp_path: Path) -> None:
@@ -266,7 +275,12 @@ def test_faceplate_render_svg_rasterize_and_export_rack_design(tmp_path: Path) -
         ]
     )
     index = json.loads((bundle_dir / "index.json").read_text(encoding="utf-8"))
-    assert len(index["devices"]) == 6
+    assert len(index["devices"]) == 9
+    assert index["catalog"]["drives"]["count"] == 3
+    assert index["catalog"]["cards"]["count"] == 3
+    assert index["catalog"]["modules"]["count"] == 2
+    assert index["catalog"]["shelfItems"]["count"] == 2
+    assert index["catalog"]["adapters"]["count"] == 3
 
     dell_payload = json.loads(
         (bundle_dir / "devices" / "dell-poweredge-r740xd--rev-a-12lff.json").read_text(
@@ -295,4 +309,47 @@ def test_docs_build_pages_command(tmp_path: Path) -> None:
     assert (docs_out / "index.md").is_file()
     assert (docs_out / "devices" / "index.md").is_file()
     assert (docs_out / "devices" / "device-index.json").is_file()
+    assert (docs_out / "catalog" / "index.md").is_file()
+    assert (docs_out / "catalog" / "catalog-index.json").is_file()
     assert (docs_out / "devices" / "dell" / "dell-poweredge-r740xd.md").is_file()
+
+
+def test_library_upgrade_cli_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    import yaml
+
+    lib_dir = tmp_path / "library"
+    _run_cli(
+        [
+            "library",
+            "init-revision",
+            "--library-dir",
+            str(lib_dir),
+            "--manufacturer",
+            "Acme",
+            "--model",
+            "UpgradeBox",
+            "--slug",
+            "acme-upgradebox",
+            "--rev-id",
+            "rev-a",
+            "--label",
+            "Rev A",
+            "--u-height",
+            "1",
+        ]
+    )
+    rev_yaml = lib_dir / "acme" / "acme-upgradebox" / "revisions" / "rev-a" / "revision.yaml"
+    data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
+    data["schema_version"] = "1.0.0"
+    rev_yaml.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+    _run_cli(["library", "upgrade", "--to", "1.1.0", "--path", str(rev_yaml), "--dry-run"])
+    dry_out = capsys.readouterr().out
+    assert "[DRY-RUN]" in dry_out
+    assert "1.0.0 -> 1.1.0" in dry_out
+    assert yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))["schema_version"] == "1.0.0"
+
+    _run_cli(["library", "upgrade", "--to", "1.1.0", "--path", str(rev_yaml)])
+    apply_out = capsys.readouterr().out
+    assert "1 upgraded" in apply_out
+    assert yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))["schema_version"] == "1.1.0"

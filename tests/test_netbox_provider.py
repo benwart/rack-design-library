@@ -139,3 +139,31 @@ def test_import_netbox_file_rejects_unsafe_yaml_tags(tmp_path: Path) -> None:
     bad_file.write_text("!!python/object/apply:os.system ['id']\n", encoding="utf-8")
     with pytest.raises(NetBoxImportError, match="YAML"):
         import_netbox_file(bad_file)
+
+
+def test_parse_netbox_imports_module_bays_and_infers_port_speeds() -> None:
+    data = {
+        "manufacturer": "Generic",
+        "model": "Modular Tray 4",
+        "slug": "generic-modular-tray-4",
+        "u_height": 1,
+        "interfaces": [
+            {"name": "eth0", "type": "1000base-t"},
+            {"name": "sfp1", "type": "10gbase-x-sfpp"},
+            {"name": "qsfp1", "type": "100gbase-x-qsfp28"},
+        ],
+        "module-bays": [
+            {"name": "Bay 1"},
+            {"name": "Bay 2", "width_mm": 112.0},
+            {"name": "Bay 1"},
+        ],
+    }
+    _, revision = parse_netbox_yaml(data)
+    ports = {p.port_id: p for p in revision.ports}
+    assert ports["eth0"].max_speed_gbps == 1.0
+    assert ports["sfp1"].max_speed_gbps == 10.0
+    assert ports["qsfp1"].max_speed_gbps == 100.0
+
+    assert len(revision.module_bays) == 3
+    assert [b.id for b in revision.module_bays] == ["Bay-1", "Bay-2", "Bay-1-2"]
+    assert revision.module_bays[1].width_mm == 112.0

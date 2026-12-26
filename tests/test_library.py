@@ -11,6 +11,7 @@ from rack_design_library.logic.library import (
     LibraryError,
     init_revision,
     list_devices,
+    load_catalog,
     load_device,
     resolve_contained_path,
     validate_library,
@@ -263,3 +264,104 @@ def test_validate_library_detects_missing_asset_file_and_escaping_symlink(
     codes = {issue.code for issue in report.issues}
     assert "asset_path_escape" in codes
     assert "missing_asset_file" in codes
+
+
+def test_load_and_validate_component_catalog_and_skip_reserved_dir(tmp_path: Path) -> None:
+    library_dir = tmp_path / "library"
+    _create_valid_device(library_dir)
+
+    # Missing catalog dir is valid and returns empty catalog
+    empty = load_catalog(library_dir)
+    assert empty.total_items == 0
+
+    catalog_dir = library_dir / "catalog"
+    catalog_dir.mkdir(parents=True)
+    (catalog_dir / "drives.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "wd-red-pro-3.5-sata",
+                        "name": 'WD Red Pro 3.5" SATA',
+                        "form_factor": "3.5",
+                        "media": "hdd",
+                        "interface": "sata",
+                        "speed_gbps": 6.0,
+                        "default_capacity": "18TB",
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (catalog_dir / "adapters.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "sfp+-to-rj45",
+                        "name": "SFP+ to RJ45",
+                        "from": "sfp+",
+                        "to": "rj45",
+                        "max_speed_gbps": 10.0,
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    # Reserved `catalog/` dir must NOT be treated as a manufacturer folder
+    devices = list_devices(library_dir)
+    assert [d.device.slug for d in devices] == ["dell-poweredge-r740xd"]
+
+    loaded_catalog = load_catalog(library_dir)
+    assert loaded_catalog.total_items == 2
+    assert loaded_catalog.drives[0].slug == "wd-red-pro-3.5-sata"
+    assert loaded_catalog.adapters[0].from_connector == "sfp+"
+
+    report = validate_library(library_dir, strict=True)
+    assert report.ok
+    assert report.catalog_items_checked == 2
+
+    # Duplicate catalog slug flagged as error
+    (catalog_dir / "drives.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "dup-drive",
+                        "name": "Drive 1",
+                        "form_factor": "3.5",
+                        "media": "hdd",
+                        "interface": "sata",
+                    },
+                    {
+                        "slug": "dup-drive",
+                        "name": "Drive 2",
+                        "form_factor": "3.5",
+                        "media": "hdd",
+                        "interface": "sata",
+                    },
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    dup_report = validate_library(library_dir)
+    assert not dup_report.ok
+    assert any(i.code == "duplicate_catalog_slug" for i in dup_report.issues)
+
+    # Unsafe YAML tags rejected
+    (catalog_dir / "cards.yaml").write_text(
+        "!!python/object/apply:os.system ['id']\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(LibraryError, match="YAML"):
+        load_catalog(library_dir)

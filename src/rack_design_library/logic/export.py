@@ -11,21 +11,33 @@ from rack_design_library.logic.imaging import open_image_safe
 from rack_design_library.logic.library import (
     LibraryError,
     list_devices,
+    load_catalog,
     resolve_contained_path,
 )
 from rack_design_library.models import (
     EAR_WIDTH_MM,
     IMAGE_VERTICAL_INSET_MM,
     PANEL_WIDTH_MM,
+    RACK_DESIGN_SCHEMA_VERSION,
     U_HEIGHT_MM,
+    AddInCardSpec,
     AssetRef,
+    CableAdapterCatalogSpec,
     CropFrame,
     DeviceDefinition,
+    DeviceMountKitSpec,
     DeviceRevision,
     DriveBayArray,
     FaceVariants,
+    InlineDriveSpec,
     LoadedDevice,
+    ModuleBaySpec,
+    ModuleSpec,
+    PcieSlotSpec,
     PortSpec,
+    RackShelfSpec,
+    ShelfItemCatalogSpec,
+    StorageDriveSpec,
     default_cable_category,
     downcast_connector,
     make_export_slug,
@@ -52,6 +64,27 @@ def _select_primary_drive_bays(arrays: list[DriveBayArray]) -> DriveBayArray | N
     return arrays[0]
 
 
+def _serialize_inline_drive(drive: InlineDriveSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if drive.slug is not None:
+        out["slug"] = drive.slug
+    if drive.name is not None:
+        out["name"] = drive.name
+    if drive.form_factor is not None:
+        out["formFactor"] = drive.form_factor
+    if drive.interface is not None:
+        out["interface"] = drive.interface
+    if drive.speed_gbps is not None:
+        out["speedGbps"] = drive.speed_gbps
+    if drive.pcie_gen is not None:
+        out["pcieGen"] = drive.pcie_gen
+    if drive.pcie_lanes is not None:
+        out["pcieLanes"] = drive.pcie_lanes
+    if drive.adapter is not None:
+        out["adapter"] = drive.adapter
+    return out
+
+
 def _serialize_drive_bays(array: DriveBayArray) -> dict[str, Any]:
     result: dict[str, Any] = {
         "formFactor": array.form_factor,
@@ -65,10 +98,19 @@ def _serialize_drive_bays(array: DriveBayArray) -> dict[str, Any]:
     result["face"] = array.face
     if array.media is not None:
         result["media"] = array.media
+    if array.supported_interfaces:
+        result["supportedInterfaces"] = list(array.supported_interfaces)
+    if array.max_speed_gbps is not None:
+        result["maxSpeedGbps"] = array.max_speed_gbps
+    if array.pcie_gen is not None:
+        result["pcieGen"] = array.pcie_gen
+    if array.pcie_lanes is not None:
+        result["pcieLanes"] = array.pcie_lanes
     if array.slots:
+        bay_offset = 1 if any(slot.bay == 0 for slot in array.slots) else 0
         slots_out: list[dict[str, Any]] = []
         for slot in array.slots:
-            entry: dict[str, Any] = {"bay": slot.bay}
+            entry: dict[str, Any] = {"bay": slot.bay + bay_offset}
             if slot.populated is not None:
                 entry["populated"] = slot.populated
             if slot.media is not None:
@@ -77,18 +119,228 @@ def _serialize_drive_bays(array: DriveBayArray) -> dict[str, Any]:
                 entry["label"] = slot.label
             if slot.capacity is not None:
                 entry["capacity"] = slot.capacity
+            if slot.drive is not None:
+                entry["drive"] = (
+                    slot.drive
+                    if isinstance(slot.drive, str)
+                    else _serialize_inline_drive(slot.drive)
+                )
+            if slot.adapter is not None:
+                entry["adapter"] = slot.adapter
             slots_out.append(entry)
         result["slots"] = slots_out
     return result
 
 
+def _attach_port_capabilities(entry: dict[str, Any], port: PortSpec) -> None:
+    if port.supported_cables:
+        entry["supportedCables"] = list(port.supported_cables)
+    if port.max_speed_gbps is not None:
+        entry["maxSpeedGbps"] = port.max_speed_gbps
+    if port.max_power_watts is not None:
+        entry["maxPowerWatts"] = port.max_power_watts
+    if port.poe_watts is not None:
+        entry["poeWatts"] = port.poe_watts
+    if port.max_bandwidth_gbps is not None:
+        entry["maxBandwidthGbps"] = port.max_bandwidth_gbps
+
+
 def _serialize_port_spec(port: PortSpec) -> dict[str, Any]:
-    return {
+    entry: dict[str, Any] = {
         "name": port.port_id,
         "connector": downcast_connector(port.physical_connector),
         "category": port.category or default_cable_category(port.physical_connector),
         "face": port.face,
     }
+    _attach_port_capabilities(entry, port)
+    return entry
+
+
+def _serialize_port_coord(port: PortSpec) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "portId": port.port_id,
+        "face": port.face,
+        "connector": downcast_connector(port.physical_connector),
+        "category": port.category or default_cable_category(port.physical_connector),
+    }
+    if port.dx_mm is not None:
+        entry["dxMm"] = port.dx_mm
+    if port.dy_mm is not None:
+        entry["dyMm"] = port.dy_mm
+    if port.nx is not None:
+        entry["nx"] = port.nx
+    if port.ny is not None:
+        entry["ny"] = port.ny
+    entry["exitDir"] = port.exit_dir
+    _attach_port_capabilities(entry, port)
+    return entry
+
+
+def _serialize_mount_kit(kit: DeviceMountKitSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if kit.slug is not None:
+        out["slug"] = kit.slug
+    if kit.name is not None:
+        out["name"] = kit.name
+    if kit.style is not None:
+        out["style"] = kit.style
+    if kit.spans_full_width is not None:
+        out["spansFullWidth"] = kit.spans_full_width
+    if kit.ear_side is not None:
+        out["earSide"] = kit.ear_side
+    return out
+
+
+def _serialize_shelf(shelf: RackShelfSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if shelf.mount_style is not None:
+        out["mountStyle"] = shelf.mount_style
+    if shelf.support_direction is not None:
+        out["supportDirection"] = shelf.support_direction
+    if shelf.support_u is not None:
+        out["supportU"] = shelf.support_u
+    if shelf.deck_thickness_mm is not None:
+        out["deckThicknessMm"] = shelf.deck_thickness_mm
+    if shelf.usable_width_mm is not None:
+        out["usableWidthMm"] = shelf.usable_width_mm
+    if shelf.clearance_u is not None:
+        out["clearanceU"] = shelf.clearance_u
+    if shelf.max_load_kg is not None:
+        out["maxLoadKg"] = shelf.max_load_kg
+    return out
+
+
+def _serialize_pcie_slot(slot: PcieSlotSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "id": slot.id,
+        "height": slot.height,
+    }
+    if slot.orientation is not None:
+        out["orientation"] = slot.orientation
+    if slot.max_slot_width is not None:
+        out["maxSlotWidth"] = slot.max_slot_width
+    if slot.lanes is not None:
+        out["lanes"] = slot.lanes
+    if slot.pcie_gen is not None:
+        out["pcieGen"] = slot.pcie_gen
+    if slot.max_power_watts is not None:
+        out["maxPowerWatts"] = slot.max_power_watts
+    if slot.face is not None:
+        out["face"] = slot.face
+    if slot.dx_mm is not None:
+        out["dxMm"] = slot.dx_mm
+    if slot.dy_mm is not None:
+        out["dyMm"] = slot.dy_mm
+    if slot.nx is not None:
+        out["nx"] = slot.nx
+    if slot.ny is not None:
+        out["ny"] = slot.ny
+    return out
+
+
+def _serialize_module_bay(bay: ModuleBaySpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "id": bay.id,
+        "widthMm": bay.width_mm,
+    }
+    if bay.height_mm is not None:
+        out["heightMm"] = bay.height_mm
+    if bay.max_bay_span is not None:
+        out["maxBaySpan"] = bay.max_bay_span
+    if bay.accepted_form_factors:
+        out["acceptedFormFactors"] = list(bay.accepted_form_factors)
+    if bay.face is not None:
+        out["face"] = bay.face
+    if bay.dx_mm is not None:
+        out["dxMm"] = bay.dx_mm
+    if bay.dy_mm is not None:
+        out["dyMm"] = bay.dy_mm
+    return out
+
+
+def _serialize_storage_drive(drive: StorageDriveSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "slug": drive.slug,
+        "name": drive.name,
+        "formFactor": drive.form_factor,
+        "media": drive.media,
+        "interface": drive.interface,
+    }
+    if drive.speed_gbps is not None:
+        out["speedGbps"] = drive.speed_gbps
+    if drive.pcie_gen is not None:
+        out["pcieGen"] = drive.pcie_gen
+    if drive.pcie_lanes is not None:
+        out["pcieLanes"] = drive.pcie_lanes
+    if drive.default_capacity is not None:
+        out["defaultCapacity"] = drive.default_capacity
+    return out
+
+
+def _serialize_add_in_card(card: AddInCardSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "slug": card.slug,
+        "name": card.name,
+        "height": card.height,
+        "slotWidth": card.slot_width,
+    }
+    if card.lanes is not None:
+        out["lanes"] = card.lanes
+    if card.pcie_gen is not None:
+        out["pcieGen"] = card.pcie_gen
+    if card.power_watts is not None:
+        out["powerWatts"] = card.power_watts
+    out["ports"] = [_serialize_port_coord(port) for port in card.ports]
+    return out
+
+
+def _serialize_module(module: ModuleSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "slug": module.slug,
+        "name": module.name,
+        "widthMm": module.width_mm,
+    }
+    if module.height_mm is not None:
+        out["heightMm"] = module.height_mm
+    if module.bay_span is not None:
+        out["baySpan"] = module.bay_span
+    if module.form_factor is not None:
+        out["formFactor"] = module.form_factor
+    out["ports"] = [_serialize_port_coord(port) for port in module.ports]
+    return out
+
+
+def _serialize_shelf_item(item: ShelfItemCatalogSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "slug": item.slug,
+        "name": item.name,
+        "widthMm": item.width_mm,
+        "heightMm": item.height_mm,
+    }
+    if item.depth_mm is not None:
+        out["depthMm"] = item.depth_mm
+    if item.weight_kg is not None:
+        out["weightKg"] = item.weight_kg
+    out["ports"] = [_serialize_port_coord(port) for port in item.ports]
+    return out
+
+
+def _serialize_cable_adapter(adapter: CableAdapterCatalogSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "slug": adapter.slug,
+        "name": adapter.name,
+        "from": adapter.from_connector,
+        "to": adapter.to_connector,
+    }
+    if adapter.label is not None:
+        out["label"] = adapter.label
+    if adapter.max_speed_gbps is not None:
+        out["maxSpeedGbps"] = adapter.max_speed_gbps
+    if adapter.max_bandwidth_gbps is not None:
+        out["maxBandwidthGbps"] = adapter.max_bandwidth_gbps
+    if adapter.max_power_watts is not None:
+        out["maxPowerWatts"] = adapter.max_power_watts
+    return out
 
 
 def build_device_metadata(
@@ -122,9 +374,23 @@ def build_device_metadata(
         "frontPorts": grouped["frontPorts"],
         "rearPorts": grouped["rearPorts"],
     }
+    if revision.width_mm is not None:
+        metadata["widthMm"] = revision.width_mm
+    if revision.mount_kit is not None:
+        kit_out = _serialize_mount_kit(revision.mount_kit)
+        if kit_out:
+            metadata["mountKit"] = kit_out
+    if revision.shelf is not None:
+        shelf_out = _serialize_shelf(revision.shelf)
+        if shelf_out:
+            metadata["shelf"] = shelf_out
     primary_bays = _select_primary_drive_bays(revision.drive_bay_arrays)
     if primary_bays is not None:
         metadata["driveBays"] = _serialize_drive_bays(primary_bays)
+    if revision.pcie_slots:
+        metadata["pcieSlots"] = [_serialize_pcie_slot(slot) for slot in revision.pcie_slots]
+    if revision.module_bays:
+        metadata["moduleBays"] = [_serialize_module_bay(bay) for bay in revision.module_bays]
     return metadata
 
 
@@ -140,22 +406,7 @@ def build_port_overlay(
     for port in revision.ports:
         if port.dx_mm is None and port.nx is None:
             continue
-        entry: dict[str, Any] = {
-            "portId": port.port_id,
-            "face": port.face,
-            "connector": downcast_connector(port.physical_connector),
-            "category": port.category or default_cable_category(port.physical_connector),
-        }
-        if port.dx_mm is not None:
-            entry["dxMm"] = port.dx_mm
-        if port.dy_mm is not None:
-            entry["dyMm"] = port.dy_mm
-        if port.nx is not None:
-            entry["nx"] = port.nx
-        if port.ny is not None:
-            entry["ny"] = port.ny
-        entry["exitDir"] = port.exit_dir
-        ports_out.append(entry)
+        ports_out.append(_serialize_port_coord(port))
 
     return {
         "slug": slug,
@@ -278,7 +529,7 @@ def _build_placement_and_faceplates(
     return placement, faceplates
 
 
-def _write_json(path: Path, payload: dict[str, Any]) -> None:
+def _write_json(path: Path, payload: dict[str, Any] | list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
@@ -309,7 +560,8 @@ def _export_loaded_device(
         )
 
         payload: dict[str, Any] = {
-            "schemaVersion": 1,
+            "schemaVersion": RACK_DESIGN_SCHEMA_VERSION,
+            "sourceSchemaVersion": revision.schema_version,
             "deviceSlug": device.slug,
             "revId": rev_id,
             "label": revision.label,
@@ -327,6 +579,7 @@ def _export_loaded_device(
                 "slug": export_slug,
                 "deviceSlug": device.slug,
                 "revId": rev_id,
+                "sourceSchemaVersion": revision.schema_version,
                 "isDefaultRevision": is_default,
                 "manufacturer": device.manufacturer,
                 "model": device.model,
@@ -375,11 +628,33 @@ def export_rack_design(
             default_aliases=default_aliases,
         )
 
+    catalog = load_catalog(library_dir)
+    catalog_exports: tuple[tuple[str, str, list[dict[str, Any]]], ...] = (
+        ("drives", "catalog/drives.json", [_serialize_storage_drive(d) for d in catalog.drives]),
+        ("cards", "catalog/cards.json", [_serialize_add_in_card(c) for c in catalog.cards]),
+        ("modules", "catalog/modules.json", [_serialize_module(m) for m in catalog.modules]),
+        (
+            "shelfItems",
+            "catalog/shelf-items.json",
+            [_serialize_shelf_item(s) for s in catalog.shelf_items],
+        ),
+        (
+            "adapters",
+            "catalog/adapters.json",
+            [_serialize_cable_adapter(a) for a in catalog.adapters],
+        ),
+    )
+    catalog_index: dict[str, dict[str, Any]] = {}
+    for key, rel_path, items in catalog_exports:
+        _write_json(out_dir / rel_path, items)
+        catalog_index[key] = {"count": len(items), "path": rel_path}
+
     index_payload: dict[str, Any] = {
-        "schemaVersion": 1,
+        "schemaVersion": RACK_DESIGN_SCHEMA_VERSION,
         "generatedBy": "rack-design-library",
         "devices": index_devices,
         "defaultAliases": default_aliases,
+        "catalog": catalog_index,
     }
     _write_json(out_dir / "index.json", index_payload)
     return index_payload

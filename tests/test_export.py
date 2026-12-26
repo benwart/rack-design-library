@@ -151,9 +151,10 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
         rasterize_svg_fn=fake_rasterize,
     )
 
-    assert index["schemaVersion"] == 1
+    assert index["schemaVersion"] == "1.0.0"
     assert index["generatedBy"] == "rack-design-library"
     assert len(index["devices"]) == 1
+    assert index["devices"][0]["sourceSchemaVersion"] == "1.1.0"
     assert index["defaultAliases"] == {
         "dell-poweredge-r740xd": "dell-poweredge-r740xd--rev-a-12lff"
     }
@@ -256,3 +257,155 @@ def test_export_is_deterministic_across_repeated_runs(tmp_path: Path) -> None:
     assert (out_1 / "devices" / "dell-poweredge-r740xd--rev-a-12lff.json").read_bytes() == (
         out_2 / "devices" / "dell-poweredge-r740xd--rev-a-12lff.json"
     ).read_bytes()
+
+
+def test_export_v1_4_fields_1based_bays_and_catalog_json(tmp_path: Path) -> None:
+    library_dir = _build_rich_library(tmp_path)
+    rev_yaml = (
+        library_dir
+        / "dell"
+        / "dell-poweredge-r740xd"
+        / "revisions"
+        / "rev-a-12lff"
+        / "revision.yaml"
+    )
+    rev_data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
+    rev_data["width_mm"] = 220.0
+    rev_data["mount_kit"] = {
+        "slug": "rack-ear-kit",
+        "name": "Extended Ear Kit",
+        "style": "extended-ear",
+        "spans_full_width": True,
+        "ear_side": "both",
+    }
+    rev_data["shelf"] = {
+        "mount_style": "cantilever",
+        "support_direction": "below",
+        "deck_thickness_mm": 3.0,
+        "usable_width_mm": 440.0,
+        "max_load_kg": 20.0,
+    }
+    rev_data["pcie_slots"] = [
+        {
+            "id": "slot-1",
+            "height": "half-height",
+            "orientation": "horizontal",
+            "max_slot_width": 1,
+            "lanes": 8,
+            "pcie_gen": 3,
+            "max_power_watts": 75.0,
+            "dx_mm": 120.0,
+            "dy_mm": 30.0,
+        }
+    ]
+    rev_data["module_bays"] = [
+        {
+            "id": "bay-1",
+            "width_mm": 108.0,
+            "height_mm": 40.0,
+            "max_bay_span": 1,
+            "accepted_form_factors": ["compact-kvm"],
+            "face": "front",
+        }
+    ]
+    rev_data["ports"][1]["supported_cables"] = ["dac-twinax", "fiber-om3-om4"]
+    rev_data["ports"][1]["max_speed_gbps"] = 25.0
+    rev_data["ports"][2]["max_power_watts"] = 750.0
+    rev_data["drive_bay_arrays"][0]["supported_interfaces"] = ["sas", "sata"]
+    rev_data["drive_bay_arrays"][0]["max_speed_gbps"] = 12.0
+    rev_data["drive_bay_arrays"][0]["slots"][0]["drive"] = "wd-red-pro-3.5-sata"
+    rev_yaml.write_text(yaml.safe_dump(rev_data, sort_keys=False), encoding="utf-8")
+
+    # Add catalog files
+    catalog_dir = library_dir / "catalog"
+    catalog_dir.mkdir(parents=True)
+    (catalog_dir / "drives.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "wd-red-pro-3.5-sata",
+                        "name": 'WD Red Pro 3.5" SATA',
+                        "form_factor": "3.5",
+                        "media": "hdd",
+                        "interface": "sata",
+                        "speed_gbps": 6.0,
+                        "default_capacity": "18TB",
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (catalog_dir / "cards.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "intel-x710-2x10g-sfp+",
+                        "name": "Intel X710-DA2",
+                        "height": "low-profile",
+                        "slot_width": 1,
+                        "lanes": 8,
+                        "pcie_gen": 3,
+                        "power_watts": 7.0,
+                        "ports": [
+                            {
+                                "port_id": "sfp1",
+                                "face": "rear",
+                                "physical_connector": "sfp+",
+                                "max_speed_gbps": 10.0,
+                            }
+                        ],
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "export-v14"
+    index = export_rack_design(library_dir=library_dir, out_dir=out_dir)
+
+    assert index["catalog"]["drives"] == {"count": 1, "path": "catalog/drives.json"}
+    assert index["catalog"]["cards"] == {"count": 1, "path": "catalog/cards.json"}
+    assert index["catalog"]["modules"] == {"count": 0, "path": "catalog/modules.json"}
+    assert index["catalog"]["shelfItems"] == {"count": 0, "path": "catalog/shelf-items.json"}
+    assert index["catalog"]["adapters"] == {"count": 0, "path": "catalog/adapters.json"}
+
+    drives_json = json.loads((out_dir / "catalog" / "drives.json").read_text(encoding="utf-8"))
+    assert drives_json[0]["formFactor"] == "3.5"
+    assert drives_json[0]["speedGbps"] == 6.0
+
+    cards_json = json.loads((out_dir / "catalog" / "cards.json").read_text(encoding="utf-8"))
+    assert cards_json[0]["slotWidth"] == 1
+    assert cards_json[0]["ports"][0]["maxSpeedGbps"] == 10.0
+
+    payload = json.loads(
+        (out_dir / "devices" / "dell-poweredge-r740xd--rev-a-12lff.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    meta = payload["metadata"]
+    assert meta["widthMm"] == 220.0
+    assert meta["mountKit"]["spansFullWidth"] is True
+    assert meta["shelf"]["mountStyle"] == "cantilever"
+    assert meta["pcieSlots"][0]["height"] == "low-profile"
+    assert meta["pcieSlots"][0]["maxSlotWidth"] == 1
+    assert meta["moduleBays"][0]["acceptedFormFactors"] == ["compact-kvm"]
+
+    # 0-based bay normalized to 1-based on export!
+    assert meta["driveBays"]["slots"][0]["bay"] == 1
+    assert meta["driveBays"]["slots"][0]["drive"] == "wd-red-pro-3.5-sata"
+    assert meta["driveBays"]["supportedInterfaces"] == ["sas", "sata"]
+
+    # Port capabilities emitted in both metadata and overlay
+    sfp_meta = next(p for p in meta["interfaces"] if p["name"] == "sfp28-1")
+    assert sfp_meta["maxSpeedGbps"] == 25.0
+    assert sfp_meta["supportedCables"] == ["dac-twinax", "fiber-om3-om4"]
+    sfp_overlay = next(p for p in payload["overlay"]["ports"] if p["portId"] == "sfp28-1")
+    assert sfp_overlay["maxSpeedGbps"] == 25.0

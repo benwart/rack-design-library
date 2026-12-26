@@ -10,14 +10,37 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from rack_design_library.logic.schema_versions import (
+    SchemaVersionError,
+    parse_and_upcast_catalog_file,
+    parse_and_upcast_device,
+    parse_and_upcast_revision,
+    resolve_declared_schema_version,
+)
 from rack_design_library.models import (
+    AddInCardSpec,
     AssetRef,
+    CableAdapterCatalogSpec,
+    ComponentCatalog,
     DeviceDefinition,
     DeviceRevision,
     FaceVariants,
     LoadedDevice,
+    ModuleSpec,
+    ShelfItemCatalogSpec,
+    StorageDriveSpec,
     make_export_slug,
     validate_slug,
+)
+
+RESERVED_LIBRARY_DIRS: frozenset[str] = frozenset({"catalog"})
+
+_CATALOG_SPECS: tuple[tuple[str, str, type[BaseModel]], ...] = (
+    ("drives", "drives.yaml", StorageDriveSpec),
+    ("cards", "cards.yaml", AddInCardSpec),
+    ("modules", "modules.yaml", ModuleSpec),
+    ("shelf_items", "shelf-items.yaml", ShelfItemCatalogSpec),
+    ("adapters", "adapters.yaml", CableAdapterCatalogSpec),
 )
 
 _NON_SLUG_CHARS = re.compile(r"[^a-z0-9_-]+")
@@ -42,6 +65,7 @@ class ValidationReport(BaseModel):
 
     devices_checked: int = 0
     revisions_checked: int = 0
+    catalog_items_checked: int = 0
     issues: list[ValidationIssue] = Field(default_factory=list)
 
     @property
@@ -118,8 +142,8 @@ def _load_revision(device_slug: str, rev_dir: Path) -> DeviceRevision:
     rev_yaml = rev_dir / "revision.yaml"
     raw = _safe_load_yaml_mapping(rev_yaml)
     try:
-        revision = DeviceRevision.model_validate(raw)
-    except ValidationError as exc:
+        revision = parse_and_upcast_revision(raw)
+    except (ValidationError, SchemaVersionError) as exc:
         msg = f"Invalid revision.yaml in {rev_yaml}: {exc}"
         raise LibraryError(msg) from exc
 
@@ -143,8 +167,8 @@ def load_device(device_dir: Path) -> LoadedDevice:
     device_yaml = device_dir / "device.yaml"
     raw = _safe_load_yaml_mapping(device_yaml)
     try:
-        device = DeviceDefinition.model_validate(raw)
-    except ValidationError as exc:
+        device = parse_and_upcast_device(raw)
+    except (ValidationError, SchemaVersionError) as exc:
         msg = f"Invalid device.yaml in {device_yaml}: {exc}"
         raise LibraryError(msg) from exc
 
@@ -182,13 +206,133 @@ def _iter_device_dirs(library_dir: Path) -> list[Path]:
         return []
     device_dirs: list[Path] = []
     for mfr_dir in sorted(library_dir.iterdir(), key=lambda p: p.name):
-        if mfr_dir.name.startswith(".") or not mfr_dir.is_dir():
+        if (
+            mfr_dir.name.startswith(".")
+            or mfr_dir.name in RESERVED_LIBRARY_DIRS
+            or not mfr_dir.is_dir()
+        ):
             continue
         for dev_dir in sorted(mfr_dir.iterdir(), key=lambda p: p.name):
             if dev_dir.name.startswith(".") or not dev_dir.is_dir():
                 continue
             device_dirs.append(dev_dir)
     return device_dirs
+
+
+def _load_catalog_file(
+    catalog_path: Path,
+    model_cls: type[BaseModel],
+) -> list[Any]:
+    if not catalog_path.is_file():
+        return []
+    raw = _safe_load_yaml_mapping(catalog_path)
+    try:
+        _, parsed = parse_and_upcast_catalog_file(raw, model_cls)
+    except (ValidationError, SchemaVersionError) as exc:
+        msg = f"Invalid catalog file {catalog_path}: {exc}"
+        raise LibraryError(msg) from exc
+    return parsed
+
+
+def load_catalog(library_dir: Path) -> ComponentCatalog:
+    """Load and validate standalone component catalogs from ``library_dir/catalog/*.yaml``."""
+    catalog_dir = library_dir / "catalog"
+    if not catalog_dir.is_dir():
+        return ComponentCatalog()
+
+    data: dict[str, list[Any]] = {}
+    for field_name, filename, model_cls in _CATALOG_SPECS:
+        data[field_name] = _load_catalog_file(catalog_dir / filename, model_cls)
+
+    try:
+        return ComponentCatalog.model_validate(data)
+    except ValidationError as exc:
+        msg = f"Invalid component catalog in {catalog_dir}: {exc}"
+        raise LibraryError(msg) from exc
+
+
+def _validate_catalog_dir(library_dir: Path, report: ValidationReport) -> None:
+    catalog_dir = library_dir / "catalog"
+    if not catalog_dir.is_dir():
+        return
+
+    for field_name, filename, model_cls in _CATALOG_SPECS:
+        catalog_path = catalog_dir / filename
+        if not catalog_path.is_file():
+            continue
+        try:
+            raw = _safe_load_yaml_mapping(catalog_path)
+        except LibraryError as exc:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(catalog_path),
+                    code="invalid_yaml",
+                    message=str(exc),
+                )
+            )
+            continue
+
+        extra_keys = set(raw) - {"schema_version", "items"}
+        if extra_keys:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(catalog_path),
+                    code="schema_error",
+                    message=f"Unexpected keys {sorted(extra_keys)} in catalog file",
+                )
+            )
+            continue
+        try:
+            resolve_declared_schema_version(raw)
+        except SchemaVersionError as exc:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(catalog_path),
+                    code="unsupported_schema_version",
+                    message=str(exc),
+                )
+            )
+            continue
+        raw_items = raw.get("items", [])
+        if not isinstance(raw_items, list):
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(catalog_path),
+                    code="schema_error",
+                    message="Catalog 'items' must be a list",
+                )
+            )
+            continue
+
+        seen_slugs: set[str] = set()
+        for idx, entry in enumerate(raw_items):
+            report.catalog_items_checked += 1
+            try:
+                item: Any = model_cls.model_validate(entry)
+            except ValidationError as exc:
+                report.issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        path=f"{catalog_path}[{idx}]",
+                        code="catalog_schema_error",
+                        message=str(exc),
+                    )
+                )
+                continue
+            if item.slug in seen_slugs:
+                report.issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        path=f"{catalog_path}[{idx}]",
+                        code="duplicate_catalog_slug",
+                        message=f"Duplicate slug {item.slug!r} in catalog {field_name}",
+                    )
+                )
+            seen_slugs.add(item.slug)
 
 
 def list_devices(
@@ -236,7 +380,17 @@ def _validate_revision_dir(
         return None
 
     try:
-        revision = DeviceRevision.model_validate(raw)
+        revision = parse_and_upcast_revision(raw)
+    except SchemaVersionError as exc:
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                path=str(rev_yaml),
+                code="unsupported_schema_version",
+                message=str(exc),
+            )
+        )
+        return None
     except ValidationError as exc:
         issues.append(
             ValidationIssue(
@@ -360,7 +514,17 @@ def validate_library(
             continue
 
         try:
-            device = DeviceDefinition.model_validate(raw)
+            device = parse_and_upcast_device(raw)
+        except SchemaVersionError as exc:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    path=str(device_yaml),
+                    code="unsupported_schema_version",
+                    message=str(exc),
+                )
+            )
+            continue
         except ValidationError as exc:
             report.issues.append(
                 ValidationIssue(
@@ -426,6 +590,9 @@ def validate_library(
                     ),
                 )
             )
+
+    if device_slug is None:
+        _validate_catalog_dir(library_dir, report)
 
     return report
 

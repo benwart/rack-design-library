@@ -24,6 +24,7 @@ async def default(
     print(
         f"Checked {report.devices_checked} device(s), "
         f"{report.revisions_checked} revision(s), "
+        f"{report.catalog_items_checked} catalog item(s), "
         f"{len(report.issues)} issue(s)."
     )
     if not report.ok:

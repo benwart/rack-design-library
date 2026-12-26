@@ -38,4 +38,6 @@ async def default(
         )
     )
     count = len(index_payload["devices"])
-    print(f"Exported {count} revision(s) to {out_dir}")
+    catalog_summary = index_payload.get("catalog", {})
+    catalog_total = sum(entry.get("count", 0) for entry in catalog_summary.values())
+    print(f"Exported {count} revision(s) and {catalog_total} catalog item(s) to {out_dir}")
