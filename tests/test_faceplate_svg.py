@@ -19,8 +19,12 @@ from rack_design_library.models import (
     PANEL_WIDTH_MM,
     U_HEIGHT_MM,
     DeviceDefinition,
+    DeviceMountKitSpec,
     DeviceRevision,
+    ModuleBaySpec,
+    PcieSlotSpec,
     PortSpec,
+    RackShelfSpec,
 )
 
 
@@ -147,11 +151,85 @@ def test_with_cover_differs_from_without_cover() -> None:
             '<svg xmlns="http://www.w3.org/2000/svg" xml:base="https://evil.example/">'
             '<rect width="10" height="10"/></svg>'
         ),
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg">'
+            '<rect width="10" height="10" fill="\\75 rl(https://evil.example/x)"/></svg>'
+        ),
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg">'
+            '<rect width="10" height="10" clip-path="url(#a\\29 )"/></svg>'
+        ),
     ],
 )
 def test_sanitize_svg_rejects_unsafe_constructs(malicious_svg: str) -> None:
     with pytest.raises(ValueError):
         sanitize_svg(malicious_svg)
+
+
+def test_render_subwidth_pcie_module_bays_and_rack_shelf_svgs() -> None:
+    device = DeviceDefinition(
+        manufacturer="Generic",
+        manufacturer_slug="generic",
+        model="Archetype Unit",
+        slug="generic-archetype",
+        default_revision="rev-a",
+    )
+
+    sub_rev = DeviceRevision(
+        rev_id="rev-a",
+        label="Sub-width Switch",
+        u_height=1,
+        width_mm=200.0,
+        mount_kit=DeviceMountKitSpec(style="extended-ear", spans_full_width=True, ear_side="both"),
+        pcie_slots=[
+            PcieSlotSpec(
+                id="slot-1",
+                height="low-profile",
+                orientation="horizontal",
+                dx_mm=120.0,
+                dy_mm=22.0,
+            )
+        ],
+    )
+    sub_front = render_faceplate_svg(device, sub_rev, face="front")
+    assert 'id="subwidth-chassis"' in sub_front
+    assert sanitize_svg(sub_front).startswith("<svg ")
+
+    sub_rear = render_faceplate_svg(device, sub_rev, face="rear")
+    assert 'id="rear-pcie-slots"' in sub_rear
+    assert 'id="pcie-slot-slot-1"' in sub_rear
+    assert sanitize_svg(sub_rear).startswith("<svg ")
+
+    mod_rev = DeviceRevision(
+        rev_id="rev-a",
+        label="Carrier Tray",
+        u_height=1,
+        module_bays=[
+            ModuleBaySpec(id="bay-1", width_mm=108.0, face="front"),
+            ModuleBaySpec(id="bay-2", width_mm=108.0, face="front"),
+        ],
+    )
+    mod_svg = render_faceplate_svg(device, mod_rev, face="front")
+    assert 'id="front-module-bays"' in mod_svg
+    assert 'id="module-bay-bay-1"' in mod_svg
+    assert sanitize_svg(mod_svg).startswith("<svg ")
+
+    shelf_rev = DeviceRevision(
+        rev_id="rev-a",
+        label="Cantilever Shelf",
+        u_height=1,
+        shelf=RackShelfSpec(
+            mount_style="cantilever",
+            support_direction="below",
+            deck_thickness_mm=3.0,
+            usable_width_mm=440.0,
+            max_load_kg=20.0,
+        ),
+    )
+    shelf_svg = render_faceplate_svg(device, shelf_rev, face="front")
+    assert 'id="rack-shelf"' in shelf_svg
+    assert "max 20 kg" in shelf_svg
+    assert sanitize_svg(shelf_svg).startswith("<svg ")
 
 
 def test_all_committed_library_svgs_pass_strict_sanitizer() -> None:

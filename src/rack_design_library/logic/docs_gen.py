@@ -11,12 +11,14 @@ from typing import Any
 
 from rack_design_library.logic.extraction import render_verification_overlay
 from rack_design_library.logic.faceplate_svg import SVG_NS, sanitize_svg
-from rack_design_library.logic.library import list_devices, resolve_contained_path
+from rack_design_library.logic.library import list_devices, load_catalog, resolve_contained_path
 from rack_design_library.models import (
     AssetRef,
+    ComponentCatalog,
     DeviceRevision,
     FaceVariants,
     LoadedDevice,
+    PortSpec,
     ViewFace,
     downcast_connector,
 )
@@ -68,11 +70,19 @@ def _prepare_inline_svg(
 
 def _revision_summary_text(rev: DeviceRevision) -> str:
     parts: list[str] = [f"{rev.u_height}U"]
+    if rev.width_mm is not None:
+        parts.append(f"{rev.width_mm:.1f} mm")
+    if rev.shelf is not None:
+        parts.append(f"{rev.shelf.mount_style or 'rack'} shelf")
     if rev.drive_bay_arrays:
         bay_desc = ", ".join(
             f'{arr.count}x{arr.form_factor}" {arr.face}' for arr in rev.drive_bay_arrays
         )
         parts.append(bay_desc)
+    if rev.module_bays:
+        parts.append(f"{len(rev.module_bays)} module bays")
+    if rev.pcie_slots:
+        parts.append(f"{len(rev.pcie_slots)} PCIe slots")
     if rev.ports:
         parts.append(f"{len(rev.ports)} ports")
     return " · ".join(parts)
@@ -275,12 +285,35 @@ def _render_variant_cards(
     return '<div class="rdl-variants-grid">\n' + "\n".join(cards) + "\n</div>"
 
 
+def _format_port_capabilities(port: PortSpec) -> str:
+    bits: list[str] = []
+    if port.max_speed_gbps is not None:
+        bits.append(f"{port.max_speed_gbps:g} Gbps")
+    if port.max_bandwidth_gbps is not None:
+        bits.append(f"{port.max_bandwidth_gbps:g} Gbps BW")
+    if port.poe_watts is not None:
+        bits.append(f"PoE {port.poe_watts:g}W")
+    if port.max_power_watts is not None:
+        bits.append(f"{port.max_power_watts:g}W")
+    if port.supported_cables:
+        bits.append(", ".join(port.supported_cables))
+    return " · ".join(bits) if bits else "—"
+
+
 def _render_drive_bays_table(rev: DeviceRevision) -> str:
     if not rev.drive_bay_arrays:
         return ""
     rows_html: list[str] = []
     for arr in rev.drive_bay_arrays:
         grid = f"{arr.rows}×{arr.cols}" if arr.rows and arr.cols else "—"
+        ifaces = ", ".join(arr.supported_interfaces) if arr.supported_interfaces else "—"
+        speed_bits: list[str] = []
+        if arr.max_speed_gbps is not None:
+            speed_bits.append(f"{arr.max_speed_gbps:g} Gbps")
+        if arr.pcie_gen is not None:
+            lane_txt = f" x{arr.pcie_lanes}" if arr.pcie_lanes is not None else ""
+            speed_bits.append(f"Gen{arr.pcie_gen}{lane_txt}")
+        speed_str = " · ".join(speed_bits) if speed_bits else "—"
         bbox_str = (
             f"x={arr.bbox.x_mm:.1f}, y={arr.bbox.y_mm:.1f}, "
             f"{arr.bbox.w_mm:.1f}×{arr.bbox.h_mm:.1f} mm"
@@ -296,6 +329,8 @@ def _render_drive_bays_table(rev: DeviceRevision) -> str:
             f"<td>{_esc(grid)}</td>"
             f"<td>{_esc(arr.orientation)}</td>"
             f"<td>{_esc(arr.media or '—')}</td>"
+            f"<td>{_esc(ifaces)}</td>"
+            f"<td>{_esc(speed_str)}</td>"
             f"<td>{_esc(bbox_str)}</td>"
             "</tr>"
         )
@@ -304,7 +339,81 @@ def _render_drive_bays_table(rev: DeviceRevision) -> str:
         '<div class="rdl-table-wrap"><table>\n'
         "<thead><tr>"
         "<th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th>"
-        "<th>Grid</th><th>Orientation</th><th>Media</th><th>Bounding Box (mm)</th>"
+        "<th>Grid</th><th>Orientation</th><th>Media</th>"
+        "<th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th>"
+        "</tr></thead>\n"
+        "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
+    )
+
+
+def _render_pcie_slots_table(rev: DeviceRevision) -> str:
+    if not rev.pcie_slots:
+        return ""
+    rows_html: list[str] = []
+    for slot in rev.pcie_slots:
+        face = slot.face or "rear"
+        orient = slot.orientation or "horizontal"
+        width = f"{slot.max_slot_width}-slot" if slot.max_slot_width is not None else "—"
+        lanes = f"x{slot.lanes}" if slot.lanes is not None else "—"
+        gen = f"Gen{slot.pcie_gen}" if slot.pcie_gen is not None else "—"
+        power = f"{slot.max_power_watts:g}W" if slot.max_power_watts is not None else "—"
+        pos = (
+            f"{slot.dx_mm:.1f}, {slot.dy_mm:.1f}"
+            if slot.dx_mm is not None and slot.dy_mm is not None
+            else "—"
+        )
+        rows_html.append(
+            "<tr>"
+            f"<td><code>{_esc(slot.id)}</code></td>"
+            f"<td>{_esc(slot.height)}</td>"
+            f"<td>{_esc(orient)}</td>"
+            f"<td>{_esc(width)}</td>"
+            f"<td>{_esc(lanes)}</td>"
+            f"<td>{_esc(gen)}</td>"
+            f"<td>{_esc(power)}</td>"
+            f"<td>{_esc(face)}</td>"
+            f"<td>{_esc(pos)}</td>"
+            "</tr>"
+        )
+    return (
+        "<h3>PCIe Expansion Slots</h3>\n"
+        '<div class="rdl-table-wrap"><table>\n'
+        "<thead><tr>"
+        "<th>Slot ID</th><th>Height</th><th>Orientation</th><th>Max Width</th>"
+        "<th>Lanes</th><th>Gen</th><th>Max Power</th><th>Face</th><th>dx, dy (mm)</th>"
+        "</tr></thead>\n"
+        "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
+    )
+
+
+def _render_module_bays_table(rev: DeviceRevision) -> str:
+    if not rev.module_bays:
+        return ""
+    rows_html: list[str] = []
+    for bay in rev.module_bays:
+        height_str = f"{bay.height_mm:.1f} mm" if bay.height_mm is not None else "—"
+        span_str = str(bay.max_bay_span) if bay.max_bay_span is not None else "—"
+        ffs = (
+            ", ".join(f"<code>{_esc(ff)}</code>" for ff in bay.accepted_form_factors)
+            if bay.accepted_form_factors
+            else "—"
+        )
+        rows_html.append(
+            "<tr>"
+            f"<td><code>{_esc(bay.id)}</code></td>"
+            f"<td>{bay.width_mm:.1f} mm</td>"
+            f"<td>{_esc(height_str)}</td>"
+            f"<td>{_esc(span_str)}</td>"
+            f"<td>{ffs}</td>"
+            f"<td>{_esc(bay.face or 'front')}</td>"
+            "</tr>"
+        )
+    return (
+        "<h3>Module Bays</h3>\n"
+        '<div class="rdl-table-wrap"><table>\n'
+        "<thead><tr>"
+        "<th>Bay ID</th><th>Width</th><th>Height</th><th>Max Span</th>"
+        "<th>Accepted Form Factors</th><th>Face</th>"
         "</tr></thead>\n"
         "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
     )
@@ -318,6 +427,7 @@ def _render_ports_table(rev: DeviceRevision) -> str:
         downcast = downcast_connector(port.physical_connector)
         dx = f"{port.dx_mm:.1f}" if port.dx_mm is not None else "—"
         dy = f"{port.dy_mm:.1f}" if port.dy_mm is not None else "—"
+        caps = _format_port_capabilities(port)
         rows_html.append(
             "<tr>"
             f"<td><code>{_esc(port.port_id)}</code></td>"
@@ -325,6 +435,7 @@ def _render_ports_table(rev: DeviceRevision) -> str:
             f"<td><code>{_esc(port.physical_connector)}</code></td>"
             f"<td><code>{_esc(downcast)}</code></td>"
             f"<td>{_esc(port.role)}</td>"
+            f"<td>{_esc(caps)}</td>"
             f"<td>{dx}</td>"
             f"<td>{dy}</td>"
             f"<td>{_esc(port.exit_dir)}</td>"
@@ -336,7 +447,8 @@ def _render_ports_table(rev: DeviceRevision) -> str:
         '<div class="rdl-table-wrap"><table>\n'
         "<thead><tr>"
         "<th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th>"
-        "<th>Role</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th>"
+        "<th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th>"
+        "<th>Exit</th><th>Label</th>"
         "</tr></thead>\n"
         "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
     )
@@ -361,6 +473,7 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
 
     specs: list[tuple[str, str]] = [
         ("Revision ID", f"<code>{_esc(rev.rev_id)}</code>"),
+        ("Schema Version", f"<code>{_esc(rev.schema_version)}</code>"),
         ("Height", f"{rev.u_height}U ({rev.u_height * 44.45:.2f} mm)"),
         ("Depth", depth_val),
         ("Weight", f"{rev.weight_kg:.1f} kg" if rev.weight_kg is not None else "—"),
@@ -369,12 +482,45 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
         ("Part Numbers", part_nums_val),
         ("Export Slug", f"<code>{_esc(device.slug)}--{_esc(rev.rev_id)}</code>"),
     ]
+    if rev.width_mm is not None:
+        specs.append(("Chassis Width", f"{rev.width_mm:.1f} mm (sub-width)"))
+    if rev.mount_kit is not None:
+        kit_bits = [
+            b
+            for b in (
+                rev.mount_kit.name,
+                rev.mount_kit.style,
+                f"ear: {rev.mount_kit.ear_side}" if rev.mount_kit.ear_side else None,
+            )
+            if b
+        ]
+        specs.append(("Mount Kit", _esc(" · ".join(kit_bits)) if kit_bits else "—"))
+    if rev.shelf is not None:
+        shelf_bits = [
+            b
+            for b in (
+                rev.shelf.mount_style,
+                f"support: {rev.shelf.support_direction}" if rev.shelf.support_direction else None,
+                f"deck: {rev.shelf.deck_thickness_mm:g} mm"
+                if rev.shelf.deck_thickness_mm is not None
+                else None,
+                f"usable: {rev.shelf.usable_width_mm:g} mm"
+                if rev.shelf.usable_width_mm is not None
+                else None,
+                f"max {rev.shelf.max_load_kg:g} kg" if rev.shelf.max_load_kg is not None else None,
+            )
+            if b
+        ]
+        specs.append(("Rack Shelf", _esc(" · ".join(shelf_bits)) if shelf_bits else "—"))
+
     spec_items = "\n".join(
         f'<div class="rdl-spec-item"><dt>{label}</dt><dd>{val}</dd></div>' for label, val in specs
     )
     notes_html = f'<p class="rdl-rev-notes">{_esc(rev.notes)}</p>' if rev.notes else ""
     variants_html = _render_variant_cards(loaded, rev, docs_dir)
     bays_html = _render_drive_bays_table(rev)
+    pcie_html = _render_pcie_slots_table(rev)
+    module_bays_html = _render_module_bays_table(rev)
     ports_html = _render_ports_table(rev)
 
     return (
@@ -386,6 +532,8 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
         f"<h3>Faceplates &amp; Variants</h3>\n"
         f"{variants_html}\n"
         f"{bays_html}\n"
+        f"{pcie_html}\n"
+        f"{module_bays_html}\n"
         f"{ports_html}\n"
         f"</section>\n"
     )
@@ -459,8 +607,166 @@ def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
     return "\n".join(lines)
 
 
-def _render_home_index_markdown(devices: list[LoadedDevice]) -> str:
+def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
+    lines: list[str] = [
+        "# Component Catalog",
+        "",
+        "Searchable reusable hardware component catalogs exported to `rack-design` "
+        "(`catalog/*.json`) for storage drives, PCIe add-in cards, carrier modules, "
+        "shelf items, and cable adapters.",
+        "",
+        f"**Catalog Totals:** {len(catalog.drives)} drives · {len(catalog.cards)} add-in cards · "
+        f"{len(catalog.modules)} modules · {len(catalog.shelf_items)} shelf items · "
+        f"{len(catalog.adapters)} cable adapters.",
+        "",
+        "## Storage Drives",
+        "",
+    ]
+    if catalog.drives:
+        lines.extend(
+            [
+                "| Slug | Name | Form Factor | Media | Interface "
+                "| Speed / PCIe | Default Capacity |",
+                "|---|---|---|---|---|---|---|",
+            ]
+        )
+        for drive in catalog.drives:
+            speed_bits: list[str] = []
+            if drive.speed_gbps is not None:
+                speed_bits.append(f"{drive.speed_gbps:g} Gbps")
+            if drive.pcie_gen is not None:
+                lane_txt = f" x{drive.pcie_lanes}" if drive.pcie_lanes is not None else ""
+                speed_bits.append(f"Gen{drive.pcie_gen}{lane_txt}")
+            speed_str = " · ".join(speed_bits) if speed_bits else "—"
+            lines.append(
+                f"| `{_esc_md(drive.slug)}` | {_esc_md(drive.name)} | "
+                f'{_esc_md(drive.form_factor)}" | {_esc_md(drive.media)} | '
+                f"{_esc_md(drive.interface)} | {_esc_md(speed_str)} | "
+                f"{_esc_md(drive.default_capacity or '—')} |"
+            )
+    else:
+        lines.append("_No storage drives registered._")
+
+    lines.extend(["", "## PCIe Add-In Cards", ""])
+    if catalog.cards:
+        lines.extend(
+            [
+                "| Slug | Name | Height | Width | PCIe | Power | Ports |",
+                "|---|---|---|---|---|---|---|",
+            ]
+        )
+        for card in catalog.cards:
+            pcie_bits: list[str] = []
+            if card.pcie_gen is not None:
+                pcie_bits.append(f"Gen{card.pcie_gen}")
+            if card.lanes is not None:
+                pcie_bits.append(f"x{card.lanes}")
+            pcie_str = " ".join(pcie_bits) if pcie_bits else "—"
+            power_str = f"{card.power_watts:g}W" if card.power_watts is not None else "—"
+            ports_str = (
+                ", ".join(
+                    f"`{_esc_md(p.port_id)}` ({_esc_md(p.physical_connector)})" for p in card.ports
+                )
+                if card.ports
+                else "—"
+            )
+            lines.append(
+                f"| `{_esc_md(card.slug)}` | {_esc_md(card.name)} | {_esc_md(card.height)} | "
+                f"{card.slot_width}-slot | {_esc_md(pcie_str)} | {_esc_md(power_str)} | "
+                f"{ports_str} |"
+            )
+    else:
+        lines.append("_No PCIe add-in cards registered._")
+
+    lines.extend(["", "## Carrier Modules", ""])
+    if catalog.modules:
+        lines.extend(
+            [
+                "| Slug | Name | Dimensions (mm) | Bay Span | Form Factor | Ports |",
+                "|---|---|---|---|---|---|",
+            ]
+        )
+        for mod in catalog.modules:
+            dims = (
+                f"{mod.width_mm:g} × {mod.height_mm:g}"
+                if mod.height_mm is not None
+                else f"{mod.width_mm:g} wide"
+            )
+            ports_str = (
+                ", ".join(
+                    f"`{_esc_md(p.port_id)}` ({_esc_md(p.physical_connector)})" for p in mod.ports
+                )
+                if mod.ports
+                else "—"
+            )
+            lines.append(
+                f"| `{_esc_md(mod.slug)}` | {_esc_md(mod.name)} | {_esc_md(dims)} | "
+                f"{mod.bay_span or 1} | {_esc_md(mod.form_factor or '—')} | {ports_str} |"
+            )
+    else:
+        lines.append("_No carrier modules registered._")
+
+    lines.extend(["", "## Shelf Items", ""])
+    if catalog.shelf_items:
+        lines.extend(
+            [
+                "| Slug | Name | Dimensions (W×H×D mm) | Weight | Ports |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for item in catalog.shelf_items:
+            depth = f"×{item.depth_mm:g}" if item.depth_mm is not None else ""
+            dims = f"{item.width_mm:g}×{item.height_mm:g}{depth}"
+            weight = f"{item.weight_kg:g} kg" if item.weight_kg is not None else "—"
+            ports_str = (
+                ", ".join(
+                    f"`{_esc_md(p.port_id)}` ({_esc_md(p.physical_connector)})" for p in item.ports
+                )
+                if item.ports
+                else "—"
+            )
+            lines.append(
+                f"| `{_esc_md(item.slug)}` | {_esc_md(item.name)} | {_esc_md(dims)} | "
+                f"{_esc_md(weight)} | {ports_str} |"
+            )
+    else:
+        lines.append("_No shelf items registered._")
+
+    lines.extend(["", "## Cable Adapters", ""])
+    if catalog.adapters:
+        lines.extend(
+            [
+                "| Slug | Name | Conversion | Capabilities | Manufacturer |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for adapter in catalog.adapters:
+            cap_bits: list[str] = []
+            if adapter.max_speed_gbps is not None:
+                cap_bits.append(f"{adapter.max_speed_gbps:g} Gbps")
+            if adapter.max_bandwidth_gbps is not None:
+                cap_bits.append(f"{adapter.max_bandwidth_gbps:g} Gbps BW")
+            if adapter.max_power_watts is not None:
+                cap_bits.append(f"{adapter.max_power_watts:g}W")
+            caps = " · ".join(cap_bits) if cap_bits else "—"
+            lines.append(
+                f"| `{_esc_md(adapter.slug)}` | {_esc_md(adapter.name)} | "
+                f"`{_esc_md(adapter.from_connector)}` → `{_esc_md(adapter.to_connector)}` | "
+                f"{_esc_md(caps)} | {_esc_md(adapter.manufacturer or '—')} |"
+            )
+    else:
+        lines.append("_No cable adapters registered._")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _render_home_index_markdown(
+    devices: list[LoadedDevice],
+    catalog: ComponentCatalog | None = None,
+) -> str:
     total_revisions = sum(len(d.revisions) for d in devices)
+    catalog_total = catalog.total_items if catalog is not None else 0
     lines: list[str] = [
         "# Rack Design Library",
         "",
@@ -468,11 +774,14 @@ def _render_home_index_markdown(devices: list[LoadedDevice]) -> str:
         "exact millimeter port coordinates, drive-bay arrays, sanitized clean-room SVG faceplates, "
         "and deterministic `rack-design` export bundles.",
         "",
-        f"**Catalog Summary:** {len(devices)} devices across {total_revisions} hardware revisions.",
+        f"**Catalog Summary:** {len(devices)} devices across {total_revisions} hardware revisions"
+        + (f" and {catalog_total} reusable catalog components." if catalog_total else "."),
         "",
         "## Quick Links",
         "",
         "- [Device Catalog](devices/index.md) — Browse and compare multi-revision faceplates",
+        "- [Component Catalog](catalog/index.md) — "
+        "Reusable storage drives, PCIe cards, modules, shelf items, and cable adapters",
         (
             "- [Standards & Architecture](standards.md) — "
             "NetBox, Redfish, EIA-310-D, and copyright boundary"
@@ -508,9 +817,12 @@ def build_docs_pages(
 ) -> dict[str, Any]:
     """Generate deterministic searchable Zensical Markdown pages and device-index.json."""
     devices = list_devices(library_dir)
+    catalog = load_catalog(library_dir)
     docs_dir.mkdir(parents=True, exist_ok=True)
     devices_docs_dir = docs_dir / "devices"
     devices_docs_dir.mkdir(parents=True, exist_ok=True)
+    catalog_docs_dir = docs_dir / "catalog"
+    catalog_docs_dir.mkdir(parents=True, exist_ok=True)
 
     index_entries: list[dict[str, Any]] = []
     generated_files: list[str] = []
@@ -534,11 +846,14 @@ def build_docs_pages(
                 "revisions": [
                     {
                         "rev_id": rev_id,
+                        "schema_version": loaded.revisions[rev_id].schema_version,
                         "label": loaded.revisions[rev_id].label,
                         "u_height": loaded.revisions[rev_id].u_height,
                         "part_numbers": loaded.revisions[rev_id].part_numbers,
                         "port_count": len(loaded.revisions[rev_id].ports),
                         "drive_bay_arrays": len(loaded.revisions[rev_id].drive_bay_arrays),
+                        "pcie_slots": len(loaded.revisions[rev_id].pcie_slots),
+                        "module_bays": len(loaded.revisions[rev_id].module_bays),
                     }
                     for rev_id in sorted(loaded.revisions)
                 ],
@@ -549,14 +864,41 @@ def build_docs_pages(
     catalog_path.write_text(_render_devices_index_markdown(devices), encoding="utf-8")
     generated_files.append(str(catalog_path))
 
+    comp_catalog_page = catalog_docs_dir / "index.md"
+    comp_catalog_page.write_text(_render_component_catalog_markdown(catalog), encoding="utf-8")
+    generated_files.append(str(comp_catalog_page))
+
+    comp_catalog_meta = {
+        "schemaVersion": 1,
+        "counts": {
+            "drives": len(catalog.drives),
+            "cards": len(catalog.cards),
+            "modules": len(catalog.modules),
+            "shelf_items": len(catalog.shelf_items),
+            "adapters": len(catalog.adapters),
+        },
+        "drives": [d.slug for d in catalog.drives],
+        "cards": [c.slug for c in catalog.cards],
+        "modules": [m.slug for m in catalog.modules],
+        "shelf_items": [s.slug for s in catalog.shelf_items],
+        "adapters": [a.slug for a in catalog.adapters],
+    }
+    comp_catalog_json = catalog_docs_dir / "catalog-index.json"
+    comp_catalog_json.write_text(
+        json.dumps(comp_catalog_meta, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    generated_files.append(str(comp_catalog_json))
+
     home_path = docs_dir / "index.md"
-    home_path.write_text(_render_home_index_markdown(devices), encoding="utf-8")
+    home_path.write_text(_render_home_index_markdown(devices, catalog), encoding="utf-8")
     generated_files.append(str(home_path))
 
     metadata = {
         "schemaVersion": 1,
         "deviceCount": len(devices),
         "revisionCount": sum(len(d.revisions) for d in devices),
+        "catalogItemCount": catalog.total_items,
         "devices": index_entries,
     }
     meta_path = devices_docs_dir / "device-index.json"
@@ -569,5 +911,6 @@ def build_docs_pages(
     return {
         "devices": len(devices),
         "revisions": metadata["revisionCount"],
+        "catalogItems": catalog.total_items,
         "files": generated_files,
     }

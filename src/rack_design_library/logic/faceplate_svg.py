@@ -128,6 +128,9 @@ def _validate_attribute(attr_name: str, attr_value: str) -> None:
     if local not in ALLOWED_SVG_ATTRIBUTES:
         msg = f"Disallowed attribute in SVG: {attr_name!r}"
         raise ValueError(msg)
+    if "\\" in attr_value:
+        msg = f"Disallowed backslash escape in SVG attribute {attr_name!r}"
+        raise ValueError(msg)
 
     compact = re.sub(r"[\x00-\x20]+", "", attr_value)
     if _UNSAFE_URI_RE.search(compact):
@@ -253,6 +256,321 @@ def _draw_chassis_and_ears(root: ET.Element, u_height: int) -> None:
             "stroke": "#475569",
             "stroke-width": "0.7",
         },
+    )
+
+
+def _draw_subwidth_chassis(parent: ET.Element, revision: DeviceRevision) -> None:
+    if revision.width_mm is None or revision.width_mm >= CLEAR_OPENING_MM:
+        return
+    panel_h = revision.u_height * U_HEIGHT_MM
+    clear_h = panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM
+    chassis_w = revision.width_mm
+    kit = revision.mount_kit
+    ear_side = kit.ear_side if kit is not None else None
+    style = kit.style if kit is not None else "rack-ears"
+
+    if ear_side == "left":
+        chassis_x = EAR_WIDTH_MM + 2.0
+    elif ear_side == "right":
+        chassis_x = EAR_WIDTH_MM + CLEAR_OPENING_MM - chassis_w - 2.0
+    else:
+        chassis_x = (PANEL_WIDTH_MM - chassis_w) / 2.0
+
+    sub_g = _el(parent, "g", {"id": "subwidth-chassis"})
+
+    # Darken unused clear-opening area behind mount kit
+    _el(
+        sub_g,
+        "rect",
+        {
+            "x": f"{EAR_WIDTH_MM + 0.5:.2f}",
+            "y": f"{IMAGE_VERTICAL_INSET_MM + 0.5:.2f}",
+            "width": f"{CLEAR_OPENING_MM - 1.0:.2f}",
+            "height": f"{clear_h - 1.0:.2f}",
+            "rx": "1.2",
+            "fill": "#090d16",
+            "stroke": "#334155",
+            "stroke-width": "0.5",
+        },
+    )
+
+    # Mount kit bridge hardware
+    if style == "shelf":
+        tray_h = 3.0
+        _el(
+            sub_g,
+            "rect",
+            {
+                "x": f"{EAR_WIDTH_MM:.2f}",
+                "y": f"{panel_h - IMAGE_VERTICAL_INSET_MM - tray_h:.2f}",
+                "width": f"{CLEAR_OPENING_MM:.2f}",
+                "height": f"{tray_h:.2f}",
+                "fill": "#475569",
+                "stroke": "#64748b",
+                "stroke-width": "0.4",
+            },
+        )
+    else:
+        bar_y = panel_h / 2.0 - 4.0
+        left_gap = chassis_x - EAR_WIDTH_MM
+        if left_gap > 1.0:
+            _el(
+                sub_g,
+                "rect",
+                {
+                    "x": f"{EAR_WIDTH_MM:.2f}",
+                    "y": f"{bar_y:.2f}",
+                    "width": f"{left_gap:.2f}",
+                    "height": "8.0",
+                    "fill": "#334155",
+                    "stroke": "#64748b",
+                    "stroke-width": "0.5",
+                },
+            )
+        right_start = chassis_x + chassis_w
+        right_gap = (EAR_WIDTH_MM + CLEAR_OPENING_MM) - right_start
+        if right_gap > 1.0:
+            _el(
+                sub_g,
+                "rect",
+                {
+                    "x": f"{right_start:.2f}",
+                    "y": f"{bar_y:.2f}",
+                    "width": f"{right_gap:.2f}",
+                    "height": "8.0",
+                    "fill": "#334155",
+                    "stroke": "#64748b",
+                    "stroke-width": "0.5",
+                },
+            )
+
+    # Sub-width chassis enclosure
+    _el(
+        sub_g,
+        "rect",
+        {
+            "x": f"{chassis_x:.2f}",
+            "y": f"{IMAGE_VERTICAL_INSET_MM + 1.0:.2f}",
+            "width": f"{chassis_w:.2f}",
+            "height": f"{clear_h - 2.0:.2f}",
+            "rx": "1.5",
+            "fill": "#1e293b",
+            "stroke": "#94a3b8",
+            "stroke-width": "0.8",
+        },
+    )
+
+
+def _draw_pcie_slots(parent: ET.Element, revision: DeviceRevision, face: ViewFace) -> None:
+    matching = [slot for slot in revision.pcie_slots if (slot.face or "rear") == face]
+    if not matching:
+        return
+
+    panel_h = revision.u_height * U_HEIGHT_MM
+    pcie_g = _el(parent, "g", {"id": f"{face}-pcie-slots"})
+
+    for idx, slot in enumerate(matching):
+        orient = slot.orientation or "horizontal"
+        base_len = 80.0 if slot.height == "low-profile" else 120.0
+        base_thick = 18.0 * (slot.max_slot_width or 1)
+        if orient == "vertical":
+            w = min(base_thick, CLEAR_OPENING_MM - 4.0)
+            h = min(base_len, panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM - 2.0)
+        else:
+            w = min(base_len, CLEAR_OPENING_MM - 4.0)
+            h = min(base_thick, panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM - 2.0)
+
+        if slot.dx_mm is not None and slot.dy_mm is not None:
+            cx, cy = slot.dx_mm, slot.dy_mm
+        elif slot.nx is not None and slot.ny is not None:
+            cx, cy = slot.nx * PANEL_WIDTH_MM, slot.ny * panel_h
+        else:
+            cx = EAR_WIDTH_MM + CLEAR_OPENING_MM - w / 2.0 - 12.0
+            cy = IMAGE_VERTICAL_INSET_MM + 12.0 + idx * (h + 3.0)
+
+        x = max(EAR_WIDTH_MM + 1.0, min(cx - w / 2.0, EAR_WIDTH_MM + CLEAR_OPENING_MM - w - 1.0))
+        y = max(
+            IMAGE_VERTICAL_INSET_MM + 1.0,
+            min(cy - h / 2.0, panel_h - IMAGE_VERTICAL_INSET_MM - h - 1.0),
+        )
+
+        slot_g = _el(pcie_g, "g", {"id": f"pcie-slot-{slot.id}"})
+        _el(
+            slot_g,
+            "rect",
+            {
+                "x": f"{x:.2f}",
+                "y": f"{y:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.0",
+                "fill": "#0b1120",
+                "stroke": "#64748b",
+                "stroke-width": "0.6",
+            },
+        )
+        # Ventilation cutouts along bracket
+        if orient == "horizontal":
+            vent_x = x + 6.0
+            while vent_x + 5.0 < x + w - 18.0:
+                _el(
+                    slot_g,
+                    "rect",
+                    {
+                        "x": f"{vent_x:.2f}",
+                        "y": f"{y + h * 0.35:.2f}",
+                        "width": "4.0",
+                        "height": f"{max(1.5, h * 0.3):.2f}",
+                        "rx": "0.5",
+                        "fill": "#334155",
+                    },
+                )
+                vent_x += 7.0
+        _el(
+            slot_g,
+            "text",
+            {
+                "x": f"{x + w - 3.0:.2f}",
+                "y": f"{y + h / 2.0 + 1.6:.2f}",
+                "text-anchor": "end",
+                "font-family": "sans-serif",
+                "font-size": "4.2",
+                "fill": "#94a3b8",
+            },
+            text=slot.id[:20],
+        )
+
+
+def _draw_module_bays(parent: ET.Element, revision: DeviceRevision, face: ViewFace) -> None:
+    matching = [bay for bay in revision.module_bays if (bay.face or "front") == face]
+    if not matching:
+        return
+
+    panel_h = revision.u_height * U_HEIGHT_MM
+    default_h = panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM - 6.0
+    bays_g = _el(parent, "g", {"id": f"{face}-module-bays"})
+
+    total_auto_w = sum(bay.width_mm for bay in matching if bay.dx_mm is None)
+    auto_count = sum(1 for bay in matching if bay.dx_mm is None)
+    gap = max(2.0, (CLEAR_OPENING_MM - total_auto_w) / (auto_count + 1)) if auto_count > 0 else 2.0
+    cursor_x = EAR_WIDTH_MM + gap
+
+    for bay in matching:
+        w = min(bay.width_mm, CLEAR_OPENING_MM - 2.0)
+        h = min(bay.height_mm or default_h, panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM - 2.0)
+        if bay.dx_mm is not None:
+            x = EAR_WIDTH_MM + bay.dx_mm
+        else:
+            x = cursor_x
+            cursor_x += w + gap
+        y = IMAGE_VERTICAL_INSET_MM + bay.dy_mm if bay.dy_mm is not None else (panel_h - h) / 2.0
+
+        bay_g = _el(bays_g, "g", {"id": f"module-bay-{bay.id}"})
+        _el(
+            bay_g,
+            "rect",
+            {
+                "x": f"{x:.2f}",
+                "y": f"{y:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.2",
+                "fill": "#0b1120",
+                "stroke": "#38bdf8",
+                "stroke-width": "0.6",
+                "stroke-dasharray": "2.5 2.0",
+            },
+        )
+        _el(
+            bay_g,
+            "text",
+            {
+                "x": f"{x + w / 2.0:.2f}",
+                "y": f"{y + h / 2.0 + 1.8:.2f}",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "5.0",
+                "fill": "#94a3b8",
+            },
+            text=bay.id[:24],
+        )
+
+
+def _draw_rack_shelf(parent: ET.Element, revision: DeviceRevision) -> None:
+    shelf = revision.shelf
+    if shelf is None:
+        return
+
+    panel_h = revision.u_height * U_HEIGHT_MM
+    deck_h = min(shelf.deck_thickness_mm or 3.0, panel_h - 4.0)
+    usable_w = min(shelf.usable_width_mm or 440.0, CLEAR_OPENING_MM - 2.0)
+    usable_x = (PANEL_WIDTH_MM - usable_w) / 2.0
+    direction = shelf.support_direction or "below"
+
+    if direction == "above":
+        deck_y = IMAGE_VERTICAL_INSET_MM + 1.0
+        clear_y = deck_y + deck_h + 1.0
+        clear_h = max(4.0, panel_h - IMAGE_VERTICAL_INSET_MM - clear_y - 1.0)
+    elif direction == "flush":
+        deck_y = panel_h / 2.0 - deck_h / 2.0
+        clear_y = IMAGE_VERTICAL_INSET_MM + 1.0
+        clear_h = max(4.0, deck_y - clear_y - 1.0)
+    else:
+        deck_y = panel_h - IMAGE_VERTICAL_INSET_MM - deck_h - 1.0
+        clear_y = IMAGE_VERTICAL_INSET_MM + 1.0
+        clear_h = max(4.0, deck_y - clear_y - 1.0)
+
+    shelf_g = _el(parent, "g", {"id": "rack-shelf"})
+
+    # Open clearance frame above/below deck
+    _el(
+        shelf_g,
+        "rect",
+        {
+            "x": f"{usable_x:.2f}",
+            "y": f"{clear_y:.2f}",
+            "width": f"{usable_w:.2f}",
+            "height": f"{clear_h:.2f}",
+            "rx": "1.2",
+            "fill": "#090d16",
+            "stroke": "#475569",
+            "stroke-width": "0.6",
+            "stroke-dasharray": "3.0 2.0",
+        },
+    )
+
+    # Solid shelf deck lip
+    _el(
+        shelf_g,
+        "rect",
+        {
+            "x": f"{EAR_WIDTH_MM:.2f}",
+            "y": f"{deck_y:.2f}",
+            "width": f"{CLEAR_OPENING_MM:.2f}",
+            "height": f"{deck_h:.2f}",
+            "rx": "0.6",
+            "fill": "#475569",
+            "stroke": "#94a3b8",
+            "stroke-width": "0.6",
+        },
+    )
+
+    # Load rating badge
+    badge_parts: list[str] = [shelf.mount_style or "shelf"]
+    if shelf.max_load_kg is not None:
+        badge_parts.append(f"max {shelf.max_load_kg:.0f} kg")
+    _el(
+        shelf_g,
+        "text",
+        {
+            "x": f"{PANEL_WIDTH_MM / 2.0:.2f}",
+            "y": f"{clear_y + clear_h / 2.0 + 1.8:.2f}",
+            "text-anchor": "middle",
+            "font-family": "sans-serif",
+            "font-size": "5.2",
+            "fill": "#94a3b8",
+        },
+        text=" · ".join(badge_parts)[:48],
     )
 
 
@@ -574,6 +892,10 @@ def render_faceplate_svg(
         _draw_bezel_cover(root, device, revision.u_height, face)
     else:
         details_g = _el(root, "g", {"id": f"{face}-details"})
+        _draw_subwidth_chassis(details_g, revision)
+        _draw_rack_shelf(details_g, revision)
+        _draw_module_bays(details_g, revision, face)
+        _draw_pcie_slots(details_g, revision, face)
         for array in revision.drive_bay_arrays:
             if array.face == face:
                 _draw_drive_bay_array(details_g, array)

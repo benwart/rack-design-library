@@ -5,13 +5,18 @@
 ## Library Commands
 
 ```bash
-# List all devices (optionally filtered by manufacturer or tag)
+# List all devices (optionally filtered by manufacturer, tag, or with catalog counts)
 uv run rack-lib library list
 uv run rack-lib library list --manufacturer dell --json
+uv run rack-lib library list --catalog
 
 # Validate schemas, asset containment, and strict completeness
 uv run rack-lib library validate --strict
 uv run rack-lib library validate --device dell-poweredge-r740xd --strict
+
+# Explicitly upgrade older YAML files (1 / "1.0.0") to the latest SemVer schema ("1.1.0")
+uv run rack-lib library upgrade --to 1.1.0 --path library --dry-run
+uv run rack-lib library upgrade --to 1.1.0 --path library/ubiquiti/ubiquiti-usw-pro-24-poe/revisions/rev-a/revision.yaml
 
 # Import a NetBox devicetype-library YAML file
 uv run rack-lib library import-netbox path/to/Device.yaml --rev-id rev-a

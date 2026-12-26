@@ -24,6 +24,13 @@ All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **pan
 - Height: `u_height * 44.45 mm` (`1U = 44.45 mm`)
 - Exported `rack-design` rasters crop to `clear-opening`: `450.85 mm × (u_height * 44.45 - 4.0) mm` at `4.0 px/mm`.
 
+## Multi-Version SemVer `schema_version` Policy
+
+- Every `device.yaml`, `revision.yaml`, and `library/catalog/*.yaml` declares its own SemVer `schema_version` (`"1.0.0"` or `"1.1.0"`). Legacy integer `1` is normalized to `"1.0.0"` on read.
+- `"1.0.0"` covers base EIA-310 devices, ports, and drive bays; `"1.1.0"` (`CURRENT_SCHEMA_VERSION`) adds port capabilities, drive-bay interfaces, `pcie_slots`, `module_bays`, `width_mm` + `mount_kit`, `shelf`, and `library/catalog/*.yaml`.
+- Different devices and revisions in the same `library/` can coexist on `"1.0.0"` and `"1.1.0"` simultaneously; `validate` and `export` never mutate files on disk.
+- Use `uv run rack-lib library upgrade --to 1.1.0 --path <file-or-dir> [--dry-run]` to explicitly upgrade older YAML files when adopting `1.1.0` fields.
+
 ## 7-Step Deterministic Ingestion Pipeline
 
 ### Step 1: Research Specs & Record Sources
@@ -63,11 +70,17 @@ uv run rack-lib image rectify .cache/ingest/<device-slug>/front-raw.jpg \
 ```
 Use `--crop-frame clear-opening` when the 4 corners trace the inner chassis excluding mounting ears; port coordinates in `revision.yaml` remain in full panel mm (`[0, 482.6]`).
 
-### Step 4: Author Exact Ports & Drive-Bay Arrays
-Populate `ports` and `drive_bay_arrays` in `library/<manufacturer-slug>/<device-slug>/revisions/<rev-id>/revision.yaml`:
+### Step 4: Author Exact Ports, Drive Bays, Expansion & Chassis Geometry
+Populate `ports`, `drive_bay_arrays`, and optional v1.3+ hardware fields in `library/<manufacturer-slug>/<device-slug>/revisions/<rev-id>/revision.yaml`:
 - Use `stamp_port_grid(...)` from `rack_design_library.logic.extraction` for evenly spaced port banks (switch ports, NIC rows, rear I/O) to guarantee exact `dx_mm`, `dy_mm`, `nx`, and `ny`.
-- Use `build_drive_bay_array(...)` for `2.5"` / `3.5"` horizontal or vertical drive-bay grids with exact `bbox` and `slots`.
+- Annotate port capabilities when known: `supported_cables`, `max_speed_gbps`, `poe_watts`, `max_power_watts`, and `max_bandwidth_gbps`.
+- Use `build_drive_bay_array(...)` for `2.5"` / `3.5"` horizontal or vertical drive-bay grids with exact `bbox`, `slots`, and optional `supported_interfaces`, `max_speed_gbps`, `pcie_gen`, and `pcie_lanes`.
+- Add `pcie_slots` (rear/front expansion slots with `id`, `height`, `orientation`, `max_slot_width`, `lanes`, `pcie_gen`, `max_power_watts`, and `dx_mm`/`dy_mm`) for servers and appliances.
+- Add `module_bays` (`id`, `width_mm`, `height_mm`, `max_bay_span`, `accepted_form_factors`, `face`) for modular carrier trays and switches.
+- For sub-width hardware (`width_mm < 450.85`), set `width_mm` and `mount_kit` (`style`: `rack-ears`, `extended-ear`, or `shelf`; `spans_full_width`; `ear_side`).
+- For rack shelves, set `shelf` (`mount_style`, `support_direction`, `support_u`, `deck_thickness_mm`, `usable_width_mm`, `clearance_u`, `max_load_kg`).
 - Use specific `physical_connector` strings (`rj45-mgmt`, `sfp28`, `qsfp28`, `c14`, `vga`, `usb-a`, `mini-sas-hd`, etc.); `rack-design` downcasting happens automatically on export.
+- Reusable non-chassis components belong in `library/catalog/{drives,cards,modules,shelf-items,adapters}.yaml` (`schema_version: 1`, `items: [...]`) and are automatically validated and exported to `catalog/*.json`.
 
 ### Step 5: Verify Alignment Offline
 Overlay the authored ports and drive bays onto the rectified reference photo:

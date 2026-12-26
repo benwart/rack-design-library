@@ -22,14 +22,16 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     docs_dir = tmp_path / "docs"
     summary = build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    assert summary["devices"] == 3
-    assert summary["revisions"] == 6
+    assert summary["devices"] == 6
+    assert summary["revisions"] == 9
+    assert summary["catalogItems"] == 13
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
-    assert index_meta["deviceCount"] == 3
-    assert index_meta["revisionCount"] == 6
+    assert index_meta["deviceCount"] == 6
+    assert index_meta["revisionCount"] == 9
+    assert index_meta["catalogItemCount"] == 13
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
@@ -143,7 +145,7 @@ def test_docs_gen_escapes_xss_payloads_in_yaml_metadata(tmp_path: Path) -> None:
     (rev_dir / "revision.yaml").write_text(
         yaml.safe_dump(
             {
-                "schema_version": 1,
+                "schema_version": "1.1.0",
                 "rev_id": "rev-a",
                 "label": "Rev A <script>alert(5)</script>",
                 "u_height": 1,
@@ -171,3 +173,155 @@ def test_docs_gen_escapes_xss_payloads_in_yaml_metadata(tmp_path: Path) -> None:
     dev_md = (docs_dir / "devices" / "acme" / "acme-xss.md").read_text(encoding="utf-8")
     assert "&lt;script&gt;" in dev_md
     assert 'rel="noopener noreferrer"' in dev_md
+
+
+def test_docs_gen_renders_v1_4_device_sections_and_component_catalog(tmp_path: Path) -> None:
+    import yaml
+
+    lib_dir = tmp_path / "library"
+    dev_dir = lib_dir / "acme" / "acme-combo"
+    rev_dir = dev_dir / "revisions" / "rev-a"
+    (rev_dir / "assets").mkdir(parents=True)
+    (rev_dir / "assets" / "front.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50">'
+        '<rect x="0" y="0" width="100" height="50" fill="#0f172a"/></svg>\n',
+        encoding="utf-8",
+    )
+    (dev_dir / "device.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "manufacturer": "Acme",
+                "manufacturer_slug": "acme",
+                "model": "Combo Unit",
+                "slug": "acme-combo",
+                "default_revision": "rev-a",
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (rev_dir / "revision.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.1.0",
+                "rev_id": "rev-a",
+                "label": "Rev A",
+                "u_height": 1,
+                "width_mm": 200.0,
+                "mount_kit": {
+                    "name": "Ear Kit | [bracket]",
+                    "style": "extended-ear",
+                    "ear_side": "both",
+                },
+                "shelf": {
+                    "mount_style": "cantilever",
+                    "support_direction": "below",
+                    "deck_thickness_mm": 3.0,
+                    "usable_width_mm": 440.0,
+                    "max_load_kg": 20.0,
+                },
+                "pcie_slots": [
+                    {
+                        "id": "slot-1",
+                        "height": "low-profile",
+                        "lanes": 8,
+                        "pcie_gen": 4,
+                        "max_power_watts": 75.0,
+                        "dx_mm": 120.0,
+                        "dy_mm": 22.0,
+                    }
+                ],
+                "module_bays": [
+                    {
+                        "id": "bay-1",
+                        "width_mm": 108.0,
+                        "accepted_form_factors": ["compact-kvm"],
+                    }
+                ],
+                "ports": [
+                    {
+                        "port_id": "sfp1",
+                        "face": "front",
+                        "physical_connector": "sfp+",
+                        "dx_mm": 50.0,
+                        "dy_mm": 22.0,
+                        "max_speed_gbps": 10.0,
+                        "poe_watts": 30.0,
+                        "supported_cables": ["dac-twinax"],
+                    }
+                ],
+                "variants": {"front": {"default": {"svg": "assets/front.svg"}}},
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    catalog_dir = lib_dir / "catalog"
+    catalog_dir.mkdir(parents=True)
+    (catalog_dir / "drives.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "wd-red-pro-3.5-sata",
+                        "name": 'WD Red Pro | [18TB] "SATA"',
+                        "form_factor": "3.5",
+                        "media": "hdd",
+                        "interface": "sata",
+                        "speed_gbps": 6.0,
+                        "default_capacity": "18TB",
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (catalog_dir / "adapters.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "items": [
+                    {
+                        "slug": "sfp+-to-rj45",
+                        "name": "SFP+ 10GBASE-T",
+                        "from": "sfp+",
+                        "to": "rj45",
+                        "max_speed_gbps": 10.0,
+                        "manufacturer": "FS | [Pro]",
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    docs_dir = tmp_path / "docs"
+    summary = build_docs_pages(library_dir=lib_dir, docs_dir=docs_dir)
+    assert summary["catalogItems"] == 2
+
+    dev_md = (docs_dir / "devices" / "acme" / "acme-combo.md").read_text(encoding="utf-8")
+    assert "Chassis Width" in dev_md
+    assert "200.0 mm (sub-width)" in dev_md
+    assert "Mount Kit" in dev_md
+    assert "Rack Shelf" in dev_md
+    assert "PCIe Expansion Slots" in dev_md
+    assert "Module Bays" in dev_md
+    assert "10 Gbps · PoE 30W · dac-twinax" in dev_md
+
+    cat_md = (docs_dir / "catalog" / "index.md").read_text(encoding="utf-8")
+    assert "## Storage Drives" in cat_md
+    assert "## Cable Adapters" in cat_md
+    assert "wd-red-pro-3.5-sata" in cat_md
+    # Markdown pipe/bracket characters escaped
+    assert "&#124;" in cat_md
+    assert "&#91;18TB&#93;" in cat_md
+    assert "&#91;Pro&#93;" in cat_md
+
+    cat_json = json.loads((docs_dir / "catalog" / "catalog-index.json").read_text(encoding="utf-8"))
+    assert cat_json["counts"]["drives"] == 1
+    assert cat_json["counts"]["adapters"] == 1
