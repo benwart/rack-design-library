@@ -32,6 +32,12 @@ def _esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def _esc_md(text: str) -> str:
+    """HTML-escape text and neutralize Markdown table/link delimiters."""
+    escaped = _esc(text)
+    return escaped.replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;")
+
+
 def _prepare_inline_svg(
     svg_path: Path,
     *,
@@ -388,14 +394,14 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
 def _render_device_markdown(loaded: LoadedDevice, docs_dir: Path) -> str:
     device = loaded.device
     lines: list[str] = [
-        f"# {device.manufacturer} {device.model}",
+        f"# {_esc(device.manufacturer)} {_esc(device.model)}",
         "",
     ]
     if device.summary:
-        lines.extend([device.summary, ""])
+        lines.extend([_esc(device.summary), ""])
 
     meta_bits: list[str] = [
-        f"**Manufacturer:** {device.manufacturer} (`{device.manufacturer_slug}`)",
+        f"**Manufacturer:** {_esc(device.manufacturer)} (`{device.manufacturer_slug}`)",
         f"**Device Slug:** `{device.slug}`",
         f"**Default Revision:** `{device.default_revision}`",
     ]
@@ -408,7 +414,10 @@ def _render_device_markdown(loaded: LoadedDevice, docs_dir: Path) -> str:
     if device.sources:
         lines.append(
             "**Reference Documentation:** "
-            + " · ".join(f"[{src.label}]({src.url})" for src in device.sources)
+            + " · ".join(
+                f'<a href="{_esc(src.url)}" rel="noopener noreferrer">{_esc(src.label)}</a>'
+                for src in device.sources
+            )
         )
         lines.append("")
 
@@ -443,7 +452,7 @@ def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
         heights = sorted({f"{r.u_height}U" for r in loaded.revisions.values()})
         tags = ", ".join(f"`{t}`" for t in dev.tags) if dev.tags else "—"
         lines.append(
-            f"| {dev.manufacturer} | [{dev.model}]({rel_link}) | `{dev.slug}` | "
+            f"| {_esc_md(dev.manufacturer)} | [{_esc_md(dev.model)}]({rel_link}) | `{dev.slug}` | "
             f"{rev_list} | {', '.join(heights)} | {tags} |"
         )
     lines.append("")
@@ -485,8 +494,8 @@ def _render_home_index_markdown(devices: list[LoadedDevice]) -> str:
         default_rev = loaded.revisions[dev.default_revision]
         revs_str = ", ".join(f"`{r}`" for r in sorted(loaded.revisions))
         lines.append(
-            f"| {dev.manufacturer} | [{dev.model}]({rel_link}) | {revs_str} | "
-            f"{_revision_summary_text(default_rev)} |"
+            f"| {_esc_md(dev.manufacturer)} | [{_esc_md(dev.model)}]({rel_link}) | {revs_str} | "
+            f"{_esc_md(_revision_summary_text(default_rev))} |"
         )
     lines.append("")
     return "\n".join(lines)

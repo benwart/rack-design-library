@@ -15,6 +15,6 @@ EIA-310 19-inch rack hardware device library with multi-revision specifications,
 
 | Manufacturer | Model | Revisions | Default Summary |
 |---|---|---|---|
-| Dell | [PowerEdge R740xd](devices/dell/dell-poweredge-r740xd.md) | `rev-a-12lff`, `rev-b-24sff` | 2U · 12x3.5" front · 12 ports |
-| Supermicro | [SuperStorage SSG-6029P-E1CR12L](devices/supermicro/supermicro-ssg-6029p.md) | `rev-a-12lff`, `rev-b-12lff-nvme` | 2U · 12x3.5" front · 7 ports |
+| Dell | [PowerEdge R740xd](devices/dell/dell-poweredge-r740xd.md) | `rev-a-12lff`, `rev-b-24sff` | 2U · 12x3.5&quot; front · 12 ports |
+| Supermicro | [SuperStorage SSG-6029P-E1CR12L](devices/supermicro/supermicro-ssg-6029p.md) | `rev-a-12lff`, `rev-b-12lff-nvme` | 2U · 12x3.5&quot; front · 7 ports |
 | Ubiquiti | [UniFi USW-Pro-24-PoE](devices/ubiquiti/ubiquiti-usw-pro-24-poe.md) | `rev-a`, `rev-b` | 1U · 27 ports |

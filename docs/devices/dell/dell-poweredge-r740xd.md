@@ -4,7 +4,7 @@
 
 **Manufacturer:** Dell (`dell`) · **Device Slug:** `dell-poweredge-r740xd` · **Default Revision:** `rev-a-12lff` · **Tags:** `server`, `2u`, `storage`, `dell`
 
-**Reference Documentation:** [Dell PowerEdge R740xd Technical Guide](https://www.dell.com/support/manuals/en-us/poweredge-r740xd)
+**Reference Documentation:** <a href="https://www.dell.com/support/manuals/en-us/poweredge-r740xd" rel="noopener noreferrer">Dell PowerEdge R740xd Technical Guide</a>
 
 <div class="rdl-rev-picker" id="rev-picker-dell-poweredge-r740xd" data-default-rev="rev-a-12lff">
 <label class="rdl-rev-label" id="rev-label-dell-poweredge-r740xd">Hardware Revision</label>

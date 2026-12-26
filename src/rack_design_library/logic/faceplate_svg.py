@@ -48,6 +48,53 @@ ALLOWED_SVG_TAGS: frozenset[str] = frozenset(
     }
 )
 
+ALLOWED_SVG_ATTRIBUTES: frozenset[str] = frozenset(
+    {
+        "aria-hidden",
+        "aria-label",
+        "class",
+        "clip-path",
+        "cx",
+        "cy",
+        "d",
+        "dominant-baseline",
+        "dx",
+        "dy",
+        "fill",
+        "fill-opacity",
+        "fill-rule",
+        "focusable",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "height",
+        "id",
+        "opacity",
+        "points",
+        "preserveAspectRatio",
+        "r",
+        "role",
+        "rx",
+        "ry",
+        "stroke",
+        "stroke-dasharray",
+        "stroke-linecap",
+        "stroke-linejoin",
+        "stroke-opacity",
+        "stroke-width",
+        "text-anchor",
+        "transform",
+        "viewBox",
+        "width",
+        "x",
+        "x1",
+        "x2",
+        "y",
+        "y1",
+        "y2",
+    }
+)
+
 _UNSAFE_XML_DECL_RE = re.compile(r"<!(?:DOCTYPE|ENTITY)\b", re.IGNORECASE)
 _UNSAFE_URI_RE = re.compile(r"(?:javascript|vbscript|data)\s*:|https?://|//", re.IGNORECASE)
 _LOCAL_URL_RE = re.compile(r"\Aurl\(#[-A-Za-z0-9_:.]+\)\Z")
@@ -70,12 +117,16 @@ def _local_name(tag_or_attr: str) -> str:
 
 
 def _validate_attribute(attr_name: str, attr_value: str) -> None:
-    local = _local_name(attr_name).lower()
-    if local.startswith("on"):
+    local = _local_name(attr_name)
+    local_lower = local.lower()
+    if local_lower.startswith("on"):
         msg = f"Disallowed event handler attribute in SVG: {attr_name!r}"
         raise ValueError(msg)
-    if local == "href":
+    if local_lower == "href":
         msg = f"Disallowed href attribute in SVG: {attr_name!r}"
+        raise ValueError(msg)
+    if local not in ALLOWED_SVG_ATTRIBUTES:
+        msg = f"Disallowed attribute in SVG: {attr_name!r}"
         raise ValueError(msg)
 
     compact = re.sub(r"[\x00-\x20]+", "", attr_value)

@@ -240,6 +240,9 @@ class SourceLink(BaseModel):
         if _has_control_or_whitespace(value):
             msg = "Source URL must not contain whitespace or control characters"
             raise ValueError(msg)
+        if any(ch in value for ch in ("<", ">", '"', "'", "(", ")", "`")):
+            msg = "Source URL must not contain unsafe HTML or Markdown characters"
+            raise ValueError(msg)
         if not (value.startswith("https://") or value.startswith("http://")):
             msg = "Source URL must use http:// or https://"
             raise ValueError(msg)

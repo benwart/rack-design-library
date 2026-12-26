@@ -133,11 +133,34 @@ def test_with_cover_differs_from_without_cover() -> None:
             '<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>'
             '<svg xmlns="http://www.w3.org/2000/svg"/>'
         ),
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" '
+            'style="position:fixed;inset:0;'
+            'background:\\75 rl(\\68 ttps\\3a \\2f \\2f evil.example/x)">'
+            '<rect width="10" height="10"/></svg>'
+        ),
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg">'
+            '<rect width="10" height="10" style="fill:red"/></svg>'
+        ),
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" xml:base="https://evil.example/">'
+            '<rect width="10" height="10"/></svg>'
+        ),
     ],
 )
 def test_sanitize_svg_rejects_unsafe_constructs(malicious_svg: str) -> None:
     with pytest.raises(ValueError):
         sanitize_svg(malicious_svg)
+
+
+def test_all_committed_library_svgs_pass_strict_sanitizer() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    svg_files = sorted((repo_root / "library").rglob("*.svg"))
+    assert len(svg_files) >= 18
+    for svg_path in svg_files:
+        cleaned = sanitize_svg(svg_path.read_text(encoding="utf-8"))
+        assert cleaned.startswith("<svg ")
 
 
 def test_sanitize_svg_allows_safe_svg_with_clip_path() -> None:

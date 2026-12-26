@@ -7,8 +7,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
-
+from rack_design_library.logic.imaging import open_image_safe
 from rack_design_library.logic.library import (
     LibraryError,
     list_devices,
@@ -35,7 +34,6 @@ from rack_design_library.models import (
 
 RasterizeSvgFn = Callable[[Path, Path, int, CropFrame], None]
 
-_MAX_RASTER_PIXELS = 40_000_000
 _ROLE_TO_METADATA_KEY: dict[str, str] = {
     "interface": "interfaces",
     "power": "powerPorts",
@@ -173,20 +171,19 @@ def _export_raster_as_clear_opening_png(
     u_height: int,
     crop_frame: CropFrame,
 ) -> None:
-    Image.MAX_IMAGE_PIXELS = _MAX_RASTER_PIXELS
     dst_path.parent.mkdir(parents=True, exist_ok=True)
-    with Image.open(src_path) as image:
-        width, height = image.size
-        if crop_frame == "panel":
-            left = round(width * (EAR_WIDTH_MM / PANEL_WIDTH_MM))
-            right = max(left + 1, width - left)
-            total_height_mm = u_height * U_HEIGHT_MM
-            top = round(height * (IMAGE_VERTICAL_INSET_MM / total_height_mm))
-            bottom = max(top + 1, height - top)
-            cropped = image.crop((left, top, right, bottom))
-        else:
-            cropped = image
-        cropped.save(dst_path, format="PNG")
+    image = open_image_safe(src_path)
+    width, height = image.size
+    if crop_frame == "panel":
+        left = round(width * (EAR_WIDTH_MM / PANEL_WIDTH_MM))
+        right = max(left + 1, width - left)
+        total_height_mm = u_height * U_HEIGHT_MM
+        top = round(height * (IMAGE_VERTICAL_INSET_MM / total_height_mm))
+        bottom = max(top + 1, height - top)
+        cropped = image.crop((left, top, right, bottom))
+    else:
+        cropped = image
+    cropped.save(dst_path, format="PNG")
 
 
 def _export_variant_asset(

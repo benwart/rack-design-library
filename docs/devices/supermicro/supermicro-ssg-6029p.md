@@ -4,7 +4,7 @@
 
 **Manufacturer:** Supermicro (`supermicro`) · **Device Slug:** `supermicro-ssg-6029p` · **Default Revision:** `rev-a-12lff` · **Tags:** `server`, `2u`, `storage`, `supermicro`
 
-**Reference Documentation:** [Supermicro SSG-6029P-E1CR12L Product Page](https://www.supermicro.com/en/products/system/2U/6029/SSG-6029P-E1CR12L.cfm)
+**Reference Documentation:** <a href="https://www.supermicro.com/en/products/system/2U/6029/SSG-6029P-E1CR12L.cfm" rel="noopener noreferrer">Supermicro SSG-6029P-E1CR12L Product Page</a>
 
 <div class="rdl-rev-picker" id="rev-picker-supermicro-ssg-6029p" data-default-rev="rev-a-12lff">
 <label class="rdl-rev-label" id="rev-label-supermicro-ssg-6029p">Hardware Revision</label>

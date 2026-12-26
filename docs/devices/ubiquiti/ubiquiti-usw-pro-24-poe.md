@@ -4,7 +4,7 @@
 
 **Manufacturer:** Ubiquiti (`ubiquiti`) · **Device Slug:** `ubiquiti-usw-pro-24-poe` · **Default Revision:** `rev-a` · **Tags:** `switch`, `1u`, `poe`, `ubiquiti`
 
-**Reference Documentation:** [Ubiquiti USW-Pro-24-PoE Tech Specs](https://store.ui.com/us/en/products/usw-pro-24-poe)
+**Reference Documentation:** <a href="https://store.ui.com/us/en/products/usw-pro-24-poe" rel="noopener noreferrer">Ubiquiti USW-Pro-24-PoE Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-ubiquiti-usw-pro-24-poe" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-ubiquiti-usw-pro-24-poe">Hardware Revision</label>
