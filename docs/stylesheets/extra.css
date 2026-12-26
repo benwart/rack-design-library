@@ -324,3 +324,144 @@
   overflow-x: auto;
   margin: 0.5rem 0 1.25rem;
 }
+
+/* Branding showcase */
+.rdl-brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.rdl-brand-card {
+  border: 1px solid var(--rdl-border);
+  border-radius: 10px;
+  background: var(--rdl-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rdl-brand-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 1.5rem;
+}
+
+.rdl-brand-preview--dark {
+  background: #0f172a;
+}
+
+.rdl-brand-preview--light {
+  background: #f8fafc;
+}
+
+.rdl-brand-mark {
+  display: block;
+  width: 88px;
+  height: 88px;
+}
+
+.rdl-brand-wordmark {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.rdl-brand-caption {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--rdl-border);
+  background: var(--rdl-surface-alt);
+  font-size: 0.82rem;
+  color: var(--rdl-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rdl-brand-caption strong {
+  color: var(--rdl-text);
+}
+
+.rdl-favicon-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--rdl-border);
+  border-radius: 10px;
+  background: var(--rdl-surface-alt);
+}
+
+.rdl-favicon-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rdl-favicon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  min-height: 72px;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--rdl-border);
+  background: var(--rdl-surface);
+}
+
+.rdl-favicon-16 {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.rdl-favicon-32 {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.rdl-favicon-64 {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+.rdl-favicon-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rdl-muted);
+}
+
+/* Inline color palette chips */
+.rdl-swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  vertical-align: -0.15rem;
+  margin-right: 0.45rem;
+  border: 1px solid var(--rdl-border);
+}
+
+.rdl-swatch--slate-canvas { background-color: #0f172a; }
+.rdl-swatch--slate-border { background-color: #475569; }
+.rdl-swatch--rail-light { background-color: #f8fafc; }
+.rdl-swatch--teal-bright { background-color: #2dd4bf; }
+.rdl-swatch--teal-mid { background-color: #14b8a6; }
+.rdl-swatch--teal-deep { background-color: #0d9488; }
+.rdl-swatch--sky-bright { background-color: #38bdf8; }
+.rdl-swatch--sky-deep { background-color: #0284c7; }
+.rdl-swatch--amber-bright { background-color: #f59e0b; }
+.rdl-swatch--amber-deep { background-color: #d97706; }
+.rdl-swatch--indigo-bright { background-color: #818cf8; }
+.rdl-swatch--indigo-deep { background-color: #4f46e5; }

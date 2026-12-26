@@ -22,6 +22,7 @@ nav = [
   { "Standards" = "standards.md" },
   { "CLI Reference" = "cli.md" },
   { "AI Ingestion Skill" = "ingestion-skill.md" },
+  { "Branding" = "branding.md" },
 ]
 
 extra_css = [
@@ -33,6 +34,8 @@ extra_javascript = [
 ]
 
 [project.theme]
+logo = "assets/logo.svg"
+favicon = "assets/favicon.svg"
 font = false
 features = [
   "navigation.instant",
