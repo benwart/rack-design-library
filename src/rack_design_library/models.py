@@ -17,9 +17,41 @@ EAR_WIDTH_MM: float = 15.875
 IMAGE_VERTICAL_INSET_MM: float = 2.0
 MAX_DRIVE_BAYS: int = 64
 MAX_DRIVE_BAY_TEXT_LEN: int = 64
+MAX_PCIE_SLOTS: int = 32
+MAX_INSTALLED_CARDS: int = 32
+MAX_CARD_PORTS: int = 16
+MAX_MODULE_BAYS: int = 32
+MAX_INSTALLED_MODULES: int = 32
+MAX_MODULE_PORTS: int = 16
+MAX_MODULE_FORM_FACTORS: int = 16
+MAX_MODULE_BAY_SPAN: int = 16
+MAX_MODULE_DIMENSION_MM: float = 2000.0
+MAX_SHELF_ITEMS: int = 16
+MAX_SHELF_ITEM_PORTS: int = 16
+MAX_SHELF_ITEM_DIMENSION_MM: float = 2000.0
+MAX_SHELF_DECK_THICKNESS_MM: float = 25.0
+MAX_SHELF_LOAD_KG: float = 500.0
+MAX_SHELF_CLEARANCE_U: int = 12
+MAX_PCIE_GEN: int = 7
+MAX_PCIE_LANES: int = 16
+MAX_SPEED_GBPS: float = 10_000.0
+MAX_BANDWIDTH_GBPS: float = 10_000.0
+MAX_POWER_WATTS: float = 100_000.0
+MAX_ADAPTER_LABEL_LEN: int = 64
 SLUG_REGEX: str = r"^[a-z0-9_-]{1,64}$"
+CATALOG_SLUG_REGEX: str = r"^[a-z0-9._+-]{1,64}$"
+SEMVER_PATTERN: str = r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"
+MAX_SCHEMA_VERSION_LEN: int = 32
+SupportedSchemaVersion = Literal["1.0.0", "1.1.0"]
+LEGACY_SCHEMA_VERSION: SupportedSchemaVersion = "1.0.0"
+CURRENT_SCHEMA_VERSION: SupportedSchemaVersion = "1.1.0"
+RACK_DESIGN_SCHEMA_VERSION: str = "1.0.0"
+SUPPORTED_SCHEMA_VERSIONS: tuple[SupportedSchemaVersion, ...] = ("1.0.0", "1.1.0")
 
 _SLUG_PATTERN = re.compile(r"\A[a-z0-9_-]{1,64}\Z")
+_CATALOG_SLUG_PATTERN = re.compile(r"\A[a-z0-9._+-]{1,64}\Z")
+_SEMVER_RE = re.compile(r"\A(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)\Z")
+_ID_PATTERN = re.compile(r"\A[a-zA-Z0-9_-]{1,64}\Z")
 _PORT_ID_PATTERN = re.compile(r"\A[a-zA-Z0-9_.:/-]{1,64}\Z")
 _PHYSICAL_CONNECTOR_PATTERN = re.compile(r"\A[a-z0-9+_-]{1,32}\Z")
 _BBOX_EPSILON_MM: float = 0.01
@@ -31,10 +63,35 @@ VariantState = Literal["default", "with-cover", "without-cover"]
 CropFrame = Literal["panel", "clear-opening"]
 ExitDirection = Literal["up", "down", "left", "right", "out"]
 CableCategory = Literal["data", "power", "av"]
+CableType = Literal[
+    "cat6",
+    "cat6a-utp",
+    "cat6a-shielded",
+    "cat6-slim",
+    "fiber-om3-om4",
+    "fiber-os2",
+    "hdmi",
+    "vga",
+    "usb",
+    "sata-sas",
+    "dac-twinax",
+    "power-ac",
+]
 PortRole = Literal["interface", "power", "console", "front-port", "rear-port"]
 DriveBayFormFactor = Literal["2.5", "3.5"]
 DriveBayOrientation = Literal["horizontal", "vertical"]
 DriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata", "empty"]
+DriveInterface = Literal["sata", "sas", "nvme"]
+StorageDriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata"]
+PcieBracketHeight = Literal["full-height", "low-profile"]
+PcieSlotWidth = Literal[1, 2, 3, 4]
+PcieLanes = Literal[1, 2, 4, 8, 16]
+PcieSlotOrientation = Literal["horizontal", "vertical"]
+DeviceHorizontalAlign = Literal["left", "center", "right"]
+DeviceMountKitStyle = Literal["rack-ears", "extended-ear", "shelf"]
+DeviceMountKitEarSide = Literal["left", "right", "both"]
+RackShelfMountStyle = Literal["cantilever", "four-post", "sliding"]
+RackShelfSupportDirection = Literal["below", "flush", "above"]
 AirflowDirection = Literal[
     "front-to-rear",
     "rear-to-front",
@@ -169,12 +226,122 @@ def _validate_drive_bay_text(value: str | None) -> str | None:
     return value
 
 
+def _validate_safe_label(
+    value: str | None,
+    *,
+    max_len: int = MAX_ADAPTER_LABEL_LEN,
+) -> str | None:
+    if value is None:
+        return None
+    stripped = value.strip()
+    if not (1 <= len(stripped) <= max_len):
+        msg = f"Label must be 1..{max_len} characters"
+        raise ValueError(msg)
+    if "<" in stripped or ">" in stripped or any(ord(ch) < 32 or ord(ch) == 127 for ch in stripped):
+        msg = "Label must not contain '<', '>', or ASCII control characters"
+        raise ValueError(msg)
+    return stripped
+
+
+def _validate_required_safe_label(
+    value: str,
+    *,
+    max_len: int = MAX_ADAPTER_LABEL_LEN,
+) -> str:
+    validated = _validate_safe_label(value, max_len=max_len)
+    if validated is None:
+        msg = "Label must not be empty"
+        raise ValueError(msg)
+    return validated
+
+
 def validate_slug(value: str) -> str:
     """Validate a canonical lowercase slug matching SLUG_REGEX."""
     if not _SLUG_PATTERN.match(value):
         msg = f"Invalid slug {value!r}: must match {SLUG_REGEX}"
         raise ValueError(msg)
     return value
+
+
+def validate_catalog_slug(value: str) -> str:
+    """Validate a catalog/form-factor slug matching CATALOG_SLUG_REGEX without '..'."""
+    if not _CATALOG_SLUG_PATTERN.match(value) or ".." in value:
+        msg = f"Invalid catalog slug {value!r}: must match {CATALOG_SLUG_REGEX} without '..'"
+        raise ValueError(msg)
+    return value
+
+
+def validate_id(value: str) -> str:
+    """Validate a slot, bay, or shelf-item identifier."""
+    if not _ID_PATTERN.match(value):
+        msg = f"Invalid identifier {value!r}: must match ^[a-zA-Z0-9_-]{{1,64}}$"
+        raise ValueError(msg)
+    return value
+
+
+def parse_semver(value: str) -> tuple[int, int, int]:
+    """Parse a strict SemVer string (MAJOR.MINOR.PATCH) into an integer 3-tuple."""
+    if not isinstance(value, str) or not (1 <= len(value) <= MAX_SCHEMA_VERSION_LEN):
+        msg = f"Invalid SemVer {value!r}: expected string of length 1..{MAX_SCHEMA_VERSION_LEN}"
+        raise ValueError(msg)
+    match = _SEMVER_RE.match(value)
+    if match is None:
+        msg = f"Invalid SemVer {value!r}: must match {SEMVER_PATTERN}"
+        raise ValueError(msg)
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3)))
+
+
+def normalize_schema_version(value: object) -> SupportedSchemaVersion:
+    """Normalize legacy integer `1` to '1.0.0' and validate against SUPPORTED_SCHEMA_VERSIONS."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        if value == 1:
+            return "1.0.0"
+        supported = ", ".join(SUPPORTED_SCHEMA_VERSIONS)
+        msg = (
+            f"Unsupported integer schema_version {value!r}; "
+            f"supported versions are: {supported} (or legacy integer 1)"
+        )
+        raise ValueError(msg)
+    if not isinstance(value, str):
+        supported = ", ".join(SUPPORTED_SCHEMA_VERSIONS)
+        msg = (
+            f"Invalid schema_version {value!r}; "
+            f"expected SemVer string in ({supported}) or legacy integer 1"
+        )
+        raise ValueError(msg)
+    parse_semver(value)
+    if value not in SUPPORTED_SCHEMA_VERSIONS:
+        supported = ", ".join(SUPPORTED_SCHEMA_VERSIONS)
+        msg = f"Unsupported schema_version {value!r}; supported versions are: {supported}"
+        raise ValueError(msg)
+    return value  # type: ignore[return-value]
+
+
+def _normalize_pcie_height(value: object) -> object:
+    if isinstance(value, str) and value.strip().lower() == "half-height":
+        return "low-profile"
+    return value
+
+
+def _dedupe_preserving_order[T](values: list[T] | None) -> list[T] | None:
+    if values is None:
+        return None
+    seen: set[T] = set()
+    out: list[T] = []
+    for item in values:
+        if item not in seen:
+            seen.add(item)
+            out.append(item)
+    return out
+
+
+def _check_unique_port_ids(ports: list[PortSpec], *, context: str) -> None:
+    seen: set[str] = set()
+    for port in ports:
+        if port.port_id in seen:
+            msg = f"Duplicate port_id {port.port_id!r} in {context}"
+            raise ValueError(msg)
+        seen.add(port.port_id)
 
 
 def make_export_slug(device_slug: str, rev_id: str) -> str:
@@ -307,6 +474,31 @@ class BoundingBoxMm(BaseModel):
     h_mm: float = Field(gt=0.0)
 
 
+class InlineDriveSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str | None = None
+    name: str | None = None
+    form_factor: DriveBayFormFactor | None = None
+    interface: DriveInterface | None = None
+    speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
+    pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
+    pcie_lanes: PcieLanes | None = None
+    adapter: str | None = None
+
+    @field_validator("slug", "adapter")
+    @classmethod
+    def _check_slugs(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str | None) -> str | None:
+        return _validate_drive_bay_text(value)
+
+
 class DriveBaySlot(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -315,11 +507,27 @@ class DriveBaySlot(BaseModel):
     media: DriveMediaType | None = None
     label: str | None = None
     capacity: str | None = None
+    drive: str | InlineDriveSpec | None = None
+    adapter: str | None = None
 
     @field_validator("label", "capacity")
     @classmethod
     def _check_text(cls, value: str | None) -> str | None:
         return _validate_drive_bay_text(value)
+
+    @field_validator("drive")
+    @classmethod
+    def _check_drive(cls, value: str | InlineDriveSpec | None) -> str | InlineDriveSpec | None:
+        if isinstance(value, str):
+            return validate_catalog_slug(value)
+        return value
+
+    @field_validator("adapter")
+    @classmethod
+    def _check_adapter(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
 
 
 class DriveBayArray(BaseModel):
@@ -333,6 +541,10 @@ class DriveBayArray(BaseModel):
     cols: int | None = Field(default=None, ge=1)
     orientation: DriveBayOrientation = "horizontal"
     media: DriveMediaType | None = None
+    supported_interfaces: list[DriveInterface] | None = Field(default=None, max_length=3)
+    max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
+    pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
+    pcie_lanes: PcieLanes | None = None
     bbox: BoundingBoxMm | None = None
     slots: list[DriveBaySlot] = Field(default_factory=list)
 
@@ -340,6 +552,23 @@ class DriveBayArray(BaseModel):
     @classmethod
     def _check_id(cls, value: str) -> str:
         return validate_slug(value)
+
+    @field_validator("supported_interfaces")
+    @classmethod
+    def _check_supported_interfaces(
+        cls, value: list[DriveInterface] | None
+    ) -> list[DriveInterface] | None:
+        return _dedupe_preserving_order(value)
+
+    @model_validator(mode="after")
+    def _check_grid_capacity(self) -> DriveBayArray:
+        if self.rows is not None and self.cols is not None and self.rows * self.cols < self.count:
+            msg = (
+                f"Drive bay array {self.id!r} grid {self.rows}x{self.cols} "
+                f"cannot hold count={self.count}"
+            )
+            raise ValueError(msg)
+        return self
 
 
 class PortSpec(BaseModel):
@@ -356,6 +585,11 @@ class PortSpec(BaseModel):
     ny: float | None = Field(default=None, ge=0.0, le=1.0)
     exit_dir: ExitDirection = "out"
     label: str | None = None
+    supported_cables: list[CableType] | None = Field(default=None, max_length=12)
+    max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
+    max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    poe_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    max_bandwidth_gbps: float | None = Field(default=None, gt=0.0, le=MAX_BANDWIDTH_GBPS)
 
     @field_validator("port_id")
     @classmethod
@@ -373,6 +607,11 @@ class PortSpec(BaseModel):
             raise ValueError(msg)
         return value
 
+    @field_validator("supported_cables")
+    @classmethod
+    def _check_supported_cables(cls, value: list[CableType] | None) -> list[CableType] | None:
+        return _dedupe_preserving_order(value)
+
     @model_validator(mode="after")
     def _check_coordinates(self) -> PortSpec:
         has_x = self.dx_mm is not None or self.nx is not None
@@ -381,6 +620,415 @@ class PortSpec(BaseModel):
             msg = "PortSpec must provide both X (dx_mm/nx) and Y (dy_mm/ny), or omit all four"
             raise ValueError(msg)
         return self
+
+
+class CableAdapterSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    from_connector: RackDesignPortConnector = Field(alias="from")
+    to_connector: RackDesignPortConnector = Field(alias="to")
+    label: str | None = None
+    max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
+    max_bandwidth_gbps: float | None = Field(default=None, gt=0.0, le=MAX_BANDWIDTH_GBPS)
+    max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+
+    @field_validator("label")
+    @classmethod
+    def _check_label(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value)
+
+
+class CableAdapterCatalogSpec(CableAdapterSpec):
+    slug: str
+    name: str
+    manufacturer: str | None = None
+    notes: str | None = None
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str) -> str:
+        return _validate_required_safe_label(value)
+
+    @field_validator("manufacturer")
+    @classmethod
+    def _check_manufacturer(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value, max_len=128)
+
+
+class StorageDriveSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str
+    name: str
+    form_factor: DriveBayFormFactor
+    media: StorageDriveMediaType
+    interface: DriveInterface
+    speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
+    pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
+    pcie_lanes: PcieLanes | None = None
+    default_capacity: str | None = None
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str) -> str:
+        return _validate_required_safe_label(value)
+
+    @field_validator("default_capacity")
+    @classmethod
+    def _check_default_capacity(cls, value: str | None) -> str | None:
+        return _validate_drive_bay_text(value)
+
+
+class PcieSlotSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    height: PcieBracketHeight
+    orientation: PcieSlotOrientation | None = None
+    max_slot_width: PcieSlotWidth | None = None
+    lanes: PcieLanes | None = None
+    pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
+    max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    face: ViewFace | None = None
+    dx_mm: float | None = Field(default=None, ge=0.0, le=PANEL_WIDTH_MM)
+    dy_mm: float | None = Field(default=None, ge=0.0)
+    nx: float | None = Field(default=None, ge=0.0, le=1.0)
+    ny: float | None = Field(default=None, ge=0.0, le=1.0)
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, value: str) -> str:
+        return validate_id(value)
+
+    @field_validator("height", mode="before")
+    @classmethod
+    def _check_height(cls, value: object) -> object:
+        return _normalize_pcie_height(value)
+
+    @model_validator(mode="after")
+    def _check_coordinates(self) -> PcieSlotSpec:
+        has_x = self.dx_mm is not None or self.nx is not None
+        has_y = self.dy_mm is not None or self.ny is not None
+        if has_x != has_y:
+            msg = "PcieSlotSpec must provide both X (dx_mm/nx) and Y (dy_mm/ny), or omit all four"
+            raise ValueError(msg)
+        return self
+
+
+class AddInCardSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str
+    name: str
+    height: PcieBracketHeight
+    slot_width: PcieSlotWidth
+    lanes: PcieLanes | None = None
+    pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
+    power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_CARD_PORTS)
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str) -> str:
+        return _validate_required_safe_label(value)
+
+    @field_validator("height", mode="before")
+    @classmethod
+    def _check_height(cls, value: object) -> object:
+        return _normalize_pcie_height(value)
+
+    @model_validator(mode="after")
+    def _check_ports(self) -> AddInCardSpec:
+        _check_unique_port_ids(self.ports, context=f"add-in card {self.slug!r}")
+        return self
+
+
+class InstalledCardSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slot: str
+    slug: str | None = None
+    name: str | None = None
+    height: PcieBracketHeight | None = None
+    slot_width: PcieSlotWidth | None = None
+    lanes: PcieLanes | None = None
+    pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
+    power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    ports: list[PortSpec] | None = Field(default=None, max_length=MAX_CARD_PORTS)
+
+    @field_validator("slot")
+    @classmethod
+    def _check_slot(cls, value: str) -> str:
+        return validate_id(value)
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value)
+
+    @field_validator("height", mode="before")
+    @classmethod
+    def _check_height(cls, value: object) -> object:
+        return _normalize_pcie_height(value)
+
+    @model_validator(mode="after")
+    def _check_ports(self) -> InstalledCardSpec:
+        if self.ports:
+            _check_unique_port_ids(self.ports, context=f"installed card in slot {self.slot!r}")
+        return self
+
+
+class DeviceMountKitSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str | None = None
+    name: str | None = None
+    style: DeviceMountKitStyle | None = None
+    spans_full_width: bool | None = None
+    ear_side: DeviceMountKitEarSide | None = None
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value)
+
+
+class ModuleBaySpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    width_mm: float = Field(gt=0.0, le=CLEAR_OPENING_MM)
+    height_mm: float | None = Field(default=None, gt=0.0, le=MAX_MODULE_DIMENSION_MM)
+    max_bay_span: int | None = Field(default=None, ge=1, le=MAX_MODULE_BAY_SPAN)
+    accepted_form_factors: list[str] | None = Field(
+        default=None, max_length=MAX_MODULE_FORM_FACTORS
+    )
+    face: ViewFace | None = None
+    dx_mm: float | None = Field(default=None, ge=0.0, le=CLEAR_OPENING_MM)
+    dy_mm: float | None = Field(default=None, ge=0.0, le=MAX_MODULE_DIMENSION_MM)
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, value: str) -> str:
+        return validate_id(value)
+
+    @field_validator("accepted_form_factors")
+    @classmethod
+    def _check_form_factors(cls, value: list[str] | None) -> list[str] | None:
+        if value is None:
+            return None
+        validated = [validate_catalog_slug(item) for item in value]
+        return _dedupe_preserving_order(validated)
+
+
+class ModuleSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str
+    name: str
+    width_mm: float = Field(gt=0.0, le=MAX_MODULE_DIMENSION_MM)
+    height_mm: float | None = Field(default=None, gt=0.0, le=MAX_MODULE_DIMENSION_MM)
+    bay_span: int | None = Field(default=None, ge=1, le=MAX_MODULE_BAY_SPAN)
+    form_factor: str | None = None
+    ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_MODULE_PORTS)
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str) -> str:
+        return _validate_required_safe_label(value)
+
+    @field_validator("form_factor")
+    @classmethod
+    def _check_form_factor(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
+
+    @model_validator(mode="after")
+    def _check_ports(self) -> ModuleSpec:
+        _check_unique_port_ids(self.ports, context=f"module {self.slug!r}")
+        return self
+
+
+class InstalledModuleSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    bay: str
+    slug: str | None = None
+    name: str | None = None
+    width_mm: float | None = Field(default=None, gt=0.0, le=MAX_MODULE_DIMENSION_MM)
+    height_mm: float | None = Field(default=None, gt=0.0, le=MAX_MODULE_DIMENSION_MM)
+    bay_span: int | None = Field(default=None, ge=1, le=MAX_MODULE_BAY_SPAN)
+    form_factor: str | None = None
+    ports: list[PortSpec] | None = Field(default=None, max_length=MAX_MODULE_PORTS)
+
+    @field_validator("bay")
+    @classmethod
+    def _check_bay(cls, value: str) -> str:
+        return validate_id(value)
+
+    @field_validator("slug", "form_factor")
+    @classmethod
+    def _check_slugs(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value)
+
+    @model_validator(mode="after")
+    def _check_ports(self) -> InstalledModuleSpec:
+        if self.ports:
+            _check_unique_port_ids(self.ports, context=f"installed module in bay {self.bay!r}")
+        return self
+
+
+class RackShelfSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    mount_style: RackShelfMountStyle | None = None
+    support_direction: RackShelfSupportDirection | None = None
+    support_u: int | None = Field(default=None, ge=1, le=MAX_SHELF_CLEARANCE_U)
+    deck_thickness_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_DECK_THICKNESS_MM)
+    usable_width_mm: float | None = Field(default=None, gt=0.0, le=CLEAR_OPENING_MM)
+    clearance_u: int | None = Field(default=None, ge=1, le=MAX_SHELF_CLEARANCE_U)
+    max_load_kg: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_LOAD_KG)
+
+
+class ShelfItemCatalogSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str
+    name: str
+    width_mm: float = Field(gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
+    height_mm: float = Field(gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
+    depth_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
+    weight_kg: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_LOAD_KG)
+    ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_SHELF_ITEM_PORTS)
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str) -> str:
+        return _validate_required_safe_label(value)
+
+    @model_validator(mode="after")
+    def _check_ports(self) -> ShelfItemCatalogSpec:
+        _check_unique_port_ids(self.ports, context=f"shelf item {self.slug!r}")
+        return self
+
+
+class ShelfItemSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    slug: str | None = None
+    name: str | None = None
+    width_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
+    height_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
+    depth_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
+    weight_kg: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_LOAD_KG)
+    align: DeviceHorizontalAlign | None = None
+    x_offset_mm: float | None = Field(default=None, ge=0.0, le=CLEAR_OPENING_MM)
+    face: ViewFace | None = None
+    ports: list[PortSpec] | None = Field(default=None, max_length=MAX_SHELF_ITEM_PORTS)
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, value: str) -> str:
+        return validate_id(value)
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_catalog_slug(value)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value)
+
+    @model_validator(mode="after")
+    def _check_ports(self) -> ShelfItemSpec:
+        if self.ports:
+            _check_unique_port_ids(self.ports, context=f"shelf item {self.id!r}")
+        return self
+
+
+class ComponentCatalog(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    drives: list[StorageDriveSpec] = Field(default_factory=list)
+    cards: list[AddInCardSpec] = Field(default_factory=list)
+    modules: list[ModuleSpec] = Field(default_factory=list)
+    shelf_items: list[ShelfItemCatalogSpec] = Field(default_factory=list)
+    adapters: list[CableAdapterCatalogSpec] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _validate_unique_and_sort(self) -> ComponentCatalog:
+        for category_name in ("drives", "cards", "modules", "shelf_items", "adapters"):
+            items = getattr(self, category_name)
+            seen: set[str] = set()
+            for item in items:
+                if item.slug in seen:
+                    msg = f"Duplicate catalog slug {item.slug!r} in {category_name}"
+                    raise ValueError(msg)
+                seen.add(item.slug)
+            items.sort(key=lambda item: item.slug)
+        return self
+
+    @property
+    def total_items(self) -> int:
+        return (
+            len(self.drives)
+            + len(self.cards)
+            + len(self.modules)
+            + len(self.shelf_items)
+            + len(self.adapters)
+        )
 
 
 class NetBoxProvenance(BaseModel):
@@ -395,7 +1043,7 @@ class NetBoxProvenance(BaseModel):
 class DeviceRevision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: Literal[1] = 1
+    schema_version: SupportedSchemaVersion = CURRENT_SCHEMA_VERSION
     rev_id: str
     label: str = Field(min_length=1, max_length=128)
     release_year: int | None = Field(default=None, ge=1980, le=2100)
@@ -405,12 +1053,22 @@ class DeviceRevision(BaseModel):
     is_full_depth: bool = True
     depth_mm: float | None = Field(default=None, gt=0.0)
     weight_kg: float | None = Field(default=None, gt=0.0)
+    width_mm: float | None = Field(default=None, gt=0.0, le=CLEAR_OPENING_MM)
+    mount_kit: DeviceMountKitSpec | None = None
+    shelf: RackShelfSpec | None = None
     airflow: AirflowDirection | None = None
     crop_frame: CropFrame = "panel"
     variants: VariantMap = Field(default_factory=VariantMap)
     ports: list[PortSpec] = Field(default_factory=list)
     drive_bay_arrays: list[DriveBayArray] = Field(default_factory=list)
+    pcie_slots: list[PcieSlotSpec] = Field(default_factory=list, max_length=MAX_PCIE_SLOTS)
+    module_bays: list[ModuleBaySpec] = Field(default_factory=list, max_length=MAX_MODULE_BAYS)
     netbox: NetBoxProvenance | None = None
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def _check_schema_version(cls, value: object) -> SupportedSchemaVersion:
+        return normalize_schema_version(value)
 
     @field_validator("rev_id")
     @classmethod
@@ -419,6 +1077,54 @@ class DeviceRevision(BaseModel):
 
     @model_validator(mode="after")
     def _validate_geometry_and_ports(self) -> DeviceRevision:
+        if self.schema_version == "1.0.0":
+            v1_1_violations: list[str] = []
+            if self.width_mm is not None:
+                v1_1_violations.append("width_mm")
+            if self.mount_kit is not None:
+                v1_1_violations.append("mount_kit")
+            if self.shelf is not None:
+                v1_1_violations.append("shelf")
+            if self.pcie_slots:
+                v1_1_violations.append("pcie_slots")
+            if self.module_bays:
+                v1_1_violations.append("module_bays")
+            for port in self.ports:
+                if any(
+                    val is not None
+                    for val in (
+                        port.supported_cables,
+                        port.max_speed_gbps,
+                        port.max_power_watts,
+                        port.poe_watts,
+                        port.max_bandwidth_gbps,
+                    )
+                ):
+                    v1_1_violations.append(f"ports[{port.port_id}] capability fields")
+                    break
+            for array in self.drive_bay_arrays:
+                if any(
+                    val is not None
+                    for val in (
+                        array.supported_interfaces,
+                        array.max_speed_gbps,
+                        array.pcie_gen,
+                        array.pcie_lanes,
+                    )
+                ):
+                    v1_1_violations.append(f"drive_bay_arrays[{array.id}] interface fields")
+                    break
+                if any(slot.drive is not None or slot.adapter is not None for slot in array.slots):
+                    v1_1_violations.append(f"drive_bay_arrays[{array.id}].slots drive/adapter")
+                    break
+            if v1_1_violations:
+                fields_str = ", ".join(v1_1_violations)
+                msg = (
+                    f"schema_version '1.0.0' does not support 1.1.0+ fields ({fields_str}); "
+                    f"upgrade schema_version to '{CURRENT_SCHEMA_VERSION}'"
+                )
+                raise ValueError(msg)
+
         max_height_mm = self.u_height * U_HEIGHT_MM
         seen_port_ids: set[str] = set()
         for port in self.ports:
@@ -442,13 +1148,39 @@ class DeviceRevision(BaseModel):
             if array.bbox.y_mm + array.bbox.h_mm > max_height_mm + _BBOX_EPSILON_MM:
                 msg = f"Drive bay array {array.id!r} bbox exceeds device height"
                 raise ValueError(msg)
+
+        seen_pcie_ids: set[str] = set()
+        for slot in self.pcie_slots:
+            if slot.id in seen_pcie_ids:
+                msg = f"Duplicate pcie_slot id {slot.id!r} in revision {self.rev_id!r}"
+                raise ValueError(msg)
+            seen_pcie_ids.add(slot.id)
+            if slot.dy_mm is not None and slot.dy_mm > max_height_mm:
+                msg = (
+                    f"PCIe slot {slot.id!r} dy_mm={slot.dy_mm} exceeds "
+                    f"u_height * U_HEIGHT_MM ({max_height_mm:.2f} mm)"
+                )
+                raise ValueError(msg)
+
+        seen_bay_ids: set[str] = set()
+        for bay in self.module_bays:
+            if bay.id in seen_bay_ids:
+                msg = f"Duplicate module_bay id {bay.id!r} in revision {self.rev_id!r}"
+                raise ValueError(msg)
+            seen_bay_ids.add(bay.id)
+            if bay.dy_mm is not None and bay.dy_mm > max_height_mm:
+                msg = (
+                    f"Module bay {bay.id!r} dy_mm={bay.dy_mm} exceeds "
+                    f"u_height * U_HEIGHT_MM ({max_height_mm:.2f} mm)"
+                )
+                raise ValueError(msg)
         return self
 
 
 class DeviceDefinition(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: Literal[1] = 1
+    schema_version: SupportedSchemaVersion = CURRENT_SCHEMA_VERSION
     manufacturer: str = Field(min_length=1, max_length=128)
     manufacturer_slug: str
     model: str = Field(min_length=1, max_length=128)
@@ -457,6 +1189,11 @@ class DeviceDefinition(BaseModel):
     summary: str = ""
     tags: list[str] = Field(default_factory=list)
     sources: list[SourceLink] = Field(default_factory=list)
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def _check_schema_version(cls, value: object) -> SupportedSchemaVersion:
+        return normalize_schema_version(value)
 
     @field_validator("manufacturer_slug", "slug", "default_revision")
     @classmethod

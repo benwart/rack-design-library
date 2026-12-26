@@ -6,30 +6,57 @@ import pytest
 from pydantic import ValidationError
 
 from rack_design_library.models import (
+    CATALOG_SLUG_REGEX,
     CLEAR_OPENING_MM,
     EAR_WIDTH_MM,
     IMAGE_VERTICAL_INSET_MM,
+    MAX_BANDWIDTH_GBPS,
+    MAX_CARD_PORTS,
     MAX_DRIVE_BAY_TEXT_LEN,
     MAX_DRIVE_BAYS,
+    MAX_MODULE_BAYS,
+    MAX_PCIE_GEN,
+    MAX_PCIE_SLOTS,
+    MAX_POWER_WATTS,
+    MAX_SHELF_DECK_THICKNESS_MM,
+    MAX_SHELF_LOAD_KG,
+    MAX_SPEED_GBPS,
     MOUNTING_PITCH_MM,
     PANEL_WIDTH_MM,
     SLUG_REGEX,
     U_HEIGHT_MM,
+    AddInCardSpec,
     AssetRef,
     BoundingBoxMm,
+    CableAdapterCatalogSpec,
+    CableAdapterSpec,
+    ComponentCatalog,
     DeviceDefinition,
+    DeviceMountKitSpec,
     DeviceRevision,
     DriveBayArray,
     DriveBaySlot,
     FaceVariants,
+    InlineDriveSpec,
+    InstalledCardSpec,
+    InstalledModuleSpec,
     LoadedDevice,
+    ModuleBaySpec,
+    ModuleSpec,
     NetBoxProvenance,
+    PcieSlotSpec,
     PortSpec,
+    RackShelfSpec,
+    ShelfItemCatalogSpec,
+    ShelfItemSpec,
     SourceLink,
+    StorageDriveSpec,
     VariantMap,
     default_cable_category,
     downcast_connector,
     make_export_slug,
+    validate_catalog_slug,
+    validate_id,
     validate_relative_asset_path,
     validate_slug,
 )
@@ -473,4 +500,329 @@ def test_loaded_device_validates_default_revision_and_export_slug_length() -> No
             device=_sample_device_definition(slug=long_device_slug, default_revision=long_rev_id),
             revisions={long_rev_id: _sample_device_revision(rev_id=long_rev_id)},
             root_dir=Path("/tmp/x"),
+        )
+
+
+def test_validate_catalog_slug_and_id() -> None:
+    assert CATALOG_SLUG_REGEX == r"^[a-z0-9._+-]{1,64}$"
+    for good in ("wd-red-3.5-sata", "intel-x710-2x10g-sfp+", "a_b+c.1"):
+        assert validate_catalog_slug(good) == good
+    for bad in ("", "BadUpper", "bad..slug", "../escape", "bad/slug", "a" * 65):
+        with pytest.raises(ValueError):
+            validate_catalog_slug(bad)
+
+    for good_id in ("slot-1", "Bay_A", "ITEM01"):
+        assert validate_id(good_id) == good_id
+    for bad_id in ("", "bad id", "bad/id", "bad.id", "x" * 65):
+        with pytest.raises(ValueError):
+            validate_id(bad_id)
+
+
+def test_port_spec_capabilities_and_dedup() -> None:
+    port = PortSpec(
+        port_id="sfp1",
+        face="front",
+        physical_connector="sfp+",
+        dx_mm=100.0,
+        dy_mm=20.0,
+        supported_cables=["dac-twinax", "fiber-om3-om4", "dac-twinax"],
+        max_speed_gbps=10.0,
+        max_power_watts=15.0,
+        poe_watts=30.0,
+        max_bandwidth_gbps=10.0,
+    )
+    assert port.supported_cables == ["dac-twinax", "fiber-om3-om4"]
+    assert port.max_speed_gbps == 10.0
+    assert port.poe_watts == 30.0
+
+    with pytest.raises(ValidationError):
+        PortSpec(
+            port_id="bad",
+            face="front",
+            physical_connector="rj45",
+            max_speed_gbps=MAX_SPEED_GBPS + 1,
+        )
+    with pytest.raises(ValidationError):
+        PortSpec(
+            port_id="bad2",
+            face="front",
+            physical_connector="rj45",
+            max_bandwidth_gbps=MAX_BANDWIDTH_GBPS + 1,
+        )
+    with pytest.raises(ValidationError):
+        PortSpec(
+            port_id="bad3",
+            face="front",
+            physical_connector="c14",
+            max_power_watts=MAX_POWER_WATTS + 1,
+        )
+
+
+def test_drive_bay_array_enriched_fields_and_grid_capacity() -> None:
+    arr = DriveBayArray(
+        id="front-nvme",
+        form_factor="2.5",
+        count=8,
+        rows=2,
+        cols=4,
+        supported_interfaces=["nvme", "sas", "nvme"],
+        max_speed_gbps=32.0,
+        pcie_gen=4,
+        pcie_lanes=4,
+        slots=[
+            DriveBaySlot(bay=1, drive="samsung-pm9a3-2.5-nvme", adapter="u2-to-m2"),
+            DriveBaySlot(
+                bay=2,
+                drive=InlineDriveSpec(
+                    name="Custom NVMe",
+                    form_factor="2.5",
+                    interface="nvme",
+                    pcie_gen=4,
+                    pcie_lanes=4,
+                ),
+            ),
+        ],
+    )
+    assert arr.supported_interfaces == ["nvme", "sas"]
+    assert arr.slots[0].drive == "samsung-pm9a3-2.5-nvme"
+
+    with pytest.raises(ValidationError, match="cannot hold count"):
+        DriveBayArray(id="too-small", form_factor="3.5", count=12, rows=2, cols=4)
+
+    with pytest.raises(ValidationError):
+        DriveBayArray(id="bad-gen", form_factor="2.5", count=4, pcie_gen=MAX_PCIE_GEN + 1)
+
+    with pytest.raises(ValidationError):
+        DriveBaySlot(bay=1, drive="bad..slug")
+
+
+def test_cable_adapter_and_storage_drive_models() -> None:
+    inline = CableAdapterSpec.model_validate(
+        {
+            "from": "usb-c",
+            "to": "hdmi",
+            "label": "USB-C to HDMI 2.1",
+            "max_bandwidth_gbps": 48.0,
+        }
+    )
+    assert inline.from_connector == "usb-c"
+    assert inline.to_connector == "hdmi"
+
+    cat = CableAdapterCatalogSpec.model_validate(
+        {
+            "slug": "sfp+-to-rj45",
+            "name": "SFP+ 10GBASE-T Transceiver",
+            "from": "sfp+",
+            "to": "rj45",
+            "max_speed_gbps": 10.0,
+            "manufacturer": "FS",
+        }
+    )
+    assert cat.slug == "sfp+-to-rj45"
+
+    drive = StorageDriveSpec(
+        slug="wd-red-pro-3.5-sata",
+        name='WD Red Pro 3.5" SATA',
+        form_factor="3.5",
+        media="hdd",
+        interface="sata",
+        speed_gbps=6.0,
+        default_capacity="18TB",
+    )
+    assert drive.interface == "sata"
+
+    with pytest.raises(ValidationError):
+        StorageDriveSpec(
+            slug="bad-name",
+            name="<script>bad</script>",
+            form_factor="3.5",
+            media="hdd",
+            interface="sata",
+        )
+
+
+def test_pcie_slots_and_cards_validation() -> None:
+    slot = PcieSlotSpec.model_validate(
+        {
+            "id": "slot-1",
+            "height": "half-height",
+            "orientation": "horizontal",
+            "max_slot_width": 1,
+            "lanes": 8,
+            "pcie_gen": 4,
+            "max_power_watts": 75.0,
+            "dx_mm": 120.0,
+            "dy_mm": 30.0,
+        }
+    )
+    assert slot.height == "low-profile"
+
+    with pytest.raises(ValidationError):
+        PcieSlotSpec(id="slot-bad", height="full-height", dx_mm=50.0)
+
+    card = AddInCardSpec.model_validate(
+        {
+            "slug": "intel-x710-2x10g-sfp+",
+            "name": "Intel X710-DA2",
+            "height": "half-height",
+            "slot_width": 1,
+            "lanes": 8,
+            "pcie_gen": 3,
+            "power_watts": 7.0,
+            "ports": [
+                {"port_id": "sfp1", "face": "rear", "physical_connector": "sfp+"},
+                {"port_id": "sfp2", "face": "rear", "physical_connector": "sfp+"},
+            ],
+        }
+    )
+    assert card.height == "low-profile"
+
+    with pytest.raises(ValidationError, match="Duplicate port_id"):
+        AddInCardSpec(
+            slug="dup-card",
+            name="Dup",
+            height="full-height",
+            slot_width=1,
+            ports=[
+                PortSpec(port_id="p1", face="rear", physical_connector="sfp+"),
+                PortSpec(port_id="p1", face="rear", physical_connector="sfp+"),
+            ],
+        )
+
+    installed = InstalledCardSpec(slot="slot-1", slug="intel-x710-2x10g-sfp+")
+    assert installed.slot == "slot-1"
+    assert MAX_CARD_PORTS == 16
+    assert MAX_PCIE_SLOTS == 32
+
+
+def test_mount_kit_module_bays_and_shelf_models() -> None:
+    kit = DeviceMountKitSpec(
+        slug="ubiquiti-ext-ear",
+        name="Extended Rack Ear",
+        style="extended-ear",
+        spans_full_width=True,
+        ear_side="both",
+    )
+    bay = ModuleBaySpec(
+        id="bay-1",
+        width_mm=108.0,
+        height_mm=40.0,
+        max_bay_span=1,
+        accepted_form_factors=["compact-kvm", "mini-module", "compact-kvm"],
+        face="front",
+    )
+    assert bay.accepted_form_factors == ["compact-kvm", "mini-module"]
+
+    mod = ModuleSpec(
+        slug="jetkvm-compact-module",
+        name="JetKVM Module",
+        width_mm=106.0,
+        form_factor="compact-kvm",
+        ports=[PortSpec(port_id="eth0", face="front", physical_connector="rj45")],
+    )
+    inst_mod = InstalledModuleSpec(bay="bay-1", slug=mod.slug)
+    assert inst_mod.bay == "bay-1"
+
+    shelf = RackShelfSpec(
+        mount_style="cantilever",
+        support_direction="below",
+        support_u=1,
+        deck_thickness_mm=3.0,
+        usable_width_mm=440.0,
+        clearance_u=1,
+        max_load_kg=20.0,
+    )
+    item_cat = ShelfItemCatalogSpec(
+        slug="apple-mac-mini-m4",
+        name="Apple Mac mini M4",
+        width_mm=127.0,
+        height_mm=50.0,
+        depth_mm=127.0,
+        weight_kg=0.73,
+        ports=[PortSpec(port_id="eth0", face="rear", physical_connector="10gbase-t")],
+    )
+    item = ShelfItemSpec(id="mini-1", slug=item_cat.slug, align="left")
+    assert item.align == "left"
+    assert kit.style == "extended-ear"
+    assert shelf.max_load_kg == 20.0
+    assert MAX_MODULE_BAYS == 32
+
+    with pytest.raises(ValidationError):
+        RackShelfSpec(deck_thickness_mm=MAX_SHELF_DECK_THICKNESS_MM + 1)
+    with pytest.raises(ValidationError):
+        RackShelfSpec(max_load_kg=MAX_SHELF_LOAD_KG + 1)
+
+
+def test_device_revision_new_validators_and_component_catalog() -> None:
+    rev = _sample_device_revision(
+        width_mm=200.0,
+        mount_kit={"style": "extended-ear", "spans_full_width": True, "ear_side": "both"},
+        pcie_slots=[
+            {"id": "slot-1", "height": "low-profile", "dx_mm": 100.0, "dy_mm": 30.0},
+        ],
+        module_bays=[
+            {"id": "bay-1", "width_mm": 108.0, "dy_mm": 10.0},
+        ],
+    )
+    assert rev.width_mm == 200.0
+
+    # Duplicate PCIe slot ID
+    with pytest.raises(ValidationError, match="Duplicate pcie_slot id"):
+        _sample_device_revision(
+            pcie_slots=[
+                {"id": "slot-1", "height": "low-profile"},
+                {"id": "slot-1", "height": "full-height"},
+            ]
+        )
+
+    # PCIe slot dy_mm out of range
+    with pytest.raises(ValidationError, match="PCIe slot"):
+        _sample_device_revision(
+            u_height=1,
+            ports=[],
+            drive_bay_arrays=[],
+            pcie_slots=[{"id": "slot-1", "height": "low-profile", "dx_mm": 50.0, "dy_mm": 50.0}],
+        )
+
+    # Duplicate module bay ID
+    with pytest.raises(ValidationError, match="Duplicate module_bay id"):
+        _sample_device_revision(
+            module_bays=[
+                {"id": "bay-1", "width_mm": 100.0},
+                {"id": "bay-1", "width_mm": 100.0},
+            ]
+        )
+
+    # ComponentCatalog deduplication and sorting
+    catalog = ComponentCatalog(
+        drives=[
+            StorageDriveSpec(
+                slug="z-drive",
+                name="Z Drive",
+                form_factor="3.5",
+                media="hdd",
+                interface="sata",
+            ),
+            StorageDriveSpec(
+                slug="a-drive",
+                name="A Drive",
+                form_factor="2.5",
+                media="ssd",
+                interface="sata",
+            ),
+        ]
+    )
+    assert [d.slug for d in catalog.drives] == ["a-drive", "z-drive"]
+    assert catalog.total_items == 2
+
+    with pytest.raises(ValidationError, match="Duplicate catalog slug"):
+        ComponentCatalog(
+            drives=[
+                StorageDriveSpec(
+                    slug="dup", name="One", form_factor="3.5", media="hdd", interface="sata"
+                ),
+                StorageDriveSpec(
+                    slug="dup", name="Two", form_factor="3.5", media="hdd", interface="sata"
+                ),
+            ]
         )
