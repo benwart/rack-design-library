@@ -50,8 +50,8 @@ def test_library_list_and_validate_on_sample_library(
         "generic-1u-cantilever-shelf",
         "generic-1u-module-tray-4bay",
         "supermicro-ssg-6029p",
-        "ubiquiti-usw-lite-16-poe",
         "ubiquiti-usw-pro-24-poe",
+        "ubiquiti-usw-pro-max-16",
     ]
 
     _run_cli(
@@ -75,7 +75,7 @@ def test_library_list_and_validate_on_sample_library(
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out
-    assert "Checked 6 device(s), 9 revision(s), 13 catalog item(s), 0 issue(s)." in val_out
+    assert "Checked 6 device(s), 9 revision(s), 14 catalog item(s), 0 issue(s)." in val_out
 
 
 def test_library_validate_exits_nonzero_on_invalid_library(tmp_path: Path) -> None:
@@ -279,8 +279,24 @@ def test_faceplate_render_svg_rasterize_and_export_rack_design(tmp_path: Path) -
     assert index["catalog"]["drives"]["count"] == 3
     assert index["catalog"]["cards"]["count"] == 3
     assert index["catalog"]["modules"]["count"] == 2
-    assert index["catalog"]["shelfItems"]["count"] == 2
+    assert index["catalog"]["shelfItems"]["count"] == 3
     assert index["catalog"]["adapters"]["count"] == 3
+
+    shelf_items = json.loads(
+        (bundle_dir / "catalog" / "shelf-items.json").read_text(encoding="utf-8")
+    )
+    usw_lite = next(item for item in shelf_items if item["slug"] == "ubiquiti-usw-lite-16-poe")
+    assert usw_lite["widthMm"] == 191.7
+    assert usw_lite["heightMm"] == 43.7
+    assert usw_lite["depthMm"] == 185.0
+    assert len(usw_lite["ports"]) == 16
+
+    pro_max_payload = json.loads(
+        (bundle_dir / "devices" / "ubiquiti-usw-pro-max-16--rev-a.json").read_text(encoding="utf-8")
+    )
+    assert pro_max_payload["metadata"]["widthMm"] == 325.1
+    assert pro_max_payload["metadata"]["mountKit"]["slug"] == "uacc-pro-max-16-rm"
+    assert pro_max_payload["metadata"]["mountKit"]["style"] == "extended-ear"
 
     dell_payload = json.loads(
         (bundle_dir / "devices" / "dell-poweredge-r740xd--rev-a-12lff.json").read_text(

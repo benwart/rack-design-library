@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deviceCount": 6,
   "revisionCount": 9,
-  "catalogItemCount": 13,
+  "catalogItemCount": 14,
   "devices": [
     {
       "manufacturer": "Dell",
@@ -150,35 +150,6 @@
     {
       "manufacturer": "Ubiquiti",
       "manufacturer_slug": "ubiquiti",
-      "model": "UniFi USW-Lite-16-PoE",
-      "slug": "ubiquiti-usw-lite-16-poe",
-      "default_revision": "rev-a",
-      "tags": [
-        "switch",
-        "1u",
-        "poe",
-        "sub-width"
-      ],
-      "page": "devices/ubiquiti/ubiquiti-usw-lite-16-poe.md",
-      "revisions": [
-        {
-          "rev_id": "rev-a",
-          "schema_version": "1.1.0",
-          "label": "Rev A — Compact 16xGbE (8x PoE+) + Extended Rack Ears",
-          "u_height": 1,
-          "part_numbers": [
-            "USW-Lite-16-PoE"
-          ],
-          "port_count": 17,
-          "drive_bay_arrays": 0,
-          "pcie_slots": 0,
-          "module_bays": 0
-        }
-      ]
-    },
-    {
-      "manufacturer": "Ubiquiti",
-      "manufacturer_slug": "ubiquiti",
       "model": "UniFi USW-Pro-24-PoE",
       "slug": "ubiquiti-usw-pro-24-poe",
       "default_revision": "rev-a",
@@ -212,6 +183,36 @@
             "USW-Pro-Max-24-PoE"
           ],
           "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Max-16",
+      "slug": "ubiquiti-usw-pro-max-16",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "sub-width",
+        "etherlighting"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-max-16.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 12xGbE + 4x2.5GbE + 2x10G SFP+ (UACC-Pro-Max-16-RM)",
+          "u_height": 1,
+          "part_numbers": [
+            "USW-Pro-Max-16",
+            "UACC-Pro-Max-16-RM"
+          ],
+          "port_count": 19,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0

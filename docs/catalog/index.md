@@ -2,7 +2,7 @@
 
 Searchable reusable hardware component catalogs exported to `rack-design` (`catalog/*.json`) for storage drives, PCIe add-in cards, carrier modules, shelf items, and cable adapters.
 
-**Catalog Totals:** 3 drives · 3 add-in cards · 2 modules · 2 shelf items · 3 cable adapters.
+**Catalog Totals:** 3 drives · 3 add-in cards · 2 modules · 3 shelf items · 3 cable adapters.
 
 ## Storage Drives
 
@@ -33,6 +33,7 @@ Searchable reusable hardware component catalogs exported to `rack-design` (`cata
 |---|---|---|---|---|
 | `apple-mac-mini-m4` | Apple Mac mini (M4) | 127×50×127 | 0.73 kg | `eth0` (10gbase-t), `hdmi` (hdmi), `ac-in` (c14) |
 | `arris-s33-modem` | ARRIS SURFboard S33 DOCSIS 3.1 Modem | 133.4×133.4×43.2 | 0.45 kg | `eth-2.5g` (rj45), `eth-1g` (1000base-t) |
+| `ubiquiti-usw-lite-16-poe` | Ubiquiti UniFi USW-Lite-16-PoE | 191.7×43.7×185 | 1.2 kg | `eth-1` (1000base-t), `eth-2` (1000base-t), `eth-3` (1000base-t), `eth-4` (1000base-t), `eth-5` (1000base-t), `eth-6` (1000base-t), `eth-7` (1000base-t), `eth-8` (1000base-t), `eth-9` (1000base-t), `eth-10` (1000base-t), `eth-11` (1000base-t), `eth-12` (1000base-t), `eth-13` (1000base-t), `eth-14` (1000base-t), `eth-15` (1000base-t), `eth-16` (1000base-t) |
 
 ## Cable Adapters
 

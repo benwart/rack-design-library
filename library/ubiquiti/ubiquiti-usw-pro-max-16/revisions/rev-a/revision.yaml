@@ -1,19 +1,22 @@
 schema_version: 1.1.0
 rev_id: rev-a
-label: Rev A — Compact 16xGbE (8x PoE+) + Extended Rack Ears
-release_year: 2021
+label: Rev A — 12xGbE + 4x2.5GbE + 2x10G SFP+ (UACC-Pro-Max-16-RM)
+release_year: 2024
 part_numbers:
-- USW-Lite-16-PoE
-notes: Sub-width 191.7 mm compact switch centered in a 19-inch rack via extended mounting
-  ears; ports 1-8 provide 802.3at PoE+ (45W total budget).
+- USW-Pro-Max-16
+- UACC-Pro-Max-16-RM
+notes: Sub-width 325.1 mm 1U Layer 3 Etherlighting switch mounted in a 19-inch rack
+  via the official UACC-Pro-Max-16-RM rack-mount kit (extended rack ears plus integrated
+  AC/DC power adapter bracket). Features 12x 1GbE RJ45, 4x 2.5GbE RJ45, and 2x 10G
+  SFP+ ports with rear USB-C 5V/5A (25W) power input.
 u_height: 1
 is_full_depth: false
-depth_mm: 185.0
-weight_kg: 1.2
-width_mm: 191.7
+depth_mm: 160.0
+weight_kg: 1.95
+width_mm: 325.1
 mount_kit:
-  slug: ubiquiti-ext-ear-kit
-  name: UniFi Extended Rack Ear Kit
+  slug: uacc-pro-max-16-rm
+  name: Ubiquiti UACC-Pro-Max-16-RM Rack Mount Kit
   style: extended-ear
   spans_full_width: true
   ear_side: both
@@ -35,12 +38,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 162.0
+  dx_mm: 140.0
   dy_mm: 15.0
   exit_dir: out
-  label: PoE+ 1
+  label: 1G 1
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -48,12 +50,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 162.0
+  dx_mm: 140.0
   dy_mm: 29.0
   exit_dir: out
-  label: PoE+ 2
+  label: 1G 2
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -61,12 +62,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 182.0
+  dx_mm: 158.0
   dy_mm: 15.0
   exit_dir: out
-  label: PoE+ 3
+  label: 1G 3
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -74,12 +74,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 182.0
+  dx_mm: 158.0
   dy_mm: 29.0
   exit_dir: out
-  label: PoE+ 4
+  label: 1G 4
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -87,12 +86,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 202.0
+  dx_mm: 176.0
   dy_mm: 15.0
   exit_dir: out
-  label: PoE+ 5
+  label: 1G 5
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -100,12 +98,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 202.0
+  dx_mm: 176.0
   dy_mm: 29.0
   exit_dir: out
-  label: PoE+ 6
+  label: 1G 6
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -113,12 +110,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 222.0
+  dx_mm: 194.0
   dy_mm: 15.0
   exit_dir: out
-  label: PoE+ 7
+  label: 1G 7
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -126,12 +122,11 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 222.0
+  dx_mm: 194.0
   dy_mm: 29.0
   exit_dir: out
-  label: PoE+ 8
+  label: 1G 8
   max_speed_gbps: 1.0
-  poe_watts: 30.0
   supported_cables:
   - cat6
   - cat6a-utp
@@ -139,10 +134,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 248.0
+  dx_mm: 212.0
   dy_mm: 15.0
   exit_dir: out
-  label: Port 9
+  label: 1G 9
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
@@ -151,10 +146,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 248.0
+  dx_mm: 212.0
   dy_mm: 29.0
   exit_dir: out
-  label: Port 10
+  label: 1G 10
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
@@ -163,10 +158,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 268.0
+  dx_mm: 230.0
   dy_mm: 15.0
   exit_dir: out
-  label: Port 11
+  label: 1G 11
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
@@ -175,72 +170,96 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 268.0
+  dx_mm: 230.0
   dy_mm: 29.0
   exit_dir: out
-  label: Port 12
+  label: 1G 12
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
   - cat6a-utp
-- port_id: eth-13
+- port_id: eth25g-13
   face: front
-  physical_connector: 1000base-t
+  physical_connector: rj45
   role: interface
-  dx_mm: 288.0
+  dx_mm: 262.0
   dy_mm: 15.0
   exit_dir: out
-  label: Port 13
-  max_speed_gbps: 1.0
+  label: 2.5G 13
+  max_speed_gbps: 2.5
   supported_cables:
   - cat6
   - cat6a-utp
-- port_id: eth-14
+- port_id: eth25g-14
   face: front
-  physical_connector: 1000base-t
+  physical_connector: rj45
   role: interface
-  dx_mm: 288.0
+  dx_mm: 262.0
   dy_mm: 29.0
   exit_dir: out
-  label: Port 14
-  max_speed_gbps: 1.0
+  label: 2.5G 14
+  max_speed_gbps: 2.5
   supported_cables:
   - cat6
   - cat6a-utp
-- port_id: eth-15
+- port_id: eth25g-15
   face: front
-  physical_connector: 1000base-t
+  physical_connector: rj45
   role: interface
-  dx_mm: 308.0
+  dx_mm: 280.0
   dy_mm: 15.0
   exit_dir: out
-  label: Port 15
-  max_speed_gbps: 1.0
+  label: 2.5G 15
+  max_speed_gbps: 2.5
   supported_cables:
   - cat6
   - cat6a-utp
-- port_id: eth-16
+- port_id: eth25g-16
   face: front
-  physical_connector: 1000base-t
+  physical_connector: rj45
   role: interface
-  dx_mm: 308.0
+  dx_mm: 280.0
   dy_mm: 29.0
   exit_dir: out
-  label: Port 16
-  max_speed_gbps: 1.0
+  label: 2.5G 16
+  max_speed_gbps: 2.5
   supported_cables:
   - cat6
   - cat6a-utp
-- port_id: ac-in
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 324.0
+  dy_mm: 22.0
+  exit_dir: out
+  label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 346.0
+  dy_mm: 22.0
+  exit_dir: out
+  label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+- port_id: usb-c-pwr
   face: rear
-  physical_connector: c14
+  physical_connector: usb-c
   category: power
   role: power
   dx_mm: 241.3
   dy_mm: 22.0
   exit_dir: out
-  label: AC In
-  max_power_watts: 60.0
+  label: USB-C Power In (5V 5A)
+  max_power_watts: 25.0
   supported_cables:
-  - power-ac
+  - usb
 drive_bay_arrays: []

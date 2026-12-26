@@ -24,14 +24,14 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
 
     assert summary["devices"] == 6
     assert summary["revisions"] == 9
-    assert summary["catalogItems"] == 13
+    assert summary["catalogItems"] == 14
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
     assert index_meta["deviceCount"] == 6
     assert index_meta["revisionCount"] == 9
-    assert index_meta["catalogItemCount"] == 13
+    assert index_meta["catalogItemCount"] == 14
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"

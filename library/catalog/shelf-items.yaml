@@ -47,3 +47,146 @@ items:
     max_speed_gbps: 1.0
     supported_cables:
     - cat6
+- slug: ubiquiti-usw-lite-16-poe
+  name: Ubiquiti UniFi USW-Lite-16-PoE
+  width_mm: 191.7
+  height_mm: 43.7
+  depth_mm: 185.0
+  weight_kg: 1.2
+  ports:
+  - port_id: eth-1
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 1
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-2
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 2
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-3
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 3
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-4
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 4
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-5
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 5
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-6
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 6
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-7
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 7
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-8
+    face: front
+    physical_connector: 1000base-t
+    label: PoE+ 8
+    max_speed_gbps: 1.0
+    poe_watts: 30.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-9
+    face: front
+    physical_connector: 1000base-t
+    label: Port 9
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-10
+    face: front
+    physical_connector: 1000base-t
+    label: Port 10
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-11
+    face: front
+    physical_connector: 1000base-t
+    label: Port 11
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-12
+    face: front
+    physical_connector: 1000base-t
+    label: Port 12
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-13
+    face: front
+    physical_connector: 1000base-t
+    label: Port 13
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-14
+    face: front
+    physical_connector: 1000base-t
+    label: Port 14
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-15
+    face: front
+    physical_connector: 1000base-t
+    label: Port 15
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp
+  - port_id: eth-16
+    face: front
+    physical_connector: 1000base-t
+    label: Port 16
+    max_speed_gbps: 1.0
+    supported_cables:
+    - cat6
+    - cat6a-utp

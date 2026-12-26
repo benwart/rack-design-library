@@ -4,7 +4,7 @@
     "drives": 3,
     "cards": 3,
     "modules": 2,
-    "shelf_items": 2,
+    "shelf_items": 3,
     "adapters": 3
   },
   "drives": [
@@ -23,7 +23,8 @@
   ],
   "shelf_items": [
     "apple-mac-mini-m4",
-    "arris-s33-modem"
+    "arris-s33-modem",
+    "ubiquiti-usw-lite-16-poe"
   ],
   "adapters": [
     "c14-to-c13-ext",
