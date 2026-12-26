@@ -1,0 +1,49 @@
+[project]
+name = "rack-design-library"
+version = "0.1.0"
+description = "19-inch rack hardware device library with multi-revision specs, port coordinates, SVG faceplates, and rack-design export"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "anyio>=4.0.0",
+    "cyclopts>=3.0.0",
+    "loguru>=0.7.0",
+    "numpy>=2.0.0",
+    "pillow>=11.0.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0.0",
+    "resvg-py>=0.2.0",
+]
+
+[project.scripts]
+rack-lib = "rack_design_library.cli:main"
+rack-design-library = "rack_design_library.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-xdist>=3.5.0",
+    "ruff>=0.9.0",
+    "ty>=0.0.1a1",
+]
+docs = [
+    "zensical>=0.0.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rack_design_library"]
+
+[tool.pytest.ini_options]
+addopts = ["-n", "auto"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
