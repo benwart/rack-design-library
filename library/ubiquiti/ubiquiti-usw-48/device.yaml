@@ -1,0 +1,17 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-48
+slug: ubiquiti-usw-48
+default_revision: rev-a
+summary: 1U Layer 2 fanless 48-port Gigabit managed rack switch with 4x 1G SFP uplinks
+  and 1.3-inch LCM touchscreen.
+tags:
+- switch
+- 1u
+- fanless
+- layer-2
+- ubiquiti
+sources:
+- label: Ubiquiti USW-48 Tech Specs
+  url: https://store.ui.com/us/en/products/usw-48
