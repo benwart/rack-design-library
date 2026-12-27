@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-LR-Switch-8-PoE
+slug: ubiquiti-usw-lr-switch-8-poe
+default_revision: rev-a
+summary: Half-width 1U long-range 8-port 100MbE PoE+++ switch (630W PoE budget) with
+  1x 1GbE RJ45 / 1G SFP combo uplink and included single or dual 19-inch rack-mount
+  brackets.
+tags:
+- switch
+- 1u
+- sub-width
+- half-width
+- poe
+- poe-type4
+- long-range
+- lcm
+sources:
+- label: Ubiquiti USW-LR-Switch-8-PoE Product Page
+  url: https://store.ui.com/us/en/products/usw-lr-switch-8-poe

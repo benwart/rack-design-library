@@ -1,0 +1,211 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 8x100MbE PoE+++ + 1GbE/1G SFP Combo (Half-Width 1U)
+part_numbers:
+- USW-LR-Switch-8-PoE
+notes: Half-width 210.0 mm 1U long-range PoE+++ switch (630W total PoE budget, up
+  to 90W PoE+++ per port; internal 660W AC/DC PSU, 720W max AC consumption, 11W excluding
+  PoE). Ships with rack-mount brackets supporting single 1U extended-ear mounting
+  (spans_full_width=true, modeled here with chassis flush left and right-side extended
+  ear) or dual side-by-side 1U mounting (spans_full_width=false). Front panel includes
+  a 1.3-inch LCM touchscreen, 8x 100MbE RJ45 PoE+++ long-range ports (100M/10M), a
+  Port 9 combo uplink (1x 1GbE RJ45 + 1x 1G SFP), and a reset pinhole. Rear panel
+  has dual exhaust fans (front-to-rear airflow), an IEC C14 AC power inlet (100-240V
+  AC 10A Max, 50/60Hz), and a Kensington lock slot.
+u_height: 1
+is_full_depth: false
+depth_mm: 260.0
+weight_kg: 3.13
+width_mm: 210.0
+mount_kit:
+  slug: usw-lr-switch-8-poe-rm
+  name: Included Half-Width Rack Mount Bracket (Single or Dual)
+  style: extended-ear
+  spans_full_width: true
+  ear_side: right
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 60.1
+  dy_mm: 24.0
+  nx: 0.12453378
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 1
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-2
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 74.37
+  dy_mm: 24.0
+  nx: 0.15410278
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 2
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-3
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 88.64
+  dy_mm: 24.0
+  nx: 0.18367178
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 3
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-4
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 102.91
+  dy_mm: 24.0
+  nx: 0.21324078
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 4
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-5
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 117.18
+  dy_mm: 24.0
+  nx: 0.24280978
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 5
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-6
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 131.45
+  dy_mm: 24.0
+  nx: 0.27237878
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 6
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-7
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 145.72
+  dy_mm: 24.0
+  nx: 0.30194778
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 7
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-8
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 159.99
+  dy_mm: 24.0
+  nx: 0.33151678
+  ny: 0.53993251
+  exit_dir: out
+  label: 100M PoE+++ 8
+  max_speed_gbps: 0.1
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 178.4
+  dy_mm: 24.0
+  nx: 0.36966432
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G Combo 9
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfp-9
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 195.4
+  dy_mm: 26.5
+  nx: 0.40489018
+  ny: 0.59617548
+  exit_dir: out
+  label: SFP Combo 9
+  max_speed_gbps: 1.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: psu-ac-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 429.1
+  dy_mm: 22.2
+  nx: 0.88914215
+  ny: 0.49943757
+  exit_dir: out
+  label: AC Power In (C14)
+  max_power_watts: 720.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
