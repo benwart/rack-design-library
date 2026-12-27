@@ -18,3 +18,7 @@ sources:
   url: https://www.dell.com/support/manuals/en-us/poweredge-r640
 - label: Dell PowerEdge R640 Installation and Service Manual
   url: https://www.dell.com/support/manuals/en-us/poweredge-r640/per640_ism_pub
+- label: Dell EMC vSAN R640 Ready Node Support & Documentation
+  url: https://www.dell.com/support/home/en-us/product-support/product/dell-emc-vsan-r640-ready-node/docs
+- label: Dell EMC BOSS-S1 User's Guide
+  url: https://www.dell.com/support/manuals/en-us/boss-s-1/boss_s1_ug_pub

@@ -88,3 +88,63 @@ items:
     max_power_watts: 5.0
     supported_cables:
     - usb
+# Dell EMC BOSS-S1 Boot Optimized Storage Solution (P/N 72WKY / JV70F)
+# Low-profile PCIe Gen2 x2 (x8 physical edge) dual M.2 2280 SATA RAID-1 boot card
+# used in Dell EMC vSAN Ready Node R640 configurations to isolate ESXi boot media.
+- slug: dell-boss-s1-dual-m2
+  name: Dell BOSS-S1 Dual M.2 SATA Boot Controller
+  height: low-profile
+  slot_width: 1
+  lanes: 2
+  pcie_gen: 2
+  power_watts: 5.0
+  front_svg: assets/cards/dell-boss-s1-dual-m2/front.svg
+  rear_svg: assets/cards/dell-boss-s1-dual-m2/rear.svg
+  ports: []
+# Dell EMC HBA330 12Gbps SAS PCIe Adapter (P/N J7TNV, LSI SAS3008)
+# Low-profile PCIe Gen3 x8 non-RAID pass-through SAS/SATA HBA (2x internal SFF-8643)
+# validated for VMware vSAN Ready Node direct disk pass-through.
+- slug: dell-hba330-12g-sas
+  name: Dell HBA330 12Gbps SAS PCIe Adapter
+  height: low-profile
+  slot_width: 1
+  lanes: 8
+  pcie_gen: 3
+  power_watts: 13.0
+  front_svg: assets/cards/dell-hba330-12g-sas/front.svg
+  rear_svg: assets/cards/dell-hba330-12g-sas/rear.svg
+  ports: []
+# Mellanox ConnectX-4 Lx Dual-Port 25GbE SFP28 (MCX4121A-ACAT / Dell OEM)
+# Low-profile PCIe Gen3 x8 dual 25GbE SFP28 NIC validated for Dell EMC vSAN Ready Nodes.
+- slug: mellanox-connectx4-lx-2x25g-sfp28
+  name: Mellanox ConnectX-4 Lx Dual 25GbE SFP28
+  height: low-profile
+  slot_width: 1
+  lanes: 8
+  pcie_gen: 3
+  power_watts: 12.0
+  front_svg: assets/cards/mellanox-connectx4-lx-2x25g-sfp28/front.svg
+  rear_svg: assets/cards/mellanox-connectx4-lx-2x25g-sfp28/rear.svg
+  ports:
+  - port_id: sfp28-1
+    face: rear
+    physical_connector: sfp28
+    dx_mm: 26.0
+    dy_mm: 9.0
+    label: SFP28 1
+    max_speed_gbps: 25.0
+    supported_cables:
+    - dac-twinax
+    - fiber-om3-om4
+    - fiber-os2
+  - port_id: sfp28-2
+    face: rear
+    physical_connector: sfp28
+    dx_mm: 52.0
+    dy_mm: 9.0
+    label: SFP28 2
+    max_speed_gbps: 25.0
+    supported_cables:
+    - dac-twinax
+    - fiber-om3-om4
+    - fiber-os2

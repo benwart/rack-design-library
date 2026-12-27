@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "counts": {
     "drives": 3,
-    "cards": 4,
+    "cards": 7,
     "modules": 3,
     "shelf_items": 15,
     "adapters": 3,
@@ -16,7 +16,10 @@
   ],
   "cards": [
     "broadcom-9500-8e-minisas",
+    "dell-boss-s1-dual-m2",
+    "dell-hba330-12g-sas",
     "intel-x710-2x10g-sfp+",
+    "mellanox-connectx4-lx-2x25g-sfp28",
     "nvidia-l4-lp-1slot",
     "ubiquiti-uacc-ur-atx"
   ],

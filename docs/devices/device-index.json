@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "deviceCount": 70,
-  "revisionCount": 73,
-  "catalogItemCount": 37,
+  "revisionCount": 74,
+  "catalogItemCount": 40,
   "devices": [
     {
       "manufacturer": "Dell",
@@ -25,7 +25,7 @@
         {
           "rev_id": "rev-10x25-sff",
           "schema_version": "1.1.0",
-          "label": "10x2.5\" SFF Front (Ready Node)",
+          "label": "10x2.5\" SFF Front",
           "u_height": 1,
           "depth_mm": 733.82,
           "is_full_depth": true,
@@ -34,6 +34,24 @@
             "PER640-10X25"
           ],
           "port_count": 14,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 3,
+          "module_bays": 2
+        },
+        {
+          "rev_id": "rev-ready-node",
+          "schema_version": "1.1.0",
+          "label": "10x2.5\" SFF (EMC Ready Node)",
+          "u_height": 1,
+          "depth_mm": 733.82,
+          "is_full_depth": true,
+          "part_numbers": [
+            "R640-VSAN-RN",
+            "PER640-10SFF-RN",
+            "7K44N",
+            "D0P0X"
+          ],
+          "port_count": 16,
           "drive_bay_arrays": 1,
           "pcie_slots": 3,
           "module_bays": 2

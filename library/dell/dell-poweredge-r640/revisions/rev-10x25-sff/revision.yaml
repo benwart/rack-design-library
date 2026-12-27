@@ -1,6 +1,6 @@
 schema_version: 1.1.0
 rev_id: rev-10x25-sff
-label: 10x2.5" SFF Front (Ready Node)
+label: 10x2.5" SFF Front
 release_year: 2017
 part_numbers:
 - R640-10SFF

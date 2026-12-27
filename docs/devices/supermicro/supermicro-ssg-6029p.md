@@ -85,7 +85,7 @@
 <tr><td><code>slot-2</code></td><td>low-profile</td><td>horizontal</td><td>1-slot</td><td>x8</td><td>Gen3</td><td>75W</td><td>rear</td><td>360.0, 46.0</td></tr>
 </tbody>
 </table></div>
-<div class="rdl-compat-block"><p><strong>Compatible Catalog Add-In Cards:</strong></p><ul class="rdl-compat-list"><li><a href="../components/cards/broadcom-9500-8e-minisas.md">Broadcom HBA 9500-8e Tri-Mode</a></li><li><a href="../components/cards/intel-x710-2x10g-sfp-plus.md">Intel X710-DA2 Dual 10GbE SFP+</a></li><li><a href="../components/cards/nvidia-l4-lp-1slot.md">NVIDIA L4 24GB Low-Profile GPU</a></li><li><a href="../components/cards/ubiquiti-uacc-ur-atx.md">Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)</a></li></ul></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Add-In Cards:</strong></p><ul class="rdl-compat-list"><li><a href="../components/cards/broadcom-9500-8e-minisas.md">Broadcom HBA 9500-8e Tri-Mode</a></li><li><a href="../components/cards/dell-boss-s1-dual-m2.md">Dell BOSS-S1 Dual M.2 SATA Boot Controller</a></li><li><a href="../components/cards/dell-hba330-12g-sas.md">Dell HBA330 12Gbps SAS PCIe Adapter</a></li><li><a href="../components/cards/intel-x710-2x10g-sfp-plus.md">Intel X710-DA2 Dual 10GbE SFP+</a></li><li><a href="../components/cards/mellanox-connectx4-lx-2x25g-sfp28.md">Mellanox ConnectX-4 Lx Dual 25GbE SFP28</a></li><li><a href="../components/cards/nvidia-l4-lp-1slot.md">NVIDIA L4 24GB Low-Profile GPU</a></li><li><a href="../components/cards/ubiquiti-uacc-ur-atx.md">Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)</a></li></ul></div>
 
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>
@@ -159,7 +159,7 @@
 <tr><td><code>slot-1</code></td><td>low-profile</td><td>horizontal</td><td>1-slot</td><td>x16</td><td>Gen3</td><td>75W</td><td>rear</td><td>220.0, 22.0</td></tr>
 </tbody>
 </table></div>
-<div class="rdl-compat-block"><p><strong>Compatible Catalog Add-In Cards:</strong></p><ul class="rdl-compat-list"><li><a href="../components/cards/broadcom-9500-8e-minisas.md">Broadcom HBA 9500-8e Tri-Mode</a></li><li><a href="../components/cards/intel-x710-2x10g-sfp-plus.md">Intel X710-DA2 Dual 10GbE SFP+</a></li><li><a href="../components/cards/nvidia-l4-lp-1slot.md">NVIDIA L4 24GB Low-Profile GPU</a></li><li><a href="../components/cards/ubiquiti-uacc-ur-atx.md">Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)</a></li></ul></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Add-In Cards:</strong></p><ul class="rdl-compat-list"><li><a href="../components/cards/broadcom-9500-8e-minisas.md">Broadcom HBA 9500-8e Tri-Mode</a></li><li><a href="../components/cards/dell-boss-s1-dual-m2.md">Dell BOSS-S1 Dual M.2 SATA Boot Controller</a></li><li><a href="../components/cards/dell-hba330-12g-sas.md">Dell HBA330 12Gbps SAS PCIe Adapter</a></li><li><a href="../components/cards/intel-x710-2x10g-sfp-plus.md">Intel X710-DA2 Dual 10GbE SFP+</a></li><li><a href="../components/cards/mellanox-connectx4-lx-2x25g-sfp28.md">Mellanox ConnectX-4 Lx Dual 25GbE SFP28</a></li><li><a href="../components/cards/nvidia-l4-lp-1slot.md">NVIDIA L4 24GB Low-Profile GPU</a></li><li><a href="../components/cards/ubiquiti-uacc-ur-atx.md">Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)</a></li></ul></div>
 
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>

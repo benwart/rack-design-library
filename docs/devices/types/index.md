@@ -12,12 +12,12 @@ Browse rack hardware, enclosures, modules, and accessories organized by device t
 | [Module Trays](module-trays.md) | 2 | 2 | [Generic](../manufacturers/generic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Network Storage](network-storage.md) | 4 | 4 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [NVRs](nvrs.md) | 6 | 6 | [Ubiquiti](../manufacturers/ubiquiti.md) |
-| [PCIe Add-In Cards](pcie-add-in-cards.md) | 4 | — | [Generic](../manufacturers/generic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
+| [PCIe Add-In Cards](pcie-add-in-cards.md) | 7 | — | [Dell](../manufacturers/dell.md), [Generic](../manufacturers/generic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [PDUs](pdus.md) | 2 | 2 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Power Distribution](power-distribution.md) | 1 | 1 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Rack Panels](rack-panels.md) | 5 | 5 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Racks &amp; Cabinets](racks-cabinets.md) | 4 | — | [NavePoint](../manufacturers/navepoint.md), [StarTech.com](../manufacturers/startech-com.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
-| [Servers](servers.md) | 3 | 5 | [Dell](../manufacturers/dell.md), [Supermicro](../manufacturers/supermicro.md) |
+| [Servers](servers.md) | 3 | 6 | [Dell](../manufacturers/dell.md), [Supermicro](../manufacturers/supermicro.md) |
 | [Shelf Items](shelf-items.md) | 15 | — | [Generic](../manufacturers/generic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Shelves](shelves.md) | 1 | 1 | [Generic](../manufacturers/generic.md) |
 | [Specialty Cables](specialty-cables.md) | 5 | — | [Ubiquiti](../manufacturers/ubiquiti.md) |
