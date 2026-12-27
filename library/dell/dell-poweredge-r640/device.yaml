@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Dell
+manufacturer_slug: dell
+model: PowerEdge R640
+slug: dell-poweredge-r640
+default_revision: rev-10x25-sff
+summary: 1U dual-socket rack server with 10x2.5-inch SFF front hot-swap storage bays
+  (SAS/SATA/NVMe).
+tags:
+- server
+- 1u
+- sff
+- storage
+- dell
+- ready-node
+sources:
+- label: Dell PowerEdge R640 Support & Manuals
+  url: https://www.dell.com/support/manuals/en-us/poweredge-r640
+- label: Dell PowerEdge R640 Installation and Service Manual
+  url: https://www.dell.com/support/manuals/en-us/poweredge-r640/per640_ism_pub
