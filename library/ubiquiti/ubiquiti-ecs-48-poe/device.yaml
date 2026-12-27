@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi ECS-48-PoE
+slug: ubiquiti-ecs-48-poe
+default_revision: rev-a
+summary: 1U full-depth Layer 3 Enterprise Campus 48-port PoE+++ managed switch (16x
+  2.5GbE + 32x 10GbE PoE+++ + 4x 25G SFP28) with dual hot-swappable 1,200W PSUs and
+  4 hot-swappable fans.
+tags:
+- switch
+- 1u
+- full-depth
+- poe
+- 10gbe
+- 25g
+- etherlighting
+- enterprise
+- ubiquiti
+sources:
+- label: Ubiquiti ECS-48-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/ecs-48-poe
