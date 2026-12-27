@@ -52,3 +52,21 @@ items:
   pcie_gen: 4
   power_watts: 72.0
   ports: []
+# Ubiquiti UACC-UR-ATX (https://store.ui.com/us/en/products/uacc-ur-atx)
+# 1-slot PCIe bracket-mounted ATX bridge (no PCIe edge connector); ships with both
+# low-profile (80 mm) and full-height (120 mm) brackets. External rear USB-C port
+# connects to UniFi Remote KVM (UR) accessory port; internal 2x5-pin ATX front-panel
+# pass-through headers (PWR BTN, RST BTN, PWR LED, HDD LED).
+- slug: ubiquiti-uacc-ur-atx
+  name: Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)
+  height: low-profile
+  slot_width: 1
+  power_watts: 0.1
+  ports:
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    label: UR Accessory
+    max_power_watts: 5.0
+    supported_cables:
+    - usb
