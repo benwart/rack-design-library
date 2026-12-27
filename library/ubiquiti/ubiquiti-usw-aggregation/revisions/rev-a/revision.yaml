@@ -1,0 +1,165 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 8x10G SFP+ Fanless Aggregation Switch
+release_year: 2020
+part_numbers:
+- USW-Aggregation
+notes: >-
+  Compact 1U shallow-depth (120 mm) fanless Layer 2 managed aggregation switch with
+  a 1.3-inch LCM touchscreen on the left and 8x 10G/1G SFP+ ports arranged in a 4x2
+  bank on the right (odd ports 1/3/5/7 on top row, even ports 2/4/6/8 on bottom row).
+  Powered by a single rear IEC C14 universal AC input (100-240V AC, 36W max including
+  SFP+ modules, 102 BTU/hr).
+u_height: 1
+is_full_depth: false
+depth_mm: 120.0
+weight_kg: 2.7
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 374.7
+  dy_mm: 14.3
+  nx: 0.77641939
+  ny: 0.32170979
+  exit_dir: out
+  label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 374.7
+  dy_mm: 29.8
+  nx: 0.77641939
+  ny: 0.6704162
+  exit_dir: out
+  label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-3
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 394.3
+  dy_mm: 14.3
+  nx: 0.81703274
+  ny: 0.32170979
+  exit_dir: out
+  label: SFP+ 3
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-4
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 394.3
+  dy_mm: 29.8
+  nx: 0.81703274
+  ny: 0.6704162
+  exit_dir: out
+  label: SFP+ 4
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-5
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 413.9
+  dy_mm: 14.3
+  nx: 0.85764608
+  ny: 0.32170979
+  exit_dir: out
+  label: SFP+ 5
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-6
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 413.9
+  dy_mm: 29.8
+  nx: 0.85764608
+  ny: 0.6704162
+  exit_dir: out
+  label: SFP+ 6
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-7
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 433.5
+  dy_mm: 14.3
+  nx: 0.89825943
+  ny: 0.32170979
+  exit_dir: out
+  label: SFP+ 7
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-8
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 433.5
+  dy_mm: 29.8
+  nx: 0.89825943
+  ny: 0.6704162
+  exit_dir: out
+  label: SFP+ 8
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 412.4
+  dy_mm: 25.4
+  nx: 0.85453792
+  ny: 0.57142857
+  exit_dir: out
+  label: AC In
+  max_power_watts: 36.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
