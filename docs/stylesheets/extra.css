@@ -26,6 +26,11 @@
   width: 100%;
 }
 
+/* Hide Zensical footer */
+.md-footer {
+  display: none;
+}
+
 /* Theme-adaptive design tokens */
 :root,
 [data-md-color-scheme="default"] {
