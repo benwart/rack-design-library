@@ -1,0 +1,17 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-48-POE
+slug: ubiquiti-usw-pro-48-poe
+default_revision: rev-a
+summary: 1U Layer 3 48-port PoE+/PoE++ managed rack switch (40x 1GbE PoE+, 8x 1GbE
+  PoE++, 4x 10G SFP+) with 600W PoE budget and USP-RPS redundant DC backup.
+tags:
+- switch
+- 1u
+- poe
+- ubiquiti
+- layer-3
+sources:
+- label: Ubiquiti USW-Pro-48-POE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-48-poe
