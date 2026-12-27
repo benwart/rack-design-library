@@ -1,0 +1,19 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-XG-24
+slug: ubiquiti-usw-pro-xg-24
+default_revision: rev-a
+summary: 1U full-depth Layer 3 24-port multi-gig Etherlighting rack switch (16x 10GbE
+  + 8x 2.5GbE + 2x 25G SFP28) with USP-RPS DC redundant power input.
+tags:
+- switch
+- 1u
+- ubiquiti
+- 10gbe
+- multi-gig
+- sfp28
+- etherlighting
+sources:
+- label: Ubiquiti USW-Pro-XG-24 Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-xg-24
