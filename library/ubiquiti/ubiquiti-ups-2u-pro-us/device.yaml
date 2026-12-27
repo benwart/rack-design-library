@@ -1,0 +1,20 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi UPS 2U Pro
+slug: ubiquiti-ups-2u-pro-us
+default_revision: rev-a
+summary: >-
+  2U full-depth 1920VA / 1920W pure sine wave line-interactive rack UPS with
+  3.7" touchscreen, 8x individually switched NEMA 5-20R battery-backed outlets,
+  NEMA 5-20P input, EPO terminal, and RJ45 management/surge ports.
+tags:
+  - ups
+  - power-distribution
+  - 2u
+  - ubiquiti
+sources:
+  - label: Ubiquiti UPS 2U Pro Tech Specs
+    url: https://store.ui.com/us/en/products/ups-2u-pro-us
+  - label: Ubiquiti UPS 2U Pro Installation Guide
+    url: https://ui.com/qig/ups-2u-pro

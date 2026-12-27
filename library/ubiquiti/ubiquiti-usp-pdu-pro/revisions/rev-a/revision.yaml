@@ -1,0 +1,363 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 2U 16-Outlet Smart PDU + 4x USB-C (US, 15A)
+release_year: 2022
+part_numbers:
+  - USP-PDU-Pro
+notes: >-
+  2U shallow-depth (106.0 mm, 3.7 kg with brackets) smart rack PDU rated 125V AC
+  15A (1875W max). Front panel houses a 1.3-inch touchscreen, 4x switched USB-C
+  power ports (5V 2A max each, 20W total) in a 2x2 grid, 16x individually
+  switched NEMA 5-15R outlets (12 top row + 4 wide-spaced bottom row), 1x
+  100MbE RJ45 management port, and 3x 1GbE RJ45 virtual router/modem redundancy
+  ports. Rear panel has attached NEMA 5-15P input cord.
+u_height: 2
+is_full_depth: false
+depth_mm: 106.0
+weight_kg: 3.7
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+  - port_id: usb-c-1
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 44.0
+    dy_mm: 20.0
+    exit_dir: out
+    label: USB-C 1
+    max_power_watts: 10.0
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: usb-c-2
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 62.0
+    dy_mm: 20.0
+    exit_dir: out
+    label: USB-C 2
+    max_power_watts: 10.0
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: usb-c-3
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 44.0
+    dy_mm: 34.0
+    exit_dir: out
+    label: USB-C 3
+    max_power_watts: 10.0
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: usb-c-4
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 62.0
+    dy_mm: 34.0
+    exit_dir: out
+    label: USB-C 4
+    max_power_watts: 10.0
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: ac-out-1
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 96.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 1
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-2
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 126.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 2
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-3
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 156.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 3
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-4
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 186.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 4
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-5
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 216.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 5
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-6
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 246.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 6
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-7
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 276.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 7
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-8
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 306.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 8
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-9
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 336.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 9
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-10
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 366.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 10
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-11
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 396.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 11
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-12
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 426.0
+    dy_mm: 26.0
+    exit_dir: out
+    label: Outlet 12
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-13
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 116.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: Outlet 13
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-14
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 176.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: Outlet 14
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-15
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 236.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: Outlet 15
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-16
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 296.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: Outlet 16
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+  - port_id: mgmt
+    face: front
+    physical_connector: rj45-mgmt
+    role: interface
+    dx_mm: 364.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: MGMT
+    max_speed_gbps: 0.1
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: gbe-1
+    face: front
+    physical_connector: 1000base-t
+    role: interface
+    dx_mm: 386.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: GbE 1
+    max_speed_gbps: 1.0
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: gbe-2
+    face: front
+    physical_connector: 1000base-t
+    role: interface
+    dx_mm: 408.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: GbE 2
+    max_speed_gbps: 1.0
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: gbe-3
+    face: front
+    physical_connector: 1000base-t
+    role: interface
+    dx_mm: 430.0
+    dy_mm: 64.0
+    exit_dir: out
+    label: GbE 3
+    max_speed_gbps: 1.0
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: ac-in
+    face: rear
+    physical_connector: nema-5-15p
+    category: power
+    role: power
+    direction: input
+    dx_mm: 64.0
+    dy_mm: 44.4
+    exit_dir: out
+    label: AC In (5-15P)
+    max_power_watts: 1875.0
+    supported_cables:
+      - power-ac
+drive_bay_arrays: []
+power:
+  max_power_watts: 1875.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  ups_battery_backup: false

@@ -1,0 +1,21 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi UNAS Pro 8
+slug: ubiquiti-unas-pro-8
+default_revision: rev-a
+summary: >-
+  2U full-depth 8-bay 3.5"/2.5" SATA rack NAS with dual M.2 NVMe cache bays,
+  1x 10GbE RJ45, 2x 10G SFP+, and dual hot-swap 550W PSUs.
+tags:
+  - nas
+  - storage
+  - 2u
+  - sfp-plus
+  - 10gbe
+  - ubiquiti
+sources:
+  - label: Ubiquiti UNAS Pro 8 Tech Specs
+    url: https://store.ui.com/us/en/products/unas-pro-8
+  - label: Ubiquiti UNAS Pro 8 Installation Guide
+    url: https://ui.com/qig/unas-pro-8
