@@ -1,0 +1,220 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 16-Bay 3U NAS + Dual 25G SFP28 + Dual 550W CRPS PSU
+release_year: 2025
+part_numbers:
+  - ENAS
+notes: >-
+  3U full-depth (480.0 mm) 16-bay 3.5"/2.5" SATA hot-swap enterprise NAS (4x4
+  horizontal grid). Rear panel includes 2x hot-swap M.2 NVMe cache bays (modeled
+  as storage module_bays), 1x console port, 1x 10GbE RJ45, 2x 25G SFP28, 2x
+  SFF-8644 (24G) expansion ports for UACC-ESE-16, and dual hot-swappable 550W
+  CRPS AC PSUs (550W max, 450W drive budget).
+u_height: 3
+is_full_depth: true
+depth_mm: 480.0
+weight_kg: 16.1
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+  - port_id: bezel-io
+    face: front
+    physical_connector: other
+    role: front-port
+    dx_mm: 458.0
+    dy_mm: 14.0
+    exit_dir: out
+    label: Bezel I/O
+  - port_id: console-1
+    face: rear
+    physical_connector: console
+    role: console
+    dx_mm: 44.0
+    dy_mm: 108.0
+    exit_dir: out
+    label: Console
+    supported_cables:
+      - serial-rs232
+      - cat6
+  - port_id: eth-1
+    face: rear
+    physical_connector: 10gbase-t
+    role: interface
+    dx_mm: 68.0
+    dy_mm: 108.0
+    exit_dir: out
+    label: 10GbE
+    max_speed_gbps: 10.0
+    supported_cables:
+      - cat6a-utp
+      - cat6a-shielded
+  - port_id: sfp28-1
+    face: rear
+    physical_connector: sfp28
+    role: interface
+    dx_mm: 94.0
+    dy_mm: 108.0
+    exit_dir: out
+    label: 25G SFP28 1
+    max_speed_gbps: 25.0
+    supported_cables:
+      - dac-twinax
+      - fiber-om3-om4
+      - fiber-os2
+  - port_id: sfp28-2
+    face: rear
+    physical_connector: sfp28
+    role: interface
+    dx_mm: 114.0
+    dy_mm: 108.0
+    exit_dir: out
+    label: 25G SFP28 2
+    max_speed_gbps: 25.0
+    supported_cables:
+      - dac-twinax
+      - fiber-om3-om4
+      - fiber-os2
+  - port_id: sas-exp-1
+    face: rear
+    physical_connector: mini-sas-hd
+    role: interface
+    dx_mm: 152.0
+    dy_mm: 108.0
+    exit_dir: out
+    label: SFF-8644 Exp 1
+    max_speed_gbps: 24.0
+    supported_cables:
+      - sata-sas
+  - port_id: sas-exp-2
+    face: rear
+    physical_connector: mini-sas-hd
+    role: interface
+    dx_mm: 180.0
+    dy_mm: 108.0
+    exit_dir: out
+    label: SFF-8644 Exp 2
+    max_speed_gbps: 24.0
+    supported_cables:
+      - sata-sas
+  - port_id: psu-1
+    face: rear
+    physical_connector: c14
+    category: power
+    role: power
+    direction: input
+    dx_mm: 342.0
+    dy_mm: 102.0
+    exit_dir: out
+    label: PSU 1 AC In
+    max_power_watts: 550.0
+    supported_cables:
+      - power-ac
+  - port_id: psu-2
+    face: rear
+    physical_connector: c14
+    category: power
+    role: power
+    direction: input
+    dx_mm: 422.0
+    dy_mm: 102.0
+    exit_dir: out
+    label: PSU 2 AC In
+    max_power_watts: 550.0
+    supported_cables:
+      - power-ac
+drive_bay_arrays:
+  - id: front-lff
+    face: front
+    form_factor: "3.5"
+    count: 16
+    rows: 4
+    cols: 4
+    orientation: horizontal
+    media: sata
+    supported_interfaces:
+      - sata
+    max_speed_gbps: 6.0
+    bbox:
+      x_mm: 24.0
+      y_mm: 10.0
+      w_mm: 424.0
+      h_mm: 113.35
+    slots:
+      - {bay: 0, populated: false, media: sata, label: Bay 1}
+      - {bay: 1, populated: false, media: sata, label: Bay 2}
+      - {bay: 2, populated: false, media: sata, label: Bay 3}
+      - {bay: 3, populated: false, media: sata, label: Bay 4}
+      - {bay: 4, populated: false, media: sata, label: Bay 5}
+      - {bay: 5, populated: false, media: sata, label: Bay 6}
+      - {bay: 6, populated: false, media: sata, label: Bay 7}
+      - {bay: 7, populated: false, media: sata, label: Bay 8}
+      - {bay: 8, populated: false, media: sata, label: Bay 9}
+      - {bay: 9, populated: false, media: sata, label: Bay 10}
+      - {bay: 10, populated: false, media: sata, label: Bay 11}
+      - {bay: 11, populated: false, media: sata, label: Bay 12}
+      - {bay: 12, populated: false, media: sata, label: Bay 13}
+      - {bay: 13, populated: false, media: sata, label: Bay 14}
+      - {bay: 14, populated: false, media: sata, label: Bay 15}
+      - {bay: 15, populated: false, media: sata, label: Bay 16}
+module_bays:
+  - id: nvme-cache-1
+    width_mm: 28.0
+    height_mm: 14.0
+    max_bay_span: 1
+    accepted_form_factors:
+      - m2-nvme
+    face: rear
+    bay_kind: storage
+    hot_swappable: true
+    dx_mm: 216.0
+    dy_mm: 100.0
+  - id: nvme-cache-2
+    width_mm: 28.0
+    height_mm: 14.0
+    max_bay_span: 1
+    accepted_form_factors:
+      - m2-nvme
+    face: rear
+    bay_kind: storage
+    hot_swappable: true
+    dx_mm: 248.0
+    dy_mm: 100.0
+  - id: psu-bay-1
+    width_mm: 74.0
+    height_mm: 40.0
+    max_bay_span: 1
+    accepted_form_factors:
+      - crps-psu
+    face: rear
+    bay_kind: psu
+    hot_swappable: true
+    dx_mm: 290.0
+    dy_mm: 82.0
+  - id: psu-bay-2
+    width_mm: 74.0
+    height_mm: 40.0
+    max_bay_span: 1
+    accepted_form_factors:
+      - crps-psu
+    face: rear
+    bay_kind: psu
+    hot_swappable: true
+    dx_mm: 370.0
+    dy_mm: 82.0
+power:
+  max_power_watts: 550.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  ups_battery_backup: false
