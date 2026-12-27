@@ -67,25 +67,13 @@ ports:
   label: VGA
   supported_cables:
   - vga
-- port_id: psu-1
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  dx_mm: 46.875
-  dy_mm: 22.225
-  exit_dir: out
-  label: PSU 1
-  max_power_watts: 750.0
-  supported_cables:
-  - power-ac
 - port_id: idrac
   face: rear
   physical_connector: rj45-mgmt
   category: data
   role: interface
-  dx_mm: 92.0
-  dy_mm: 22.225
+  dx_mm: 50.0
+  dy_mm: 31.5
   exit_dir: out
   label: iDRAC9
   max_speed_gbps: 1.0
@@ -97,19 +85,30 @@ ports:
   physical_connector: de-9
   category: data
   role: console
-  dx_mm: 116.0
-  dy_mm: 22.225
+  dx_mm: 80.0
+  dy_mm: 31.5
   exit_dir: out
   label: Serial
   supported_cables:
   - serial-rs232
+- port_id: vga-rear
+  face: rear
+  physical_connector: vga
+  category: av
+  role: rear-port
+  dx_mm: 116.0
+  dy_mm: 31.5
+  exit_dir: out
+  label: VGA
+  supported_cables:
+  - vga
 - port_id: usb-rear-1
   face: rear
   physical_connector: usb-a
   category: av
   role: rear-port
-  dx_mm: 140.0
-  dy_mm: 14.0
+  dx_mm: 148.0
+  dy_mm: 26.5
   exit_dir: out
   label: USB 3.0 1
   supported_cables:
@@ -119,29 +118,18 @@ ports:
   physical_connector: usb-a
   category: av
   role: rear-port
-  dx_mm: 140.0
-  dy_mm: 30.5
+  dx_mm: 148.0
+  dy_mm: 36.5
   exit_dir: out
   label: USB 3.0 2
   supported_cables:
   - usb
-- port_id: vga-rear
-  face: rear
-  physical_connector: vga
-  category: av
-  role: rear-port
-  dx_mm: 168.0
-  dy_mm: 22.225
-  exit_dir: out
-  label: VGA
-  supported_cables:
-  - vga
 - port_id: ndc-1
   face: rear
   physical_connector: 1000base-t
   category: data
   role: interface
-  dx_mm: 214.0
+  dx_mm: 186.0
   dy_mm: 31.5
   exit_dir: out
   label: rNDC 1
@@ -154,7 +142,7 @@ ports:
   physical_connector: 1000base-t
   category: data
   role: interface
-  dx_mm: 232.0
+  dx_mm: 206.0
   dy_mm: 31.5
   exit_dir: out
   label: rNDC 2
@@ -167,7 +155,7 @@ ports:
   physical_connector: sfp+
   category: data
   role: interface
-  dx_mm: 252.0
+  dx_mm: 230.0
   dy_mm: 31.5
   exit_dir: out
   label: rNDC 3
@@ -181,7 +169,7 @@ ports:
   physical_connector: sfp+
   category: data
   role: interface
-  dx_mm: 270.0
+  dx_mm: 252.0
   dy_mm: 31.5
   exit_dir: out
   label: rNDC 4
@@ -190,12 +178,24 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 318.0
+  dy_mm: 22.225
+  exit_dir: out
+  label: PSU 1
+  max_power_watts: 750.0
+  supported_cables:
+  - power-ac
 - port_id: psu-2
   face: rear
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 435.725
+  dx_mm: 402.0
   dy_mm: 22.225
   exit_dir: out
   label: PSU 2
@@ -273,8 +273,8 @@ pcie_slots:
   pcie_gen: 3
   max_power_watts: 75.0
   face: rear
-  dx_mm: 242.0
-  dy_mm: 12.0
+  dx_mm: 64.0
+  dy_mm: 11.5
 - id: riser1-slot2
   height: low-profile
   orientation: horizontal
@@ -283,8 +283,8 @@ pcie_slots:
   pcie_gen: 3
   max_power_watts: 75.0
   face: rear
-  dx_mm: 358.0
-  dy_mm: 31.5
+  dx_mm: 148.0
+  dy_mm: 11.5
 - id: riser2-slot3
   height: low-profile
   orientation: horizontal
@@ -293,28 +293,28 @@ pcie_slots:
   pcie_gen: 3
   max_power_watts: 75.0
   face: rear
-  dx_mm: 358.0
-  dy_mm: 12.0
+  dx_mm: 236.0
+  dy_mm: 11.5
 module_bays:
 - id: psu-1
-  width_mm: 54.0
+  width_mm: 80.0
   height_mm: 36.0
   max_bay_span: 1
   accepted_form_factors:
   - dell-epp-psu
   face: rear
-  dx_mm: 4.0
+  dx_mm: 282.0
   dy_mm: 2.2
   bay_kind: psu
   hot_swappable: true
 - id: psu-2
-  width_mm: 54.0
+  width_mm: 80.0
   height_mm: 36.0
   max_bay_span: 1
   accepted_form_factors:
   - dell-epp-psu
   face: rear
-  dx_mm: 392.85
+  dx_mm: 366.0
   dy_mm: 2.2
   bay_kind: psu
   hot_swappable: true
