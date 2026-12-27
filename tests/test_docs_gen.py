@@ -22,16 +22,16 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     docs_dir = tmp_path / "docs"
     summary = build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    assert summary["devices"] == 6
-    assert summary["revisions"] == 9
-    assert summary["catalogItems"] == 18
+    assert summary["devices"] == 42
+    assert summary["revisions"] == 45
+    assert summary["catalogItems"] == 21
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
-    assert index_meta["deviceCount"] == 6
-    assert index_meta["revisionCount"] == 9
-    assert index_meta["catalogItemCount"] == 18
+    assert index_meta["deviceCount"] == 42
+    assert index_meta["revisionCount"] == 45
+    assert index_meta["catalogItemCount"] == 21
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
