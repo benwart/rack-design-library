@@ -562,3 +562,35 @@
 .rdl-catalog-thumb .rdl-thumb-svg {
   max-height: 36px;
 }
+
+/* Referrer-aware Back Navigation on Device Detail Pages */
+.rdl-back-nav {
+  margin: -0.25rem 0 1rem;
+}
+
+.rdl-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--rdl-border);
+  background: var(--rdl-surface-alt);
+  color: var(--rdl-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.rdl-back-link:hover,
+.rdl-back-link:focus-visible {
+  border-color: var(--rdl-accent);
+  background: var(--rdl-accent-soft);
+  color: var(--rdl-text);
+}
+
+.rdl-back-link:focus-visible {
+  outline: 2px solid var(--rdl-accent);
+  outline-offset: 2px;
+}

@@ -180,7 +180,140 @@
     selectRevision(defaultRev || options[0].getAttribute("data-rev-id") || "");
   }
 
+  var LAST_PAGE_KEY = "rdl:lastPage";
+  var TITLE_SUFFIX_RE = /\s+[-–—|]\s+Rack Design Library$/;
+
+  function cleanPageTitle(rawTitle) {
+    if (typeof rawTitle !== "string") {
+      return "";
+    }
+    return rawTitle.trim().replace(TITLE_SUFFIX_RE, "").trim();
+  }
+
+  function parseSafeSameOriginUrl(rawUrl) {
+    if (typeof rawUrl !== "string") {
+      return null;
+    }
+    var trimmed = rawUrl.trim();
+    if (!trimmed || trimmed.indexOf("\\") !== -1) {
+      return null;
+    }
+    var parsed;
+    try {
+      parsed = new URL(trimmed, window.location.origin);
+    } catch (_err) {
+      return null;
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    if (parsed.origin !== window.location.origin) {
+      return null;
+    }
+    if (parsed.pathname === window.location.pathname) {
+      return null;
+    }
+    if (
+      parsed.pathname.charAt(0) !== "/" ||
+      parsed.pathname.indexOf("//") === 0
+    ) {
+      return null;
+    }
+    return parsed.pathname + parsed.search + parsed.hash;
+  }
+
+  function labelFromReferrerPath(safePath) {
+    var cleanPath = safePath.split("?")[0].split("#")[0].replace(/\/+$/, "");
+    var segments = cleanPath.split("/").filter(Boolean);
+    var last = segments.length > 0 ? segments[segments.length - 1] : "";
+    if (!last) {
+      return "Overview";
+    }
+    if (last === "devices") {
+      return "Device Catalog";
+    }
+    if (last === "manufacturers") {
+      return "Manufacturers";
+    }
+    if (last === "types") {
+      return "Device Types";
+    }
+    return last
+      .split("-")
+      .map(function (part) {
+        return part ? part.charAt(0).toUpperCase() + part.slice(1) : "";
+      })
+      .join(" ");
+  }
+
+  function readLastPage() {
+    try {
+      var raw = window.sessionStorage.getItem(LAST_PAGE_KEY);
+      if (!raw) {
+        return null;
+      }
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") {
+        return null;
+      }
+      return {
+        path: typeof parsed.path === "string" ? parsed.path : "",
+        title: typeof parsed.title === "string" ? parsed.title : "",
+      };
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function writeLastPage() {
+    try {
+      var currentPath =
+        window.location.pathname + window.location.search + window.location.hash;
+      var payload = JSON.stringify({
+        path: currentPath,
+        title: cleanPageTitle(document.title) || "Previous Page",
+      });
+      window.sessionStorage.setItem(LAST_PAGE_KEY, payload);
+    } catch (_err) {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  }
+
+  function initBackLink() {
+    var backLink = document.querySelector("[data-rdl-back-link]");
+    if (!backLink) {
+      writeLastPage();
+      return;
+    }
+
+    var targetPath = null;
+    var targetTitle = "";
+
+    var stored = readLastPage();
+    if (stored) {
+      var safeStoredPath = parseSafeSameOriginUrl(stored.path);
+      if (safeStoredPath) {
+        targetPath = safeStoredPath;
+        targetTitle = cleanPageTitle(stored.title) || labelFromReferrerPath(safeStoredPath);
+      }
+    }
+
+    if (!targetPath && document.referrer) {
+      var safeReferrerPath = parseSafeSameOriginUrl(document.referrer);
+      if (safeReferrerPath) {
+        targetPath = safeReferrerPath;
+        targetTitle = labelFromReferrerPath(safeReferrerPath);
+      }
+    }
+
+    if (targetPath && targetTitle) {
+      backLink.setAttribute("href", targetPath);
+      backLink.textContent = "\u2190 Back to " + targetTitle;
+    }
+  }
+
   function initAll() {
+    initBackLink();
     var pickers = document.querySelectorAll(".rdl-rev-picker");
     for (var i = 0; i < pickers.length; i += 1) {
       initPicker(pickers[i]);

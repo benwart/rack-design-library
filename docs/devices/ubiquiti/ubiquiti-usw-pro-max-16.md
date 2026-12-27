@@ -1,5 +1,7 @@
 # Ubiquiti UniFi USW-Pro-Max-16
 
+<p class="rdl-back-nav"><a class="rdl-back-link" href="../index.md" data-rdl-back-link>← Back to Device Catalog</a></p>
+
 Compact 1U sub-width 16-port Layer 3 Etherlighting switch (12x GbE + 4x 2.5GbE + 2x 10G SFP+) with official UACC-Pro-Max-16-RM 19-inch rack-mount kit.
 
 **Manufacturer:** Ubiquiti (`ubiquiti`) · **Device Slug:** `ubiquiti-usw-pro-max-16` · **Default Revision:** `rev-a` · **Tags:** `switch`, `1u`, `sub-width`, `etherlighting`

@@ -1,5 +1,7 @@
 # Generic 1U 4-Bay Modular Carrier Tray
 
+<p class="rdl-back-nav"><a class="rdl-back-link" href="../index.md" data-rdl-back-link>← Back to Device Catalog</a></p>
+
 1U 19-inch modular carrier tray with four 108 mm front module bays for compact KVMs and SBC sleds.
 
 **Manufacturer:** Generic (`generic`) · **Device Slug:** `generic-1u-module-tray-4bay` · **Default Revision:** `rev-a` · **Tags:** `modular`, `carrier-tray`, `1u`

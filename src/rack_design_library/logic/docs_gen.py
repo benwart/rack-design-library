@@ -604,6 +604,10 @@ def _render_device_markdown(loaded: LoadedDevice, docs_dir: Path) -> str:
     lines: list[str] = [
         f"# {_esc(device.manufacturer)} {_esc(device.model)}",
         "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
+        "",
     ]
     if device.summary:
         lines.extend([_esc(device.summary), ""])
@@ -695,25 +699,7 @@ def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
         "</div>",
         "</div>",
         "",
-        "## All Devices",
-        "",
-        "| Manufacturer | Model | Type | Slug | Revisions | Height | Tags |",
-        "|---|---|---|---|---|---|---|",
     ]
-    for loaded in devices:
-        dev = loaded.device
-        type_slug, type_title = _classify_device_type(loaded)
-        rel_link = f"{dev.manufacturer_slug}/{dev.slug}.md"
-        rev_list = ", ".join(f"`{r}`" for r in sorted(loaded.revisions))
-        heights = sorted({f"{r.u_height}U" for r in loaded.revisions.values()})
-        tags = ", ".join(f"`{t}`" for t in dev.tags) if dev.tags else "—"
-        lines.append(
-            f"| [{_esc_md(dev.manufacturer)}](manufacturers/{dev.manufacturer_slug}.md) | "
-            f"[{_esc_md(dev.model)}]({rel_link}) | "
-            f"[{_esc_md(type_title)}](types/{type_slug}.md) | "
-            f"`{dev.slug}` | {rev_list} | {', '.join(heights)} | {tags} |"
-        )
-    lines.append("")
     return "\n".join(lines)
 
 
@@ -1030,21 +1016,7 @@ def _render_home_index_markdown(
             "eBay / QuickSpecs to deterministic SVG pipeline"
         ),
         "",
-        "## Devices in Catalog",
-        "",
-        "| Manufacturer | Model | Revisions | Default Summary |",
-        "|---|---|---|---|",
     ]
-    for loaded in devices:
-        dev = loaded.device
-        rel_link = f"devices/{dev.manufacturer_slug}/{dev.slug}.md"
-        default_rev = loaded.revisions[dev.default_revision]
-        revs_str = ", ".join(f"`{r}`" for r in sorted(loaded.revisions))
-        lines.append(
-            f"| {_esc_md(dev.manufacturer)} | [{_esc_md(dev.model)}]({rel_link}) | {revs_str} | "
-            f"{_esc_md(_revision_summary_text(default_rev))} |"
-        )
-    lines.append("")
     return "\n".join(lines)
 
 

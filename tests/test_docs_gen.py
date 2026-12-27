@@ -36,6 +36,11 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
     )
+    # Referrer-aware Back link with valid relative fallback to devices/index.md
+    assert 'class="rdl-back-nav"' in dell_md
+    assert "data-rdl-back-link" in dell_md
+    assert 'href="../index.md"' in dell_md
+
     # WAI-ARIA combobox/listbox structure
     assert 'aria-haspopup="listbox"' in dell_md
     assert 'role="listbox"' in dell_md
@@ -94,6 +99,10 @@ def test_generated_docs_and_js_have_zero_script_or_innerhtml_hazards(
     assert "cloneNode(true)" in js_no_comments
     assert "ArrowDown" in js_no_comments
     assert "Escape" in js_no_comments
+    assert "data-rdl-back-link" in js_no_comments
+    assert "sessionStorage" in js_no_comments
+    assert "document.referrer" in js_no_comments
+    assert "window.location.origin" in js_no_comments
 
 
 def test_docs_gen_escapes_xss_payloads_in_yaml_metadata(tmp_path: Path) -> None:
@@ -177,13 +186,14 @@ def test_docs_gen_escapes_xss_payloads_in_yaml_metadata(tmp_path: Path) -> None:
         assert not re.search(r"<[^>]*\bon[a-z]+\s*=", text, re.IGNORECASE)
 
     for md_path in (
-        docs_dir / "index.md",
-        docs_dir / "devices" / "index.md",
         docs_dir / "devices" / "acme" / "acme-xss.md",
         docs_dir / "devices" / "manufacturers" / "acme.md",
         docs_dir / "devices" / "types" / "other.md",
     ):
         assert "&lt;img src=x onerror=alert(1)&gt;" in md_path.read_text(encoding="utf-8")
+
+    # Manufacturer pill on devices/index.md still escapes manufacturer XSS payload
+    assert "&lt;script&gt;" in (docs_dir / "devices" / "index.md").read_text(encoding="utf-8")
 
     dev_md = (docs_dir / "devices" / "acme" / "acme-xss.md").read_text(encoding="utf-8")
     assert "&lt;script&gt;" in dev_md
@@ -348,7 +358,7 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
     docs_dir = tmp_path / "docs"
     build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    # 1. Categorical landing page (docs/devices/index.md)
+    # 1. Categorical landing page (docs/devices/index.md) — jump cards only, no flat device list
     landing_md = (docs_dir / "devices" / "index.md").read_text(encoding="utf-8")
     assert "Browse by Manufacturer" in landing_md
     assert "Browse by Device Type" in landing_md
@@ -358,9 +368,10 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
         assert f"(manufacturers/{mfr_slug}.md)" in landing_md
     for type_slug in ("module-trays", "servers", "shelves", "switches"):
         assert f"(types/{type_slug}.md)" in landing_md
-    # All-devices table still present below jump cards
-    assert "(dell/dell-poweredge-r740xd.md)" in landing_md
-    assert "(ubiquiti/ubiquiti-usw-pro-max-16.md)" in landing_md
+    assert "## All Devices" not in landing_md
+    assert "All Devices" not in landing_md
+    assert "(dell/dell-poweredge-r740xd.md)" not in landing_md
+    assert "(ubiquiti/ubiquiti-usw-pro-max-16.md)" not in landing_md
 
     # 2. Manufacturers index and per-manufacturer pages
     mfr_index = (docs_dir / "devices" / "manufacturers" / "index.md").read_text(encoding="utf-8")
@@ -397,11 +408,13 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
     trays_md = (docs_dir / "devices" / "types" / "module-trays.md").read_text(encoding="utf-8")
     assert "(../generic/generic-1u-module-tray-4bay.md)" in trays_md
 
-    # 4. Home page links remain consistent with categorical catalog
+    # 4. Home page links remain consistent with categorical catalog and omit device table
     home_md = (docs_dir / "index.md").read_text(encoding="utf-8")
     assert "(devices/index.md)" in home_md
     assert "(devices/manufacturers/index.md)" in home_md
     assert "(devices/types/index.md)" in home_md
+    assert "Devices in Catalog" not in home_md
+    assert "(devices/dell/dell-poweredge-r740xd.md)" not in home_md
 
 
 def test_extra_css_switches_svg_stage_background_for_light_and_dark_themes() -> None:

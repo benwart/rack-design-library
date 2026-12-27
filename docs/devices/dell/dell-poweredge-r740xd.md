@@ -1,5 +1,7 @@
 # Dell PowerEdge R740xd
 
+<p class="rdl-back-nav"><a class="rdl-back-link" href="../index.md" data-rdl-back-link>← Back to Device Catalog</a></p>
+
 2U dual-socket rack server supporting 12x3.5-inch LFF or 24x2.5-inch SFF front storage.
 
 **Manufacturer:** Dell (`dell`) · **Device Slug:** `dell-poweredge-r740xd` · **Default Revision:** `rev-a-12lff` · **Tags:** `server`, `2u`, `storage`, `dell`
