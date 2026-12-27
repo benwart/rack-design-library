@@ -1,0 +1,23 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi ECS-24-PoE
+slug: ubiquiti-ecs-24-poe
+default_revision: rev-a
+summary: 1U full-depth Enterprise Campus 24-port Layer 3 Etherlighting PoE+++ switch (8x 2.5GbE PoE+++ + 16x 10GbE PoE+++ + 2x 25G SFP28) with dual hot-swappable PSUs and 4 hot-swappable fan modules.
+tags:
+- switch
+- 1u
+- full-depth
+- enterprise
+- poe
+- poe-ppp
+- 10gbe
+- multi-gig
+- sfp28
+- etherlighting
+- redundant-psu
+- ubiquiti
+sources:
+- label: Ubiquiti ECS-24-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/ecs-24-poe
