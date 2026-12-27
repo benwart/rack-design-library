@@ -1,0 +1,19 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi ECS-24S-PoE
+slug: ubiquiti-ecs-24s-poe
+default_revision: rev-a
+summary: 1U full-depth Layer 3 Enterprise Campus switch with 8x 2.5GbE PoE+++, 16x 10GbE PoE+++, 4x 25G SFP28 uplinks, 2x 100G QSFP28 rear stacking ports, and dual hot-swappable PSUs.
+tags:
+- switch
+- 1u
+- poe
+- 10gbe
+- 25g
+- stacking
+- enterprise
+- ubiquiti
+sources:
+- label: Ubiquiti ECS-24S-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/ecs-24s-poe
