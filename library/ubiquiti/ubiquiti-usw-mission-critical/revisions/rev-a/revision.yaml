@@ -1,0 +1,222 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 9xGbE PoE+/PoE++ + 368Wh Li-Ion UPS (US)
+release_year: 2021
+part_numbers:
+- USW-Mission-Critical-US
+- USW-Mission-Critical
+notes: >-
+  1U full-depth (480 mm) 9-port 1GbE managed switch with integrated 368Wh
+  Li-Ion UPS battery backup and 1.3-inch LCM touchscreen. Front ports provide
+  4x PoE+ (ports 1-4, up to 32W/port), 4x PoE++ (ports 5-8, up to 60W/port),
+  and 1x non-PoE 1GbE port (port 9) with a 120W total PoE budget. Rear panel
+  provides 2x UPS-backed NEMA 5-15R AC outputs (110V~0.72A 60Hz each, ~80W per
+  outlet), 1x external 48V DC battery backup terminal, and 1x IEC C14 AC inlet
+  (240W max total consumption including PoE and AC outputs).
+u_height: 1
+is_full_depth: true
+depth_mm: 480.0
+weight_kg: 9.2
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 286.8
+  dy_mm: 27.1
+  nx: 0.59428098
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 1
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 302.5
+  dy_mm: 27.1
+  nx: 0.6268131
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 2
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 318.2
+  dy_mm: 27.1
+  nx: 0.65934521
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 3
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 333.9
+  dy_mm: 27.1
+  nx: 0.69187733
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 4
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 350.8
+  dy_mm: 27.1
+  nx: 0.72689598
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 5
+  max_speed_gbps: 1.0
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 366.5
+  dy_mm: 27.1
+  nx: 0.7594281
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 6
+  max_speed_gbps: 1.0
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 382.3
+  dy_mm: 27.1
+  nx: 0.79216743
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 7
+  max_speed_gbps: 1.0
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 398.0
+  dy_mm: 27.1
+  nx: 0.82469954
+  ny: 0.60967379
+  exit_dir: out
+  label: Port 8
+  max_speed_gbps: 1.0
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 432.6
+  dy_mm: 28.0
+  nx: 0.89639453
+  ny: 0.62992126
+  exit_dir: out
+  label: Port 9
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: ac-out-1
+  face: rear
+  physical_connector: nema-5-15
+  category: power
+  role: power
+  dx_mm: 50.1
+  dy_mm: 25.0
+  nx: 0.10381268
+  ny: 0.5624297
+  exit_dir: out
+  label: AC Out 1
+  max_power_watts: 80.0
+  supported_cables:
+  - power-ac
+- port_id: ac-out-2
+  face: rear
+  physical_connector: nema-5-15
+  category: power
+  role: power
+  dx_mm: 101.7
+  dy_mm: 25.0
+  nx: 0.21073353
+  ny: 0.5624297
+  exit_dir: out
+  label: AC Out 2
+  max_power_watts: 80.0
+  supported_cables:
+  - power-ac
+- port_id: dc-battery
+  face: rear
+  physical_connector: dc-terminal
+  category: power
+  role: power
+  dx_mm: 352.4
+  dy_mm: 25.0
+  nx: 0.73021136
+  ny: 0.5624297
+  exit_dir: out
+  label: 48V DC Battery
+  max_power_watts: 240.0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 412.7
+  dy_mm: 25.0
+  nx: 0.85515955
+  ny: 0.5624297
+  exit_dir: out
+  label: AC In
+  max_power_watts: 240.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []

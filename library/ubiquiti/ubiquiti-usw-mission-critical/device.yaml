@@ -1,0 +1,19 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Mission-Critical
+slug: ubiquiti-usw-mission-critical
+default_revision: rev-a
+summary: >-
+  1U Layer 2 9-port 1GbE PoE+/PoE++ managed rack switch with integrated 368Wh
+  Li-Ion UPS battery backup, 2x UPS-backed NEMA 5-15R AC outlets, and an
+  external 48V DC battery terminal.
+tags:
+- switch
+- 1u
+- poe
+- ups
+- ubiquiti
+sources:
+- label: Ubiquiti USW-Mission-Critical Tech Specs
+  url: https://store.ui.com/us/en/products/usw-mission-critical
