@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi ECS-48S
+slug: ubiquiti-ecs-48s
+default_revision: rev-a
+summary: 1U full-depth Enterprise Campus 48-port Layer 3 Etherlighting stackable switch
+  (32x 2.5GbE + 16x 10GbE + 4x 25G SFP28 + 2x rear 100G QSFP28 stacking) with dual
+  hot-swappable 550W PSUs.
+tags:
+- switch
+- 1u
+- enterprise
+- etherlighting
+- multi-gig
+- sfp28
+- qsfp28
+- stackable
+- ubiquiti
+sources:
+- label: Ubiquiti ECS-48S Tech Specs
+  url: https://store.ui.com/us/en/products/ecs-48s
