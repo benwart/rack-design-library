@@ -1,0 +1,246 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2x 3.5" HDD + 8x 1GbE + 2.5GbE WAN + 2x 10G SFP+
+release_year: 2024
+part_numbers:
+- UDM-Pro-Max
+notes: 1U Dream Machine Pro Max (442.4 x 285.6 x 43.7 mm) with 1.3-inch front LCM
+  touchscreen, 32 GB eMMC + 128 GB integrated SSD, two front 3.5-inch SATA NVR HDD
+  bays, 8-port 1GbE RJ45 switch, 2.5GbE RJ45 WAN, and 2x 10G SFP+ ports. Rear houses
+  USP-RPS DC backup input and IEC C14 AC inlet.
+u_height: 1
+is_full_depth: false
+depth_mm: 285.6
+weight_kg: 4.7
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 329.0
+  dy_mm: 14.5
+  nx: 0.681724
+  ny: 0.32620922
+  exit_dir: out
+  label: 1G 1
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 329.0
+  dy_mm: 29.5
+  nx: 0.681724
+  ny: 0.66366704
+  exit_dir: out
+  label: 1G 2
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 344.0
+  dy_mm: 14.5
+  nx: 0.71280564
+  ny: 0.32620922
+  exit_dir: out
+  label: 1G 3
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 344.0
+  dy_mm: 29.5
+  nx: 0.71280564
+  ny: 0.66366704
+  exit_dir: out
+  label: 1G 4
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 359.0
+  dy_mm: 14.5
+  nx: 0.74388728
+  ny: 0.32620922
+  exit_dir: out
+  label: 1G 5
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 359.0
+  dy_mm: 29.5
+  nx: 0.74388728
+  ny: 0.66366704
+  exit_dir: out
+  label: 1G 6
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 374.0
+  dy_mm: 14.5
+  nx: 0.77496892
+  ny: 0.32620922
+  exit_dir: out
+  label: 1G 7
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 374.0
+  dy_mm: 29.5
+  nx: 0.77496892
+  ny: 0.66366704
+  exit_dir: out
+  label: 1G 8
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: wan-9
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 404.0
+  dy_mm: 29.5
+  nx: 0.8371322
+  ny: 0.66366704
+  exit_dir: out
+  label: 2.5G WAN 9
+  max_speed_gbps: 2.5
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfpp-10
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 422.0
+  dy_mm: 14.5
+  nx: 0.87443017
+  ny: 0.32620922
+  exit_dir: out
+  label: 10G WAN 10
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-11
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 422.0
+  dy_mm: 29.5
+  nx: 0.87443017
+  ny: 0.66366704
+  exit_dir: out
+  label: 10G LAN 11
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: rps-1
+  face: rear
+  physical_connector: usp-rps
+  role: power
+  dx_mm: 78.0
+  dy_mm: 23.0
+  nx: 0.16162453
+  ny: 0.51743532
+  exit_dir: out
+  label: USP-RPS DC In
+  category: power
+  direction: input
+  max_power_watts: 100.0
+  supported_cables:
+  - power-dc
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 404.0
+  dy_mm: 22.0
+  nx: 0.8371322
+  ny: 0.49493813
+  exit_dir: out
+  label: AC Power In
+  category: power
+  direction: input
+  max_power_watts: 100.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays:
+- id: front-nvr-hdd
+  face: front
+  form_factor: '3.5'
+  count: 2
+  rows: 1
+  cols: 2
+  orientation: horizontal
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 70.0
+    y_mm: 8.0
+    w_mm: 206.0
+    h_mm: 28.5
+  slots:
+  - bay: 0
+    populated: false
+    media: sata
+    label: HDD 1
+  - bay: 1
+    populated: false
+    media: sata
+    label: HDD 2
+power:
+  max_power_watts: 60.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 205.0

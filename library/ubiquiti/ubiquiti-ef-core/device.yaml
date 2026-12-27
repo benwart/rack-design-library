@@ -1,0 +1,27 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi EF-Core
+slug: ubiquiti-ef-core
+default_revision: rev-a
+summary: 1U Enterprise Firewall Core Cloud Gateway with 2x 1GbE RJ45, 8x 10GbE RJ45,
+  4x 25G SFP28, 4x 100G QSFP28, rear MGMT/console, 5 hot-swap fans, and dual hot-swap
+  550W AC PSUs.
+tags:
+- cloud-gateway
+- gateway
+- firewall
+- router
+- 1u
+- 100g
+- qsfp28
+- 25g
+- sfp28
+- 10g
+- enterprise
+- ubiquiti
+sources:
+- label: Ubiquiti EF-Core Tech Specs
+  url: https://store.ui.com/us/en/category/all-cloud-gateways/products/ef-core
+- label: Ubiquiti EF-Core Quick Installation Guide
+  url: https://ui.com/qig/ef-core

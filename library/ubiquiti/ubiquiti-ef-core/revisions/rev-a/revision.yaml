@@ -1,0 +1,431 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 4x 100G QSFP28 + 4x 25G SFP28 + 8x 10GbE + Dual 550W PSU
+release_year: 2025
+part_numbers:
+- EF-Core
+notes: 1U Enterprise Firewall Core (442.4 x 400.0 x 43.7 mm) with 1.3-inch front LCM
+  touchscreen, integrated 128 GB SSD, 2x 1GbE RJ45 (bottom Shadow Mode HA), 8x 10GbE
+  RJ45, 4x 25G SFP28, and 4x 100G QSFP28 ports (up to 8 WAN ports). Rear houses stacked
+  1GbE MGMT and RJ45 Console ports on the left, 5 hot-swappable fan modules in the
+  center, and dual hot-swappable 550W AC/DC PSUs (IEC C14) on the right.
+u_height: 1
+is_full_depth: false
+depth_mm: 400.0
+weight_kg: 7.85
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 256.5
+  dy_mm: 14.5
+  nx: 0.53149606
+  ny: 0.32620922
+  exit_dir: out
+  label: 1G 1
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 256.5
+  dy_mm: 29.5
+  nx: 0.53149606
+  ny: 0.66366704
+  exit_dir: out
+  label: 1G 2 HA
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-3
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 275.5
+  dy_mm: 14.5
+  nx: 0.57086614
+  ny: 0.32620922
+  exit_dir: out
+  label: 10G 3
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-4
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 275.5
+  dy_mm: 29.5
+  nx: 0.57086614
+  ny: 0.66366704
+  exit_dir: out
+  label: 10G 4
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-5
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 295.5
+  dy_mm: 14.5
+  nx: 0.61230833
+  ny: 0.32620922
+  exit_dir: out
+  label: 10G 5
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-6
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 295.5
+  dy_mm: 29.5
+  nx: 0.61230833
+  ny: 0.66366704
+  exit_dir: out
+  label: 10G 6
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-7
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 315.5
+  dy_mm: 14.5
+  nx: 0.65375052
+  ny: 0.32620922
+  exit_dir: out
+  label: 10G 7
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-8
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 315.5
+  dy_mm: 29.5
+  nx: 0.65375052
+  ny: 0.66366704
+  exit_dir: out
+  label: 10G 8
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-9
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 335.5
+  dy_mm: 14.5
+  nx: 0.69519271
+  ny: 0.32620922
+  exit_dir: out
+  label: 10G 9
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-10
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 335.5
+  dy_mm: 29.5
+  nx: 0.69519271
+  ny: 0.66366704
+  exit_dir: out
+  label: 10G 10
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfp28-11
+  face: front
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 355.0
+  dy_mm: 14.5
+  nx: 0.73559884
+  ny: 0.32620922
+  exit_dir: out
+  label: 25G 11
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp28-12
+  face: front
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 355.0
+  dy_mm: 29.5
+  nx: 0.73559884
+  ny: 0.66366704
+  exit_dir: out
+  label: 25G 12
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp28-13
+  face: front
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 371.5
+  dy_mm: 14.5
+  nx: 0.76978864
+  ny: 0.32620922
+  exit_dir: out
+  label: 25G 13
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp28-14
+  face: front
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 371.5
+  dy_mm: 29.5
+  nx: 0.76978864
+  ny: 0.66366704
+  exit_dir: out
+  label: 25G 14
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-15
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 406.0
+  dy_mm: 14.5
+  nx: 0.84127642
+  ny: 0.32620922
+  exit_dir: out
+  label: 100G 15
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-16
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 406.0
+  dy_mm: 29.5
+  nx: 0.84127642
+  ny: 0.66366704
+  exit_dir: out
+  label: 100G 16
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-17
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 425.0
+  dy_mm: 14.5
+  nx: 0.8806465
+  ny: 0.32620922
+  exit_dir: out
+  label: 100G 17
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-18
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 425.0
+  dy_mm: 29.5
+  nx: 0.8806465
+  ny: 0.66366704
+  exit_dir: out
+  label: 100G 18
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: mgmt-1
+  face: rear
+  physical_connector: rj45-mgmt
+  role: interface
+  dx_mm: 36.5
+  dy_mm: 14.5
+  nx: 0.07563199
+  ny: 0.32620922
+  exit_dir: out
+  label: MGMT
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: console-1
+  face: rear
+  physical_connector: rj45-console
+  role: console
+  dx_mm: 36.5
+  dy_mm: 29.0
+  nx: 0.07563199
+  ny: 0.65241845
+  exit_dir: out
+  label: Console
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 344.0
+  dy_mm: 22.0
+  nx: 0.71280564
+  ny: 0.49493813
+  exit_dir: out
+  label: PSU 1 AC In
+  category: power
+  direction: input
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 422.0
+  dy_mm: 22.0
+  nx: 0.87443017
+  ny: 0.49493813
+  exit_dir: out
+  label: PSU 2 AC In
+  category: power
+  direction: input
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+module_bays:
+- id: fan-bay-1
+  width_mm: 42.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-fan-1u
+  face: rear
+  dx_mm: 56.0
+  dy_mm: 4.2
+  bay_kind: fan
+  hot_swappable: true
+- id: fan-bay-2
+  width_mm: 42.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-fan-1u
+  face: rear
+  dx_mm: 100.0
+  dy_mm: 4.2
+  bay_kind: fan
+  hot_swappable: true
+- id: fan-bay-3
+  width_mm: 42.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-fan-1u
+  face: rear
+  dx_mm: 144.0
+  dy_mm: 4.2
+  bay_kind: fan
+  hot_swappable: true
+- id: fan-bay-4
+  width_mm: 42.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-fan-1u
+  face: rear
+  dx_mm: 188.0
+  dy_mm: 4.2
+  bay_kind: fan
+  hot_swappable: true
+- id: fan-bay-5
+  width_mm: 42.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-fan-1u
+  face: rear
+  dx_mm: 232.0
+  dy_mm: 4.2
+  bay_kind: fan
+  hot_swappable: true
+- id: psu-bay-1
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-psu-1u
+  face: rear
+  dx_mm: 290.0
+  dy_mm: 3.2
+  bay_kind: psu
+  hot_swappable: true
+- id: psu-bay-2
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-psu-1u
+  face: rear
+  dx_mm: 368.0
+  dy_mm: 3.2
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 171.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 585.0

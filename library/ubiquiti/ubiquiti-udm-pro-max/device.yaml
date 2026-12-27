@@ -1,0 +1,23 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi UDM-Pro-Max
+slug: ubiquiti-udm-pro-max
+default_revision: rev-a
+summary: 1U Dream Machine Pro Max Cloud Gateway with dual 3.5-inch SATA NVR bays,
+  8x 1GbE RJ45 switch, 2.5GbE WAN, 2x 10G SFP+, and USP-RPS backup.
+tags:
+- cloud-gateway
+- gateway
+- firewall
+- router
+- nvr
+- 1u
+- 10g
+- sfp-plus
+- ubiquiti
+sources:
+- label: Ubiquiti UDM-Pro-Max Tech Specs
+  url: https://store.ui.com/us/en/category/all-cloud-gateways/products/udm-pro-max
+- label: Ubiquiti UDM-Pro-Max Quick Installation Guide
+  url: https://ui.com/qig/udm-pro-max
