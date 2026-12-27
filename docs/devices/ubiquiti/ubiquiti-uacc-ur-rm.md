@@ -80,7 +80,7 @@
 <tr><td><code>bay-8</code></td><td>46.0 mm</td><td>36.0 mm</td><td>1</td><td><code>unifi-remote-kvm</code></td><td>both</td><td>interface</td><td>—</td></tr>
 </tbody>
 </table></div>
-<div class="rdl-compat-block"><p><strong>Compatible Catalog Modules:</strong></p><ul class="rdl-compat-list"><li><a href="../../catalog/modules/ubiquiti-ur.md">Ubiquiti UniFi Remote KVM (UR)</a></li></ul></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Modules:</strong></p><ul class="rdl-compat-list"><li><a href="../components/modules/ubiquiti-ur.md">Ubiquiti UniFi Remote KVM (UR)</a></li></ul></div>
 
 </section>
 

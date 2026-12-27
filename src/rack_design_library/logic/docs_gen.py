@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -91,28 +93,268 @@ def _default_front_thumb_svg(loaded: LoadedDevice, *, single_line: bool = False)
     return svg
 
 
-def _group_by_manufacturer(
+_SLUG_NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
+
+
+@dataclass(frozen=True)
+class _CatalogEntry:
+    kind: str
+    type_slug: str
+    type_title: str
+    slug: str
+    asset_slug: str
+    name: str
+    manufacturer_slug: str
+    manufacturer_name: str
+    summary: str
+    thumb_html: str
+    item: Any
+
+
+def _slugify_manufacturer(name: str) -> str:
+    slug = _SLUG_NON_ALNUM_RE.sub("-", name.lower()).strip("-")
+    return slug or "generic"
+
+
+def _resolve_component_manufacturer(
+    item: Any,
+    known_mfrs: dict[str, str],
+) -> tuple[str, str]:
+    raw_mfr = getattr(item, "manufacturer", None)
+    if isinstance(raw_mfr, str) and raw_mfr.strip():
+        cleaned = raw_mfr.strip()
+        slug = _slugify_manufacturer(cleaned)
+        return (slug, known_mfrs.get(slug, cleaned))
+
+    slug_val = str(getattr(item, "slug", "")).lower()
+    for mfr_slug, mfr_name in sorted(known_mfrs.items()):
+        if mfr_slug != "generic" and slug_val.startswith(f"{mfr_slug}-"):
+            return (mfr_slug, mfr_name)
+
+    return ("generic", known_mfrs.get("generic", "Generic"))
+
+
+def _build_catalog_entries(
+    catalog: ComponentCatalog | None,
     devices: list[LoadedDevice],
-) -> list[tuple[str, str, list[LoadedDevice]]]:
-    grouped: dict[str, list[LoadedDevice]] = {}
+    catalog_dir: Path | None,
+) -> list[_CatalogEntry]:
+    if catalog is None or catalog.total_items == 0:
+        return []
+
+    known_mfrs: dict[str, str] = {}
+    for loaded in devices:
+        known_mfrs.setdefault(loaded.device.manufacturer_slug, loaded.device.manufacturer)
+    known_mfrs.setdefault("generic", "Generic")
+
+    entries: list[_CatalogEntry] = []
+
+    for rack in catalog.racks:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(rack, known_mfrs)
+        profile_svg = render_rack_profile_svg(rack).replace("\r", " ").replace("\n", " ")
+        thumb = f'<span class="rdl-rack-thumb" aria-hidden="true">{profile_svg}</span>'
+        summary = (
+            f"{rack.u_height}U · {rack.width_mm} × {_format_depth_mm(rack.depth_mm)} · "
+            f"{_format_rack_enclosure(rack)}"
+        )
+        entries.append(
+            _CatalogEntry(
+                kind="racks",
+                type_slug="racks-cabinets",
+                type_title="Racks & Cabinets",
+                slug=rack.slug,
+                asset_slug=catalog_asset_slug(rack.slug),
+                name=rack.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=summary,
+                thumb_html=thumb,
+                item=rack,
+            )
+        )
+
+    for drive in catalog.drives:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(drive, known_mfrs)
+        cap = f" · {drive.default_capacity}" if drive.default_capacity else ""
+        summary = f'{drive.form_factor}" {drive.media} ({drive.interface}){cap}'
+        entries.append(
+            _CatalogEntry(
+                kind="drives",
+                type_slug="storage-drives",
+                type_title="Storage Drives",
+                slug=drive.slug,
+                asset_slug=catalog_asset_slug(drive.slug),
+                name=drive.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=summary,
+                thumb_html="—",
+                item=drive,
+            )
+        )
+
+    for card in catalog.cards:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(card, known_mfrs)
+        bits = [card.height, f"{card.slot_width}-slot"]
+        if card.pcie_gen is not None:
+            lane_txt = f" x{card.lanes}" if card.lanes is not None else ""
+            bits.append(f"PCIe Gen{card.pcie_gen}{lane_txt}")
+        if card.power_watts is not None:
+            bits.append(f"{card.power_watts:g}W")
+        entries.append(
+            _CatalogEntry(
+                kind="cards",
+                type_slug="pcie-add-in-cards",
+                type_title="PCIe Add-In Cards",
+                slug=card.slug,
+                asset_slug=catalog_asset_slug(card.slug),
+                name=card.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=" · ".join(bits),
+                thumb_html=_component_thumb_cell(catalog_dir, card.rear_svg or card.front_svg),
+                item=card,
+            )
+        )
+
+    for mod in catalog.modules:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(mod, known_mfrs)
+        dims = (
+            f"{mod.width_mm:g} × {mod.height_mm:g} mm"
+            if mod.height_mm is not None
+            else f"{mod.width_mm:g} mm wide"
+        )
+        bits = [dims, f"span {mod.bay_span or 1}"]
+        if mod.form_factor:
+            bits.append(mod.form_factor)
+        entries.append(
+            _CatalogEntry(
+                kind="modules",
+                type_slug="carrier-modules",
+                type_title="Carrier Modules",
+                slug=mod.slug,
+                asset_slug=catalog_asset_slug(mod.slug),
+                name=mod.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=" · ".join(bits),
+                thumb_html=_component_thumb_cell(catalog_dir, mod.front_svg or mod.rear_svg),
+                item=mod,
+            )
+        )
+
+    for shelf_item in catalog.shelf_items:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(shelf_item, known_mfrs)
+        depth = f"×{shelf_item.depth_mm:g}" if shelf_item.depth_mm is not None else ""
+        bits = [f"{shelf_item.width_mm:g}×{shelf_item.height_mm:g}{depth} mm"]
+        if shelf_item.weight_kg is not None:
+            bits.append(f"{shelf_item.weight_kg:g} kg")
+        entries.append(
+            _CatalogEntry(
+                kind="shelf-items",
+                type_slug="shelf-items",
+                type_title="Shelf Items",
+                slug=shelf_item.slug,
+                asset_slug=catalog_asset_slug(shelf_item.slug),
+                name=shelf_item.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=" · ".join(bits),
+                thumb_html=_component_thumb_cell(
+                    catalog_dir, shelf_item.front_svg or shelf_item.rear_svg
+                ),
+                item=shelf_item,
+            )
+        )
+
+    for adapter in catalog.adapters:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(adapter, known_mfrs)
+        summary = f"{adapter.from_connector} → {adapter.to_connector}"
+        entries.append(
+            _CatalogEntry(
+                kind="adapters",
+                type_slug="cable-adapters",
+                type_title="Cable Adapters",
+                slug=adapter.slug,
+                asset_slug=catalog_asset_slug(adapter.slug),
+                name=adapter.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=summary,
+                thumb_html="—",
+                item=adapter,
+            )
+        )
+
+    for cable in catalog.cables:
+        mfr_slug, mfr_name = _resolve_component_manufacturer(cable, known_mfrs)
+        summary = (
+            f"{cable.type} · {cable.length_m:g} m · {cable.from_connector} ↔ {cable.to_connector}"
+        )
+        entries.append(
+            _CatalogEntry(
+                kind="cables",
+                type_slug="specialty-cables",
+                type_title="Specialty Cables",
+                slug=cable.slug,
+                asset_slug=catalog_asset_slug(cable.slug),
+                name=cable.name,
+                manufacturer_slug=mfr_slug,
+                manufacturer_name=mfr_name,
+                summary=summary,
+                thumb_html="—",
+                item=cable,
+            )
+        )
+
+    return entries
+
+
+def _group_all_by_manufacturer(
+    devices: list[LoadedDevice],
+    entries: list[_CatalogEntry],
+) -> list[tuple[str, str, list[LoadedDevice], list[_CatalogEntry]]]:
+    dev_grouped: dict[str, list[LoadedDevice]] = {}
+    comp_grouped: dict[str, list[_CatalogEntry]] = {}
     names: dict[str, str] = {}
+
     for loaded in devices:
         slug = loaded.device.manufacturer_slug
-        grouped.setdefault(slug, []).append(loaded)
+        dev_grouped.setdefault(slug, []).append(loaded)
         names.setdefault(slug, loaded.device.manufacturer)
-    return [(slug, names[slug], grouped[slug]) for slug in sorted(grouped)]
+
+    for entry in entries:
+        slug = entry.manufacturer_slug
+        comp_grouped.setdefault(slug, []).append(entry)
+        names.setdefault(slug, entry.manufacturer_name)
+
+    return [
+        (slug, names[slug], dev_grouped.get(slug, []), comp_grouped.get(slug, []))
+        for slug in sorted(names)
+    ]
 
 
-def _group_by_type(
+def _group_all_by_type(
     devices: list[LoadedDevice],
-) -> list[tuple[str, str, list[LoadedDevice]]]:
-    grouped: dict[str, list[LoadedDevice]] = {}
+    entries: list[_CatalogEntry],
+) -> list[tuple[str, str, list[LoadedDevice], list[_CatalogEntry]]]:
+    dev_grouped: dict[str, list[LoadedDevice]] = {}
+    comp_grouped: dict[str, list[_CatalogEntry]] = {}
     titles: dict[str, str] = {}
+
     for loaded in devices:
         type_slug, type_title = _classify_device_type(loaded)
-        grouped.setdefault(type_slug, []).append(loaded)
+        dev_grouped.setdefault(type_slug, []).append(loaded)
         titles.setdefault(type_slug, type_title)
-    return [(slug, titles[slug], grouped[slug]) for slug in sorted(grouped)]
+
+    for entry in entries:
+        comp_grouped.setdefault(entry.type_slug, []).append(entry)
+        titles.setdefault(entry.type_slug, entry.type_title)
+
+    return [
+        (slug, titles[slug], dev_grouped.get(slug, []), comp_grouped.get(slug, []))
+        for slug in sorted(titles)
+    ]
 
 
 def _esc(text: str) -> str:
@@ -516,7 +758,7 @@ def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | No
     compat = _render_compat_links_html(
         "Compatible Catalog Drives",
         [
-            (d.name, f"../../catalog/drives/{catalog_asset_slug(d.slug)}.md")
+            (d.name, f"../components/drives/{catalog_asset_slug(d.slug)}.md")
             for d in _compatible_drives_for_revision(rev, catalog)
         ],
     )
@@ -567,7 +809,7 @@ def _render_pcie_slots_table(rev: DeviceRevision, catalog: ComponentCatalog | No
     compat = _render_compat_links_html(
         "Compatible Catalog Add-In Cards",
         [
-            (c.name, f"../../catalog/cards/{catalog_asset_slug(c.slug)}.md")
+            (c.name, f"../components/cards/{catalog_asset_slug(c.slug)}.md")
             for c in _compatible_cards_for_revision(rev, catalog)
         ],
     )
@@ -616,7 +858,7 @@ def _render_module_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | N
     compat = _render_compat_links_html(
         "Compatible Catalog Modules",
         [
-            (m.name, f"../../catalog/modules/{catalog_asset_slug(m.slug)}.md")
+            (m.name, f"../components/modules/{catalog_asset_slug(m.slug)}.md")
             for m in _compatible_modules_for_revision(rev, catalog)
         ],
     )
@@ -852,58 +1094,26 @@ def _render_device_markdown(
 
 def _render_devices_index_markdown(
     devices: list[LoadedDevice],
-    catalog: ComponentCatalog | None = None,
+    entries: list[_CatalogEntry] | None = None,
 ) -> str:
-    mfr_groups = _group_by_manufacturer(devices)
-    type_groups = _group_by_type(devices)
+    comp_entries = entries or []
+    mfr_groups = _group_all_by_manufacturer(devices, comp_entries)
+    type_groups = _group_all_by_type(devices, comp_entries)
 
     mfr_pills = "\n".join(
-        f"- [{_esc_md(mfr_name)} ({len(items)})](manufacturers/{mfr_slug}.md)"
-        for mfr_slug, mfr_name, items in mfr_groups
+        f"- [{_esc_md(mfr_name)} ({len(devs) + len(comps)})](manufacturers/{mfr_slug}.md)"
+        for mfr_slug, mfr_name, devs, comps in mfr_groups
     )
     type_pills = "\n".join(
-        f"- [{_esc_md(type_title)} ({len(items)})](types/{type_slug}.md)"
-        for type_slug, type_title, items in type_groups
+        f"- [{_esc_md(type_title)} ({len(devs) + len(comps)})](types/{type_slug}.md)"
+        for type_slug, type_title, devs, comps in type_groups
     )
-
-    comp_card: list[str] = []
-    if catalog is not None and catalog.total_items > 0:
-        comp_pills = "\n".join(
-            [
-                f"- [Carrier Modules ({len(catalog.modules)})]"
-                "(../catalog/index.md#carrier-modules)",
-                f"- [Shelf Items ({len(catalog.shelf_items)})](../catalog/index.md#shelf-items)",
-                f"- [PCIe Add-In Cards ({len(catalog.cards)})]"
-                "(../catalog/index.md#pcie-add-in-cards)",
-                f"- [Racks & Cabinets ({len(catalog.racks)})](../catalog/index.md#racks-cabinets)",
-                f"- [Storage Drives ({len(catalog.drives)})](../catalog/index.md#storage-drives)",
-                f"- [Cable Adapters ({len(catalog.adapters)})](../catalog/index.md#cable-adapters)",
-                f"- [Specialty Cables ({len(catalog.cables)})]"
-                "(../catalog/index.md#specialty-cables)",
-            ]
-        )
-        comp_card = [
-            '<div class="rdl-catalog-card" markdown="1">',
-            '<div class="rdl-catalog-card-header" markdown="1">',
-            f"**Modular Components & Accessories** ({catalog.total_items})",
-            "",
-            "[Component Catalog](../catalog/index.md)",
-            "</div>",
-            "",
-            "Jump directly into reusable modules, shelf items, add-in cards, racks, and cables.",
-            "",
-            '<div class="rdl-pill-list" markdown="1">',
-            "",
-            comp_pills,
-            "",
-            "</div>",
-            "</div>",
-        ]
 
     lines: list[str] = [
         "# Device Catalog",
         "",
-        "Searchable catalog of EIA-310 19-inch rack hardware with multi-revision specs, "
+        "Searchable catalog of EIA-310 19-inch rack hardware, enclosures, modules, "
+        "shelf items, add-in cards, drives, adapters, and cables with multi-revision specs, "
         "port coordinates, drive-bay grids, and clean-room SVG faceplates.",
         "",
         '<div class="rdl-catalog-grid" markdown="1">',
@@ -914,7 +1124,7 @@ def _render_devices_index_markdown(
         "[All Manufacturers](manufacturers/index.md)",
         "</div>",
         "",
-        "Jump straight to hardware grouped by vendor.",
+        "Jump straight to rack devices and components grouped by vendor.",
         "",
         '<div class="rdl-pill-list" markdown="1">',
         "",
@@ -929,7 +1139,7 @@ def _render_devices_index_markdown(
         "[All Device Types](types/index.md)",
         "</div>",
         "",
-        "Filter hardware by rack role and form factor.",
+        "Filter rack hardware, enclosures, modules, and accessories by role and form factor.",
         "",
         '<div class="rdl-pill-list" markdown="1">',
         "",
@@ -937,33 +1147,38 @@ def _render_devices_index_markdown(
         "",
         "</div>",
         "</div>",
-        *comp_card,
         "</div>",
         "",
     ]
     return "\n".join(lines)
 
 
-def _render_manufacturers_index_markdown(devices: list[LoadedDevice]) -> str:
-    mfr_groups = _group_by_manufacturer(devices)
+def _render_manufacturers_index_markdown(
+    devices: list[LoadedDevice],
+    entries: list[_CatalogEntry] | None = None,
+) -> str:
+    mfr_groups = _group_all_by_manufacturer(devices, entries or [])
     lines: list[str] = [
         "# Manufacturers",
         "",
         "[← Device Catalog](../index.md) · [Browse by Device Type](../types/index.md)",
         "",
-        "Browse rack hardware organized by manufacturer.",
+        "Browse rack hardware and components organized by manufacturer.",
         "",
-        "| Manufacturer | Devices | Revisions | Device Types |",
-        "|---|---|---|---|",
+        "| Manufacturer | Devices | Components | Revisions | Device Types |",
+        "|---|---|---|---|---|",
     ]
-    for mfr_slug, mfr_name, items in mfr_groups:
-        rev_count = sum(len(d.revisions) for d in items)
+    for mfr_slug, mfr_name, devs, comps in mfr_groups:
+        rev_count = sum(len(d.revisions) for d in devs)
+        type_pairs: set[tuple[str, str]] = {_classify_device_type(d) for d in devs}
+        for comp in comps:
+            type_pairs.add((comp.type_slug, comp.type_title))
         type_links = ", ".join(
-            f"[{_esc_md(title)}](../types/{slug}.md)"
-            for slug, title in sorted({_classify_device_type(d) for d in items})
+            f"[{_esc_md(title)}](../types/{slug}.md)" for slug, title in sorted(type_pairs)
         )
         lines.append(
-            f"| [{_esc_md(mfr_name)}]({mfr_slug}.md) | {len(items)} | {rev_count} | {type_links} |"
+            f"| [{_esc_md(mfr_name)}]({mfr_slug}.md) | {len(devs)} | {len(comps)} | "
+            f"{rev_count if devs else '—'} | {type_links} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -979,60 +1194,101 @@ def _render_thumb_cell(loaded: LoadedDevice) -> str:
 def _render_manufacturer_page_markdown(
     mfr_name: str,
     devices: list[LoadedDevice],
+    entries: list[_CatalogEntry] | None = None,
 ) -> str:
+    comp_entries = entries or []
     rev_total = sum(len(d.revisions) for d in devices)
+    summary_parts: list[str] = []
+    if devices:
+        summary_parts.append(f"{len(devices)} device(s) across {rev_total} hardware revision(s)")
+    if comp_entries:
+        summary_parts.append(f"{len(comp_entries)} component(s)")
+    summary_line = (" and ".join(summary_parts) + ".") if summary_parts else "0 items."
+
     lines: list[str] = [
         f"# {_esc(mfr_name)}",
         "",
         "[← All Manufacturers](index.md) · [Device Catalog](../index.md)",
         "",
-        f"{len(devices)} device(s) across {rev_total} hardware revision(s).",
+        summary_line,
         "",
-        "| Preview | Model | Type | Height | Depth | Revisions | Summary |",
-        "|---|---|---|---|---|---|---|",
     ]
-    for loaded in devices:
-        dev = loaded.device
-        type_slug, type_title = _classify_device_type(loaded)
-        rel_link = f"../{dev.manufacturer_slug}/{dev.slug}.md"
-        heights = ", ".join(sorted({f"{r.u_height}U" for r in loaded.revisions.values()}))
-        depths = _format_device_depths(loaded)
-        rev_count = len(loaded.revisions)
-        rev_label = "revision" if rev_count == 1 else "revisions"
-        thumb_cell = _render_thumb_cell(loaded)
-        summary_txt = _esc_md(dev.summary) if dev.summary else "—"
-        lines.append(
-            f"| {thumb_cell} | [{_esc_md(dev.model)}]({rel_link}) | "
-            f"[{_esc_md(type_title)}](../types/{type_slug}.md) | "
-            f"{heights} | {_esc_md(depths)} | {rev_count} {rev_label} | {summary_txt} |"
+
+    if devices:
+        if comp_entries:
+            lines.extend(["## Rack Devices", ""])
+        lines.extend(
+            [
+                "| Preview | Model | Type | Height | Depth | Revisions | Summary |",
+                "|---|---|---|---|---|---|---|",
+            ]
         )
-    lines.append("")
+        for loaded in devices:
+            dev = loaded.device
+            type_slug, type_title = _classify_device_type(loaded)
+            rel_link = f"../{dev.manufacturer_slug}/{dev.slug}.md"
+            heights = ", ".join(sorted({f"{r.u_height}U" for r in loaded.revisions.values()}))
+            depths = _format_device_depths(loaded)
+            rev_count = len(loaded.revisions)
+            rev_label = "revision" if rev_count == 1 else "revisions"
+            thumb_cell = _render_thumb_cell(loaded)
+            summary_txt = _esc_md(dev.summary) if dev.summary else "—"
+            lines.append(
+                f"| {thumb_cell} | [{_esc_md(dev.model)}]({rel_link}) | "
+                f"[{_esc_md(type_title)}](../types/{type_slug}.md) | "
+                f"{heights} | {_esc_md(depths)} | {rev_count} {rev_label} | {summary_txt} |"
+            )
+        lines.append("")
+
+    if comp_entries:
+        if devices:
+            lines.extend(["## Components & Accessories", ""])
+        lines.extend(
+            [
+                "| Preview | Name | Type | Slug | Summary |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for entry in comp_entries:
+            rel_link = f"../components/{entry.kind}/{entry.asset_slug}.md"
+            lines.append(
+                f"| {entry.thumb_html} | [{_esc_md(entry.name)}]({rel_link}) | "
+                f"[{_esc_md(entry.type_title)}](../types/{entry.type_slug}.md) | "
+                f"[`{_esc_md(entry.slug)}`]({rel_link}) | {_esc_md(entry.summary)} |"
+            )
+        lines.append("")
+
     return "\n".join(lines)
 
 
-def _render_types_index_markdown(devices: list[LoadedDevice]) -> str:
-    type_groups = _group_by_type(devices)
+def _render_types_index_markdown(
+    devices: list[LoadedDevice],
+    entries: list[_CatalogEntry] | None = None,
+) -> str:
+    type_groups = _group_all_by_type(devices, entries or [])
     lines: list[str] = [
         "# Device Types",
         "",
         "[← Device Catalog](../index.md) · [Browse by Manufacturer](../manufacturers/index.md)",
         "",
-        "Browse rack hardware organized by device type and form factor.",
+        "Browse rack hardware, enclosures, modules, and accessories organized by device type.",
         "",
-        "| Device Type | Devices | Revisions | Manufacturers |",
+        "| Device Type | Items | Revisions | Manufacturers |",
         "|---|---|---|---|",
     ]
-    for type_slug, type_title, items in type_groups:
-        rev_count = sum(len(d.revisions) for d in items)
+    for type_slug, type_title, devs, comps in type_groups:
+        rev_count = sum(len(d.revisions) for d in devs)
+        mfr_pairs: set[tuple[str, str]] = {
+            (d.device.manufacturer_slug, d.device.manufacturer) for d in devs
+        }
+        for comp in comps:
+            mfr_pairs.add((comp.manufacturer_slug, comp.manufacturer_name))
         mfr_links = ", ".join(
-            f"[{_esc_md(name)}](../manufacturers/{slug}.md)"
-            for slug, name in sorted(
-                {(d.device.manufacturer_slug, d.device.manufacturer) for d in items}
-            )
+            f"[{_esc_md(name)}](../manufacturers/{slug}.md)" for slug, name in sorted(mfr_pairs)
         )
         lines.append(
-            f"| [{_esc_md(type_title)}]({type_slug}.md) | {len(items)} | "
-            f"{rev_count} | {mfr_links} |"
+            f"| [{_esc_md(type_title)}]({type_slug}.md) | {len(devs) + len(comps)} | "
+            f"{rev_count if devs else '—'} | {mfr_links} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -1181,7 +1437,7 @@ def _render_compat_devices_section(
     links = [
         (
             f"{d.device.manufacturer} {d.device.model}",
-            f"../../devices/{d.device.manufacturer_slug}/{d.device.slug}.md",
+            f"../../{d.device.manufacturer_slug}/{d.device.slug}.md",
         )
         for d in devices
     ]
@@ -1228,8 +1484,8 @@ def _render_module_detail_markdown(
         f"# {_esc(mod.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1278,8 +1534,8 @@ def _render_shelf_item_detail_markdown(
         f"# {_esc(item.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1340,8 +1596,8 @@ def _render_card_detail_markdown(
         f"# {_esc(card.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1381,8 +1637,8 @@ def _render_rack_detail_markdown(rack: RackModelSpec) -> str:
         f"# {_esc(rack.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1446,8 +1702,8 @@ def _render_drive_detail_markdown(
         f"# {_esc(drive.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1481,8 +1737,8 @@ def _render_adapter_detail_markdown(adapter: CableAdapterCatalogSpec) -> str:
         f"# {_esc(adapter.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1525,8 +1781,8 @@ def _render_cable_detail_markdown(cable: CableCatalogSpec) -> str:
         f"# {_esc(cable.name)}",
         "",
         '<p class="rdl-back-nav">'
-        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
-        "← Back to Component Catalog</a></p>",
+        '<a class="rdl-back-link" href="../../index.md" data-rdl-back-link>'
+        "← Back to Device Catalog</a></p>",
         "",
         _render_spec_grid(specs),
         "",
@@ -1536,60 +1792,53 @@ def _render_cable_detail_markdown(cable: CableCatalogSpec) -> str:
     return "\n".join(lines)
 
 
-def _render_component_catalog_markdown(
-    catalog: ComponentCatalog,
-    *,
-    catalog_dir: Path | None = None,
+def _render_component_type_page_markdown(
+    type_title: str,
+    entries: list[_CatalogEntry],
 ) -> str:
+    kind = entries[0].kind if entries else ""
     lines: list[str] = [
-        "# Component Catalog",
+        f"# {_esc(type_title)}",
         "",
-        "Searchable reusable hardware component catalogs exported to `rack-design` "
-        "(`catalog/*.json`) for racks & cabinets, storage drives, PCIe add-in cards, "
-        "carrier modules, shelf items, cable adapters, and specialty cables.",
+        "[← All Device Types](index.md) · [Device Catalog](../index.md)",
         "",
-        f"**Catalog Totals:** {len(catalog.racks)} racks & cabinets · "
-        f"{len(catalog.drives)} drives · {len(catalog.cards)} add-in cards · "
-        f"{len(catalog.modules)} modules · {len(catalog.shelf_items)} shelf items · "
-        f"{len(catalog.adapters)} cable adapters · {len(catalog.cables)} specialty cables.",
-        "",
-        "## Racks & Cabinets",
+        f"{len(entries)} item(s) in catalog.",
         "",
     ]
-    if catalog.racks:
+
+    if kind == "racks":
         lines.extend(
             [
-                "| Preview | Slug | Model | Size (U · W × D) | Usable Depth | Enclosure | Finish |",
+                "| Preview | Manufacturer | Model | Size (U · W × D) | Usable Depth "
+                "| Enclosure | Finish |",
                 "|---|---|---|---|---|---|---|",
             ]
         )
-        for rack in catalog.racks:
-            profile_svg = render_rack_profile_svg(rack).replace("\r", " ").replace("\n", " ")
-            thumb = f'<span class="rdl-rack-thumb" aria-hidden="true">{profile_svg}</span>'
+        for entry in entries:
+            rack: RackModelSpec = entry.item
             size_str = f"{rack.u_height}U · {rack.width_mm} × {_format_depth_mm(rack.depth_mm)}"
             usable_str = _format_depth_mm(rack.usable_depth_mm)
             enc_str = _format_rack_enclosure(rack)
             finish_str = rack.finish or "—"
-            rel = f"racks/{catalog_asset_slug(rack.slug)}.md"
+            rel = f"../components/racks/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| {thumb} | [`{_esc_md(rack.slug)}`]({rel}) | "
+                f"| {entry.thumb_html} | "
+                f"[{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
                 f"[{_esc_md(rack.name)}]({rel}) | "
                 f"{_esc_md(size_str)} | {_esc_md(usable_str)} | "
                 f"{_esc_md(enc_str)} | {_esc_md(finish_str)} |"
             )
-    else:
-        lines.append("_No racks or cabinets registered._")
-
-    lines.extend(["", "## Storage Drives", ""])
-    if catalog.drives:
+    elif kind == "drives":
         lines.extend(
             [
-                "| Slug | Name | Form Factor | Media | Interface "
+                "| Manufacturer | Name | Slug | Form Factor | Media | Interface "
                 "| Speed / PCIe | Default Capacity |",
-                "|---|---|---|---|---|---|---|",
+                "|---|---|---|---|---|---|---|---|",
             ]
         )
-        for drive in catalog.drives:
+        for entry in entries:
+            drive: StorageDriveSpec = entry.item
             speed_bits: list[str] = []
             if drive.speed_gbps is not None:
                 speed_bits.append(f"{drive.speed_gbps:g} Gbps")
@@ -1597,25 +1846,24 @@ def _render_component_catalog_markdown(
                 lane_txt = f" x{drive.pcie_lanes}" if drive.pcie_lanes is not None else ""
                 speed_bits.append(f"Gen{drive.pcie_gen}{lane_txt}")
             speed_str = " · ".join(speed_bits) if speed_bits else "—"
-            rel = f"drives/{catalog_asset_slug(drive.slug)}.md"
+            rel = f"../components/drives/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| [`{_esc_md(drive.slug)}`]({rel}) | [{_esc_md(drive.name)}]({rel}) | "
+                f"| [{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
+                f"[{_esc_md(drive.name)}]({rel}) | [`{_esc_md(drive.slug)}`]({rel}) | "
                 f'{_esc_md(drive.form_factor)}" | {_esc_md(drive.media)} | '
                 f"{_esc_md(drive.interface)} | {_esc_md(speed_str)} | "
                 f"{_esc_md(drive.default_capacity or '—')} |"
             )
-    else:
-        lines.append("_No storage drives registered._")
-
-    lines.extend(["", "## PCIe Add-In Cards", ""])
-    if catalog.cards:
+    elif kind == "cards":
         lines.extend(
             [
-                "| Preview | Slug | Name | Height | Width | PCIe | Power | Ports |",
+                "| Preview | Manufacturer | Name | Height | Width | PCIe | Power | Ports |",
                 "|---|---|---|---|---|---|---|---|",
             ]
         )
-        for card in catalog.cards:
+        for entry in entries:
+            card: AddInCardSpec = entry.item
             pcie_bits: list[str] = []
             if card.pcie_gen is not None:
                 pcie_bits.append(f"Gen{card.pcie_gen}")
@@ -1630,25 +1878,25 @@ def _render_component_catalog_markdown(
                 if card.ports
                 else "—"
             )
-            thumb = _component_thumb_cell(catalog_dir, card.rear_svg or card.front_svg)
-            rel = f"cards/{catalog_asset_slug(card.slug)}.md"
+            rel = f"../components/cards/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| {thumb} | [`{_esc_md(card.slug)}`]({rel}) | [{_esc_md(card.name)}]({rel}) | "
+                f"| {entry.thumb_html} | "
+                f"[{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
+                f"[{_esc_md(card.name)}]({rel}) | "
                 f"{_esc_md(card.height)} | {card.slot_width}-slot | {_esc_md(pcie_str)} | "
                 f"{_esc_md(power_str)} | {ports_str} |"
             )
-    else:
-        lines.append("_No PCIe add-in cards registered._")
-
-    lines.extend(["", "## Carrier Modules", ""])
-    if catalog.modules:
+    elif kind == "modules":
         lines.extend(
             [
-                "| Preview | Slug | Name | Dimensions (mm) | Bay Span | Form Factor | Ports |",
+                "| Preview | Manufacturer | Name | Dimensions (mm) | Bay Span "
+                "| Form Factor | Ports |",
                 "|---|---|---|---|---|---|---|",
             ]
         )
-        for mod in catalog.modules:
+        for entry in entries:
+            mod: ModuleSpec = entry.item
             dims = (
                 f"{mod.width_mm:g} × {mod.height_mm:g}"
                 if mod.height_mm is not None
@@ -1661,25 +1909,24 @@ def _render_component_catalog_markdown(
                 if mod.ports
                 else "—"
             )
-            thumb = _component_thumb_cell(catalog_dir, mod.front_svg or mod.rear_svg)
-            rel = f"modules/{catalog_asset_slug(mod.slug)}.md"
+            rel = f"../components/modules/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| {thumb} | [`{_esc_md(mod.slug)}`]({rel}) | [{_esc_md(mod.name)}]({rel}) | "
+                f"| {entry.thumb_html} | "
+                f"[{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
+                f"[{_esc_md(mod.name)}]({rel}) | "
                 f"{_esc_md(dims)} | {mod.bay_span or 1} | "
                 f"{_esc_md(mod.form_factor or '—')} | {ports_str} |"
             )
-    else:
-        lines.append("_No carrier modules registered._")
-
-    lines.extend(["", "## Shelf Items", ""])
-    if catalog.shelf_items:
+    elif kind == "shelf-items":
         lines.extend(
             [
-                "| Preview | Slug | Name | Dimensions (W×H×D mm) | Weight | Ports |",
+                "| Preview | Manufacturer | Name | Dimensions (W×H×D mm) | Weight | Ports |",
                 "|---|---|---|---|---|---|",
             ]
         )
-        for item in catalog.shelf_items:
+        for entry in entries:
+            item: ShelfItemCatalogSpec = entry.item
             depth = (
                 f"×{item.depth_mm:g} ({item.depth_mm / 25.4:.1f} in)"
                 if item.depth_mm is not None
@@ -1694,24 +1941,23 @@ def _render_component_catalog_markdown(
                 if item.ports
                 else "—"
             )
-            thumb = _component_thumb_cell(catalog_dir, item.front_svg or item.rear_svg)
-            rel = f"shelf-items/{catalog_asset_slug(item.slug)}.md"
+            rel = f"../components/shelf-items/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| {thumb} | [`{_esc_md(item.slug)}`]({rel}) | [{_esc_md(item.name)}]({rel}) | "
+                f"| {entry.thumb_html} | "
+                f"[{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
+                f"[{_esc_md(item.name)}]({rel}) | "
                 f"{_esc_md(dims)} | {_esc_md(weight)} | {ports_str} |"
             )
-    else:
-        lines.append("_No shelf items registered._")
-
-    lines.extend(["", "## Cable Adapters", ""])
-    if catalog.adapters:
+    elif kind == "adapters":
         lines.extend(
             [
-                "| Slug | Name | Conversion | Capabilities | Manufacturer |",
+                "| Manufacturer | Name | Slug | Conversion | Capabilities |",
                 "|---|---|---|---|---|",
             ]
         )
-        for adapter in catalog.adapters:
+        for entry in entries:
+            adapter: CableAdapterCatalogSpec = entry.item
             cap_bits: list[str] = []
             if adapter.max_speed_gbps is not None:
                 cap_bits.append(f"{adapter.max_speed_gbps:g} Gbps")
@@ -1720,25 +1966,24 @@ def _render_component_catalog_markdown(
             if adapter.max_power_watts is not None:
                 cap_bits.append(f"{adapter.max_power_watts:g}W")
             caps = " · ".join(cap_bits) if cap_bits else "—"
-            rel = f"adapters/{catalog_asset_slug(adapter.slug)}.md"
+            rel = f"../components/adapters/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| [`{_esc_md(adapter.slug)}`]({rel}) | [{_esc_md(adapter.name)}]({rel}) | "
+                f"| [{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
+                f"[{_esc_md(adapter.name)}]({rel}) | [`{_esc_md(adapter.slug)}`]({rel}) | "
                 f"`{_esc_md(adapter.from_connector)}` → `{_esc_md(adapter.to_connector)}` | "
-                f"{_esc_md(caps)} | {_esc_md(adapter.manufacturer or '—')} |"
+                f"{_esc_md(caps)} |"
             )
-    else:
-        lines.append("_No cable adapters registered._")
-
-    lines.extend(["", "## Specialty Cables", ""])
-    if catalog.cables:
+    elif kind == "cables":
         lines.extend(
             [
-                "| Slug | Name | Type | Length | Connectors | OD / Min Bend "
-                "| Direction | Capabilities | Manufacturer |",
+                "| Manufacturer | Name | Slug | Type | Length | Connectors | OD / Min Bend "
+                "| Direction | Capabilities |",
                 "|---|---|---|---|---|---|---|---|---|",
             ]
         )
-        for cable in catalog.cables:
+        for entry in entries:
+            cable: CableCatalogSpec = entry.item
             geom_bits: list[str] = []
             if cable.od_mm is not None:
                 geom_bits.append(f"{cable.od_mm:g} mm OD")
@@ -1756,16 +2001,15 @@ def _render_component_catalog_markdown(
             if cable.max_bandwidth_gbps is not None:
                 cap_bits.append(f"{cable.max_bandwidth_gbps:g} Gbps BW")
             caps_str = " · ".join(cap_bits) if cap_bits else "—"
-            rel = f"cables/{catalog_asset_slug(cable.slug)}.md"
+            rel = f"../components/cables/{entry.asset_slug}.md"
+            mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
             lines.append(
-                f"| [`{_esc_md(cable.slug)}`]({rel}) | [{_esc_md(cable.name)}]({rel}) | "
+                f"| [{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
+                f"[{_esc_md(cable.name)}]({rel}) | [`{_esc_md(cable.slug)}`]({rel}) | "
                 f"`{_esc_md(cable.type)}` | {cable.length_m:g} m | "
                 f"`{_esc_md(cable.from_connector)}` ↔ `{_esc_md(cable.to_connector)}` | "
-                f"{_esc_md(geom_str)} | {_esc_md(dir_str)} | "
-                f"{_esc_md(caps_str)} | {_esc_md(cable.manufacturer)} |"
+                f"{_esc_md(geom_str)} | {_esc_md(dir_str)} | {_esc_md(caps_str)} |"
             )
-    else:
-        lines.append("_No specialty cables registered._")
 
     lines.append("")
     return "\n".join(lines)
@@ -1789,12 +2033,10 @@ def _render_home_index_markdown(
         "",
         "## Quick Links",
         "",
-        "- [Device Catalog](devices/index.md) — Browse by "
+        "- [Device Catalog](devices/index.md) — Browse all rack hardware, enclosures, drives, "
+        "PCIe cards, modules, shelf items, adapters, and cables by "
         "[Manufacturer](devices/manufacturers/index.md) or "
-        "[Device Type](devices/types/index.md), or compare multi-revision faceplates",
-        "- [Component Catalog](catalog/index.md) — "
-        "Reusable racks & cabinets, storage drives, PCIe cards, modules, shelf items, "
-        "cable adapters, and specialty cables",
+        "[Device Type](devices/types/index.md)",
         (
             "- [Standards & Architecture](standards.md) — "
             "NetBox, Redfish, EIA-310-D, and copyright boundary"
@@ -1820,8 +2062,13 @@ def build_docs_pages(
     docs_dir.mkdir(parents=True, exist_ok=True)
     devices_docs_dir = docs_dir / "devices"
     devices_docs_dir.mkdir(parents=True, exist_ok=True)
-    catalog_docs_dir = docs_dir / "catalog"
-    catalog_docs_dir.mkdir(parents=True, exist_ok=True)
+    components_docs_dir = devices_docs_dir / "components"
+    library_catalog_dir = library_dir / "catalog"
+    catalog_entries = _build_catalog_entries(
+        catalog,
+        devices,
+        library_catalog_dir if library_catalog_dir.is_dir() else None,
+    )
 
     index_entries: list[dict[str, Any]] = []
     generated_files: list[str] = []
@@ -1869,7 +2116,7 @@ def build_docs_pages(
 
     catalog_path = devices_docs_dir / "index.md"
     catalog_path.write_text(
-        _render_devices_index_markdown(devices, catalog=catalog),
+        _render_devices_index_markdown(devices, catalog_entries),
         encoding="utf-8",
     )
     generated_files.append(str(catalog_path))
@@ -1877,12 +2124,17 @@ def build_docs_pages(
     manufacturers_dir = devices_docs_dir / "manufacturers"
     manufacturers_dir.mkdir(parents=True, exist_ok=True)
     mfr_index_path = manufacturers_dir / "index.md"
-    mfr_index_path.write_text(_render_manufacturers_index_markdown(devices), encoding="utf-8")
+    mfr_index_path.write_text(
+        _render_manufacturers_index_markdown(devices, catalog_entries),
+        encoding="utf-8",
+    )
     generated_files.append(str(mfr_index_path))
-    for mfr_slug, mfr_name, mfr_devices in _group_by_manufacturer(devices):
+    for mfr_slug, mfr_name, mfr_devices, mfr_components in _group_all_by_manufacturer(
+        devices, catalog_entries
+    ):
         mfr_page = manufacturers_dir / f"{mfr_slug}.md"
         mfr_page.write_text(
-            _render_manufacturer_page_markdown(mfr_name, mfr_devices),
+            _render_manufacturer_page_markdown(mfr_name, mfr_devices, mfr_components),
             encoding="utf-8",
         )
         generated_files.append(str(mfr_page))
@@ -1890,28 +2142,28 @@ def build_docs_pages(
     types_dir = devices_docs_dir / "types"
     types_dir.mkdir(parents=True, exist_ok=True)
     types_index_path = types_dir / "index.md"
-    types_index_path.write_text(_render_types_index_markdown(devices), encoding="utf-8")
-    generated_files.append(str(types_index_path))
-    for type_slug, type_title, type_devices in _group_by_type(devices):
-        type_page = types_dir / f"{type_slug}.md"
-        type_page.write_text(
-            _render_type_page_markdown(type_title, type_devices),
-            encoding="utf-8",
-        )
-        generated_files.append(str(type_page))
-
-    library_catalog_dir = library_dir / "catalog"
-    comp_catalog_page = catalog_docs_dir / "index.md"
-    comp_catalog_page.write_text(
-        _render_component_catalog_markdown(
-            catalog,
-            catalog_dir=library_catalog_dir if library_catalog_dir.is_dir() else None,
-        ),
+    types_index_path.write_text(
+        _render_types_index_markdown(devices, catalog_entries),
         encoding="utf-8",
     )
-    generated_files.append(str(comp_catalog_page))
+    generated_files.append(str(types_index_path))
+    for type_slug, type_title, type_devices, type_components in _group_all_by_type(
+        devices, catalog_entries
+    ):
+        type_page = types_dir / f"{type_slug}.md"
+        if type_devices:
+            type_page.write_text(
+                _render_type_page_markdown(type_title, type_devices),
+                encoding="utf-8",
+            )
+        else:
+            type_page.write_text(
+                _render_component_type_page_markdown(type_title, type_components),
+                encoding="utf-8",
+            )
+        generated_files.append(str(type_page))
 
-    # Dedicated detail pages under docs/catalog/<kind>/<slug>.md
+    # Dedicated component detail pages under docs/devices/components/<kind>/<slug>.md
     detail_pages: list[tuple[str, str, str]] = []
     for rack in catalog.racks:
         detail_pages.append(
@@ -1969,7 +2221,7 @@ def build_docs_pages(
         )
 
     for kind_dir, page_slug, content in detail_pages:
-        detail_path = catalog_docs_dir / kind_dir / f"{page_slug}.md"
+        detail_path = components_docs_dir / kind_dir / f"{page_slug}.md"
         detail_path.parent.mkdir(parents=True, exist_ok=True)
         detail_path.write_text(content, encoding="utf-8")
         generated_files.append(str(detail_path))
@@ -1993,7 +2245,7 @@ def build_docs_pages(
         "racks": [r.slug for r in catalog.racks],
         "cables": [c.slug for c in catalog.cables],
     }
-    comp_catalog_json = catalog_docs_dir / "catalog-index.json"
+    comp_catalog_json = devices_docs_dir / "catalog-index.json"
     comp_catalog_json.write_text(
         json.dumps(comp_catalog_meta, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

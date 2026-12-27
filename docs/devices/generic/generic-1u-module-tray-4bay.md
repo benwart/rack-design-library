@@ -72,7 +72,7 @@
 <tr><td><code>bay-4</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td><td>—</td><td>—</td></tr>
 </tbody>
 </table></div>
-<div class="rdl-compat-block"><p><strong>Compatible Catalog Modules:</strong></p><ul class="rdl-compat-list"><li><a href="../../catalog/modules/jetkvm-compact-module.md">JetKVM Compact Rack Module</a></li><li><a href="../../catalog/modules/rpi5-compute-module.md">Raspberry Pi 5 Rack Carrier Sled</a></li></ul></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Modules:</strong></p><ul class="rdl-compat-list"><li><a href="../components/modules/jetkvm-compact-module.md">JetKVM Compact Rack Module</a></li><li><a href="../components/modules/rpi5-compute-module.md">Raspberry Pi 5 Rack Carrier Sled</a></li></ul></div>
 
 </section>
 

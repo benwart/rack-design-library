@@ -238,8 +238,8 @@
     if (last === "types") {
       return "Device Types";
     }
-    if (last === "catalog") {
-      return "Component Catalog";
+    if (last === "components") {
+      return "Device Catalog";
     }
     return last
       .split("-")

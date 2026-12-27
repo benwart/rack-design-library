@@ -334,9 +334,10 @@ def test_docs_build_pages_command(tmp_path: Path) -> None:
     assert (docs_out / "index.md").is_file()
     assert (docs_out / "devices" / "index.md").is_file()
     assert (docs_out / "devices" / "device-index.json").is_file()
-    assert (docs_out / "catalog" / "index.md").is_file()
-    assert (docs_out / "catalog" / "catalog-index.json").is_file()
+    assert (docs_out / "devices" / "catalog-index.json").is_file()
+    assert not (docs_out / "catalog").exists()
     assert (docs_out / "devices" / "dell" / "dell-poweredge-r740xd.md").is_file()
+    assert (docs_out / "devices" / "components" / "modules" / "ubiquiti-ur.md").is_file()
 
 
 def test_library_upgrade_cli_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

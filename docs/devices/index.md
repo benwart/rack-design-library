@@ -1,62 +1,53 @@
 # Device Catalog
 
-Searchable catalog of EIA-310 19-inch rack hardware with multi-revision specs, port coordinates, drive-bay grids, and clean-room SVG faceplates.
+Searchable catalog of EIA-310 19-inch rack hardware, enclosures, modules, shelf items, add-in cards, drives, adapters, and cables with multi-revision specs, port coordinates, drive-bay grids, and clean-room SVG faceplates.
 
 <div class="rdl-catalog-grid" markdown="1">
 <div class="rdl-catalog-card" markdown="1">
 <div class="rdl-catalog-card-header" markdown="1">
-**Browse by Manufacturer** (4)
+**Browse by Manufacturer** (9)
 
 [All Manufacturers](manufacturers/index.md)
 </div>
 
-Jump straight to hardware grouped by vendor.
+Jump straight to rack devices and components grouped by vendor.
 
 <div class="rdl-pill-list" markdown="1">
 
+- [Cable Matters (1)](manufacturers/cable-matters.md)
 - [Dell (1)](manufacturers/dell.md)
-- [Generic (2)](manufacturers/generic.md)
+- [FS (1)](manufacturers/fs.md)
+- [Generic (12)](manufacturers/generic.md)
+- [NavePoint (1)](manufacturers/navepoint.md)
+- [StarTech.com (2)](manufacturers/startech-com.md)
 - [Supermicro (1)](manufacturers/supermicro.md)
-- [Ubiquiti (38)](manufacturers/ubiquiti.md)
+- [Tripp Lite (1)](manufacturers/tripp-lite.md)
+- [Ubiquiti (48)](manufacturers/ubiquiti.md)
 
 </div>
 </div>
 <div class="rdl-catalog-card" markdown="1">
 <div class="rdl-catalog-card-header" markdown="1">
-**Browse by Device Type** (4)
+**Browse by Device Type** (11)
 
 [All Device Types](types/index.md)
 </div>
 
-Filter hardware by rack role and form factor.
+Filter rack hardware, enclosures, modules, and accessories by role and form factor.
 
 <div class="rdl-pill-list" markdown="1">
 
+- [Cable Adapters (3)](types/cable-adapters.md)
+- [Carrier Modules (3)](types/carrier-modules.md)
 - [Module Trays (12)](types/module-trays.md)
+- [PCIe Add-In Cards (4)](types/pcie-add-in-cards.md)
+- [Racks &amp; Cabinets (4)](types/racks-cabinets.md)
 - [Servers (2)](types/servers.md)
+- [Shelf Items (4)](types/shelf-items.md)
 - [Shelves (1)](types/shelves.md)
+- [Specialty Cables (5)](types/specialty-cables.md)
+- [Storage Drives (3)](types/storage-drives.md)
 - [Switches (27)](types/switches.md)
-
-</div>
-</div>
-<div class="rdl-catalog-card" markdown="1">
-<div class="rdl-catalog-card-header" markdown="1">
-**Modular Components & Accessories** (26)
-
-[Component Catalog](../catalog/index.md)
-</div>
-
-Jump directly into reusable modules, shelf items, add-in cards, racks, and cables.
-
-<div class="rdl-pill-list" markdown="1">
-
-- [Carrier Modules (3)](../catalog/index.md#carrier-modules)
-- [Shelf Items (4)](../catalog/index.md#shelf-items)
-- [PCIe Add-In Cards (4)](../catalog/index.md#pcie-add-in-cards)
-- [Racks & Cabinets (4)](../catalog/index.md#racks-cabinets)
-- [Storage Drives (3)](../catalog/index.md#storage-drives)
-- [Cable Adapters (3)](../catalog/index.md#cable-adapters)
-- [Specialty Cables (5)](../catalog/index.md#specialty-cables)
 
 </div>
 </div>
