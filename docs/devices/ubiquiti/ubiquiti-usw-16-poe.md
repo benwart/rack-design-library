@@ -40,6 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2020</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-16-POE</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-16-poe--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>60W max · 42W PoE · 1x PSU · 61.4 BTU/hr</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

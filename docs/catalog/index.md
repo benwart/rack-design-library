@@ -1,8 +1,8 @@
 # Component Catalog
 
-Searchable reusable hardware component catalogs exported to `rack-design` (`catalog/*.json`) for racks & cabinets, storage drives, PCIe add-in cards, carrier modules, shelf items, and cable adapters.
+Searchable reusable hardware component catalogs exported to `rack-design` (`catalog/*.json`) for racks & cabinets, storage drives, PCIe add-in cards, carrier modules, shelf items, cable adapters, and specialty cables.
 
-**Catalog Totals:** 4 racks & cabinets · 3 drives · 4 add-in cards · 3 modules · 4 shelf items · 3 cable adapters.
+**Catalog Totals:** 4 racks & cabinets · 3 drives · 4 add-in cards · 3 modules · 4 shelf items · 3 cable adapters · 5 specialty cables.
 
 ## Racks & Cabinets
 
@@ -54,3 +54,13 @@ Searchable reusable hardware component catalogs exported to `rack-design` (`cata
 | `c14-to-c13-ext` | IEC C14 to C13 Power Extension Adapter | `c14` → `c13` | 1800W | Tripp Lite |
 | `sfp+-to-rj45` | SFP+ 10GBASE-T Copper Transceiver | `sfp+` → `rj45` | 10 Gbps | FS |
 | `usb-c-to-hdmi` | USB-C to HDMI 2.1 Active Adapter | `usb-c` → `hdmi` | 48 Gbps BW | Cable Matters |
+
+## Specialty Cables
+
+| Slug | Name | Type | Length | Connectors | OD / Min Bend | Direction | Capabilities | Manufacturer |
+|---|---|---|---|---|---|---|---|---|
+| `ubiquiti-uacc-cable-uhs-1m` | UniFi Thin HDMI Cable (1m) | `hdmi` | 1 m | `hdmi` ↔ `hdmi` | 2.8 mm OD · 11.2 mm bend | Bidirectional | 48 Gbps BW | Ubiquiti |
+| `ubiquiti-uacc-cable-uhs-2m` | UniFi Thin HDMI Cable (2m) | `hdmi` | 2 m | `hdmi` ↔ `hdmi` | 4 mm OD · 32 mm bend | Bidirectional | 48 Gbps BW | Ubiquiti |
+| `ubiquiti-uacc-cable-uhs-5m` | UniFi Thin HDMI Cable (5m AOC) | `hdmi` | 5 m | `hdmi` ↔ `hdmi` | 3.3 mm OD · 26.4 mm bend | Unidirectional | 48 Gbps BW | Ubiquiti |
+| `ubiquiti-uacc-ur-cable-rs232-db9-1-8m` | UniFi Remote KVM RS232 DB9 Cable (1.8m) | `serial-rs232` | 1.8 m | `usb-c` ↔ `db9` | — | Bidirectional | — | Ubiquiti |
+| `ubiquiti-uacc-ur-cable-rs232-rj45-1-8m` | UniFi Remote KVM RS232 RJ45 Cable (1.8m) | `serial-rs232` | 1.8 m | `usb-c` ↔ `console` | — | Bidirectional | — | Ubiquiti |

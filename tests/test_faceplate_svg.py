@@ -392,3 +392,87 @@ def test_dual_face_module_bay_and_side_profile_svgs() -> None:
     assert 'class="rdl-rack-profile-svg"' in rack_svg
     assert "900 mm (35.4 in)" in rack_svg
     assert "780 mm usable" in rack_svg
+
+
+def test_v1_10_connector_and_psu_bay_svg_glyphs() -> None:
+    from rack_design_library.models import ModuleBaySpec
+
+    device = DeviceDefinition(
+        manufacturer="Test",
+        manufacturer_slug="test",
+        model="v1.10 Switch",
+        slug="test-v1-10-switch",
+        default_revision="rev-a",
+    )
+    rev = DeviceRevision(
+        schema_version="1.1.0",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+        module_bays=[
+            ModuleBaySpec(
+                id="psu-1",
+                width_mm=80.0,
+                face="rear",
+                bay_kind="psu",
+                hot_swappable=True,
+                dx_mm=10.0,
+            )
+        ],
+        ports=[
+            PortSpec(
+                port_id="p-sfp28", face="front", physical_connector="sfp28", dx_mm=40.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="p-qsfp-dd",
+                face="front",
+                physical_connector="qsfp-dd",
+                dx_mm=70.0,
+                dy_mm=22.0,
+            ),
+            PortSpec(
+                port_id="p-sma", face="front", physical_connector="sma", dx_mm=100.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="p-bnc", face="front", physical_connector="bnc", dx_mm=120.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="p-db9", face="front", physical_connector="db9", dx_mm=150.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="p-rps",
+                face="rear",
+                physical_connector="usp-rps",
+                role="power",
+                dx_mm=200.0,
+                dy_mm=22.0,
+            ),
+            PortSpec(
+                port_id="p-barrel",
+                face="rear",
+                physical_connector="dc-barrel",
+                role="power",
+                dx_mm=240.0,
+                dy_mm=22.0,
+            ),
+            PortSpec(
+                port_id="p-term",
+                face="rear",
+                physical_connector="dc-terminal",
+                role="power",
+                dx_mm=280.0,
+                dy_mm=22.0,
+            ),
+        ],
+    )
+    front_svg = render_faceplate_svg(device, rev, face="front")
+    rear_svg = render_faceplate_svg(device, rev, face="rear")
+    assert sanitize_svg(front_svg).startswith("<svg ")
+    assert sanitize_svg(rear_svg).startswith("<svg ")
+    for pid in ("p-sfp28", "p-qsfp-dd", "p-sma", "p-bnc", "p-db9"):
+        assert f'id="port-{pid}"' in front_svg
+    assert "<polygon " in front_svg
+    for pid in ("p-rps", "p-barrel", "p-term"):
+        assert f'id="port-{pid}"' in rear_svg
+    assert 'id="module-bay-psu-1"' in rear_svg
+    assert 'stroke="#f59e0b"' in rear_svg

@@ -103,14 +103,14 @@
 <tr><td><code>psu-1</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>750W · power-ac</td><td>54.0</td><td>58.0</td><td>out</td><td>PSU 1</td></tr>
 <tr><td><code>psu-2</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>750W · power-ac</td><td>104.0</td><td>58.0</td><td>out</td><td>PSU 2</td></tr>
 <tr><td><code>idrac</code></td><td>rear</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>164.0</td><td>62.0</td><td>out</td><td>iDRAC9</td></tr>
-<tr><td><code>serial-1</code></td><td>rear</td><td><code>de-9</code></td><td><code>console</code></td><td>console</td><td>—</td><td>188.0</td><td>62.0</td><td>out</td><td>Serial</td></tr>
+<tr><td><code>serial-1</code></td><td>rear</td><td><code>de-9</code></td><td><code>db9</code></td><td>console</td><td>—</td><td>188.0</td><td>62.0</td><td>out</td><td>Serial</td></tr>
 <tr><td><code>vga-rear</code></td><td>rear</td><td><code>vga</code></td><td><code>vga</code></td><td>rear-port</td><td>—</td><td>214.0</td><td>62.0</td><td>out</td><td>VGA</td></tr>
 <tr><td><code>nic-1</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>248.0</td><td>62.0</td><td>out</td><td>NDC 1</td></tr>
 <tr><td><code>nic-2</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>266.0</td><td>62.0</td><td>out</td><td>NDC 2</td></tr>
 <tr><td><code>nic-3</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>284.0</td><td>62.0</td><td>out</td><td>NDC 3</td></tr>
 <tr><td><code>nic-4</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>302.0</td><td>62.0</td><td>out</td><td>NDC 4</td></tr>
-<tr><td><code>sfp28-1</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp+</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>340.0</td><td>62.0</td><td>out</td><td>25G 1</td></tr>
-<tr><td><code>sfp28-2</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp+</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>360.0</td><td>62.0</td><td>out</td><td>25G 2</td></tr>
+<tr><td><code>sfp28-1</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp28</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>340.0</td><td>62.0</td><td>out</td><td>25G 1</td></tr>
+<tr><td><code>sfp28-2</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp28</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>360.0</td><td>62.0</td><td>out</td><td>25G 2</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -186,14 +186,14 @@
 <tr><td><code>psu-1</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>1100W · power-ac</td><td>54.0</td><td>58.0</td><td>out</td><td>PSU 1</td></tr>
 <tr><td><code>psu-2</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>1100W · power-ac</td><td>104.0</td><td>58.0</td><td>out</td><td>PSU 2</td></tr>
 <tr><td><code>idrac</code></td><td>rear</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>164.0</td><td>62.0</td><td>out</td><td>iDRAC9</td></tr>
-<tr><td><code>serial-1</code></td><td>rear</td><td><code>de-9</code></td><td><code>console</code></td><td>console</td><td>—</td><td>188.0</td><td>62.0</td><td>out</td><td>Serial</td></tr>
+<tr><td><code>serial-1</code></td><td>rear</td><td><code>de-9</code></td><td><code>db9</code></td><td>console</td><td>—</td><td>188.0</td><td>62.0</td><td>out</td><td>Serial</td></tr>
 <tr><td><code>vga-rear</code></td><td>rear</td><td><code>vga</code></td><td><code>vga</code></td><td>rear-port</td><td>—</td><td>214.0</td><td>62.0</td><td>out</td><td>VGA</td></tr>
 <tr><td><code>nic-1</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>248.0</td><td>62.0</td><td>out</td><td>NDC 1</td></tr>
 <tr><td><code>nic-2</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>266.0</td><td>62.0</td><td>out</td><td>NDC 2</td></tr>
 <tr><td><code>nic-3</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>284.0</td><td>62.0</td><td>out</td><td>NDC 3</td></tr>
 <tr><td><code>nic-4</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>—</td><td>302.0</td><td>62.0</td><td>out</td><td>NDC 4</td></tr>
-<tr><td><code>sfp28-1</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp+</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>340.0</td><td>62.0</td><td>out</td><td>25G 1</td></tr>
-<tr><td><code>sfp28-2</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp+</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>360.0</td><td>62.0</td><td>out</td><td>25G 2</td></tr>
+<tr><td><code>sfp28-1</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp28</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>340.0</td><td>62.0</td><td>out</td><td>25G 1</td></tr>
+<tr><td><code>sfp28-2</code></td><td>rear</td><td><code>sfp28</code></td><td><code>sfp28</code></td><td>interface</td><td>25 Gbps · dac-twinax, fiber-om3-om4, fiber-os2</td><td>360.0</td><td>62.0</td><td>out</td><td>25G 2</td></tr>
 </tbody>
 </table></div>
 </section>

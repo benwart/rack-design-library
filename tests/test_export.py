@@ -182,10 +182,10 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
     ifaces = {p["name"]: p for p in metadata["interfaces"]}
     assert ifaces["idrac"]["connector"] == "rj45"
     assert ifaces["idrac"]["category"] == "data"
-    assert ifaces["sfp28-1"]["connector"] == "sfp+"
+    assert ifaces["sfp28-1"]["connector"] == "sfp28"
     assert metadata["powerPorts"][0]["connector"] == "c14"
     assert metadata["powerPorts"][0]["category"] == "power"
-    assert metadata["consolePorts"][0]["connector"] == "console"
+    assert metadata["consolePorts"][0]["connector"] == "db9"
     assert metadata["rearPorts"][0]["connector"] == "other"
     assert metadata["rearPorts"][0]["category"] == "av"
 
@@ -469,3 +469,51 @@ def test_export_v1_4_fields_1based_bays_and_catalog_json(tmp_path: Path) -> None
     assert sfp_meta["supportedCables"] == ["dac-twinax", "fiber-om3-om4"]
     sfp_overlay = next(p for p in payload["overlay"]["ports"] if p["portId"] == "sfp28-1")
     assert sfp_overlay["maxSpeedGbps"] == 25.0
+
+
+def test_export_v1_10_power_bays_direction_and_cables_catalog(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = tmp_path / "export-v1-10"
+    index = export_rack_design(
+        library_dir=repo_root / "library",
+        out_dir=out_dir,
+        include_default_aliases=False,
+    )
+
+    assert index["catalog"]["cables"]["count"] == 5
+    assert index["catalog"]["cables"]["path"] == "catalog/cables.json"
+    cables_json = json.loads((out_dir / "catalog" / "cables.json").read_text(encoding="utf-8"))
+    by_slug = {c["slug"]: c for c in cables_json}
+    assert by_slug["ubiquiti-uacc-ur-cable-rs232-db9-1-8m"]["type"] == "serial-rs232"
+    assert by_slug["ubiquiti-uacc-ur-cable-rs232-db9-1-8m"]["fromConnector"] == "usb-c"
+    assert by_slug["ubiquiti-uacc-ur-cable-rs232-db9-1-8m"]["toConnector"] == "db9"
+    assert by_slug["ubiquiti-uacc-cable-uhs-5m"]["unidirectional"] is True
+    assert by_slug["ubiquiti-uacc-cable-uhs-5m"]["odMm"] == 3.3
+    assert by_slug["ubiquiti-uacc-cable-uhs-5m"]["minBendRadiusMm"] == 26.4
+    assert by_slug["ubiquiti-uacc-cable-uhs-5m"]["maxBandwidthGbps"] == 48.0
+
+    # Backfilled switch: power metadata, hot-swap PSU bays, native qsfp28 & sma/coax
+    eav_payload = json.loads(
+        (out_dir / "devices" / "ubiquiti-eav-fiber--rev-a.json").read_text(encoding="utf-8")
+    )
+    eav_meta = eav_payload["metadata"]
+    assert eav_meta["power"]["psuCount"] == 2
+    assert eav_meta["power"]["psuHotSwap"] is True
+    assert eav_meta["moduleBays"][0]["bayKind"] == "psu"
+    assert eav_meta["moduleBays"][0]["hotSwappable"] is True
+    gps = next(p for p in eav_meta["interfaces"] if p["name"] == "gps-1pps")
+    assert gps["connector"] == "sma"
+    assert gps["direction"] == "input"
+    assert gps["supportedCables"] == ["coax"]
+
+    # Backfilled USP-RPS switch (previously 'other' -> now native 'usp-rps' + power-dc)
+    pro_max_48 = json.loads(
+        (out_dir / "devices" / "ubiquiti-usw-pro-max-48-poe--rev-a.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    rps = next(p for p in pro_max_48["metadata"]["powerPorts"] if p["name"] == "usp-rps")
+    assert rps["connector"] == "usp-rps"
+    assert rps["direction"] == "input"
+    assert rps["supportedCables"] == ["power-dc"]
+    assert pro_max_48["metadata"]["power"]["poeBudgetWatts"] == 720.0

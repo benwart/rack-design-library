@@ -40,6 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>—</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-WAN</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-wan--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>13W max · 2x PSU (redundant)</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

@@ -64,12 +64,12 @@
 
 <h3>Module Bays</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Bay ID</th><th>Width</th><th>Height</th><th>Max Span</th><th>Accepted Form Factors</th><th>Face</th></tr></thead>
+<thead><tr><th>Bay ID</th><th>Width</th><th>Height</th><th>Max Span</th><th>Accepted Form Factors</th><th>Face</th><th>Kind</th><th>Hot-Swap</th></tr></thead>
 <tbody>
-<tr><td><code>bay-1</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td></tr>
-<tr><td><code>bay-2</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td></tr>
-<tr><td><code>bay-3</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td></tr>
-<tr><td><code>bay-4</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td></tr>
+<tr><td><code>bay-1</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td><td>—</td><td>—</td></tr>
+<tr><td><code>bay-2</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td><td>—</td><td>—</td></tr>
+<tr><td><code>bay-3</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td><td>—</td><td>—</td></tr>
+<tr><td><code>bay-4</code></td><td>108.0 mm</td><td>38.0 mm</td><td>2</td><td><code>compact-kvm</code>, <code>mini-module</code></td><td>front</td><td>—</td><td>—</td></tr>
 </tbody>
 </table></div>
 

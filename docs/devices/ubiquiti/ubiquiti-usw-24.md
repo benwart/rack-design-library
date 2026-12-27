@@ -40,6 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2020</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-24</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-24--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>25W max · 1x PSU · 85.3 BTU/hr</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

@@ -24,14 +24,14 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
 
     assert summary["devices"] == 42
     assert summary["revisions"] == 45
-    assert summary["catalogItems"] == 21
+    assert summary["catalogItems"] == 26
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
     assert index_meta["deviceCount"] == 42
     assert index_meta["revisionCount"] == 45
-    assert index_meta["catalogItemCount"] == 21
+    assert index_meta["catalogItemCount"] == 26
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
@@ -477,3 +477,28 @@ def test_extra_css_switches_svg_stage_background_for_light_and_dark_themes() -> 
     assert "--rdl-svg-bg: #020617;" in slate_block.group(1)
     # Branding dark preview card remains intentionally dark
     assert ".rdl-brand-preview--dark" in css
+
+
+def test_docs_gen_renders_specialty_cables_and_power_specs(tmp_path: Path) -> None:
+    docs_dir = tmp_path / "docs"
+    build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
+
+    catalog_md = (docs_dir / "catalog" / "index.md").read_text(encoding="utf-8")
+    assert "## Specialty Cables" in catalog_md
+    assert "5 specialty cables." in catalog_md
+    assert "`ubiquiti-uacc-ur-cable-rs232-db9-1-8m`" in catalog_md
+    assert "`ubiquiti-uacc-cable-uhs-5m`" in catalog_md
+    assert "Unidirectional" in catalog_md
+
+    catalog_json = json.loads(
+        (docs_dir / "catalog" / "catalog-index.json").read_text(encoding="utf-8")
+    )
+    assert catalog_json["counts"]["cables"] == 5
+    assert "ubiquiti-uacc-cable-uhs-5m" in catalog_json["cables"]
+
+    eav_md = (docs_dir / "devices" / "ubiquiti" / "ubiquiti-eav-fiber.md").read_text(
+        encoding="utf-8"
+    )
+    assert "<dt>Power</dt>" in eav_md
+    assert "hot-swap" in eav_md
+    assert "<th>Kind</th><th>Hot-Swap</th>" in eav_md

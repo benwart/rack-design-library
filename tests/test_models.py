@@ -190,18 +190,19 @@ def test_eia310_constants_match_contract() -> None:
         ("1000base-x-sfp", "sfp", "data"),
         ("sfp+", "sfp+", "data"),
         ("sfpp", "sfp+", "data"),
-        ("sfp28", "sfp+", "data"),
-        ("sfp56", "sfp+", "data"),
+        ("sfp28", "sfp28", "data"),
+        ("sfp56", "sfp28", "data"),
         ("10gbase-x-sfpp", "sfp+", "data"),
-        ("25gbase-x-sfp28", "sfp+", "data"),
+        ("25gbase-x-sfp28", "sfp28", "data"),
         ("qsfp", "qsfp", "data"),
-        ("qsfp+", "qsfp", "data"),
-        ("qsfp28", "qsfp", "data"),
-        ("qsfp56", "qsfp", "data"),
-        ("qsfp-dd", "qsfp", "data"),
-        ("osfp", "qsfp", "data"),
-        ("40gbase-x-qsfpp", "qsfp", "data"),
-        ("100gbase-x-qsfp28", "qsfp", "data"),
+        ("qsfp+", "qsfp+", "data"),
+        ("qsfp28", "qsfp28", "data"),
+        ("qsfp56", "qsfp28", "data"),
+        ("qsfp-dd", "qsfp-dd", "data"),
+        ("400gbase-x-qsfp-dd", "qsfp-dd", "data"),
+        ("osfp", "qsfp-dd", "data"),
+        ("40gbase-x-qsfpp", "qsfp+", "data"),
+        ("100gbase-x-qsfp28", "qsfp28", "data"),
         ("lc", "lc", "data"),
         ("lc-duplex", "lc", "data"),
         ("lc-apc", "lc", "data"),
@@ -246,16 +247,20 @@ def test_eia310_constants_match_contract() -> None:
         ("nema-5-15p", "nema-5-15", "power"),
         ("nema-5-15r", "nema-5-15", "power"),
         ("nema-5-20", "nema-5-15", "power"),
+        ("usp-rps", "usp-rps", "power"),
+        ("dc-barrel", "dc-barrel", "power"),
+        ("dc-terminal", "dc-terminal", "power"),
+        ("sma", "sma", "data"),
+        ("bnc", "bnc", "data"),
         ("console", "console", "data"),
-        ("db9", "console", "data"),
-        ("de-9", "console", "data"),
+        ("db9", "db9", "data"),
+        ("de-9", "db9", "data"),
         ("rs232", "console", "data"),
         ("rj45-console", "console", "data"),
         ("usb-mini-b", "console", "data"),
         ("displayport", "other", "av"),
         ("mini-dp", "other", "av"),
         ("dvi", "other", "av"),
-        ("bnc", "other", "av"),
         ("audio", "other", "av"),
         ("proprietary-bus", "other", "data"),
     ],
@@ -967,3 +972,110 @@ def test_sample_library_racks_and_all_component_depths() -> None:
         "startech-rk1236bkf",
         "ubiquiti-u-rack-6u-tl",
     }.issubset(rack_slugs)
+
+    assert len(catalog.cables) == 5
+    cable_slugs = {c.slug for c in catalog.cables}
+    assert cable_slugs == {
+        "ubiquiti-uacc-ur-cable-rs232-rj45-1-8m",
+        "ubiquiti-uacc-ur-cable-rs232-db9-1-8m",
+        "ubiquiti-uacc-cable-uhs-1m",
+        "ubiquiti-uacc-cable-uhs-2m",
+        "ubiquiti-uacc-cable-uhs-5m",
+    }
+
+
+def test_v1_10_power_direction_bay_kind_and_cable_catalog_models() -> None:
+    from rack_design_library.models import (
+        CableCatalogSpec,
+        ComponentCatalog,
+        DevicePowerSpec,
+        ModuleBaySpec,
+    )
+
+    power = DevicePowerSpec(
+        max_power_watts=820.0,
+        poe_budget_watts=720.0,
+        psu_count=2,
+        psu_redundant=True,
+        psu_hot_swap=True,
+        heat_dissipation_btu_hr=341.2,
+        ups_battery_backup=False,
+    )
+    bay = ModuleBaySpec(
+        id="psu-1",
+        width_mm=80.0,
+        face="rear",
+        bay_kind="psu",
+        hot_swappable=True,
+    )
+    port = PortSpec(
+        port_id="usp-rps",
+        face="rear",
+        physical_connector="usp-rps",
+        role="power",
+        direction="input",
+        supported_cables=["power-dc"],
+        dx_mm=100.0,
+        dy_mm=22.0,
+    )
+    rev = DeviceRevision(
+        schema_version="1.1.0",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+        ports=[port],
+        module_bays=[bay],
+        power=power,
+    )
+    assert rev.power is not None
+    assert rev.power.psu_hot_swap is True
+    assert rev.module_bays[0].bay_kind == "psu"
+    assert rev.ports[0].direction == "input"
+
+    # Legacy 1.0.0 rejects power & port direction
+    with pytest.raises(ValidationError):
+        DeviceRevision(
+            schema_version="1.0.0",
+            rev_id="rev-a",
+            label="Rev A",
+            u_height=1,
+            power=power,
+        )
+    with pytest.raises(ValidationError):
+        DeviceRevision(
+            schema_version="1.0.0",
+            rev_id="rev-a",
+            label="Rev A",
+            u_height=1,
+            ports=[
+                PortSpec(port_id="p1", face="front", physical_connector="rj45", direction="input")
+            ],
+        )
+
+    cable = CableCatalogSpec(
+        slug="test-aoc-5m",
+        name="Test AOC HDMI 5m",
+        manufacturer="Acme",
+        type="hdmi",
+        length_m=5.0,
+        from_connector="hdmi",
+        to_connector="hdmi",
+        od_mm=3.3,
+        min_bend_radius_mm=26.4,
+        unidirectional=True,
+        max_bandwidth_gbps=48.0,
+    )
+    catalog = ComponentCatalog(cables=[cable])
+    assert catalog.total_items == 1
+    with pytest.raises(ValidationError):
+        CableCatalogSpec(
+            slug="bad-cable",
+            name="<script>bad</script>",
+            manufacturer="Acme",
+            type="serial-rs232",
+            length_m=1.8,
+            from_connector="usb-c",
+            to_connector="db9",
+        )
+    with pytest.raises(ValidationError):
+        DevicePowerSpec(psu_count=0)

@@ -107,12 +107,12 @@ def test_import_netbox_file_maps_fields_ports_and_deduplicates(tmp_path: Path) -
     assert ports_by_id["GigabitEthernet-1/0/1"].physical_connector == "rj45"
     assert ports_by_id["GigabitEthernet-1/0/1"].label == "GigabitEthernet 1/0/1"
 
-    assert downcast_connector(ports_by_id["SFP28-1"].physical_connector) == "sfp+"
-    assert downcast_connector(ports_by_id["QSFP28-1"].physical_connector) == "qsfp"
+    assert downcast_connector(ports_by_id["SFP28-1"].physical_connector) == "sfp28"
+    assert downcast_connector(ports_by_id["QSFP28-1"].physical_connector) == "qsfp28"
     assert ports_by_id["MysteryPort"].physical_connector == "other"
     assert downcast_connector(ports_by_id["PSU-1"].physical_connector) == "c14"
     assert ports_by_id["PSU-1"].role == "power"
-    assert downcast_connector(ports_by_id["Serial-1"].physical_connector) == "console"
+    assert downcast_connector(ports_by_id["Serial-1"].physical_connector) == "db9"
     assert ports_by_id["Serial-1"].role == "console"
 
     # Duplicate "Patch 1" across front-ports and rear-ports deduplicated cleanly

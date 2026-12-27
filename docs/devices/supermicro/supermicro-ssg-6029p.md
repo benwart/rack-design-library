@@ -95,7 +95,7 @@
 <tr><td><code>lan-1</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>10 Gbps · cat6a-utp, cat6a-shielded</td><td>190.0</td><td>60.0</td><td>out</td><td>10GbE 1</td></tr>
 <tr><td><code>lan-2</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>10 Gbps · cat6a-utp, cat6a-shielded</td><td>210.0</td><td>60.0</td><td>out</td><td>10GbE 2</td></tr>
 <tr><td><code>vga</code></td><td>rear</td><td><code>vga</code></td><td><code>vga</code></td><td>rear-port</td><td>—</td><td>236.0</td><td>60.0</td><td>out</td><td>VGA</td></tr>
-<tr><td><code>serial</code></td><td>rear</td><td><code>de-9</code></td><td><code>console</code></td><td>console</td><td>—</td><td>260.0</td><td>60.0</td><td>out</td><td>COM1</td></tr>
+<tr><td><code>serial</code></td><td>rear</td><td><code>de-9</code></td><td><code>db9</code></td><td>console</td><td>—</td><td>260.0</td><td>60.0</td><td>out</td><td>COM1</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -167,7 +167,7 @@
 <tr><td><code>lan-1</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>10 Gbps · cat6a-utp, cat6a-shielded</td><td>190.0</td><td>60.0</td><td>out</td><td>10GbE 1</td></tr>
 <tr><td><code>lan-2</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>10 Gbps · cat6a-utp, cat6a-shielded</td><td>210.0</td><td>60.0</td><td>out</td><td>10GbE 2</td></tr>
 <tr><td><code>vga</code></td><td>rear</td><td><code>vga</code></td><td><code>vga</code></td><td>rear-port</td><td>—</td><td>236.0</td><td>60.0</td><td>out</td><td>VGA</td></tr>
-<tr><td><code>serial</code></td><td>rear</td><td><code>de-9</code></td><td><code>console</code></td><td>console</td><td>—</td><td>260.0</td><td>60.0</td><td>out</td><td>COM1</td></tr>
+<tr><td><code>serial</code></td><td>rear</td><td><code>de-9</code></td><td><code>db9</code></td><td>console</td><td>—</td><td>260.0</td><td>60.0</td><td>out</td><td>COM1</td></tr>
 <tr><td><code>sfpp-1</code></td><td>rear</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>10 Gbps · dac-twinax, fiber-om3-om4</td><td>292.0</td><td>60.0</td><td>out</td><td>SFP+ 1</td></tr>
 <tr><td><code>sfpp-2</code></td><td>rear</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>10 Gbps · dac-twinax, fiber-om3-om4</td><td>312.0</td><td>60.0</td><td>out</td><td>SFP+ 2</td></tr>
 </tbody>

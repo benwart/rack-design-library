@@ -40,6 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2020</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-48</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-48--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>40W max · 1x PSU · 136.5 BTU/hr</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

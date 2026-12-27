@@ -42,6 +42,7 @@ Compact 1U sub-width 16-port Layer 3 Etherlighting switch (12x GbE + 4x 2.5GbE +
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-pro-max-16--rev-a</code></dd></div>
 <div class="rdl-spec-item"><dt>Chassis Width</dt><dd>325.1 mm (sub-width)</dd></div>
 <div class="rdl-spec-item"><dt>Mount Kit</dt><dd>Ubiquiti UACC-Pro-Max-16-RM Rack Mount Kit · extended-ear · ear: right</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>25W max · 1x PSU · 85.3 BTU/hr</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

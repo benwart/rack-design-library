@@ -40,6 +40,7 @@ Compact 1U fanless Layer 2 8-port 10G SFP+ aggregation rack switch with 1.3-inch
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2020</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-Aggregation</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-aggregation--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>36W max · 1x PSU · 102 BTU/hr</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

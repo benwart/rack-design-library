@@ -6,7 +6,8 @@
     "modules": 3,
     "shelf_items": 4,
     "adapters": 3,
-    "racks": 4
+    "racks": 4,
+    "cables": 5
   },
   "drives": [
     "samsung-pm9a3-2.5-nvme",
@@ -40,5 +41,12 @@
     "startech-4postrack25u",
     "startech-rk1236bkf",
     "ubiquiti-u-rack-6u-tl"
+  ],
+  "cables": [
+    "ubiquiti-uacc-cable-uhs-1m",
+    "ubiquiti-uacc-cable-uhs-2m",
+    "ubiquiti-uacc-cable-uhs-5m",
+    "ubiquiti-uacc-ur-cable-rs232-db9-1-8m",
+    "ubiquiti-uacc-ur-cable-rs232-rj45-1-8m"
   ]
 }

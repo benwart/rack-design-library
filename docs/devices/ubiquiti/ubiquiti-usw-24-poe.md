@@ -40,6 +40,7 @@ Fanless 1U Layer 2 24-port 1GbE switch (16x PoE+ / 8x non-PoE, 95W PoE budget) w
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2020</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-24-POE</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-24-poe--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>120W max · 95W PoE · 1x PSU · 85.3 BTU/hr</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

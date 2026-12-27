@@ -42,6 +42,7 @@ Half-width 1U long-range 8-port 100MbE PoE+++ switch (630W PoE budget) with 1x 1
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-lr-switch-8-poe--rev-a</code></dd></div>
 <div class="rdl-spec-item"><dt>Chassis Width</dt><dd>210.0 mm (sub-width)</dd></div>
 <div class="rdl-spec-item"><dt>Mount Kit</dt><dd>Included Half-Width Rack Mount Bracket (Single or Dual) · extended-ear · ear: right</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>720W max · 630W PoE · 1x PSU</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">

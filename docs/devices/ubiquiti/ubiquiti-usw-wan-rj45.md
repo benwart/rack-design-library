@@ -40,6 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2025</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USW-WAN-RJ45</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usw-wan-rj45--rev-a</code></dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>18W max · 2x PSU (redundant)</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">
