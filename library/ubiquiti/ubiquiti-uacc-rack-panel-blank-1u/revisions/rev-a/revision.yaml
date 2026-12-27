@@ -1,0 +1,29 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U Blank OCD Panel (UACC-Rack-Panel-Blank-1U)
+release_year: 2022
+part_numbers:
+- UACC-Rack-Panel-Blank-1U
+notes: 1U 19-inch solid blanking OCD panel matching UniFi rack-mount hardware. Measures
+  442.4 x 63.5 x 43.7 mm (17.4 x 2.5 x 1.7 in), 250 g (8.8 oz), constructed from painted
+  cold-rolled carbon steel (SPCC) in UniFi silver finish. NDAA compliant. Compatible
+  with standard 19-inch racks and UniFi enclosures.
+u_height: 1
+is_full_depth: false
+depth_mm: 63.5
+weight_kg: 0.25
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports: []
+drive_bay_arrays: []

@@ -1,0 +1,19 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi 2U Vented OCD Panel
+slug: ubiquiti-uacc-rack-panel-vented-2u
+default_revision: rev-a
+summary: 2U 19-inch vented OCD rack panel (UACC-Rack-Panel-Vented-2U) in painted UniFi
+  silver aluminum alloy and SPCC steel for passive rack ventilation with a uniform
+  UniFi aesthetic.
+tags:
+- rack-panel
+- ocd-panel
+- vented-panel
+- 2u
+- ubiquiti
+- unifi
+sources:
+- label: Ubiquiti Rack Mount OCD Panels Product Page
+  url: https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-rack-panel-ocd

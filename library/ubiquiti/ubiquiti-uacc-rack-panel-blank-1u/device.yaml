@@ -1,0 +1,18 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi 1U Blank OCD Panel
+slug: ubiquiti-uacc-rack-panel-blank-1u
+default_revision: rev-a
+summary: 1U 19-inch solid blanking OCD rack panel (UACC-Rack-Panel-Blank-1U) in painted
+  UniFi silver SPCC steel for a clean, uniform rack aesthetic and airflow management.
+tags:
+- rack-panel
+- ocd-panel
+- blank-panel
+- 1u
+- ubiquiti
+- unifi
+sources:
+- label: Ubiquiti Rack Mount OCD Panels Product Page
+  url: https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-rack-panel-ocd

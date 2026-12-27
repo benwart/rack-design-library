@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi 1U Brush OCD Panel
+slug: ubiquiti-uacc-rack-panel-brush-1u
+default_revision: rev-a
+summary: 1U 19-inch brush pass-through OCD rack panel (UACC-Rack-Panel-Brush-1U) with
+  a 400 x 24 mm polypropylene bristle opening in painted UniFi silver for clean front-to-rear
+  cable routing.
+tags:
+- rack-panel
+- ocd-panel
+- brush-panel
+- cable-management
+- 1u
+- ubiquiti
+- unifi
+sources:
+- label: Ubiquiti Rack Mount OCD Panels Product Page
+  url: https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-rack-panel-ocd
