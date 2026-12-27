@@ -1,0 +1,18 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-XG-10-PoE
+slug: ubiquiti-usw-pro-xg-10-poe
+default_revision: rev-a
+summary: 1U Layer 3 10-port 10GbE PoE+++ Etherlighting managed rack switch with 2x
+  10G SFP+ uplinks and rear USP-RPS DC backup.
+tags:
+- switch
+- 1u
+- 10gbe
+- poe
+- etherlighting
+- ubiquiti
+sources:
+- label: Ubiquiti USW-Pro-XG-10-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-xg-10-poe
