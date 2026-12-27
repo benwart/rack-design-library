@@ -1,0 +1,18 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-24-POE
+slug: ubiquiti-usw-24-poe
+default_revision: rev-a
+summary: Fanless 1U Layer 2 24-port 1GbE switch (16x PoE+ / 8x non-PoE, 95W PoE budget)
+  with 2x 1G SFP uplinks.
+tags:
+- switch
+- 1u
+- poe
+- poe-plus
+- fanless
+- ubiquiti
+sources:
+- label: Ubiquiti USW-24-POE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-24-poe

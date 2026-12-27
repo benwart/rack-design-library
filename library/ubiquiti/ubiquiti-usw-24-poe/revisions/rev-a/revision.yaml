@@ -1,0 +1,378 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — Gen2 24xGbE (16 PoE+) + 2x1G SFP
+release_year: 2020
+part_numbers:
+- USW-24-POE
+notes: 1U fanless Layer 2 managed rack switch (442 x 200 x 44 mm, 3.1 kg) with 1.3-inch
+  LCM touchscreen, 24x 1GbE RJ45 ports (ports 1-16 802.3at PoE+ up to 32W/port, 95W
+  total PoE budget; ports 17-24 non-PoE), 2x vertically stacked 1G SFP uplinks, and
+  a single rear IEC C14 AC power input (120W internal PSU).
+u_height: 1
+is_full_depth: false
+depth_mm: 200.0
+weight_kg: 3.1
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 240.25
+  dy_mm: 15.0
+  nx: 0.49782429
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 1
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: &id001
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+  - cat6-slim
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 240.25
+  dy_mm: 29.1
+  nx: 0.49782429
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 2
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 254.25
+  dy_mm: 15.0
+  nx: 0.52683382
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 3
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 254.25
+  dy_mm: 29.1
+  nx: 0.52683382
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 4
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 268.25
+  dy_mm: 15.0
+  nx: 0.55584335
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 5
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 268.25
+  dy_mm: 29.1
+  nx: 0.55584335
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 6
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 282.25
+  dy_mm: 15.0
+  nx: 0.58485288
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 7
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 282.25
+  dy_mm: 29.1
+  nx: 0.58485288
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 8
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 296.25
+  dy_mm: 15.0
+  nx: 0.61386241
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 9
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-10
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 296.25
+  dy_mm: 29.1
+  nx: 0.61386241
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 10
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-11
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 310.25
+  dy_mm: 15.0
+  nx: 0.64287194
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 11
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-12
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 310.25
+  dy_mm: 29.1
+  nx: 0.64287194
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 12
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-13
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 327.9
+  dy_mm: 15.0
+  nx: 0.67944467
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 13
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-14
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 327.9
+  dy_mm: 29.1
+  nx: 0.67944467
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 14
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-15
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 341.9
+  dy_mm: 15.0
+  nx: 0.70845421
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 15
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-16
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 341.9
+  dy_mm: 29.1
+  nx: 0.70845421
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 16
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables: *id001
+- port_id: eth-17
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 355.9
+  dy_mm: 15.0
+  nx: 0.73746374
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 17
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-18
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 355.9
+  dy_mm: 29.1
+  nx: 0.73746374
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 18
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-19
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 369.9
+  dy_mm: 15.0
+  nx: 0.76647327
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 19
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-20
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 369.9
+  dy_mm: 29.1
+  nx: 0.76647327
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 20
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-21
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 383.9
+  dy_mm: 15.0
+  nx: 0.7954828
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 21
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-22
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 383.9
+  dy_mm: 29.1
+  nx: 0.7954828
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 22
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-23
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 397.9
+  dy_mm: 15.0
+  nx: 0.82449233
+  ny: 0.33745782
+  exit_dir: out
+  label: Port 23
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: eth-24
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 397.9
+  dy_mm: 29.1
+  nx: 0.82449233
+  ny: 0.65466817
+  exit_dir: out
+  label: Port 24
+  max_speed_gbps: 1.0
+  supported_cables: *id001
+- port_id: sfp-1
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 433.8
+  dy_mm: 14.2
+  nx: 0.89888106
+  ny: 0.31946007
+  exit_dir: out
+  label: SFP 1
+  max_speed_gbps: 1.0
+  supported_cables: &id002
+  - fiber-om3-om4
+  - fiber-os2
+  - dac-twinax
+- port_id: sfp-2
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 433.8
+  dy_mm: 30.8
+  nx: 0.89888106
+  ny: 0.69291339
+  exit_dir: out
+  label: SFP 2
+  max_speed_gbps: 1.0
+  supported_cables: *id002
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 407.5
+  dy_mm: 22.1
+  nx: 0.84438458
+  ny: 0.49718785
+  exit_dir: out
+  label: AC In
+  supported_cables:
+  - power-ac
+  max_power_watts: 120.0
+drive_bay_arrays: []
