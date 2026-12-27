@@ -1,0 +1,19 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi ECS-24S
+slug: ubiquiti-ecs-24s
+default_revision: rev-a
+summary: 1U full-depth Layer 3 Enterprise Campus 24-port multi-gig switch with 16x 10GbE, 8x 2.5GbE, 4x 25G SFP28 uplinks, 2x 100G QSFP28 stacking, and dual hot-swap PSUs.
+tags:
+- switch
+- 1u
+- enterprise
+- multi-gig
+- 10gbe
+- sfp28
+- qsfp28
+- ubiquiti
+sources:
+- label: Ubiquiti ECS-24S Tech Specs
+  url: https://store.ui.com/us/en/products/ecs-24s
