@@ -1,0 +1,120 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 3x10GbE RJ45 WAN + 1x1GbE MGMT + Dual AC
+release_year: 2025
+part_numbers:
+- USW-WAN-RJ45
+notes: 1U shallow-depth (120 mm) fanless UniFi WAN Switch RJ45 for high-availability
+  shadow-mode gateway failover. Front face provides 3x 10GbE RJ45 ports (2x gateway
+  ports + 1x ISP uplink, 10G/5G/2.5G/1G/100M); rear face provides 1x 1GbE RJ45 MGMT
+  port and dual redundant internal 36W AC/DC IEC C14 power inputs (18W max consumption).
+u_height: 1
+is_full_depth: false
+depth_mm: 120.0
+weight_kg: 2.4
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: wan-1
+  face: front
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  dx_mm: 387.6
+  dy_mm: 29.4
+  nx: 0.80314961
+  ny: 0.66141732
+  exit_dir: out
+  label: WAN 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: wan-2
+  face: front
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  dx_mm: 406.4
+  dy_mm: 29.4
+  nx: 0.84210526
+  ny: 0.66141732
+  exit_dir: out
+  label: WAN 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: isp
+  face: front
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  dx_mm: 433.2
+  dy_mm: 29.4
+  nx: 0.8976378
+  ny: 0.66141732
+  exit_dir: out
+  label: ISP
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  dx_mm: 46.3
+  dy_mm: 29.2
+  nx: 0.09593867
+  ny: 0.65691789
+  exit_dir: out
+  label: MGMT
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: ac-in-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 352.9
+  dy_mm: 26.6
+  nx: 0.73124741
+  ny: 0.5984252
+  exit_dir: out
+  label: AC In 1
+  max_power_watts: 36.0
+  supported_cables:
+  - power-ac
+- port_id: ac-in-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 412.8
+  dy_mm: 26.6
+  nx: 0.85536676
+  ny: 0.5984252
+  exit_dir: out
+  label: AC In 2
+  max_power_watts: 36.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []

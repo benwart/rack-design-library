@@ -1,0 +1,18 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-WAN-RJ45
+slug: ubiquiti-usw-wan-rj45
+default_revision: rev-a
+summary: 1U high-availability WAN switch with 3x 10GbE RJ45 front ports (ISP + dual
+  gateway failover), rear 1GbE management port, and redundant dual AC C14 power inputs.
+tags:
+- switch
+- wan
+- high-availability
+- 1u
+- 10gbe
+- ubiquiti
+sources:
+- label: Ubiquiti UniFi WAN Switch RJ45 Tech Specs
+  url: https://store.ui.com/us/en/products/usw-wan-rj45
