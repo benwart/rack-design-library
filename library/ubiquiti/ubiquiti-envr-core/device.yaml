@@ -1,0 +1,23 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi Enterprise NVR Core
+slug: ubiquiti-envr-core
+default_revision: rev-a
+summary: 3U full-depth Enterprise NVR with 16x hot-swap 2.5"/3.5" SATA drive bays,
+  dual 25G SFP28 uplinks, dual 24G SFF-8644 storage expansion ports, 1GbE MGMT, and
+  redundant hot-swappable 550W CRPS power supplies.
+tags:
+- nvr
+- storage
+- protect
+- access
+- 3u
+- 16-bay
+- sfp28
+- 25g
+- enterprise
+- ubiquiti
+sources:
+- label: Ubiquiti ENVR-Core Tech Specs
+  url: https://store.ui.com/us/en/category/door-access-nvrs/products/envr-core

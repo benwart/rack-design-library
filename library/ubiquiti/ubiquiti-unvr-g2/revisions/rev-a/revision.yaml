@@ -1,0 +1,131 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 4-Bay 1U + 2.5GbE + 10G SFP+ + HDMI Viewport
+part_numbers:
+- UNVR-G2
+notes: 1U rack-mount (325.0 mm depth) Network Video Recorder G2 with included SGCC
+  steel rack ears. Front panel houses 4x hot-swap 2.5"/3.5" SATA bays in a 1x4 grid.
+  Rear panel houses USP-RPS DC input, 2.5GbE RJ45, 10G SFP+, built-in HDMI Viewport
+  output (up to 16 simultaneous 4K streams), three circular exhaust fans, and IEC
+  C14 AC inlet (100W max consumption, 75W drive budget).
+u_height: 1
+is_full_depth: false
+depth_mm: 325.0
+weight_kg: 6.0
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: usp-rps
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  dx_mm: 68.0
+  dy_mm: 26.0
+  nx: 0.14090344
+  ny: 0.58492688
+  exit_dir: out
+  label: USP-RPS
+  max_power_watts: 100.0
+  supported_cables:
+  - power-dc
+- port_id: eth-1
+  face: rear
+  physical_connector: rj45
+  role: interface
+  dx_mm: 122.0
+  dy_mm: 26.0
+  nx: 0.25279735
+  ny: 0.58492688
+  exit_dir: out
+  label: 2.5GbE
+  max_speed_gbps: 2.5
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: sfp-plus-2
+  face: rear
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 142.0
+  dy_mm: 26.0
+  nx: 0.29423954
+  ny: 0.58492688
+  exit_dir: out
+  label: 10G SFP+
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: hdmi-viewport
+  face: rear
+  physical_connector: hdmi
+  category: av
+  role: interface
+  direction: output
+  dx_mm: 164.0
+  dy_mm: 26.0
+  nx: 0.33982594
+  ny: 0.58492688
+  exit_dir: out
+  label: HDMI Viewport
+  supported_cables:
+  - hdmi
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 422.0
+  dy_mm: 23.0
+  nx: 0.87443017
+  ny: 0.51743532
+  exit_dir: out
+  label: AC In
+  max_power_watts: 100.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays:
+- id: front-bays
+  face: front
+  form_factor: '3.5'
+  count: 4
+  rows: 1
+  cols: 4
+  orientation: horizontal
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 24.0
+    y_mm: 12.0
+    w_mm: 434.6
+    h_mm: 28.0
+  slots:
+  - bay: 0
+    label: Bay 1
+  - bay: 1
+    label: Bay 2
+  - bay: 2
+    label: Bay 3
+  - bay: 3
+    label: Bay 4
+power:
+  max_power_watts: 100.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

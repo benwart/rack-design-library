@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi Network Video Recorder
+slug: ubiquiti-unvr
+default_revision: rev-a
+summary: 1U rack-mount Network Video Recorder with 4x hot-swap 2.5"/3.5" SATA drive
+  bays, rear 1GbE RJ45, 10G SFP+ uplink, and USP-RPS redundant DC input.
+tags:
+- nvr
+- storage
+- protect
+- access
+- 1u
+- 4-bay
+- sfp-plus
+- 10g
+- usp-rps
+- ubiquiti
+sources:
+- label: Ubiquiti UNVR Tech Specs
+  url: https://store.ui.com/us/en/category/door-access-nvrs/products/unvr
