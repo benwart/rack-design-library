@@ -1,0 +1,20 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi EAV-Fiber
+slug: ubiquiti-eav-fiber
+default_revision: rev-a
+summary: 1U full-depth Enterprise Audio/Video fiber switch with 20x 10G SFP+, 2x 100G
+  QSFP28, PTP Grandmaster GPS/1PPS SMA input, and dual hot-swap 150W AC/DC PSUs.
+tags:
+- switch
+- 1u
+- fiber
+- sfp-plus
+- qsfp28
+- av
+- ptp
+- ubiquiti
+sources:
+- label: Ubiquiti EAV-Fiber Tech Specs
+  url: https://store.ui.com/us/en/products/eav-fiber

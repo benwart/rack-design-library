@@ -1,0 +1,473 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 20x10G SFP+ + 2x100G QSFP28 (Enterprise AV Fiber)
+release_year: 2025
+part_numbers:
+- EAV-Fiber
+notes: 1U full-depth (480.0 mm) Enterprise Audio/Video fiber rack switch with front
+  1.3-inch LCM touchscreen, 20x 10G SFP+ Etherlighting ports (ports 1-20), and 2x
+  100G QSFP28 uplinks (ports 21-22). Rear I/O houses a PTP Grandmaster GPS/1PPS SMA
+  antenna input, 1GbE RJ45 management port, RJ45 console port, 4x hot-swappable
+  front-to-rear (F2B) fan modules, and dual hot-swappable 150W AC/DC PSU modules
+  with IEC C14 inlets. Requires a 4-post rack (650-1000 mm post depth) or center-mount
+  support on 2-post racks.
+u_height: 1
+is_full_depth: true
+depth_mm: 480.0
+weight_kg: 9.05
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 113.93
+  dy_mm: 32.04
+  nx: 0.23607542
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 128.26
+  dy_mm: 32.04
+  nx: 0.26576875
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-3
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 142.6
+  dy_mm: 32.04
+  nx: 0.2954828
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 3
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-4
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 156.74
+  dy_mm: 32.04
+  nx: 0.32478243
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 4
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-5
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 172.41
+  dy_mm: 32.04
+  nx: 0.35725238
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 5
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-6
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 186.64
+  dy_mm: 32.04
+  nx: 0.3867385
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 6
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-7
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 200.88
+  dy_mm: 32.04
+  nx: 0.41624534
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 7
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-8
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 215.21
+  dy_mm: 32.04
+  nx: 0.44593867
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 8
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-9
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 230.69
+  dy_mm: 32.04
+  nx: 0.47801492
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 9
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-10
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 245.03
+  dy_mm: 32.04
+  nx: 0.50772897
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 10
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-11
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 259.26
+  dy_mm: 32.04
+  nx: 0.53721509
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 11
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-12
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 273.5
+  dy_mm: 32.04
+  nx: 0.56672192
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 12
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-13
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 289.17
+  dy_mm: 32.04
+  nx: 0.59919188
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 13
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-14
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 303.31
+  dy_mm: 32.04
+  nx: 0.6284915
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 14
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-15
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 317.65
+  dy_mm: 32.04
+  nx: 0.65820555
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 15
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-16
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 331.98
+  dy_mm: 32.04
+  nx: 0.68789888
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 16
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-17
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 347.46
+  dy_mm: 32.04
+  nx: 0.71997513
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 17
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-18
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 361.79
+  dy_mm: 32.04
+  nx: 0.74966846
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 18
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-19
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 376.12
+  dy_mm: 32.04
+  nx: 0.77936179
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 19
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-20
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 390.26
+  dy_mm: 32.04
+  nx: 0.80866142
+  ny: 0.7208099
+  exit_dir: out
+  label: SFP+ 20
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-21
+  face: front
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  dx_mm: 427.24
+  dy_mm: 32.04
+  nx: 0.88528802
+  ny: 0.7208099
+  exit_dir: out
+  label: QSFP28 21
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-22
+  face: front
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  dx_mm: 446.26
+  dy_mm: 32.04
+  nx: 0.92469954
+  ny: 0.7208099
+  exit_dir: out
+  label: QSFP28 22
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: gps-1pps
+  face: rear
+  physical_connector: sma
+  category: data
+  role: interface
+  dx_mm: 35.57
+  dy_mm: 7.24
+  nx: 0.07370493
+  ny: 0.16287964
+  exit_dir: out
+  label: GPS/1PPS (SMA)
+- port_id: mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  dx_mm: 35.76
+  dy_mm: 18.5
+  nx: 0.07409863
+  ny: 0.41619798
+  exit_dir: out
+  label: MGMT (1GbE)
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: console
+  face: rear
+  physical_connector: rj45-console
+  category: data
+  role: console
+  dx_mm: 35.76
+  dy_mm: 32.34
+  nx: 0.07409863
+  ny: 0.72755906
+  exit_dir: out
+  label: Console
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 353.52
+  dy_mm: 19.65
+  nx: 0.73253212
+  ny: 0.44206974
+  exit_dir: out
+  label: PSU 1 AC In
+  max_power_watts: 150.0
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 433.75
+  dy_mm: 19.65
+  nx: 0.89877746
+  ny: 0.44206974
+  exit_dir: out
+  label: PSU 2 AC In
+  max_power_watts: 150.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+module_bays:
+- id: psu-1
+  width_mm: 73.4
+  height_mm: 36.4
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-hotswap-psu
+  - crps-psu
+  face: rear
+  dx_mm: 286.4
+  dy_mm: 2.0
+- id: psu-2
+  width_mm: 73.2
+  height_mm: 36.4
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-hotswap-psu
+  - crps-psu
+  face: rear
+  dx_mm: 366.6
+  dy_mm: 2.0
