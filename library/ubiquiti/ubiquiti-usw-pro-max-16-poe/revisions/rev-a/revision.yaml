@@ -1,0 +1,320 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 12xGbE PoE+ + 4x2.5GbE PoE++ + 2x10G SFP+ (UACC-Pro-Max-16-RM)
+release_year: 2024
+part_numbers:
+- USW-Pro-Max-16-PoE
+- UACC-Pro-Max-16-RM
+notes: Sub-width 325.1 mm 1U Layer 3 Etherlighting PoE++ switch (180W total PoE
+  budget) mounted flush left in a 19-inch rack via the official UACC-Pro-Max-16-RM
+  rack-mount kit. The right-side extended ear presents a flat, flush solid faceplate
+  from the front while remaining hollow behind the face to house the external 210W
+  AC/DC power adapter tray (visible on the left when viewed from the rear). Features
+  a single front row of 12x 1GbE PoE+ (32W max/port), 4x 2.5GbE PoE++ (60W max/port),
+  and 2x 10G SFP+ ports with a rear 54V DC barrel power input (210W max).
+u_height: 1
+is_full_depth: false
+depth_mm: 160.0
+weight_kg: 2.1
+width_mm: 325.1
+mount_kit:
+  slug: uacc-pro-max-16-rm
+  name: Ubiquiti UACC-Pro-Max-16-RM Rack Mount Kit
+  style: extended-ear
+  spans_full_width: true
+  ear_side: right
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 60.0
+  dy_mm: 24.0
+  nx: 0.12432656
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 1
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 74.5
+  dy_mm: 24.0
+  nx: 0.15437215
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 2
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 89.0
+  dy_mm: 24.0
+  nx: 0.18441774
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 3
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 103.5
+  dy_mm: 24.0
+  nx: 0.21446332
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 4
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 118.0
+  dy_mm: 24.0
+  nx: 0.24450891
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 5
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 132.5
+  dy_mm: 24.0
+  nx: 0.2745545
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 6
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 147.0
+  dy_mm: 24.0
+  nx: 0.30460008
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 7
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 161.5
+  dy_mm: 24.0
+  nx: 0.33464567
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 8
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 180.0
+  dy_mm: 24.0
+  nx: 0.37297969
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 9
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-10
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 194.5
+  dy_mm: 24.0
+  nx: 0.40302528
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 10
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-11
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 209.0
+  dy_mm: 24.0
+  nx: 0.43307087
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 11
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-12
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 223.5
+  dy_mm: 24.0
+  nx: 0.46311645
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G 12
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-13
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 238.0
+  dy_mm: 24.0
+  nx: 0.49316204
+  ny: 0.53993251
+  exit_dir: out
+  label: 2.5G 13
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-14
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 252.5
+  dy_mm: 24.0
+  nx: 0.52320763
+  ny: 0.53993251
+  exit_dir: out
+  label: 2.5G 14
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-15
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 267.0
+  dy_mm: 24.0
+  nx: 0.55325321
+  ny: 0.53993251
+  exit_dir: out
+  label: 2.5G 15
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-16
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 281.5
+  dy_mm: 24.0
+  nx: 0.5832988
+  ny: 0.53993251
+  exit_dir: out
+  label: 2.5G 16
+  max_speed_gbps: 2.5
+  poe_watts: 60.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 303.0
+  dy_mm: 24.0
+  nx: 0.62784915
+  ny: 0.53993251
+  exit_dir: out
+  label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 321.0
+  dy_mm: 24.0
+  nx: 0.66514712
+  ny: 0.53993251
+  exit_dir: out
+  label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+- port_id: dc-pwr-in
+  face: rear
+  physical_connector: dc-barrel
+  category: power
+  role: power
+  dx_mm: 185.0
+  dy_mm: 24.0
+  nx: 0.38334024
+  ny: 0.53993251
+  exit_dir: out
+  label: DC Power In (54V 210W)
+  max_power_watts: 210.0
+drive_bay_arrays: []

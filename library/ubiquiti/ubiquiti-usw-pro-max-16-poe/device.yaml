@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-Max-16-PoE
+slug: ubiquiti-usw-pro-max-16-poe
+default_revision: rev-a
+summary: Compact 1U sub-width 16-port Layer 3 Etherlighting PoE++ switch (12x GbE
+  PoE+ + 4x 2.5GbE PoE++ + 2x 10G SFP+, 180W PoE budget) with official UACC-Pro-Max-16-RM
+  19-inch rack-mount kit.
+tags:
+- switch
+- 1u
+- sub-width
+- etherlighting
+- poe
+- poe-plus-plus
+sources:
+- label: Ubiquiti USW-Pro-Max-16-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-max-16-poe
+- label: Ubiquiti UACC-Pro-Max-16-RM Rack Mount Kit
+  url: https://store.ui.com/us/en/products/uacc-pro-max-16-rm
