@@ -1,0 +1,19 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-WAN
+slug: ubiquiti-usw-wan
+default_revision: rev-a
+summary: 1U high-availability 10G WAN switch with 3x 10G SFP+ ports (2x gateway + 1x ISP), rear 1GbE management port, and dual redundant AC power inputs.
+tags:
+- switch
+- 1u
+- wan
+- high-availability
+- 10g
+- sfpp
+- redundant-power
+- ubiquiti
+sources:
+- label: Ubiquiti UniFi WAN Switch (USW-WAN) Tech Specs
+  url: https://store.ui.com/us/en/products/usw-wan

@@ -1,0 +1,121 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 3x10G SFP+ + 1xGbE MGMT + Dual AC
+part_numbers:
+- USW-WAN
+notes: >-
+  1U shallow-depth (120.0 mm) passive-cooled UniFi WAN Switch for high-availability
+  gateway deployments. Front panel provides 3x 10G SFP+ ports (ports 1 and 2 for
+  redundant gateways, plus dedicated ISP uplink). Rear panel provides 1x 1GbE RJ45
+  management port and dual redundant internal 36W AC/DC IEC C14 power inputs (13W
+  max power consumption).
+u_height: 1
+is_full_depth: false
+depth_mm: 120.0
+weight_kg: 2.3
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 390.0
+  dy_mm: 30.2
+  nx: 0.80812267
+  ny: 0.67941507
+  exit_dir: out
+  label: SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 406.7
+  dy_mm: 30.2
+  nx: 0.8427269
+  ny: 0.67941507
+  exit_dir: out
+  label: SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-isp
+  face: front
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 435.0
+  dy_mm: 30.2
+  nx: 0.90136759
+  ny: 0.67941507
+  exit_dir: out
+  label: ISP SFP+
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  dx_mm: 46.2
+  dy_mm: 27.6
+  nx: 0.09573145
+  ny: 0.62092238
+  exit_dir: out
+  label: MGMT
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: ac-in-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 352.8
+  dy_mm: 24.9
+  nx: 0.7310402
+  ny: 0.56017998
+  exit_dir: out
+  label: AC In 1
+  max_power_watts: 36.0
+  supported_cables:
+  - power-ac
+- port_id: ac-in-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 412.7
+  dy_mm: 24.9
+  nx: 0.85515955
+  ny: 0.56017998
+  exit_dir: out
+  label: AC In 2
+  max_power_watts: 36.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
