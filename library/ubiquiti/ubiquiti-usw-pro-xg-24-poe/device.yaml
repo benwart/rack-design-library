@@ -1,0 +1,20 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-XG-24-PoE
+slug: ubiquiti-usw-pro-xg-24-poe
+default_revision: rev-a
+summary: 1U Layer 3 24-port Etherlighting PoE+++ managed rack switch (8x 2.5GbE + 16x 10GbE + 2x 25G SFP28) with 720W PoE budget and USP-RPS DC backup.
+tags:
+- switch
+- 1u
+- poe
+- poe-ppp
+- 2500base-t
+- 10gbase-t
+- sfp28
+- etherlighting
+- ubiquiti
+sources:
+- label: Ubiquiti USW-Pro-XG-24-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-xg-24-poe
