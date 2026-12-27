@@ -1,0 +1,97 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 8-Bay 1U UniFi Remote KVM Rack Mount (UACC-UR-RM)
+release_year: 2026
+part_numbers:
+- UACC-UR-RM
+notes: >-
+  1U 19-inch 8-bay modular rack mount for Ubiquiti UniFi Remote KVM (UR) modules.
+  Chassis measures 442.6 x 60.0 x 43.7 mm (481.8 mm wide with included left/right
+  19-inch rack hangers; 0.42 kg chassis / 0.515 kg with ears) in anodized aluminum
+  alloy, galvanized steel, and polycarbonate, shipping with snap-in silver blank bay
+  covers. Eight horizontal 1U bays accept unifi-remote-kvm modules inserted from the
+  front with 1.69" touchscreens flush on the front face and all 6 ports accessible at
+  the rear (78 mm UR module depth protrudes ~18 mm past the 60 mm rack mount depth).
+u_height: 1
+is_full_depth: false
+depth_mm: 60.0
+weight_kg: 0.42
+width_mm: 442.6
+mount_kit:
+  slug: uacc-ur-rm-ears
+  name: Ubiquiti UACC-UR-RM 19-inch Rack Hangers
+  style: rack-ears
+  spans_full_width: true
+  ear_side: both
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports: []
+drive_bay_arrays: []
+module_bays:
+- id: bay-1
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-2
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-3
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-4
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-5
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-6
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-7
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both
+- id: bay-8
+  width_mm: 46.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - unifi-remote-kvm
+  face: both

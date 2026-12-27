@@ -1,0 +1,22 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi Remote KVM Rack Mount
+slug: ubiquiti-uacc-ur-rm
+default_revision: rev-a
+summary: >-
+  1U 19-inch 8-bay modular rack mount (UACC-UR-RM) for Ubiquiti UniFi Remote KVM
+  (UR) modules with front touchscreen access, rear port pass-through, and snap-in
+  blank bay covers.
+tags:
+- kvm
+- rack-mount
+- carrier-tray
+- modular
+- 1u
+- ubiquiti
+sources:
+- label: Ubiquiti UACC-UR-RM Product Page
+  url: https://store.ui.com/us/en/products/uacc-ur-rm
+- label: Ubiquiti UACC-UR-RM Quick Installation Guide
+  url: https://ui.com/qig/uacc-ur-rm
