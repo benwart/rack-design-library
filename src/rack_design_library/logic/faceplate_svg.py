@@ -588,6 +588,13 @@ def _draw_module_bays(parent: ET.Element, revision: DeviceRevision, face: ViewFa
     gap = max(2.0, (CLEAR_OPENING_MM - total_auto_w) / (auto_count + 1)) if auto_count > 0 else 2.0
     cursor_x = EAR_WIDTH_MM + gap
 
+    bay_kind_strokes: dict[str, str] = {
+        "psu": "#f59e0b",
+        "fan": "#22c55e",
+        "storage": "#a78bfa",
+        "interface": "#38bdf8",
+    }
+
     for bay in matching:
         w = min(bay.width_mm, CLEAR_OPENING_MM - 2.0)
         h = min(bay.height_mm or default_h, panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM - 2.0)
@@ -598,6 +605,7 @@ def _draw_module_bays(parent: ET.Element, revision: DeviceRevision, face: ViewFa
             cursor_x += w + gap
         y = IMAGE_VERTICAL_INSET_MM + bay.dy_mm if bay.dy_mm is not None else (panel_h - h) / 2.0
 
+        stroke = bay_kind_strokes.get(bay.bay_kind or "interface", "#38bdf8")
         bay_g = _el(bays_g, "g", {"id": f"module-bay-{bay.id}"})
         _el(
             bay_g,
@@ -609,7 +617,7 @@ def _draw_module_bays(parent: ET.Element, revision: DeviceRevision, face: ViewFa
                 "height": f"{h:.2f}",
                 "rx": "1.2",
                 "fill": "#0b1120",
-                "stroke": "#38bdf8",
+                "stroke": stroke,
                 "stroke-width": "0.6",
                 "stroke-dasharray": "2.5 2.0",
             },
@@ -821,9 +829,116 @@ def _draw_port(parent: ET.Element, port: PortSpec, u_height: int) -> None:
                     "fill": "#cbd5e1",
                 },
             )
-    elif connector in ("sfp", "sfp+", "qsfp"):
-        w = 18.0 if connector == "qsfp" else 13.5
+    elif connector in ("usp-rps", "dc-terminal"):
+        w = 24.0 if connector == "usp-rps" else 16.0
+        h = 12.0 if connector == "usp-rps" else 11.0
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.2",
+                "fill": "#090d16",
+                "stroke": "#f97316",
+                "stroke-width": "0.8",
+            },
+        )
+        pin_offsets = (-6.0, 0.0, 6.0) if connector == "usp-rps" else (-3.5, 3.5)
+        for px_off in pin_offsets:
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + px_off:.2f}",
+                    "cy": f"{y:.2f}",
+                    "r": "1.3",
+                    "fill": "#fdba74",
+                },
+            )
+    elif connector == "dc-barrel":
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "4.2",
+                "fill": "#090d16",
+                "stroke": "#f97316",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "1.4",
+                "fill": "#fdba74",
+            },
+        )
+    elif connector in ("sma", "bnc"):
+        r_outer = 4.6 if connector == "bnc" else 3.8
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r_outer:.1f}",
+                "fill": "#090d16",
+                "stroke": "#eab308",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "1.2",
+                "fill": "#fde047",
+            },
+        )
+    elif connector == "db9":
+        # Trapezoidal DE-9 / DB9 serial connector with mounting holes
+        pts = (
+            f"{x - 7.5:.2f},{y - 3.6:.2f} "
+            f"{x + 7.5:.2f},{y - 3.6:.2f} "
+            f"{x + 6.0:.2f},{y + 3.6:.2f} "
+            f"{x - 6.0:.2f},{y + 3.6:.2f}"
+        )
+        _el(
+            port_g,
+            "polygon",
+            {
+                "points": pts,
+                "fill": "#020617",
+                "stroke": "#22d3ee",
+                "stroke-width": "0.7",
+            },
+        )
+        for sx in (-9.6, 9.6):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + sx:.2f}",
+                    "cy": f"{y:.2f}",
+                    "r": "1.2",
+                    "fill": "#475569",
+                },
+            )
+    elif connector in ("sfp", "sfp+", "sfp28", "qsfp", "qsfp+", "qsfp28", "qsfp-dd"):
+        is_qsfp = connector in ("qsfp", "qsfp+", "qsfp28", "qsfp-dd")
+        w = 20.0 if connector == "qsfp-dd" else (18.0 if is_qsfp else 13.5)
         h = 9.0
+        stroke = "#06b6d4" if connector in ("sfp28", "qsfp+", "qsfp28", "qsfp-dd") else "#38bdf8"
         _el(
             port_g,
             "rect",
@@ -834,10 +949,22 @@ def _draw_port(parent: ET.Element, port: PortSpec, u_height: int) -> None:
                 "height": f"{h:.2f}",
                 "rx": "0.8",
                 "fill": "#020617",
-                "stroke": "#38bdf8",
+                "stroke": stroke,
                 "stroke-width": "0.7",
             },
         )
+        if connector in ("sfp28", "qsfp+", "qsfp28", "qsfp-dd"):
+            _el(
+                port_g,
+                "rect",
+                {
+                    "x": f"{x - w / 2 + 1.5:.2f}",
+                    "y": f"{y - h / 2 + 1.0:.2f}",
+                    "width": f"{w - 3.0:.2f}",
+                    "height": "1.6",
+                    "fill": stroke,
+                },
+            )
     elif connector in ("rj45", "console"):
         w, h = 12.0, 10.0
         stroke = "#22d3ee" if connector == "console" else "#60a5fa"

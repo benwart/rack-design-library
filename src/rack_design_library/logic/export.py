@@ -23,9 +23,11 @@ from rack_design_library.models import (
     AddInCardSpec,
     AssetRef,
     CableAdapterCatalogSpec,
+    CableCatalogSpec,
     CropFrame,
     DeviceDefinition,
     DeviceMountKitSpec,
+    DevicePowerSpec,
     DeviceRevision,
     DriveBayArray,
     EnclosureFanSpec,
@@ -137,6 +139,8 @@ def _serialize_drive_bays(array: DriveBayArray) -> dict[str, Any]:
 
 
 def _attach_port_capabilities(entry: dict[str, Any], port: PortSpec) -> None:
+    if port.direction is not None:
+        entry["direction"] = port.direction
     if port.supported_cables:
         entry["supportedCables"] = list(port.supported_cables)
     if port.max_speed_gbps is not None:
@@ -255,10 +259,33 @@ def _serialize_module_bay(bay: ModuleBaySpec) -> dict[str, Any]:
         out["acceptedFormFactors"] = list(bay.accepted_form_factors)
     if bay.face is not None:
         out["face"] = bay.face
+    if bay.bay_kind is not None:
+        out["bayKind"] = bay.bay_kind
+    if bay.hot_swappable is not None:
+        out["hotSwappable"] = bay.hot_swappable
     if bay.dx_mm is not None:
         out["dxMm"] = bay.dx_mm
     if bay.dy_mm is not None:
         out["dyMm"] = bay.dy_mm
+    return out
+
+
+def _serialize_device_power(power: DevicePowerSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if power.max_power_watts is not None:
+        out["maxPowerWatts"] = power.max_power_watts
+    if power.poe_budget_watts is not None:
+        out["poeBudgetWatts"] = power.poe_budget_watts
+    if power.psu_count is not None:
+        out["psuCount"] = power.psu_count
+    if power.psu_redundant is not None:
+        out["psuRedundant"] = power.psu_redundant
+    if power.psu_hot_swap is not None:
+        out["psuHotSwap"] = power.psu_hot_swap
+    if power.heat_dissipation_btu_hr is not None:
+        out["heatDissipationBtuHr"] = power.heat_dissipation_btu_hr
+    if power.ups_battery_backup is not None:
+        out["upsBatteryBackup"] = power.ups_battery_backup
     return out
 
 
@@ -344,6 +371,29 @@ def _serialize_cable_adapter(adapter: CableAdapterCatalogSpec) -> dict[str, Any]
         out["maxBandwidthGbps"] = adapter.max_bandwidth_gbps
     if adapter.max_power_watts is not None:
         out["maxPowerWatts"] = adapter.max_power_watts
+    return out
+
+
+def _serialize_cable_catalog(cable: CableCatalogSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "slug": cable.slug,
+        "name": cable.name,
+        "manufacturer": cable.manufacturer,
+        "type": cable.type,
+        "lengthM": cable.length_m,
+        "fromConnector": cable.from_connector,
+        "toConnector": cable.to_connector,
+    }
+    if cable.od_mm is not None:
+        out["odMm"] = cable.od_mm
+    if cable.min_bend_radius_mm is not None:
+        out["minBendRadiusMm"] = cable.min_bend_radius_mm
+    if cable.unidirectional is not None:
+        out["unidirectional"] = cable.unidirectional
+    if cable.max_speed_gbps is not None:
+        out["maxSpeedGbps"] = cable.max_speed_gbps
+    if cable.max_bandwidth_gbps is not None:
+        out["maxBandwidthGbps"] = cable.max_bandwidth_gbps
     return out
 
 
@@ -463,6 +513,10 @@ def build_device_metadata(
         metadata["pcieSlots"] = [_serialize_pcie_slot(slot) for slot in revision.pcie_slots]
     if revision.module_bays:
         metadata["moduleBays"] = [_serialize_module_bay(bay) for bay in revision.module_bays]
+    if revision.power is not None:
+        power_out = _serialize_device_power(revision.power)
+        if power_out:
+            metadata["power"] = power_out
     return metadata
 
 
@@ -719,6 +773,11 @@ def export_rack_design(
             "racks",
             "catalog/racks.json",
             [_serialize_rack_model(r) for r in catalog.racks],
+        ),
+        (
+            "cables",
+            "catalog/cables.json",
+            [_serialize_cable_catalog(c) for c in catalog.cables],
         ),
     )
     catalog_index: dict[str, dict[str, Any]] = {}

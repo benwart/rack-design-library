@@ -17,6 +17,7 @@ from rack_design_library.models import (
     SUPPORTED_SCHEMA_VERSIONS,
     AddInCardSpec,
     CableAdapterCatalogSpec,
+    CableCatalogSpec,
     DeviceDefinition,
     DeviceRevision,
     ModuleSpec,
@@ -35,6 +36,7 @@ _CATALOG_FILE_MODELS: dict[str, type[BaseModel]] = {
     "shelf-items.yaml": ShelfItemCatalogSpec,
     "adapters.yaml": CableAdapterCatalogSpec,
     "racks.yaml": RackModelSpec,
+    "cables.yaml": CableCatalogSpec,
 }
 
 

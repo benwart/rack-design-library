@@ -21,6 +21,7 @@ from rack_design_library.models import (
     AddInCardSpec,
     AssetRef,
     CableAdapterCatalogSpec,
+    CableCatalogSpec,
     ComponentCatalog,
     DeviceDefinition,
     DeviceRevision,
@@ -43,6 +44,7 @@ _CATALOG_SPECS: tuple[tuple[str, str, type[BaseModel]], ...] = (
     ("shelf_items", "shelf-items.yaml", ShelfItemCatalogSpec),
     ("adapters", "adapters.yaml", CableAdapterCatalogSpec),
     ("racks", "racks.yaml", RackModelSpec),
+    ("cables", "cables.yaml", CableCatalogSpec),
 )
 
 _NON_SLUG_CHARS = re.compile(r"[^a-z0-9_-]+")

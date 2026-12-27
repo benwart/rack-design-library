@@ -389,6 +389,8 @@ def _render_variant_cards(
 
 def _format_port_capabilities(port: PortSpec) -> str:
     bits: list[str] = []
+    if port.direction is not None:
+        bits.append(port.direction)
     if port.max_speed_gbps is not None:
         bits.append(f"{port.max_speed_gbps:g} Gbps")
     if port.max_bandwidth_gbps is not None:
@@ -500,6 +502,10 @@ def _render_module_bays_table(rev: DeviceRevision) -> str:
             if bay.accepted_form_factors
             else "—"
         )
+        kind_str = bay.bay_kind or "—"
+        hot_swap_str = (
+            "Yes" if bay.hot_swappable is True else ("No" if bay.hot_swappable is False else "—")
+        )
         rows_html.append(
             "<tr>"
             f"<td><code>{_esc(bay.id)}</code></td>"
@@ -508,6 +514,8 @@ def _render_module_bays_table(rev: DeviceRevision) -> str:
             f"<td>{_esc(span_str)}</td>"
             f"<td>{ffs}</td>"
             f"<td>{_esc(bay.face or 'front')}</td>"
+            f"<td>{_esc(kind_str)}</td>"
+            f"<td>{_esc(hot_swap_str)}</td>"
             "</tr>"
         )
     return (
@@ -515,7 +523,7 @@ def _render_module_bays_table(rev: DeviceRevision) -> str:
         '<div class="rdl-table-wrap"><table>\n'
         "<thead><tr>"
         "<th>Bay ID</th><th>Width</th><th>Height</th><th>Max Span</th>"
-        "<th>Accepted Form Factors</th><th>Face</th>"
+        "<th>Accepted Form Factors</th><th>Face</th><th>Kind</th><th>Hot-Swap</th>"
         "</tr></thead>\n"
         "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
     )
@@ -614,6 +622,32 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
             if b
         ]
         specs.append(("Rack Shelf", _esc(" · ".join(shelf_bits)) if shelf_bits else "—"))
+    if rev.power is not None:
+        pwr = rev.power
+        pwr_bits: list[str] = []
+        if pwr.max_power_watts is not None:
+            pwr_bits.append(f"{pwr.max_power_watts:g}W max")
+        if pwr.poe_budget_watts is not None:
+            pwr_bits.append(f"{pwr.poe_budget_watts:g}W PoE")
+        if pwr.psu_count is not None:
+            psu_desc = f"{pwr.psu_count}x PSU"
+            flags = [
+                f
+                for f, enabled in (
+                    ("redundant", pwr.psu_redundant),
+                    ("hot-swap", pwr.psu_hot_swap),
+                )
+                if enabled
+            ]
+            if flags:
+                psu_desc += f" ({', '.join(flags)})"
+            pwr_bits.append(psu_desc)
+        if pwr.ups_battery_backup:
+            pwr_bits.append("UPS battery backup")
+        if pwr.heat_dissipation_btu_hr is not None:
+            pwr_bits.append(f"{pwr.heat_dissipation_btu_hr:g} BTU/hr")
+        if pwr_bits:
+            specs.append(("Power", _esc(" · ".join(pwr_bits))))
 
     spec_items = "\n".join(
         f'<div class="rdl-spec-item"><dt>{label}</dt><dd>{val}</dd></div>' for label, val in specs
@@ -907,12 +941,12 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
         "",
         "Searchable reusable hardware component catalogs exported to `rack-design` "
         "(`catalog/*.json`) for racks & cabinets, storage drives, PCIe add-in cards, "
-        "carrier modules, shelf items, and cable adapters.",
+        "carrier modules, shelf items, cable adapters, and specialty cables.",
         "",
         f"**Catalog Totals:** {len(catalog.racks)} racks & cabinets · "
         f"{len(catalog.drives)} drives · {len(catalog.cards)} add-in cards · "
         f"{len(catalog.modules)} modules · {len(catalog.shelf_items)} shelf items · "
-        f"{len(catalog.adapters)} cable adapters.",
+        f"{len(catalog.adapters)} cable adapters · {len(catalog.cables)} specialty cables.",
         "",
         "## Racks & Cabinets",
         "",
@@ -1079,6 +1113,43 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
     else:
         lines.append("_No cable adapters registered._")
 
+    lines.extend(["", "## Specialty Cables", ""])
+    if catalog.cables:
+        lines.extend(
+            [
+                "| Slug | Name | Type | Length | Connectors | OD / Min Bend "
+                "| Direction | Capabilities | Manufacturer |",
+                "|---|---|---|---|---|---|---|---|---|",
+            ]
+        )
+        for cable in catalog.cables:
+            geom_bits: list[str] = []
+            if cable.od_mm is not None:
+                geom_bits.append(f"{cable.od_mm:g} mm OD")
+            if cable.min_bend_radius_mm is not None:
+                geom_bits.append(f"{cable.min_bend_radius_mm:g} mm bend")
+            geom_str = " · ".join(geom_bits) if geom_bits else "—"
+            dir_str = (
+                "Unidirectional"
+                if cable.unidirectional is True
+                else ("Bidirectional" if cable.unidirectional is False else "—")
+            )
+            cap_bits = []
+            if cable.max_speed_gbps is not None:
+                cap_bits.append(f"{cable.max_speed_gbps:g} Gbps")
+            if cable.max_bandwidth_gbps is not None:
+                cap_bits.append(f"{cable.max_bandwidth_gbps:g} Gbps BW")
+            caps_str = " · ".join(cap_bits) if cap_bits else "—"
+            lines.append(
+                f"| `{_esc_md(cable.slug)}` | {_esc_md(cable.name)} | "
+                f"`{_esc_md(cable.type)}` | {cable.length_m:g} m | "
+                f"`{_esc_md(cable.from_connector)}` ↔ `{_esc_md(cable.to_connector)}` | "
+                f"{_esc_md(geom_str)} | {_esc_md(dir_str)} | "
+                f"{_esc_md(caps_str)} | {_esc_md(cable.manufacturer)} |"
+            )
+    else:
+        lines.append("_No specialty cables registered._")
+
     lines.append("")
     return "\n".join(lines)
 
@@ -1106,7 +1177,7 @@ def _render_home_index_markdown(
         "[Device Type](devices/types/index.md), or compare multi-revision faceplates",
         "- [Component Catalog](catalog/index.md) — "
         "Reusable racks & cabinets, storage drives, PCIe cards, modules, shelf items, "
-        "and cable adapters",
+        "cable adapters, and specialty cables",
         (
             "- [Standards & Architecture](standards.md) — "
             "NetBox, Redfish, EIA-310-D, and copyright boundary"
@@ -1219,6 +1290,7 @@ def build_docs_pages(
             "shelf_items": len(catalog.shelf_items),
             "adapters": len(catalog.adapters),
             "racks": len(catalog.racks),
+            "cables": len(catalog.cables),
         },
         "drives": [d.slug for d in catalog.drives],
         "cards": [c.slug for c in catalog.cards],
@@ -1226,6 +1298,7 @@ def build_docs_pages(
         "shelf_items": [s.slug for s in catalog.shelf_items],
         "adapters": [a.slug for a in catalog.adapters],
         "racks": [r.slug for r in catalog.racks],
+        "cables": [c.slug for c in catalog.cables],
     }
     comp_catalog_json = catalog_docs_dir / "catalog-index.json"
     comp_catalog_json.write_text(

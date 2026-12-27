@@ -37,6 +37,11 @@ MAX_PCIE_LANES: int = 16
 MAX_SPEED_GBPS: float = 10_000.0
 MAX_BANDWIDTH_GBPS: float = 10_000.0
 MAX_POWER_WATTS: float = 100_000.0
+MAX_PSU_COUNT: int = 16
+MAX_HEAT_DISSIPATION_BTU_HR: float = 500_000.0
+MAX_CABLE_LENGTH_M: float = 1000.0
+MAX_CABLE_OD_MM: float = 100.0
+MAX_CABLE_BEND_RADIUS_MM: float = 1000.0
 MAX_ADAPTER_LABEL_LEN: int = 64
 MAX_RACK_DEPTH_MM: float = 2500.0
 MAX_DEVICE_DEPTH_MM: float = 2500.0
@@ -175,7 +180,12 @@ CableType = Literal[
     "sata-sas",
     "dac-twinax",
     "power-ac",
+    "power-dc",
+    "coax",
+    "serial-rs232",
 ]
+PortDirection = Literal["input", "output", "bidirectional"]
+ModuleBayKind = Literal["interface", "psu", "fan", "storage"]
 PortRole = Literal["interface", "power", "console", "front-port", "rear-port"]
 DriveBayFormFactor = Literal["2.5", "3.5"]
 DriveBayOrientation = Literal["horizontal", "vertical"]
@@ -204,12 +214,16 @@ AirflowDirection = Literal[
     "mixed",
 ]
 
-# Closed 19-value union matching rack-design/packages/core/src/types.ts PortConnector
+# Closed 29-value union matching rack-design/packages/core/src/types.ts PortConnector
 RackDesignPortConnector = Literal[
     "rj45",
     "sfp",
     "sfp+",
+    "sfp28",
     "qsfp",
+    "qsfp+",
+    "qsfp28",
+    "qsfp-dd",
     "lc",
     "sc",
     "hdmi",
@@ -223,6 +237,12 @@ RackDesignPortConnector = Literal[
     "c19",
     "c20",
     "nema-5-15",
+    "usp-rps",
+    "dc-barrel",
+    "dc-terminal",
+    "sma",
+    "bnc",
+    "db9",
     "console",
     "other",
 ]
@@ -238,18 +258,19 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "1000base-x-sfp": "sfp",
     "sfp+": "sfp+",
     "sfpp": "sfp+",
-    "sfp28": "sfp+",
-    "sfp56": "sfp+",
     "10gbase-x-sfpp": "sfp+",
-    "25gbase-x-sfp28": "sfp+",
+    "sfp28": "sfp28",
+    "sfp56": "sfp28",
+    "25gbase-x-sfp28": "sfp28",
     "qsfp": "qsfp",
-    "qsfp+": "qsfp",
-    "qsfp28": "qsfp",
-    "qsfp56": "qsfp",
-    "qsfp-dd": "qsfp",
-    "osfp": "qsfp",
-    "40gbase-x-qsfpp": "qsfp",
-    "100gbase-x-qsfp28": "qsfp",
+    "qsfp+": "qsfp+",
+    "40gbase-x-qsfpp": "qsfp+",
+    "qsfp28": "qsfp28",
+    "qsfp56": "qsfp28",
+    "100gbase-x-qsfp28": "qsfp28",
+    "qsfp-dd": "qsfp-dd",
+    "400gbase-x-qsfp-dd": "qsfp-dd",
+    "osfp": "qsfp-dd",
     "lc": "lc",
     "lc-duplex": "lc",
     "lc-apc": "lc",
@@ -294,19 +315,24 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "nema-5-15p": "nema-5-15",
     "nema-5-15r": "nema-5-15",
     "nema-5-20": "nema-5-15",
+    "usp-rps": "usp-rps",
+    "dc-barrel": "dc-barrel",
+    "dc-terminal": "dc-terminal",
+    "sma": "sma",
+    "bnc": "bnc",
+    "db9": "db9",
+    "de-9": "db9",
     "console": "console",
-    "db9": "console",
-    "de-9": "console",
     "rs232": "console",
     "rj45-console": "console",
     "usb-mini-b": "console",
 }
 
 _POWER_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
-    {"c13", "c14", "c19", "c20", "nema-5-15"}
+    {"c13", "c14", "c19", "c20", "nema-5-15", "usp-rps", "dc-barrel", "dc-terminal"}
 )
 _AV_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset({"hdmi", "vga", "usb-a", "usb-c"})
-_AV_OTHER_PHYSICAL: frozenset[str] = frozenset({"displayport", "mini-dp", "dvi", "bnc", "audio"})
+_AV_OTHER_PHYSICAL: frozenset[str] = frozenset({"displayport", "mini-dp", "dvi", "audio"})
 
 
 def _has_control_or_whitespace(value: str) -> bool:
@@ -493,7 +519,7 @@ def validate_relative_asset_path(path: str, *, allowed_exts: tuple[str, ...]) ->
 
 
 def downcast_connector(physical_connector: str) -> RackDesignPortConnector:
-    """Map a library physical_connector string to rack-design's closed 19-value PortConnector."""
+    """Map a library physical_connector string to rack-design's closed 29-value PortConnector."""
     return _CONNECTOR_DOWNCAST_MAP.get(physical_connector.lower(), "other")
 
 
@@ -692,13 +718,14 @@ class PortSpec(BaseModel):
     physical_connector: str
     category: CableCategory | None = None
     role: PortRole = "interface"
+    direction: PortDirection | None = None
     dx_mm: float | None = Field(default=None, ge=0.0, le=PANEL_WIDTH_MM)
     dy_mm: float | None = Field(default=None, ge=0.0)
     nx: float | None = Field(default=None, ge=0.0, le=1.0)
     ny: float | None = Field(default=None, ge=0.0, le=1.0)
     exit_dir: ExitDirection = "out"
     label: str | None = None
-    supported_cables: list[CableType] | None = Field(default=None, max_length=12)
+    supported_cables: list[CableType] | None = Field(default=None, max_length=15)
     max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
     max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
     poe_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
@@ -771,6 +798,48 @@ class CableAdapterCatalogSpec(CableAdapterSpec):
     @classmethod
     def _check_manufacturer(cls, value: str | None) -> str | None:
         return _validate_safe_label(value, max_len=128)
+
+
+class CableCatalogSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str
+    name: str
+    manufacturer: str
+    type: CableType
+    length_m: float = Field(gt=0.0, le=MAX_CABLE_LENGTH_M)
+    from_connector: RackDesignPortConnector
+    to_connector: RackDesignPortConnector
+    od_mm: float | None = Field(default=None, gt=0.0, le=MAX_CABLE_OD_MM)
+    min_bend_radius_mm: float | None = Field(default=None, gt=0.0, le=MAX_CABLE_BEND_RADIUS_MM)
+    unidirectional: bool | None = None
+    max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
+    max_bandwidth_gbps: float | None = Field(default=None, gt=0.0, le=MAX_BANDWIDTH_GBPS)
+    notes: str | None = None
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("name", "manufacturer")
+    @classmethod
+    def _check_labels(cls, value: str) -> str:
+        return _validate_required_safe_label(value, max_len=128)
+
+
+class DevicePowerSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    max_power_watts: float | None = Field(default=None, ge=0.0, le=MAX_POWER_WATTS)
+    poe_budget_watts: float | None = Field(default=None, ge=0.0, le=MAX_POWER_WATTS)
+    psu_count: int | None = Field(default=None, ge=1, le=MAX_PSU_COUNT)
+    psu_redundant: bool | None = None
+    psu_hot_swap: bool | None = None
+    heat_dissipation_btu_hr: float | None = Field(
+        default=None, ge=0.0, le=MAX_HEAT_DISSIPATION_BTU_HR
+    )
+    ups_battery_backup: bool | None = None
 
 
 class StorageDriveSpec(BaseModel):
@@ -946,6 +1015,8 @@ class ModuleBaySpec(BaseModel):
         default=None, max_length=MAX_MODULE_FORM_FACTORS
     )
     face: ModuleBayFace | None = None
+    bay_kind: ModuleBayKind | None = None
+    hot_swappable: bool | None = None
     dx_mm: float | None = Field(default=None, ge=0.0, le=CLEAR_OPENING_MM)
     dy_mm: float | None = Field(default=None, ge=0.0, le=MAX_MODULE_DIMENSION_MM)
 
@@ -1248,10 +1319,19 @@ class ComponentCatalog(BaseModel):
     shelf_items: list[ShelfItemCatalogSpec] = Field(default_factory=list)
     adapters: list[CableAdapterCatalogSpec] = Field(default_factory=list)
     racks: list[RackModelSpec] = Field(default_factory=list)
+    cables: list[CableCatalogSpec] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _validate_unique_and_sort(self) -> ComponentCatalog:
-        for category_name in ("drives", "cards", "modules", "shelf_items", "adapters", "racks"):
+        for category_name in (
+            "drives",
+            "cards",
+            "modules",
+            "shelf_items",
+            "adapters",
+            "racks",
+            "cables",
+        ):
             items = getattr(self, category_name)
             seen: set[str] = set()
             for item in items:
@@ -1271,6 +1351,7 @@ class ComponentCatalog(BaseModel):
             + len(self.shelf_items)
             + len(self.adapters)
             + len(self.racks)
+            + len(self.cables)
         )
 
 
@@ -1306,6 +1387,7 @@ class DeviceRevision(BaseModel):
     drive_bay_arrays: list[DriveBayArray] = Field(default_factory=list)
     pcie_slots: list[PcieSlotSpec] = Field(default_factory=list, max_length=MAX_PCIE_SLOTS)
     module_bays: list[ModuleBaySpec] = Field(default_factory=list, max_length=MAX_MODULE_BAYS)
+    power: DevicePowerSpec | None = None
     netbox: NetBoxProvenance | None = None
 
     @field_validator("schema_version", mode="before")
@@ -1332,10 +1414,13 @@ class DeviceRevision(BaseModel):
                 v1_1_violations.append("pcie_slots")
             if self.module_bays:
                 v1_1_violations.append("module_bays")
+            if self.power is not None:
+                v1_1_violations.append("power")
             for port in self.ports:
                 if any(
                     val is not None
                     for val in (
+                        port.direction,
                         port.supported_cables,
                         port.max_speed_gbps,
                         port.max_power_watts,
