@@ -7,10 +7,14 @@ items:
   lanes: 8
   pcie_gen: 3
   power_watts: 7.0
+  front_svg: assets/cards/intel-x710-2x10g-sfp-plus/front.svg
+  rear_svg: assets/cards/intel-x710-2x10g-sfp-plus/rear.svg
   ports:
   - port_id: sfp1
     face: rear
     physical_connector: sfp+
+    dx_mm: 26.0
+    dy_mm: 9.0
     max_speed_gbps: 10.0
     supported_cables:
     - dac-twinax
@@ -19,6 +23,8 @@ items:
   - port_id: sfp2
     face: rear
     physical_connector: sfp+
+    dx_mm: 52.0
+    dy_mm: 9.0
     max_speed_gbps: 10.0
     supported_cables:
     - dac-twinax
@@ -31,16 +37,22 @@ items:
   lanes: 8
   pcie_gen: 4
   power_watts: 8.9
+  front_svg: assets/cards/broadcom-9500-8e-minisas/front.svg
+  rear_svg: assets/cards/broadcom-9500-8e-minisas/rear.svg
   ports:
   - port_id: sas-ext-1
     face: rear
     physical_connector: mini-sas-hd
+    dx_mm: 26.0
+    dy_mm: 9.0
     max_speed_gbps: 48.0
     supported_cables:
     - sata-sas
   - port_id: sas-ext-2
     face: rear
     physical_connector: mini-sas-hd
+    dx_mm: 52.0
+    dy_mm: 9.0
     max_speed_gbps: 48.0
     supported_cables:
     - sata-sas
@@ -51,6 +63,8 @@ items:
   lanes: 16
   pcie_gen: 4
   power_watts: 72.0
+  front_svg: assets/cards/nvidia-l4-lp-1slot/front.svg
+  rear_svg: assets/cards/nvidia-l4-lp-1slot/rear.svg
   ports: []
 # Ubiquiti UACC-UR-ATX (https://store.ui.com/us/en/products/uacc-ur-atx)
 # 1-slot PCIe bracket-mounted ATX bridge (no PCIe edge connector); ships with both
@@ -62,10 +76,14 @@ items:
   height: low-profile
   slot_width: 1
   power_watts: 0.1
+  front_svg: assets/cards/ubiquiti-uacc-ur-atx/front.svg
+  rear_svg: assets/cards/ubiquiti-uacc-ur-atx/rear.svg
   ports:
   - port_id: usb-c
     face: rear
     physical_connector: usb-c
+    dx_mm: 40.0
+    dy_mm: 9.0
     label: UR Accessory
     max_power_watts: 5.0
     supported_cables:

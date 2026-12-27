@@ -6,10 +6,14 @@ items:
   height_mm: 38.0
   bay_span: 1
   form_factor: compact-kvm
+  front_svg: assets/modules/jetkvm-compact-module/front.svg
+  rear_svg: assets/modules/jetkvm-compact-module/rear.svg
   ports:
   - port_id: eth0
     face: front
     physical_connector: 1000base-t
+    dx_mm: 50.0
+    dy_mm: 19.0
     max_speed_gbps: 1.0
     supported_cables:
     - cat6
@@ -17,12 +21,16 @@ items:
   - port_id: hdmi-in
     face: front
     physical_connector: hdmi
+    dx_mm: 72.0
+    dy_mm: 19.0
     max_bandwidth_gbps: 18.0
     supported_cables:
     - hdmi
   - port_id: usb-c-hid
     face: front
     physical_connector: usb-c
+    dx_mm: 92.0
+    dy_mm: 19.0
     supported_cables:
     - usb
 - slug: rpi5-compute-module
@@ -31,10 +39,14 @@ items:
   height_mm: 38.0
   bay_span: 1
   form_factor: mini-module
+  front_svg: assets/modules/rpi5-compute-module/front.svg
+  rear_svg: assets/modules/rpi5-compute-module/rear.svg
   ports:
   - port_id: eth0
     face: front
     physical_connector: 1000base-t
+    dx_mm: 56.0
+    dy_mm: 20.0
     max_speed_gbps: 1.0
     poe_watts: 25.5
     supported_cables:
@@ -43,6 +55,8 @@ items:
   - port_id: usb-c-pwr
     face: front
     physical_connector: usb-c
+    dx_mm: 84.0
+    dy_mm: 20.0
     max_power_watts: 27.0
     supported_cables:
     - usb
@@ -52,11 +66,15 @@ items:
   height_mm: 36.0
   bay_span: 1
   form_factor: unifi-remote-kvm
+  front_svg: assets/modules/ubiquiti-ur/front.svg
+  rear_svg: assets/modules/ubiquiti-ur/rear.svg
   ports:
   - port_id: eth0
     face: rear
     physical_connector: 1000base-t
     direction: bidirectional
+    dx_mm: 12.0
+    dy_mm: 11.5
     label: 1GbE PoE In
     max_speed_gbps: 1.0
     poe_watts: 15.4
@@ -68,6 +86,8 @@ items:
     face: rear
     physical_connector: hdmi
     direction: input
+    dx_mm: 31.0
+    dy_mm: 11.5
     label: HDMI In
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -76,6 +96,8 @@ items:
     face: rear
     physical_connector: usb-c
     direction: bidirectional
+    dx_mm: 9.0
+    dy_mm: 25.5
     label: Accessory 1
     max_speed_gbps: 0.48
     supported_cables:
@@ -85,6 +107,8 @@ items:
     face: rear
     physical_connector: usb-c
     direction: bidirectional
+    dx_mm: 18.5
+    dy_mm: 25.5
     label: Accessory 2
     max_speed_gbps: 0.48
     supported_cables:
@@ -94,6 +118,8 @@ items:
     face: rear
     physical_connector: usb-c
     direction: bidirectional
+    dx_mm: 28.0
+    dy_mm: 25.5
     label: KVM Host
     max_speed_gbps: 0.48
     max_power_watts: 15.0
@@ -104,6 +130,8 @@ items:
     physical_connector: usb-c
     role: power
     direction: input
+    dx_mm: 37.5
+    dy_mm: 25.5
     label: USB-C Power
     max_power_watts: 15.0
     supported_cables:
