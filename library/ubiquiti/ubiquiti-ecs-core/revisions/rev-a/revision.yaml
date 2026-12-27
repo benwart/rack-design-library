@@ -1,0 +1,587 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 32x 100G QSFP28 + Dual Hot-Swap 550W PSU
+release_year: 2025
+part_numbers:
+- ECS-Core
+notes: 1U full-depth (480.0 mm) Enterprise Campus Core switch designed for 19-inch
+  four-post racks (650-1000 mm post depth). Front panel houses a 1.3-inch LCM touchscreen
+  on the left and 32x 100G/40G QSFP28 ports with Etherlighting arranged in eight 2x2
+  cages (odd ports on top row, even ports on bottom row). Rear panel houses stacked
+  1GbE RJ45 OOB management (MGMT) and RJ45 serial console (115200/8/N/1) ports on
+  the left, five hot-swappable fan modules in the center, and two hot-swappable 550W
+  AC/DC PSU modules (IEC C14 inlets, 360W max consumption, MC-LAG support) on the
+  right.
+u_height: 1
+is_full_depth: true
+depth_mm: 480.0
+weight_kg: 9.8
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: qsfp28-1
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 61.84
+  dy_mm: 14.1
+  nx: 0.12813925
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 1
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-2
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 61.84
+  dy_mm: 29.6
+  nx: 0.12813925
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 2
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-3
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 80.89
+  dy_mm: 14.1
+  nx: 0.16761293
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 3
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-4
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 80.89
+  dy_mm: 29.6
+  nx: 0.16761293
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 4
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-5
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 114.03
+  dy_mm: 14.1
+  nx: 0.23628264
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 5
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-6
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 114.03
+  dy_mm: 29.6
+  nx: 0.23628264
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 6
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-7
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 133.08
+  dy_mm: 14.1
+  nx: 0.27575632
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 7
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-8
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 133.08
+  dy_mm: 29.6
+  nx: 0.27575632
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 8
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-9
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 166.22
+  dy_mm: 14.1
+  nx: 0.34442603
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 9
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-10
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 166.22
+  dy_mm: 29.6
+  nx: 0.34442603
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 10
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-11
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 185.27
+  dy_mm: 14.1
+  nx: 0.38389971
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 11
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-12
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 185.27
+  dy_mm: 29.6
+  nx: 0.38389971
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 12
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-13
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 218.41
+  dy_mm: 14.1
+  nx: 0.45256942
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 13
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-14
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 218.41
+  dy_mm: 29.6
+  nx: 0.45256942
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 14
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-15
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 237.46
+  dy_mm: 14.1
+  nx: 0.4920431
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 15
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-16
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 237.46
+  dy_mm: 29.6
+  nx: 0.4920431
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 16
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-17
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 270.6
+  dy_mm: 14.1
+  nx: 0.56071281
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 17
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-18
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 270.6
+  dy_mm: 29.6
+  nx: 0.56071281
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 18
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-19
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 289.65
+  dy_mm: 14.1
+  nx: 0.60018649
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 19
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-20
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 289.65
+  dy_mm: 29.6
+  nx: 0.60018649
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 20
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-21
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 322.79
+  dy_mm: 14.1
+  nx: 0.6688562
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 21
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-22
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 322.79
+  dy_mm: 29.6
+  nx: 0.6688562
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 22
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-23
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 341.84
+  dy_mm: 14.1
+  nx: 0.70832988
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 23
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-24
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 341.84
+  dy_mm: 29.6
+  nx: 0.70832988
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 24
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-25
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 374.98
+  dy_mm: 14.1
+  nx: 0.77699959
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 25
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-26
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 374.98
+  dy_mm: 29.6
+  nx: 0.77699959
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 26
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-27
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 394.03
+  dy_mm: 14.1
+  nx: 0.81647327
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 27
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-28
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 394.03
+  dy_mm: 29.6
+  nx: 0.81647327
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 28
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-29
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 427.17
+  dy_mm: 14.1
+  nx: 0.88514298
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 29
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-30
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 427.17
+  dy_mm: 29.6
+  nx: 0.88514298
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 30
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-31
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 446.22
+  dy_mm: 14.1
+  nx: 0.92461666
+  ny: 0.31721035
+  exit_dir: out
+  label: QSFP28 31
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: qsfp28-32
+  face: front
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 446.22
+  dy_mm: 29.6
+  nx: 0.92461666
+  ny: 0.66591676
+  exit_dir: out
+  label: QSFP28 32
+  max_speed_gbps: 100.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: mgmt-1
+  face: rear
+  physical_connector: rj45-mgmt
+  role: interface
+  dx_mm: 36.5
+  dy_mm: 14.1
+  nx: 0.07563199
+  ny: 0.31721035
+  exit_dir: out
+  label: MGMT
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: console-1
+  face: rear
+  physical_connector: rj45-console
+  role: console
+  dx_mm: 36.5
+  dy_mm: 28.0
+  nx: 0.07563199
+  ny: 0.62992126
+  exit_dir: out
+  label: Console
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 356.2
+  dy_mm: 21.9
+  nx: 0.73808537
+  ny: 0.49268841
+  exit_dir: out
+  label: PSU 1 AC In
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 436.3
+  dy_mm: 21.9
+  nx: 0.90406133
+  ny: 0.49268841
+  exit_dir: out
+  label: PSU 2 AC In
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+module_bays:
+- id: psu-bay-1
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-psu-1u
+  face: rear
+  dx_mm: 286.1
+  dy_mm: 1.2
+- id: psu-bay-2
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-psu-1u
+  face: rear
+  dx_mm: 366.1
+  dy_mm: 1.2
