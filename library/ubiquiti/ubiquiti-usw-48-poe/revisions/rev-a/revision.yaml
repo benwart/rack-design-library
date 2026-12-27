@@ -1,0 +1,806 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — Gen2 48xGbE (32 PoE+ / 16 non-PoE) + 4x1G SFP
+release_year: 2020
+part_numbers:
+- USW-48-POE
+notes: 1U Layer 2 48-port 1GbE switch (ports 1-32 PoE+ up to 32W/port, 195W total
+  PoE budget; ports 33-48 non-PoE) with 4x 1G SFP uplinks, 1.3-inch LCM touchscreen,
+  silent passive cooling, and single rear IEC C14 AC power input (240W internal PSU).
+u_height: 1
+is_full_depth: false
+depth_mm: 285.0
+weight_kg: 4.6
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 65.6
+  dy_mm: 14.8
+  nx: 0.13593038
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 1
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-2
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 65.6
+  dy_mm: 29.4
+  nx: 0.13593038
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 2
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-3
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 79.57
+  dy_mm: 14.8
+  nx: 0.16487775
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 3
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-4
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 79.57
+  dy_mm: 29.4
+  nx: 0.16487775
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 4
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-5
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 93.54
+  dy_mm: 14.8
+  nx: 0.19382511
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 5
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-6
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 93.54
+  dy_mm: 29.4
+  nx: 0.19382511
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 6
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-7
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 107.51
+  dy_mm: 14.8
+  nx: 0.22277248
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 7
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-8
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 107.51
+  dy_mm: 29.4
+  nx: 0.22277248
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 8
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-9
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 121.48
+  dy_mm: 14.8
+  nx: 0.25171985
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 9
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-10
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 121.48
+  dy_mm: 29.4
+  nx: 0.25171985
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 10
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-11
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 135.45
+  dy_mm: 14.8
+  nx: 0.28066722
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 11
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-12
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 135.45
+  dy_mm: 29.4
+  nx: 0.28066722
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 12
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-13
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 152.9
+  dy_mm: 14.8
+  nx: 0.31682553
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 13
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-14
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 152.9
+  dy_mm: 29.4
+  nx: 0.31682553
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 14
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-15
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 166.87
+  dy_mm: 14.8
+  nx: 0.3457729
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 15
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-16
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 166.87
+  dy_mm: 29.4
+  nx: 0.3457729
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 16
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-17
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 180.84
+  dy_mm: 14.8
+  nx: 0.37472027
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 17
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-18
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 180.84
+  dy_mm: 29.4
+  nx: 0.37472027
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 18
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-19
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 194.81
+  dy_mm: 14.8
+  nx: 0.40366763
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 19
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-20
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 194.81
+  dy_mm: 29.4
+  nx: 0.40366763
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 20
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-21
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 208.78
+  dy_mm: 14.8
+  nx: 0.432615
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 21
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-22
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 208.78
+  dy_mm: 29.4
+  nx: 0.432615
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 22
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-23
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 222.75
+  dy_mm: 14.8
+  nx: 0.46156237
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 23
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-24
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 222.75
+  dy_mm: 29.4
+  nx: 0.46156237
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 24
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-25
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 240.2
+  dy_mm: 14.8
+  nx: 0.49772068
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 25
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-26
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 240.2
+  dy_mm: 29.4
+  nx: 0.49772068
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 26
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-27
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 254.17
+  dy_mm: 14.8
+  nx: 0.52666805
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 27
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-28
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 254.17
+  dy_mm: 29.4
+  nx: 0.52666805
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 28
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-29
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 268.14
+  dy_mm: 14.8
+  nx: 0.55561542
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 29
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-30
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 268.14
+  dy_mm: 29.4
+  nx: 0.55561542
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 30
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-31
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 282.11
+  dy_mm: 14.8
+  nx: 0.58456278
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 31
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-32
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 282.11
+  dy_mm: 29.4
+  nx: 0.58456278
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 32
+  max_speed_gbps: 1.0
+  poe_watts: 32.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-33
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 296.08
+  dy_mm: 14.8
+  nx: 0.61351015
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 33
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-34
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 296.08
+  dy_mm: 29.4
+  nx: 0.61351015
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 34
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-35
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 310.05
+  dy_mm: 14.8
+  nx: 0.64245752
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 35
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-36
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 310.05
+  dy_mm: 29.4
+  nx: 0.64245752
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 36
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-37
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 327.5
+  dy_mm: 14.8
+  nx: 0.67861583
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 37
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-38
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 327.5
+  dy_mm: 29.4
+  nx: 0.67861583
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 38
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-39
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 341.47
+  dy_mm: 14.8
+  nx: 0.7075632
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 39
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-40
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 341.47
+  dy_mm: 29.4
+  nx: 0.7075632
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 40
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-41
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 355.44
+  dy_mm: 14.8
+  nx: 0.73651057
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 41
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-42
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 355.44
+  dy_mm: 29.4
+  nx: 0.73651057
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 42
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-43
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 369.41
+  dy_mm: 14.8
+  nx: 0.76545794
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 43
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-44
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 369.41
+  dy_mm: 29.4
+  nx: 0.76545794
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 44
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-45
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 383.38
+  dy_mm: 14.8
+  nx: 0.7944053
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 45
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-46
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 383.38
+  dy_mm: 29.4
+  nx: 0.7944053
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 46
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-47
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 397.35
+  dy_mm: 14.8
+  nx: 0.82335267
+  ny: 0.33295838
+  exit_dir: out
+  label: Port 47
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth-48
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 397.35
+  dy_mm: 29.4
+  nx: 0.82335267
+  ny: 0.66141732
+  exit_dir: out
+  label: Port 48
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfp-1
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 419.85
+  dy_mm: 14.4
+  nx: 0.86997513
+  ny: 0.32395951
+  exit_dir: out
+  label: SFP 1
+  max_speed_gbps: 1.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp-2
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 419.85
+  dy_mm: 29.2
+  nx: 0.86997513
+  ny: 0.65691789
+  exit_dir: out
+  label: SFP 2
+  max_speed_gbps: 1.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp-3
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 435.56
+  dy_mm: 14.4
+  nx: 0.90252797
+  ny: 0.32395951
+  exit_dir: out
+  label: SFP 3
+  max_speed_gbps: 1.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp-4
+  face: front
+  physical_connector: sfp
+  role: interface
+  dx_mm: 435.56
+  dy_mm: 29.2
+  nx: 0.90252797
+  ny: 0.65691789
+  exit_dir: out
+  label: SFP 4
+  max_speed_gbps: 1.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 408.6
+  dy_mm: 22.1
+  nx: 0.8466639
+  ny: 0.49718785
+  exit_dir: out
+  label: AC In
+  supported_cables:
+  - power-ac
+  max_power_watts: 240.0
+drive_bay_arrays: []

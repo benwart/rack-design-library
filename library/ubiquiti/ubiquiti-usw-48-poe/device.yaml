@@ -1,0 +1,16 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-48-POE
+slug: ubiquiti-usw-48-poe
+default_revision: rev-a
+summary: 1U Layer 2 48-port 1GbE managed rack switch (32 PoE+ / 16 non-PoE, 195W PoE
+  budget) with 4x 1G SFP uplinks.
+tags:
+- switch
+- 1u
+- poe
+- ubiquiti
+sources:
+- label: Ubiquiti USW-48-POE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-48-poe
