@@ -82,7 +82,7 @@ def test_library_list_and_validate_on_sample_library(
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out
-    assert "Checked 42 device(s), 45 revision(s), 26 catalog item(s), 0 issue(s)." in val_out
+    assert "Checked 42 device(s), 45 revision(s), 37 catalog item(s), 0 issue(s)." in val_out
 
 
 def test_library_validate_exits_nonzero_on_invalid_library(tmp_path: Path) -> None:
@@ -286,7 +286,7 @@ def test_faceplate_render_svg_rasterize_and_export_rack_design(tmp_path: Path) -
     assert index["catalog"]["drives"]["count"] == 3
     assert index["catalog"]["cards"]["count"] == 4
     assert index["catalog"]["modules"]["count"] == 3
-    assert index["catalog"]["shelfItems"]["count"] == 4
+    assert index["catalog"]["shelfItems"]["count"] == 15
     assert index["catalog"]["adapters"]["count"] == 3
     assert index["catalog"]["cables"]["count"] == 5
 
