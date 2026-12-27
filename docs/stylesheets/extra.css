@@ -64,6 +64,7 @@
 /* WAI-ARIA Revision Picker Dropdown with Inline Visual SVG Previews */
 .rdl-rev-picker {
   margin: 1.25rem 0 1.5rem;
+  width: 100%;
   max-width: 720px;
 }
 
@@ -79,10 +80,12 @@
 
 .rdl-rev-control {
   position: relative;
+  width: 100%;
 }
 
 .rdl-rev-trigger {
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -160,32 +163,51 @@
   color: var(--rdl-muted);
 }
 
+.md-typeset .rdl-rev-picker ul.rdl-rev-listbox:not([hidden]),
+.md-typeset .rdl-rev-picker ul.rdl-rev-listbox,
 .rdl-rev-listbox {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
   right: 0;
+  width: 100%;
+  box-sizing: border-box;
   z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
   margin: 0;
+  margin-inline: 0;
   padding: 0.35rem;
+  padding-inline: 0.35rem;
   list-style: none;
+  list-style-type: none;
+  direction: ltr;
   border: 1px solid var(--rdl-border);
   border-radius: 8px;
   background: var(--rdl-surface);
   box-shadow: var(--rdl-shadow);
   max-height: 360px;
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
+.md-typeset .rdl-rev-picker ul.rdl-rev-listbox[hidden],
 .rdl-rev-listbox[hidden] {
   display: none;
 }
 
+.md-typeset .rdl-rev-picker .rdl-rev-listbox > li.rdl-rev-option,
 .rdl-rev-option {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  margin-inline: 0;
   padding: 0.55rem 0.65rem;
+  list-style: none;
   border-radius: 6px;
   cursor: pointer;
   border: 1px solid transparent;

@@ -612,6 +612,44 @@ def test_extra_css_aligns_catalog_card_headers_and_left_aligns_pill_lists() -> N
     assert "padding: 0;" in li_block.group(1)
 
 
+def test_extra_css_resets_md_typeset_list_indent_on_revision_dropdown() -> None:
+    css = (REPO_ROOT / "docs" / "stylesheets" / "extra.css").read_text(encoding="utf-8")
+
+    listbox_block = re.search(
+        r"\.md-typeset\s+\.rdl-rev-picker\s+ul\.rdl-rev-listbox:not\(\[hidden\]\)[^{]*\{([^}]*)\}",
+        css,
+        re.DOTALL,
+    )
+    assert listbox_block is not None
+    assert "width: 100%;" in listbox_block.group(1)
+    assert "box-sizing: border-box;" in listbox_block.group(1)
+    assert "margin: 0;" in listbox_block.group(1)
+    assert "margin-inline: 0;" in listbox_block.group(1)
+    assert "list-style: none;" in listbox_block.group(1)
+    assert "direction: ltr;" in listbox_block.group(1)
+    assert "overflow-y: auto;" in listbox_block.group(1)
+
+    hidden_block = re.search(
+        r"\.md-typeset\s+\.rdl-rev-picker\s+ul\.rdl-rev-listbox\[hidden\][^{]*\{([^}]*)\}",
+        css,
+        re.DOTALL,
+    )
+    assert hidden_block is not None
+    assert "display: none;" in hidden_block.group(1)
+
+    option_block = re.search(
+        r"\.md-typeset\s+\.rdl-rev-picker\s+\.rdl-rev-listbox\s*>\s*li\.rdl-rev-option[^{]*\{([^}]*)\}",
+        css,
+        re.DOTALL,
+    )
+    assert option_block is not None
+    assert "width: 100%;" in option_block.group(1)
+    assert "box-sizing: border-box;" in option_block.group(1)
+    assert "margin: 0;" in option_block.group(1)
+    assert "margin-inline: 0;" in option_block.group(1)
+    assert "list-style: none;" in option_block.group(1)
+
+
 def test_docs_gen_renders_specialty_cables_and_power_specs(tmp_path: Path) -> None:
     docs_dir = tmp_path / "docs"
     build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
