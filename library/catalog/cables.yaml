@@ -1,0 +1,56 @@
+schema_version: 1.1.0
+items:
+- slug: ubiquiti-uacc-ur-cable-rs232-rj45-1-8m
+  name: UniFi Remote KVM RS232 RJ45 Cable (1.8m)
+  manufacturer: Ubiquiti
+  type: serial-rs232
+  length_m: 1.8
+  from_connector: usb-c
+  to_connector: console
+  unidirectional: false
+  notes: UACC-UR-Cable-RS232-RJ45-1.8M braided USB-C to RJ45 RS-232 serial console cable (0.025 kg, indoor).
+- slug: ubiquiti-uacc-ur-cable-rs232-db9-1-8m
+  name: UniFi Remote KVM RS232 DB9 Cable (1.8m)
+  manufacturer: Ubiquiti
+  type: serial-rs232
+  length_m: 1.8
+  from_connector: usb-c
+  to_connector: db9
+  unidirectional: false
+  notes: UACC-UR-Cable-RS232-DB9-1.8M braided USB-C to DB9 (DE-9 female) RS-232 serial console cable (0.059 kg, indoor).
+- slug: ubiquiti-uacc-cable-uhs-1m
+  name: UniFi Thin HDMI Cable (1m)
+  manufacturer: Ubiquiti
+  type: hdmi
+  length_m: 1.0
+  from_connector: hdmi
+  to_connector: hdmi
+  od_mm: 2.8
+  min_bend_radius_mm: 11.2
+  unidirectional: false
+  max_bandwidth_gbps: 48.0
+  notes: UACC-Cable-UHS-1M ultra-thin HDMI 2.1b bare-copper cable (38 AWG, TPE black jacket, VW-1, 0.018 kg).
+- slug: ubiquiti-uacc-cable-uhs-2m
+  name: UniFi Thin HDMI Cable (2m)
+  manufacturer: Ubiquiti
+  type: hdmi
+  length_m: 2.0
+  from_connector: hdmi
+  to_connector: hdmi
+  od_mm: 4.0
+  min_bend_radius_mm: 32.0
+  unidirectional: false
+  max_bandwidth_gbps: 48.0
+  notes: UACC-Cable-UHS-2M ultra-thin HDMI 2.1b bare-copper cable (34 AWG, TPE black jacket, VW-1, 0.045 kg).
+- slug: ubiquiti-uacc-cable-uhs-5m
+  name: UniFi Thin HDMI Cable (5m AOC)
+  manufacturer: Ubiquiti
+  type: hdmi
+  length_m: 5.0
+  from_connector: hdmi
+  to_connector: hdmi
+  od_mm: 3.3
+  min_bend_radius_mm: 26.4
+  unidirectional: true
+  max_bandwidth_gbps: 48.0
+  notes: UACC-Cable-UHS-5M unidirectional HDMI 2.1b Active Optical Cable (AOC, braided TPE black jacket, VW-1, 0.085 kg).

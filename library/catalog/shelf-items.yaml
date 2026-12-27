@@ -57,6 +57,7 @@ items:
   - port_id: eth0
     face: rear
     physical_connector: 1000base-t
+    direction: bidirectional
     label: 1GbE PoE In
     max_speed_gbps: 1.0
     poe_watts: 15.4
@@ -67,6 +68,7 @@ items:
   - port_id: hdmi-in
     face: rear
     physical_connector: hdmi
+    direction: input
     label: HDMI In
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -74,20 +76,25 @@ items:
   - port_id: acc-1
     face: rear
     physical_connector: usb-c
+    direction: bidirectional
     label: Accessory 1
     max_speed_gbps: 0.48
     supported_cables:
     - usb
+    - serial-rs232
   - port_id: acc-2
     face: rear
     physical_connector: usb-c
+    direction: bidirectional
     label: Accessory 2
     max_speed_gbps: 0.48
     supported_cables:
     - usb
+    - serial-rs232
   - port_id: kvm-usb-c
     face: rear
     physical_connector: usb-c
+    direction: bidirectional
     label: KVM Host
     max_speed_gbps: 0.48
     max_power_watts: 15.0
@@ -97,6 +104,7 @@ items:
     face: rear
     physical_connector: usb-c
     role: power
+    direction: input
     label: USB-C Power
     max_power_watts: 15.0
     supported_cables:
