@@ -1,0 +1,18 @@
+schema_version: "1.1.0"
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-Max-24-PoE
+slug: ubiquiti-usw-pro-max-24-poe
+default_revision: rev-a
+summary: 1U Layer 3 24-port Etherlighting PoE+/PoE++ managed rack switch (16x 1GbE + 8x 2.5GbE + 2x 10G SFP+) with 400W PoE budget and USP-RPS DC backup.
+tags:
+- switch
+- 1u
+- poe
+- poe-pp
+- 2500base-t
+- etherlighting
+- ubiquiti
+sources:
+- label: Ubiquiti USW-Pro-Max-24-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-max-24-poe
