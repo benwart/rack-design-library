@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi ECS-Aggregation
+slug: ubiquiti-ecs-aggregation
+default_revision: rev-a
+summary: 1U full-depth Enterprise Campus aggregation switch with 48x 25G SFP28, 6x
+  100G QSFP28, and dual hot-swap 550W PSUs.
+tags:
+- switch
+- 1u
+- aggregation
+- enterprise
+- sfp28
+- qsfp28
+- etherlighting
+- ubiquiti
+sources:
+- label: Ubiquiti ECS-Aggregation Tech Specs
+  url: https://store.ui.com/us/en/products/ecs-aggregation
