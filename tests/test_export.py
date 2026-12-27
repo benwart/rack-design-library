@@ -517,3 +517,58 @@ def test_export_v1_10_power_bays_direction_and_cables_catalog(tmp_path: Path) ->
     assert rps["direction"] == "input"
     assert rps["supportedCables"] == ["power-dc"]
     assert pro_max_48["metadata"]["power"]["poeBudgetWatts"] == 720.0
+
+
+def test_export_v1_11_component_faceplate_pngs_and_port_coords(tmp_path: Path) -> None:
+    from rack_design_library.logic.faceplate_svg import rasterize_component_svg_to_png
+
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = tmp_path / "export-v1-11"
+
+    def _rasterize_component(svg_p: Path, png_p: Path, w_mm: float, h_mm: float) -> None:
+        rasterize_component_svg_to_png(svg_p, png_p, width_mm=w_mm, height_mm=h_mm, px_per_mm=4.0)
+
+    export_rack_design(
+        library_dir=repo_root / "library",
+        out_dir=out_dir,
+        device_slug="ubiquiti-uacc-ur-rm",
+        include_default_aliases=False,
+        rasterize_component_svg_fn=_rasterize_component,
+    )
+
+    for filename in ("modules.json", "shelf-items.json", "cards.json"):
+        raw_text = (out_dir / "catalog" / filename).read_text(encoding="utf-8")
+        assert ".svg" not in raw_text.lower()
+        entries = json.loads(raw_text)
+        assert len(entries) > 0
+        for entry in entries:
+            _assert_valid_rack_design_image_href(entry["imageHref"])
+            _assert_valid_rack_design_image_href(entry["rearImageHref"])
+            assert (out_dir / entry["imageHref"]).is_file()
+            assert (out_dir / entry["rearImageHref"]).is_file()
+            for port in entry["ports"]:
+                assert "dxMm" in port and "dyMm" in port
+
+    cards_by_slug = {
+        c["slug"]: c
+        for c in json.loads((out_dir / "catalog" / "cards.json").read_text(encoding="utf-8"))
+    }
+    assert cards_by_slug["intel-x710-2x10g-sfp+"]["rearImageHref"] == (
+        "assets/catalog/cards/intel-x710-2x10g-sfp-plus/rear.png"
+    )
+
+    # Without rasterizer, catalog JSON omits imageHref/rearImageHref and never emits .svg
+    out_no_raster = tmp_path / "export-v1-11-no-raster"
+    export_rack_design(
+        library_dir=repo_root / "library",
+        out_dir=out_no_raster,
+        device_slug="ubiquiti-uacc-ur-rm",
+        include_default_aliases=False,
+        rasterize_svg_fn=None,
+    )
+    for filename in ("modules.json", "shelf-items.json", "cards.json"):
+        raw_text = (out_no_raster / "catalog" / filename).read_text(encoding="utf-8")
+        assert ".svg" not in raw_text.lower()
+        for entry in json.loads(raw_text):
+            assert "imageHref" not in entry
+            assert "rearImageHref" not in entry

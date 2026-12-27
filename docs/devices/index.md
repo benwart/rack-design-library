@@ -39,4 +39,25 @@ Filter hardware by rack role and form factor.
 
 </div>
 </div>
+<div class="rdl-catalog-card" markdown="1">
+<div class="rdl-catalog-card-header" markdown="1">
+**Modular Components & Accessories** (26)
+
+[Component Catalog](../catalog/index.md)
+</div>
+
+Jump directly into reusable modules, shelf items, add-in cards, racks, and cables.
+
+<div class="rdl-pill-list" markdown="1">
+
+- [Carrier Modules (3)](../catalog/index.md#carrier-modules)
+- [Shelf Items (4)](../catalog/index.md#shelf-items)
+- [PCIe Add-In Cards (4)](../catalog/index.md#pcie-add-in-cards)
+- [Racks & Cabinets (4)](../catalog/index.md#racks-cabinets)
+- [Storage Drives (3)](../catalog/index.md#storage-drives)
+- [Cable Adapters (3)](../catalog/index.md#cable-adapters)
+- [Specialty Cables (5)](../catalog/index.md#specialty-cables)
+
+</div>
+</div>
 </div>

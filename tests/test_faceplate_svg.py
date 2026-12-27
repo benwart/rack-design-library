@@ -476,3 +476,51 @@ def test_v1_10_connector_and_psu_bay_svg_glyphs() -> None:
         assert f'id="port-{pid}"' in rear_svg
     assert 'id="module-bay-psu-1"' in rear_svg
     assert 'stroke="#f59e0b"' in rear_svg
+
+
+def test_v1_11_component_faceplate_svg_renderers_and_png_rasterization(tmp_path: Path) -> None:
+    from PIL import Image
+
+    from rack_design_library.logic.faceplate_svg import (
+        card_bracket_dimensions_mm,
+        module_dimensions_mm,
+        rasterize_component_svg_to_png,
+        render_add_in_card_svg,
+        render_module_svg,
+        render_shelf_item_svg,
+    )
+    from rack_design_library.logic.library import load_catalog
+
+    repo_root = Path(__file__).resolve().parent.parent
+    catalog = load_catalog(repo_root / "library")
+
+    ur_mod = next(m for m in catalog.modules if m.slug == "ubiquiti-ur")
+    ur_front = render_module_svg(ur_mod, face="front")
+    ur_rear = render_module_svg(ur_mod, face="rear")
+    assert sanitize_svg(ur_front).startswith("<svg ")
+    assert sanitize_svg(ur_rear).startswith("<svg ")
+    assert 'id="ur-touchscreen"' in ur_front
+    assert 'id="port-eth0"' in ur_rear
+    assert 'id="port-hdmi-in"' in ur_rear
+    assert 'id="port-pwr-usb-c"' in ur_rear
+
+    svg_file = tmp_path / "ur-front.svg"
+    svg_file.write_text(ur_front, encoding="utf-8")
+    png_file = tmp_path / "ur-front.png"
+    w_mm, h_mm = module_dimensions_mm(ur_mod)
+    rasterize_component_svg_to_png(svg_file, png_file, width_mm=w_mm, height_mm=h_mm, px_per_mm=6.0)
+    assert png_file.is_file()
+    with Image.open(png_file) as img:
+        assert img.width == round(w_mm * 6.0)
+        assert img.height == round(h_mm * 6.0)
+
+    for item in catalog.shelf_items:
+        assert sanitize_svg(render_shelf_item_svg(item, face="front")).startswith("<svg ")
+        assert sanitize_svg(render_shelf_item_svg(item, face="rear")).startswith("<svg ")
+
+    for card in catalog.cards:
+        cw, ch = card_bracket_dimensions_mm(card)
+        assert cw in (80.0, 120.0)
+        assert ch == 18.0 * card.slot_width
+        assert sanitize_svg(render_add_in_card_svg(card, face="front")).startswith("<svg ")
+        assert sanitize_svg(render_add_in_card_svg(card, face="rear")).startswith("<svg ")

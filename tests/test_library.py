@@ -365,3 +365,48 @@ def test_load_and_validate_component_catalog_and_skip_reserved_dir(tmp_path: Pat
     )
     with pytest.raises(LibraryError, match="YAML"):
         load_catalog(library_dir)
+
+
+def test_catalog_component_svg_containment_and_symlink_rejection(tmp_path: Path) -> None:
+    library_dir = tmp_path / "library"
+    catalog_dir = library_dir / "catalog"
+    assets_dir = catalog_dir / "assets" / "modules" / "demo-mod"
+    assets_dir.mkdir(parents=True)
+    front_svg = assets_dir / "front.svg"
+    front_svg.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 36"></svg>',
+        encoding="utf-8",
+    )
+    (catalog_dir / "modules.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.1.0",
+                "items": [
+                    {
+                        "slug": "demo-mod",
+                        "name": "Demo Module",
+                        "width_mm": 46.0,
+                        "height_mm": 36.0,
+                        "front_svg": "assets/modules/demo-mod/front.svg",
+                        "rear_svg": "assets/modules/demo-mod/missing-rear.svg",
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    report = validate_library(library_dir, strict=True)
+    assert not report.ok
+    assert any(i.code == "missing_asset_file" for i in report.issues)
+
+    # Even an in-tree symlink is rejected for catalog component SVGs
+    rear_link = assets_dir / "missing-rear.svg"
+    rear_link.symlink_to(front_svg)
+    with pytest.raises(LibraryError, match="symlink"):
+        load_catalog(library_dir)
+
+    symlink_report = validate_library(library_dir)
+    assert not symlink_report.ok
+    assert any(i.code == "asset_path_escape" for i in symlink_report.issues)

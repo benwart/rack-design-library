@@ -502,3 +502,60 @@ def test_docs_gen_renders_specialty_cables_and_power_specs(tmp_path: Path) -> No
     assert "<dt>Power</dt>" in eav_md
     assert "hot-swap" in eav_md
     assert "<th>Kind</th><th>Hot-Swap</th>" in eav_md
+
+
+def test_docs_gen_builds_component_detail_pages_thumbnails_and_cross_links(
+    tmp_path: Path,
+) -> None:
+    docs_dir = tmp_path / "docs"
+    build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
+
+    # All 26 component detail pages generated across 7 catalog kinds
+    detail_files = [p for p in (docs_dir / "catalog").rglob("*.md") if p.name != "index.md"]
+    assert len(detail_files) == 26
+
+    # Catalog index links to detail pages and renders inline component thumbnails
+    cat_md = (docs_dir / "catalog" / "index.md").read_text(encoding="utf-8")
+    assert "(modules/ubiquiti-ur.md)" in cat_md
+    assert "(shelf-items/apple-mac-mini-m4.md)" in cat_md
+    assert "(cards/intel-x710-2x10g-sfp-plus.md)" in cat_md
+    assert "(cards/ubiquiti-uacc-ur-atx.md)" in cat_md
+    assert "(racks/ubiquiti-u-rack-6u-tl.md)" in cat_md
+    assert "(drives/samsung-pm9a3-2.5-nvme.md)" in cat_md
+    assert "(adapters/sfp-plus-to-rj45.md)" in cat_md
+    assert "(cables/ubiquiti-uacc-cable-uhs-5m.md)" in cat_md
+    assert 'class="rdl-component-thumb"' in cat_md
+
+    # Device catalog landing page jumps to Modular Components & Accessories
+    devices_index = (docs_dir / "devices" / "index.md").read_text(encoding="utf-8")
+    assert "Modular Components & Accessories" in devices_index
+    assert "../catalog/index.md#carrier-modules" in devices_index
+    assert "../catalog/index.md#shelf-items" in devices_index
+    assert "../catalog/index.md#pcie-add-in-cards" in devices_index
+
+    # Bidirectional cross-links: ubiquiti-ur <-> ubiquiti-uacc-ur-rm
+    ur_mod_md = (docs_dir / "catalog" / "modules" / "ubiquiti-ur.md").read_text(encoding="utf-8")
+    assert "data-rdl-back-link" in ur_mod_md
+    assert 'href="../index.md"' in ur_mod_md
+    assert 'class="rdl-component-svg"' in ur_mod_md
+    assert "../../devices/ubiquiti/ubiquiti-uacc-ur-rm.md" in ur_mod_md
+    assert "<code>eth0</code>" in ur_mod_md
+    assert "<code>pwr-usb-c</code>" in ur_mod_md
+
+    ur_rm_md = (docs_dir / "devices" / "ubiquiti" / "ubiquiti-uacc-ur-rm.md").read_text(
+        encoding="utf-8"
+    )
+    assert "Compatible Catalog Modules" in ur_rm_md
+    assert "../../catalog/modules/ubiquiti-ur.md" in ur_rm_md
+
+    # Shelf item detail page links to compatible rack shelves
+    mac_mini_md = (docs_dir / "catalog" / "shelf-items" / "apple-mac-mini-m4.md").read_text(
+        encoding="utf-8"
+    )
+    assert "../../devices/generic/generic-1u-cantilever-shelf.md" in mac_mini_md
+
+    # Add-in card detail page links to compatible host devices
+    atx_card_md = (docs_dir / "catalog" / "cards" / "ubiquiti-uacc-ur-atx.md").read_text(
+        encoding="utf-8"
+    )
+    assert "../../devices/dell/dell-poweredge-r740xd.md" in atx_card_md

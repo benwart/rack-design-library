@@ -238,6 +238,9 @@
     if (last === "types") {
       return "Device Types";
     }
+    if (last === "catalog") {
+      return "Component Catalog";
+    }
     return last
       .split("-")
       .map(function (part) {

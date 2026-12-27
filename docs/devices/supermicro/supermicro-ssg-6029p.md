@@ -76,6 +76,7 @@
 <tr><td><code>front-lff</code></td><td>front</td><td>3.5"</td><td>12</td><td>3×4</td><td>horizontal</td><td>sas</td><td>sas, sata</td><td>12 Gbps</td><td>x=26.0, y=12.0, 430.0×71.0 mm</td></tr>
 </tbody>
 </table></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Drives:</strong></p><ul class="rdl-compat-list"><li><a href="../../catalog/drives/seagate-exos-3.5-sas.md">Seagate Exos X20 3.5&quot; SAS</a></li><li><a href="../../catalog/drives/wd-red-pro-3.5-sata.md">WD Red Pro 3.5&quot; SATA</a></li></ul></div>
 <h3>PCIe Expansion Slots</h3>
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Slot ID</th><th>Height</th><th>Orientation</th><th>Max Width</th><th>Lanes</th><th>Gen</th><th>Max Power</th><th>Face</th><th>dx, dy (mm)</th></tr></thead>
@@ -84,6 +85,7 @@
 <tr><td><code>slot-2</code></td><td>low-profile</td><td>horizontal</td><td>1-slot</td><td>x8</td><td>Gen3</td><td>75W</td><td>rear</td><td>360.0, 46.0</td></tr>
 </tbody>
 </table></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Add-In Cards:</strong></p><ul class="rdl-compat-list"><li><a href="../../catalog/cards/broadcom-9500-8e-minisas.md">Broadcom HBA 9500-8e Tri-Mode</a></li><li><a href="../../catalog/cards/intel-x710-2x10g-sfp-plus.md">Intel X710-DA2 Dual 10GbE SFP+</a></li><li><a href="../../catalog/cards/nvidia-l4-lp-1slot.md">NVIDIA L4 24GB Low-Profile GPU</a></li><li><a href="../../catalog/cards/ubiquiti-uacc-ur-atx.md">Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)</a></li></ul></div>
 
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>
@@ -149,6 +151,7 @@
 <tr><td><code>rear-nvme</code></td><td>rear</td><td>2.5"</td><td>2</td><td>2×1</td><td>horizontal</td><td>nvme</td><td>nvme</td><td>32 Gbps · Gen3 x4</td><td>x=360.0, y=28.0, 84.0×44.0 mm</td></tr>
 </tbody>
 </table></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Drives:</strong></p><ul class="rdl-compat-list"><li><a href="../../catalog/drives/samsung-pm9a3-2.5-nvme.md">Samsung PM9A3 2.5&quot; U.2 NVMe</a></li><li><a href="../../catalog/drives/seagate-exos-3.5-sas.md">Seagate Exos X20 3.5&quot; SAS</a></li><li><a href="../../catalog/drives/wd-red-pro-3.5-sata.md">WD Red Pro 3.5&quot; SATA</a></li></ul></div>
 <h3>PCIe Expansion Slots</h3>
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Slot ID</th><th>Height</th><th>Orientation</th><th>Max Width</th><th>Lanes</th><th>Gen</th><th>Max Power</th><th>Face</th><th>dx, dy (mm)</th></tr></thead>
@@ -156,6 +159,7 @@
 <tr><td><code>slot-1</code></td><td>low-profile</td><td>horizontal</td><td>1-slot</td><td>x16</td><td>Gen3</td><td>75W</td><td>rear</td><td>220.0, 22.0</td></tr>
 </tbody>
 </table></div>
+<div class="rdl-compat-block"><p><strong>Compatible Catalog Add-In Cards:</strong></p><ul class="rdl-compat-list"><li><a href="../../catalog/cards/broadcom-9500-8e-minisas.md">Broadcom HBA 9500-8e Tri-Mode</a></li><li><a href="../../catalog/cards/intel-x710-2x10g-sfp-plus.md">Intel X710-DA2 Dual 10GbE SFP+</a></li><li><a href="../../catalog/cards/nvidia-l4-lp-1slot.md">NVIDIA L4 24GB Low-Profile GPU</a></li><li><a href="../../catalog/cards/ubiquiti-uacc-ur-atx.md">Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)</a></li></ul></div>
 
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>

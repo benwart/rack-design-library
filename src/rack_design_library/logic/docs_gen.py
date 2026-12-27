@@ -18,15 +18,22 @@ from rack_design_library.logic.faceplate_svg import (
 )
 from rack_design_library.logic.library import list_devices, load_catalog, resolve_contained_path
 from rack_design_library.models import (
+    AddInCardSpec,
     AssetRef,
+    CableAdapterCatalogSpec,
+    CableCatalogSpec,
     ComponentCatalog,
     DeviceRevision,
     EnclosurePanelSpec,
     FaceVariants,
     LoadedDevice,
+    ModuleSpec,
     PortSpec,
     RackModelSpec,
+    ShelfItemCatalogSpec,
+    StorageDriveSpec,
     ViewFace,
+    catalog_asset_slug,
     downcast_connector,
 )
 
@@ -404,7 +411,75 @@ def _format_port_capabilities(port: PortSpec) -> str:
     return " · ".join(bits) if bits else "—"
 
 
-def _render_drive_bays_table(rev: DeviceRevision) -> str:
+def _compatible_drives_for_revision(
+    rev: DeviceRevision, catalog: ComponentCatalog | None
+) -> list[StorageDriveSpec]:
+    if catalog is None or not rev.drive_bay_arrays:
+        return []
+    matched: list[StorageDriveSpec] = []
+    for drive in catalog.drives:
+        for arr in rev.drive_bay_arrays:
+            if arr.form_factor != drive.form_factor:
+                continue
+            if arr.supported_interfaces and drive.interface not in arr.supported_interfaces:
+                continue
+            matched.append(drive)
+            break
+    return matched
+
+
+def _compatible_cards_for_revision(
+    rev: DeviceRevision, catalog: ComponentCatalog | None
+) -> list[AddInCardSpec]:
+    if catalog is None or not rev.pcie_slots:
+        return []
+    matched: list[AddInCardSpec] = []
+    for card in catalog.cards:
+        for slot in rev.pcie_slots:
+            height_ok = slot.height == card.height or (
+                slot.height == "full-height" and card.height == "low-profile"
+            )
+            width_ok = (slot.max_slot_width or 1) >= card.slot_width
+            if height_ok and width_ok:
+                matched.append(card)
+                break
+    return matched
+
+
+def _compatible_modules_for_revision(
+    rev: DeviceRevision, catalog: ComponentCatalog | None
+) -> list[ModuleSpec]:
+    if catalog is None or not rev.module_bays:
+        return []
+    matched: list[ModuleSpec] = []
+    for mod in catalog.modules:
+        for bay in rev.module_bays:
+            if bay.accepted_form_factors:
+                if mod.form_factor and mod.form_factor in bay.accepted_form_factors:
+                    matched.append(mod)
+                    break
+            elif bay.width_mm >= mod.width_mm:
+                matched.append(mod)
+                break
+    return matched
+
+
+def _render_compat_links_html(
+    heading: str,
+    links: list[tuple[str, str]],
+) -> str:
+    if not links:
+        return ""
+    items = "".join(f'<li><a href="{_esc(href)}">{_esc(label)}</a></li>' for label, href in links)
+    return (
+        f'<div class="rdl-compat-block">'
+        f"<p><strong>{_esc(heading)}:</strong></p>"
+        f'<ul class="rdl-compat-list">{items}</ul>'
+        f"</div>"
+    )
+
+
+def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | None = None) -> str:
     if not rev.drive_bay_arrays:
         return ""
     rows_html: list[str] = []
@@ -438,6 +513,13 @@ def _render_drive_bays_table(rev: DeviceRevision) -> str:
             f"<td>{_esc(bbox_str)}</td>"
             "</tr>"
         )
+    compat = _render_compat_links_html(
+        "Compatible Catalog Drives",
+        [
+            (d.name, f"../../catalog/drives/{catalog_asset_slug(d.slug)}.md")
+            for d in _compatible_drives_for_revision(rev, catalog)
+        ],
+    )
     return (
         "<h3>Drive Bay Arrays</h3>\n"
         '<div class="rdl-table-wrap"><table>\n'
@@ -446,11 +528,14 @@ def _render_drive_bays_table(rev: DeviceRevision) -> str:
         "<th>Grid</th><th>Orientation</th><th>Media</th>"
         "<th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th>"
         "</tr></thead>\n"
-        "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
+        "<tbody>\n"
+        + "\n".join(rows_html)
+        + "\n</tbody>\n</table></div>"
+        + (f"\n{compat}" if compat else "")
     )
 
 
-def _render_pcie_slots_table(rev: DeviceRevision) -> str:
+def _render_pcie_slots_table(rev: DeviceRevision, catalog: ComponentCatalog | None = None) -> str:
     if not rev.pcie_slots:
         return ""
     rows_html: list[str] = []
@@ -479,6 +564,13 @@ def _render_pcie_slots_table(rev: DeviceRevision) -> str:
             f"<td>{_esc(pos)}</td>"
             "</tr>"
         )
+    compat = _render_compat_links_html(
+        "Compatible Catalog Add-In Cards",
+        [
+            (c.name, f"../../catalog/cards/{catalog_asset_slug(c.slug)}.md")
+            for c in _compatible_cards_for_revision(rev, catalog)
+        ],
+    )
     return (
         "<h3>PCIe Expansion Slots</h3>\n"
         '<div class="rdl-table-wrap"><table>\n'
@@ -486,11 +578,14 @@ def _render_pcie_slots_table(rev: DeviceRevision) -> str:
         "<th>Slot ID</th><th>Height</th><th>Orientation</th><th>Max Width</th>"
         "<th>Lanes</th><th>Gen</th><th>Max Power</th><th>Face</th><th>dx, dy (mm)</th>"
         "</tr></thead>\n"
-        "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
+        "<tbody>\n"
+        + "\n".join(rows_html)
+        + "\n</tbody>\n</table></div>"
+        + (f"\n{compat}" if compat else "")
     )
 
 
-def _render_module_bays_table(rev: DeviceRevision) -> str:
+def _render_module_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | None = None) -> str:
     if not rev.module_bays:
         return ""
     rows_html: list[str] = []
@@ -518,6 +613,13 @@ def _render_module_bays_table(rev: DeviceRevision) -> str:
             f"<td>{_esc(hot_swap_str)}</td>"
             "</tr>"
         )
+    compat = _render_compat_links_html(
+        "Compatible Catalog Modules",
+        [
+            (m.name, f"../../catalog/modules/{catalog_asset_slug(m.slug)}.md")
+            for m in _compatible_modules_for_revision(rev, catalog)
+        ],
+    )
     return (
         "<h3>Module Bays</h3>\n"
         '<div class="rdl-table-wrap"><table>\n'
@@ -525,15 +627,18 @@ def _render_module_bays_table(rev: DeviceRevision) -> str:
         "<th>Bay ID</th><th>Width</th><th>Height</th><th>Max Span</th>"
         "<th>Accepted Form Factors</th><th>Face</th><th>Kind</th><th>Hot-Swap</th>"
         "</tr></thead>\n"
-        "<tbody>\n" + "\n".join(rows_html) + "\n</tbody>\n</table></div>"
+        "<tbody>\n"
+        + "\n".join(rows_html)
+        + "\n</tbody>\n</table></div>"
+        + (f"\n{compat}" if compat else "")
     )
 
 
-def _render_ports_table(rev: DeviceRevision) -> str:
-    if not rev.ports:
+def _render_ports_list_table(ports: list[PortSpec], *, heading: str = "Ports") -> str:
+    if not ports:
         return ""
     rows_html: list[str] = []
-    for port in rev.ports:
+    for port in ports:
         downcast = downcast_connector(port.physical_connector)
         dx = f"{port.dx_mm:.1f}" if port.dx_mm is not None else "—"
         dy = f"{port.dy_mm:.1f}" if port.dy_mm is not None else "—"
@@ -553,7 +658,7 @@ def _render_ports_table(rev: DeviceRevision) -> str:
             "</tr>"
         )
     return (
-        "<h3>Ports</h3>\n"
+        f"<h3>{_esc(heading)}</h3>\n"
         '<div class="rdl-table-wrap"><table>\n'
         "<thead><tr>"
         "<th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th>"
@@ -564,7 +669,17 @@ def _render_ports_table(rev: DeviceRevision) -> str:
     )
 
 
-def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: Path) -> str:
+def _render_ports_table(rev: DeviceRevision) -> str:
+    return _render_ports_list_table(rev.ports)
+
+
+def _render_revision_panel(
+    loaded: LoadedDevice,
+    rev: DeviceRevision,
+    docs_dir: Path,
+    *,
+    catalog: ComponentCatalog | None = None,
+) -> str:
     device = loaded.device
     is_default = rev.rev_id == device.default_revision
     default_badge = (
@@ -654,9 +769,9 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
     )
     notes_html = f'<p class="rdl-rev-notes">{_esc(rev.notes)}</p>' if rev.notes else ""
     variants_html = _render_variant_cards(loaded, rev, docs_dir)
-    bays_html = _render_drive_bays_table(rev)
-    pcie_html = _render_pcie_slots_table(rev)
-    module_bays_html = _render_module_bays_table(rev)
+    bays_html = _render_drive_bays_table(rev, catalog)
+    pcie_html = _render_pcie_slots_table(rev, catalog)
+    module_bays_html = _render_module_bays_table(rev, catalog)
     ports_html = _render_ports_table(rev)
 
     return (
@@ -675,7 +790,12 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
     )
 
 
-def _render_device_markdown(loaded: LoadedDevice, docs_dir: Path) -> str:
+def _render_device_markdown(
+    loaded: LoadedDevice,
+    docs_dir: Path,
+    *,
+    catalog: ComponentCatalog | None = None,
+) -> str:
     device = loaded.device
     lines: list[str] = [
         f"# {_esc(device.manufacturer)} {_esc(device.model)}",
@@ -716,14 +836,24 @@ def _render_device_markdown(loaded: LoadedDevice, docs_dir: Path) -> str:
     # Pre-rendered panels for every revision (readable & searchable without JS)
     lines.append('<div class="rdl-rev-panels">')
     for rev_id in sorted(loaded.revisions):
-        lines.append(_render_revision_panel(loaded, loaded.revisions[rev_id], docs_dir))
+        lines.append(
+            _render_revision_panel(
+                loaded,
+                loaded.revisions[rev_id],
+                docs_dir,
+                catalog=catalog,
+            )
+        )
     lines.append("</div>")
     lines.append("")
 
     return "\n".join(lines)
 
 
-def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
+def _render_devices_index_markdown(
+    devices: list[LoadedDevice],
+    catalog: ComponentCatalog | None = None,
+) -> str:
     mfr_groups = _group_by_manufacturer(devices)
     type_groups = _group_by_type(devices)
 
@@ -735,6 +865,40 @@ def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
         f"- [{_esc_md(type_title)} ({len(items)})](types/{type_slug}.md)"
         for type_slug, type_title, items in type_groups
     )
+
+    comp_card: list[str] = []
+    if catalog is not None and catalog.total_items > 0:
+        comp_pills = "\n".join(
+            [
+                f"- [Carrier Modules ({len(catalog.modules)})]"
+                "(../catalog/index.md#carrier-modules)",
+                f"- [Shelf Items ({len(catalog.shelf_items)})](../catalog/index.md#shelf-items)",
+                f"- [PCIe Add-In Cards ({len(catalog.cards)})]"
+                "(../catalog/index.md#pcie-add-in-cards)",
+                f"- [Racks & Cabinets ({len(catalog.racks)})](../catalog/index.md#racks-cabinets)",
+                f"- [Storage Drives ({len(catalog.drives)})](../catalog/index.md#storage-drives)",
+                f"- [Cable Adapters ({len(catalog.adapters)})](../catalog/index.md#cable-adapters)",
+                f"- [Specialty Cables ({len(catalog.cables)})]"
+                "(../catalog/index.md#specialty-cables)",
+            ]
+        )
+        comp_card = [
+            '<div class="rdl-catalog-card" markdown="1">',
+            '<div class="rdl-catalog-card-header" markdown="1">',
+            f"**Modular Components & Accessories** ({catalog.total_items})",
+            "",
+            "[Component Catalog](../catalog/index.md)",
+            "</div>",
+            "",
+            "Jump directly into reusable modules, shelf items, add-in cards, racks, and cables.",
+            "",
+            '<div class="rdl-pill-list" markdown="1">',
+            "",
+            comp_pills,
+            "",
+            "</div>",
+            "</div>",
+        ]
 
     lines: list[str] = [
         "# Device Catalog",
@@ -773,6 +937,7 @@ def _render_devices_index_markdown(devices: list[LoadedDevice]) -> str:
         "",
         "</div>",
         "</div>",
+        *comp_card,
         "</div>",
         "",
     ]
@@ -935,7 +1100,447 @@ def _format_rack_enclosure(rack: RackModelSpec) -> str:
     return "; ".join(active) if active else "Open frame"
 
 
-def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
+def _component_thumb_cell(
+    catalog_dir: Path | None,
+    svg_rel: str | None,
+) -> str:
+    if catalog_dir is None or svg_rel is None:
+        return "—"
+    svg_path = resolve_contained_path(catalog_dir, svg_rel, reject_symlinks=True)
+    if not svg_path.is_file():
+        return "—"
+    svg = (
+        _prepare_inline_svg(
+            svg_path,
+            class_name="rdl-thumb-svg",
+            aria_hidden=True,
+            strip_ids=True,
+        )
+        .replace("\r", " ")
+        .replace("\n", " ")
+    )
+    return f'<span class="rdl-component-thumb" aria-hidden="true">{svg}</span>'
+
+
+def _render_component_faceplate_cards(
+    *,
+    catalog_dir: Path,
+    front_svg: str | None,
+    rear_svg: str | None,
+    front_label: str = "Front",
+    rear_label: str = "Rear",
+) -> str:
+    cards: list[str] = []
+    for face_key, face_label, svg_rel in (
+        ("front", front_label, front_svg),
+        ("rear", rear_label, rear_svg),
+    ):
+        if svg_rel is None:
+            continue
+        svg_path = resolve_contained_path(catalog_dir, svg_rel, reject_symlinks=True)
+        if not svg_path.is_file():
+            continue
+        inline_svg = _prepare_inline_svg(
+            svg_path,
+            class_name="rdl-component-svg",
+            aria_hidden=False,
+            strip_ids=True,
+        )
+        cards.append(
+            f'<div class="rdl-variant-card" data-face="{_esc(face_key)}" data-variant="default">\n'
+            f'<div class="rdl-variant-header">'
+            f'<span class="rdl-variant-title">{_esc(face_label)}</span>'
+            f'<span class="rdl-badge">{_esc(face_key)}</span>'
+            f"</div>\n"
+            f'<div class="rdl-variant-body">\n'
+            f'<figure class="rdl-figure">'
+            f'<div class="rdl-svg-frame">{inline_svg}</div>'
+            f"<figcaption>Clean-room SVG faceplate (<code>{_esc(svg_rel)}</code>)</figcaption>"
+            f"</figure>\n"
+            f"</div>\n</div>"
+        )
+    if not cards:
+        return ""
+    return '<h2>Faceplates</h2>\n<div class="rdl-variants-grid">\n' + "\n".join(cards) + "\n</div>"
+
+
+def _render_spec_grid(specs: list[tuple[str, str]]) -> str:
+    items = "\n".join(
+        f'<div class="rdl-spec-item"><dt>{_esc(label)}</dt><dd>{val}</dd></div>'
+        for label, val in specs
+    )
+    return f'<dl class="rdl-spec-grid">\n{items}\n</dl>'
+
+
+def _render_compat_devices_section(
+    heading: str,
+    devices: list[LoadedDevice],
+) -> str:
+    if not devices:
+        return ""
+    links = [
+        (
+            f"{d.device.manufacturer} {d.device.model}",
+            f"../../devices/{d.device.manufacturer_slug}/{d.device.slug}.md",
+        )
+        for d in devices
+    ]
+    return f"<h2>{_esc(heading)}</h2>\n" + _render_compat_links_html(
+        f"{len(links)} compatible device(s)", links
+    )
+
+
+def _render_module_detail_markdown(
+    mod: ModuleSpec,
+    *,
+    catalog_dir: Path,
+    devices: list[LoadedDevice],
+) -> str:
+    compat_devices: list[LoadedDevice] = []
+    for loaded in devices:
+        for rev in loaded.revisions.values():
+            if any(
+                (
+                    bay.accepted_form_factors
+                    and mod.form_factor
+                    and mod.form_factor in bay.accepted_form_factors
+                )
+                or (not bay.accepted_form_factors and bay.width_mm >= mod.width_mm)
+                for bay in rev.module_bays
+            ):
+                compat_devices.append(loaded)
+                break
+
+    dims = (
+        f"{mod.width_mm:g} × {mod.height_mm:g} mm"
+        if mod.height_mm is not None
+        else f"{mod.width_mm:g} mm wide"
+    )
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "Carrier Module"),
+        ("Slug", f"<code>{_esc(mod.slug)}</code>"),
+        ("Dimensions", _esc(dims)),
+        ("Bay Span", str(mod.bay_span or 1)),
+        ("Form Factor", f"<code>{_esc(mod.form_factor)}</code>" if mod.form_factor else "—"),
+        ("Ports", str(len(mod.ports))),
+    ]
+    lines: list[str] = [
+        f"# {_esc(mod.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+    ]
+    faceplates = _render_component_faceplate_cards(
+        catalog_dir=catalog_dir,
+        front_svg=mod.front_svg,
+        rear_svg=mod.rear_svg,
+        front_label="Front Faceplate",
+        rear_label="Rear Faceplate",
+    )
+    if faceplates:
+        lines.extend([faceplates, ""])
+    ports_html = _render_ports_list_table(mod.ports)
+    if ports_html:
+        lines.extend([ports_html, ""])
+    compat_html = _render_compat_devices_section("Compatible Carrier Devices", compat_devices)
+    if compat_html:
+        lines.extend([compat_html, ""])
+    return "\n".join(lines)
+
+
+def _render_shelf_item_detail_markdown(
+    item: ShelfItemCatalogSpec,
+    *,
+    catalog_dir: Path,
+    devices: list[LoadedDevice],
+) -> str:
+    compat_devices: list[LoadedDevice] = []
+    for loaded in devices:
+        for rev in loaded.revisions.values():
+            if rev.shelf is not None and (rev.shelf.usable_width_mm or 440.0) >= item.width_mm:
+                compat_devices.append(loaded)
+                break
+
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "Shelf Item"),
+        ("Slug", f"<code>{_esc(item.slug)}</code>"),
+        ("Width", f"{item.width_mm:g} mm"),
+        ("Height", f"{item.height_mm:g} mm"),
+        ("Depth", _esc(_format_depth_mm(item.depth_mm))),
+        ("Weight", f"{item.weight_kg:g} kg" if item.weight_kg is not None else "—"),
+        ("Ports", str(len(item.ports))),
+    ]
+    lines: list[str] = [
+        f"# {_esc(item.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+    ]
+    faceplates = _render_component_faceplate_cards(
+        catalog_dir=catalog_dir,
+        front_svg=item.front_svg,
+        rear_svg=item.rear_svg,
+        front_label="Front Faceplate",
+        rear_label="Rear Faceplate",
+    )
+    if faceplates:
+        lines.extend([faceplates, ""])
+    ports_html = _render_ports_list_table(item.ports)
+    if ports_html:
+        lines.extend([ports_html, ""])
+    compat_html = _render_compat_devices_section("Compatible Rack Shelves", compat_devices)
+    if compat_html:
+        lines.extend([compat_html, ""])
+    return "\n".join(lines)
+
+
+def _render_card_detail_markdown(
+    card: AddInCardSpec,
+    *,
+    catalog_dir: Path,
+    devices: list[LoadedDevice],
+) -> str:
+    compat_devices: list[LoadedDevice] = []
+    for loaded in devices:
+        for rev in loaded.revisions.values():
+            if any(
+                (
+                    slot.height == card.height
+                    or (slot.height == "full-height" and card.height == "low-profile")
+                )
+                and (slot.max_slot_width or 1) >= card.slot_width
+                for slot in rev.pcie_slots
+            ):
+                compat_devices.append(loaded)
+                break
+
+    pcie_bits: list[str] = []
+    if card.pcie_gen is not None:
+        pcie_bits.append(f"Gen{card.pcie_gen}")
+    if card.lanes is not None:
+        pcie_bits.append(f"x{card.lanes}")
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "PCIe Add-In Card"),
+        ("Slug", f"<code>{_esc(card.slug)}</code>"),
+        ("Bracket Height", _esc(card.height)),
+        ("Slot Width", f"{card.slot_width}-slot"),
+        ("PCIe Interface", _esc(" ".join(pcie_bits)) if pcie_bits else "—"),
+        ("Power", f"{card.power_watts:g}W" if card.power_watts is not None else "—"),
+        ("Ports", str(len(card.ports))),
+    ]
+    lines: list[str] = [
+        f"# {_esc(card.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+    ]
+    faceplates = _render_component_faceplate_cards(
+        catalog_dir=catalog_dir,
+        front_svg=card.front_svg,
+        rear_svg=card.rear_svg,
+        front_label="Internal PCB Edge (Front)",
+        rear_label="External Bracket (Rear)",
+    )
+    if faceplates:
+        lines.extend([faceplates, ""])
+    ports_html = _render_ports_list_table(card.ports)
+    if ports_html:
+        lines.extend([ports_html, ""])
+    compat_html = _render_compat_devices_section("Compatible Host Devices", compat_devices)
+    if compat_html:
+        lines.extend([compat_html, ""])
+    return "\n".join(lines)
+
+
+def _render_rack_detail_markdown(rack: RackModelSpec) -> str:
+    profile_svg = render_rack_profile_svg(rack)
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "Rack / Cabinet"),
+        ("Slug", f"<code>{_esc(rack.slug)}</code>"),
+        ("Manufacturer", _esc(rack.manufacturer) if rack.manufacturer else "—"),
+        ("Height", f"{rack.u_height}U"),
+        ("Outer Width", f"{rack.width_mm} mm"),
+        ("Outer Depth", _esc(_format_depth_mm(rack.depth_mm))),
+        ("Usable Depth", _esc(_format_depth_mm(rack.usable_depth_mm))),
+        ("Finish", _esc(rack.finish) if rack.finish else "—"),
+        ("Enclosure", _esc(_format_rack_enclosure(rack))),
+    ]
+    lines: list[str] = [
+        f"# {_esc(rack.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+        "<h2>Side Profile</h2>",
+        "",
+        '<div class="rdl-variants-grid">',
+        '<div class="rdl-variant-card" data-face="side" data-variant="rack-profile">',
+        '<div class="rdl-variant-header">'
+        '<span class="rdl-variant-title">Cabinet Side Profile</span>'
+        f'<span class="rdl-badge">{rack.u_height}U</span>'
+        "</div>",
+        '<div class="rdl-variant-body">',
+        '<figure class="rdl-figure">'
+        f'<div class="rdl-svg-frame">{profile_svg}</div>'
+        f"<figcaption>{rack.u_height}U · {rack.width_mm} mm wide · "
+        f"{_esc(_format_depth_mm(rack.depth_mm))} outer / "
+        f"{_esc(_format_depth_mm(rack.usable_depth_mm))} usable</figcaption>"
+        "</figure>",
+        "</div>",
+        "</div>",
+        "</div>",
+        "",
+    ]
+    if rack.notes:
+        lines.extend([f'<p class="rdl-rev-notes">{_esc(rack.notes)}</p>', ""])
+    return "\n".join(lines)
+
+
+def _render_drive_detail_markdown(
+    drive: StorageDriveSpec,
+    *,
+    devices: list[LoadedDevice],
+) -> str:
+    compat_devices: list[LoadedDevice] = []
+    for loaded in devices:
+        for rev in loaded.revisions.values():
+            if any(
+                arr.form_factor == drive.form_factor
+                and (not arr.supported_interfaces or drive.interface in arr.supported_interfaces)
+                for arr in rev.drive_bay_arrays
+            ):
+                compat_devices.append(loaded)
+                break
+
+    speed_bits: list[str] = []
+    if drive.speed_gbps is not None:
+        speed_bits.append(f"{drive.speed_gbps:g} Gbps")
+    if drive.pcie_gen is not None:
+        lane_txt = f" x{drive.pcie_lanes}" if drive.pcie_lanes is not None else ""
+        speed_bits.append(f"Gen{drive.pcie_gen}{lane_txt}")
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "Storage Drive"),
+        ("Slug", f"<code>{_esc(drive.slug)}</code>"),
+        ("Form Factor", f'{_esc(drive.form_factor)}"'),
+        ("Media", _esc(drive.media)),
+        ("Interface", _esc(drive.interface)),
+        ("Speed / PCIe", _esc(" · ".join(speed_bits)) if speed_bits else "—"),
+        ("Default Capacity", _esc(drive.default_capacity or "—")),
+    ]
+    lines: list[str] = [
+        f"# {_esc(drive.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+    ]
+    compat_html = _render_compat_devices_section("Compatible Host Devices", compat_devices)
+    if compat_html:
+        lines.extend([compat_html, ""])
+    return "\n".join(lines)
+
+
+def _render_adapter_detail_markdown(adapter: CableAdapterCatalogSpec) -> str:
+    cap_bits: list[str] = []
+    if adapter.max_speed_gbps is not None:
+        cap_bits.append(f"{adapter.max_speed_gbps:g} Gbps")
+    if adapter.max_bandwidth_gbps is not None:
+        cap_bits.append(f"{adapter.max_bandwidth_gbps:g} Gbps BW")
+    if adapter.max_power_watts is not None:
+        cap_bits.append(f"{adapter.max_power_watts:g}W")
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "Cable Adapter"),
+        ("Slug", f"<code>{_esc(adapter.slug)}</code>"),
+        (
+            "Conversion",
+            f"<code>{_esc(adapter.from_connector)}</code> → "
+            f"<code>{_esc(adapter.to_connector)}</code>",
+        ),
+        ("Capabilities", _esc(" · ".join(cap_bits)) if cap_bits else "—"),
+        ("Manufacturer", _esc(adapter.manufacturer or "—")),
+    ]
+    lines: list[str] = [
+        f"# {_esc(adapter.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+    ]
+    if adapter.notes:
+        lines.extend([f'<p class="rdl-rev-notes">{_esc(adapter.notes)}</p>', ""])
+    return "\n".join(lines)
+
+
+def _render_cable_detail_markdown(cable: CableCatalogSpec) -> str:
+    dir_str = (
+        "Unidirectional"
+        if cable.unidirectional is True
+        else ("Bidirectional" if cable.unidirectional is False else "—")
+    )
+    cap_bits: list[str] = []
+    if cable.max_speed_gbps is not None:
+        cap_bits.append(f"{cable.max_speed_gbps:g} Gbps")
+    if cable.max_bandwidth_gbps is not None:
+        cap_bits.append(f"{cable.max_bandwidth_gbps:g} Gbps BW")
+    specs: list[tuple[str, str]] = [
+        ("Catalog Kind", "Specialty Cable"),
+        ("Slug", f"<code>{_esc(cable.slug)}</code>"),
+        ("Manufacturer", _esc(cable.manufacturer)),
+        ("Cable Type", f"<code>{_esc(cable.type)}</code>"),
+        ("Length", f"{cable.length_m:g} m"),
+        (
+            "Connectors",
+            f"<code>{_esc(cable.from_connector)}</code> ↔ <code>{_esc(cable.to_connector)}</code>",
+        ),
+        ("Outer Diameter", f"{cable.od_mm:g} mm" if cable.od_mm is not None else "—"),
+        (
+            "Min Bend Radius",
+            f"{cable.min_bend_radius_mm:g} mm" if cable.min_bend_radius_mm is not None else "—",
+        ),
+        ("Direction", _esc(dir_str)),
+        ("Capabilities", _esc(" · ".join(cap_bits)) if cap_bits else "—"),
+    ]
+    lines: list[str] = [
+        f"# {_esc(cable.name)}",
+        "",
+        '<p class="rdl-back-nav">'
+        '<a class="rdl-back-link" href="../index.md" data-rdl-back-link>'
+        "← Back to Component Catalog</a></p>",
+        "",
+        _render_spec_grid(specs),
+        "",
+    ]
+    if cable.notes:
+        lines.extend([f'<p class="rdl-rev-notes">{_esc(cable.notes)}</p>', ""])
+    return "\n".join(lines)
+
+
+def _render_component_catalog_markdown(
+    catalog: ComponentCatalog,
+    *,
+    catalog_dir: Path | None = None,
+) -> str:
     lines: list[str] = [
         "# Component Catalog",
         "",
@@ -965,8 +1570,10 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
             usable_str = _format_depth_mm(rack.usable_depth_mm)
             enc_str = _format_rack_enclosure(rack)
             finish_str = rack.finish or "—"
+            rel = f"racks/{catalog_asset_slug(rack.slug)}.md"
             lines.append(
-                f"| {thumb} | `{_esc_md(rack.slug)}` | {_esc_md(rack.name)} | "
+                f"| {thumb} | [`{_esc_md(rack.slug)}`]({rel}) | "
+                f"[{_esc_md(rack.name)}]({rel}) | "
                 f"{_esc_md(size_str)} | {_esc_md(usable_str)} | "
                 f"{_esc_md(enc_str)} | {_esc_md(finish_str)} |"
             )
@@ -990,8 +1597,9 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
                 lane_txt = f" x{drive.pcie_lanes}" if drive.pcie_lanes is not None else ""
                 speed_bits.append(f"Gen{drive.pcie_gen}{lane_txt}")
             speed_str = " · ".join(speed_bits) if speed_bits else "—"
+            rel = f"drives/{catalog_asset_slug(drive.slug)}.md"
             lines.append(
-                f"| `{_esc_md(drive.slug)}` | {_esc_md(drive.name)} | "
+                f"| [`{_esc_md(drive.slug)}`]({rel}) | [{_esc_md(drive.name)}]({rel}) | "
                 f'{_esc_md(drive.form_factor)}" | {_esc_md(drive.media)} | '
                 f"{_esc_md(drive.interface)} | {_esc_md(speed_str)} | "
                 f"{_esc_md(drive.default_capacity or '—')} |"
@@ -1003,8 +1611,8 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
     if catalog.cards:
         lines.extend(
             [
-                "| Slug | Name | Height | Width | PCIe | Power | Ports |",
-                "|---|---|---|---|---|---|---|",
+                "| Preview | Slug | Name | Height | Width | PCIe | Power | Ports |",
+                "|---|---|---|---|---|---|---|---|",
             ]
         )
         for card in catalog.cards:
@@ -1022,10 +1630,12 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
                 if card.ports
                 else "—"
             )
+            thumb = _component_thumb_cell(catalog_dir, card.rear_svg or card.front_svg)
+            rel = f"cards/{catalog_asset_slug(card.slug)}.md"
             lines.append(
-                f"| `{_esc_md(card.slug)}` | {_esc_md(card.name)} | {_esc_md(card.height)} | "
-                f"{card.slot_width}-slot | {_esc_md(pcie_str)} | {_esc_md(power_str)} | "
-                f"{ports_str} |"
+                f"| {thumb} | [`{_esc_md(card.slug)}`]({rel}) | [{_esc_md(card.name)}]({rel}) | "
+                f"{_esc_md(card.height)} | {card.slot_width}-slot | {_esc_md(pcie_str)} | "
+                f"{_esc_md(power_str)} | {ports_str} |"
             )
     else:
         lines.append("_No PCIe add-in cards registered._")
@@ -1034,8 +1644,8 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
     if catalog.modules:
         lines.extend(
             [
-                "| Slug | Name | Dimensions (mm) | Bay Span | Form Factor | Ports |",
-                "|---|---|---|---|---|---|",
+                "| Preview | Slug | Name | Dimensions (mm) | Bay Span | Form Factor | Ports |",
+                "|---|---|---|---|---|---|---|",
             ]
         )
         for mod in catalog.modules:
@@ -1051,9 +1661,12 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
                 if mod.ports
                 else "—"
             )
+            thumb = _component_thumb_cell(catalog_dir, mod.front_svg or mod.rear_svg)
+            rel = f"modules/{catalog_asset_slug(mod.slug)}.md"
             lines.append(
-                f"| `{_esc_md(mod.slug)}` | {_esc_md(mod.name)} | {_esc_md(dims)} | "
-                f"{mod.bay_span or 1} | {_esc_md(mod.form_factor or '—')} | {ports_str} |"
+                f"| {thumb} | [`{_esc_md(mod.slug)}`]({rel}) | [{_esc_md(mod.name)}]({rel}) | "
+                f"{_esc_md(dims)} | {mod.bay_span or 1} | "
+                f"{_esc_md(mod.form_factor or '—')} | {ports_str} |"
             )
     else:
         lines.append("_No carrier modules registered._")
@@ -1062,8 +1675,8 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
     if catalog.shelf_items:
         lines.extend(
             [
-                "| Slug | Name | Dimensions (W×H×D mm) | Weight | Ports |",
-                "|---|---|---|---|---|",
+                "| Preview | Slug | Name | Dimensions (W×H×D mm) | Weight | Ports |",
+                "|---|---|---|---|---|---|",
             ]
         )
         for item in catalog.shelf_items:
@@ -1081,9 +1694,11 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
                 if item.ports
                 else "—"
             )
+            thumb = _component_thumb_cell(catalog_dir, item.front_svg or item.rear_svg)
+            rel = f"shelf-items/{catalog_asset_slug(item.slug)}.md"
             lines.append(
-                f"| `{_esc_md(item.slug)}` | {_esc_md(item.name)} | {_esc_md(dims)} | "
-                f"{_esc_md(weight)} | {ports_str} |"
+                f"| {thumb} | [`{_esc_md(item.slug)}`]({rel}) | [{_esc_md(item.name)}]({rel}) | "
+                f"{_esc_md(dims)} | {_esc_md(weight)} | {ports_str} |"
             )
     else:
         lines.append("_No shelf items registered._")
@@ -1105,8 +1720,9 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
             if adapter.max_power_watts is not None:
                 cap_bits.append(f"{adapter.max_power_watts:g}W")
             caps = " · ".join(cap_bits) if cap_bits else "—"
+            rel = f"adapters/{catalog_asset_slug(adapter.slug)}.md"
             lines.append(
-                f"| `{_esc_md(adapter.slug)}` | {_esc_md(adapter.name)} | "
+                f"| [`{_esc_md(adapter.slug)}`]({rel}) | [{_esc_md(adapter.name)}]({rel}) | "
                 f"`{_esc_md(adapter.from_connector)}` → `{_esc_md(adapter.to_connector)}` | "
                 f"{_esc_md(caps)} | {_esc_md(adapter.manufacturer or '—')} |"
             )
@@ -1140,8 +1756,9 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
             if cable.max_bandwidth_gbps is not None:
                 cap_bits.append(f"{cable.max_bandwidth_gbps:g} Gbps BW")
             caps_str = " · ".join(cap_bits) if cap_bits else "—"
+            rel = f"cables/{catalog_asset_slug(cable.slug)}.md"
             lines.append(
-                f"| `{_esc_md(cable.slug)}` | {_esc_md(cable.name)} | "
+                f"| [`{_esc_md(cable.slug)}`]({rel}) | [{_esc_md(cable.name)}]({rel}) | "
                 f"`{_esc_md(cable.type)}` | {cable.length_m:g} m | "
                 f"`{_esc_md(cable.from_connector)}` ↔ `{_esc_md(cable.to_connector)}` | "
                 f"{_esc_md(geom_str)} | {_esc_md(dir_str)} | "
@@ -1213,7 +1830,10 @@ def build_docs_pages(
         dev = loaded.device
         page_path = devices_docs_dir / dev.manufacturer_slug / f"{dev.slug}.md"
         page_path.parent.mkdir(parents=True, exist_ok=True)
-        page_path.write_text(_render_device_markdown(loaded, docs_dir), encoding="utf-8")
+        page_path.write_text(
+            _render_device_markdown(loaded, docs_dir, catalog=catalog),
+            encoding="utf-8",
+        )
         generated_files.append(str(page_path))
 
         type_slug, type_title = _classify_device_type(loaded)
@@ -1248,7 +1868,10 @@ def build_docs_pages(
         )
 
     catalog_path = devices_docs_dir / "index.md"
-    catalog_path.write_text(_render_devices_index_markdown(devices), encoding="utf-8")
+    catalog_path.write_text(
+        _render_devices_index_markdown(devices, catalog=catalog),
+        encoding="utf-8",
+    )
     generated_files.append(str(catalog_path))
 
     manufacturers_dir = devices_docs_dir / "manufacturers"
@@ -1277,9 +1900,79 @@ def build_docs_pages(
         )
         generated_files.append(str(type_page))
 
+    library_catalog_dir = library_dir / "catalog"
     comp_catalog_page = catalog_docs_dir / "index.md"
-    comp_catalog_page.write_text(_render_component_catalog_markdown(catalog), encoding="utf-8")
+    comp_catalog_page.write_text(
+        _render_component_catalog_markdown(
+            catalog,
+            catalog_dir=library_catalog_dir if library_catalog_dir.is_dir() else None,
+        ),
+        encoding="utf-8",
+    )
     generated_files.append(str(comp_catalog_page))
+
+    # Dedicated detail pages under docs/catalog/<kind>/<slug>.md
+    detail_pages: list[tuple[str, str, str]] = []
+    for rack in catalog.racks:
+        detail_pages.append(
+            ("racks", catalog_asset_slug(rack.slug), _render_rack_detail_markdown(rack))
+        )
+    for drive in catalog.drives:
+        detail_pages.append(
+            (
+                "drives",
+                catalog_asset_slug(drive.slug),
+                _render_drive_detail_markdown(drive, devices=devices),
+            )
+        )
+    for card in catalog.cards:
+        detail_pages.append(
+            (
+                "cards",
+                catalog_asset_slug(card.slug),
+                _render_card_detail_markdown(
+                    card, catalog_dir=library_catalog_dir, devices=devices
+                ),
+            )
+        )
+    for mod in catalog.modules:
+        detail_pages.append(
+            (
+                "modules",
+                catalog_asset_slug(mod.slug),
+                _render_module_detail_markdown(
+                    mod, catalog_dir=library_catalog_dir, devices=devices
+                ),
+            )
+        )
+    for item in catalog.shelf_items:
+        detail_pages.append(
+            (
+                "shelf-items",
+                catalog_asset_slug(item.slug),
+                _render_shelf_item_detail_markdown(
+                    item, catalog_dir=library_catalog_dir, devices=devices
+                ),
+            )
+        )
+    for adapter in catalog.adapters:
+        detail_pages.append(
+            (
+                "adapters",
+                catalog_asset_slug(adapter.slug),
+                _render_adapter_detail_markdown(adapter),
+            )
+        )
+    for cable in catalog.cables:
+        detail_pages.append(
+            ("cables", catalog_asset_slug(cable.slug), _render_cable_detail_markdown(cable))
+        )
+
+    for kind_dir, page_slug, content in detail_pages:
+        detail_path = catalog_docs_dir / kind_dir / f"{page_slug}.md"
+        detail_path.parent.mkdir(parents=True, exist_ok=True)
+        detail_path.write_text(content, encoding="utf-8")
+        generated_files.append(str(detail_path))
 
     comp_catalog_meta = {
         "schemaVersion": 1,
