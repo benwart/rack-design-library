@@ -1,0 +1,19 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-Pro-XG-48
+slug: ubiquiti-usw-pro-xg-48
+default_revision: rev-a
+summary: 1U full-depth Layer 3 48-port multi-gigabit Etherlighting switch (16x 2.5GbE
+  + 32x 10GbE + 4x 25G SFP28) with AC C14 and USP-RPS DC redundant power input.
+tags:
+- switch
+- 1u
+- 10gbe
+- multi-gig
+- sfp28
+- etherlighting
+- ubiquiti
+sources:
+- label: Ubiquiti USW-Pro-XG-48 Tech Specs
+  url: https://store.ui.com/us/en/products/usw-pro-xg-48
