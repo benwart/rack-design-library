@@ -1,14 +1,12 @@
-schema_version: "1.1.0"
+schema_version: 1.1.0
 rev_id: rev-a
 label: Rev A — 3x10G SFP+ + 1xGbE MGMT + Dual AC
 part_numbers:
 - USW-WAN
-notes: >-
-  1U shallow-depth (120.0 mm) passive-cooled UniFi WAN Switch for high-availability
-  gateway deployments. Front panel provides 3x 10G SFP+ ports (ports 1 and 2 for
-  redundant gateways, plus dedicated ISP uplink). Rear panel provides 1x 1GbE RJ45
-  management port and dual redundant internal 36W AC/DC IEC C14 power inputs (13W
-  max power consumption).
+notes: 1U shallow-depth (120.0 mm) passive-cooled UniFi WAN Switch for high-availability
+  gateway deployments. Front panel provides 3x 10G SFP+ ports (ports 1 and 2 for redundant
+  gateways, plus dedicated ISP uplink). Rear panel provides 1x 1GbE RJ45 management
+  port and dual redundant internal 36W AC/DC IEC C14 power inputs (13W max power consumption).
 u_height: 1
 is_full_depth: false
 depth_mm: 120.0
@@ -119,3 +117,8 @@ ports:
   supported_cables:
   - power-ac
 drive_bay_arrays: []
+power:
+  max_power_watts: 13.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

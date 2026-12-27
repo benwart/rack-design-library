@@ -1,6 +1,6 @@
 schema_version: 1.1.0
 rev_id: rev-a
-label: "Rev A \u2014 32x2.5GbE + 16x10GbE + 4x25G SFP28 + 2x100G QSFP28"
+label: Rev A — 32x2.5GbE + 16x10GbE + 4x25G SFP28 + 2x100G QSFP28
 release_year: 2025
 part_numbers:
 - ECS-48S
@@ -907,6 +907,8 @@ module_bays:
   face: rear
   dx_mm: 285.1
   dy_mm: 0.2
+  bay_kind: psu
+  hot_swappable: true
 - id: psu-2
   width_mm: 74.0
   height_mm: 40.0
@@ -916,3 +918,11 @@ module_bays:
   face: rear
   dx_mm: 365.1
   dy_mm: 0.2
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 250.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 853.0

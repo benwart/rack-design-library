@@ -1,4 +1,4 @@
-schema_version: "1.1.0"
+schema_version: 1.1.0
 rev_id: rev-a
 label: Rev A — 20x10G SFP+ + 2x100G QSFP28 (Enterprise AV Fiber)
 release_year: 2025
@@ -7,10 +7,10 @@ part_numbers:
 notes: 1U full-depth (480.0 mm) Enterprise Audio/Video fiber rack switch with front
   1.3-inch LCM touchscreen, 20x 10G SFP+ Etherlighting ports (ports 1-20), and 2x
   100G QSFP28 uplinks (ports 21-22). Rear I/O houses a PTP Grandmaster GPS/1PPS SMA
-  antenna input, 1GbE RJ45 management port, RJ45 console port, 4x hot-swappable
-  front-to-rear (F2B) fan modules, and dual hot-swappable 150W AC/DC PSU modules
-  with IEC C14 inlets. Requires a 4-post rack (650-1000 mm post depth) or center-mount
-  support on 2-post racks.
+  antenna input, 1GbE RJ45 management port, RJ45 console port, 4x hot-swappable front-to-rear
+  (F2B) fan modules, and dual hot-swappable 150W AC/DC PSU modules with IEC C14 inlets.
+  Requires a 4-post rack (650-1000 mm post depth) or center-mount support on 2-post
+  racks.
 u_height: 1
 is_full_depth: true
 depth_mm: 480.0
@@ -392,6 +392,9 @@ ports:
   ny: 0.16287964
   exit_dir: out
   label: GPS/1PPS (SMA)
+  supported_cables:
+  - coax
+  direction: input
 - port_id: mgmt
   face: rear
   physical_connector: rj45-mgmt
@@ -461,6 +464,8 @@ module_bays:
   face: rear
   dx_mm: 286.4
   dy_mm: 2.0
+  bay_kind: psu
+  hot_swappable: true
 - id: psu-2
   width_mm: 73.2
   height_mm: 36.4
@@ -471,3 +476,11 @@ module_bays:
   face: rear
   dx_mm: 366.6
   dy_mm: 2.0
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 150.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 512.0

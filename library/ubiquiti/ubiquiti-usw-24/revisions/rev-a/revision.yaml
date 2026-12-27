@@ -456,3 +456,9 @@ ports:
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []
+power:
+  max_power_watts: 25.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 85.3

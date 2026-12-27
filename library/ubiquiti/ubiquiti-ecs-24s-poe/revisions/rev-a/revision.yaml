@@ -574,6 +574,8 @@ module_bays:
   face: rear
   dx_mm: 274.1
   dy_mm: 1.2
+  bay_kind: psu
+  hot_swappable: true
 - id: psu-bay-2
   width_mm: 84.0
   height_mm: 38.0
@@ -583,3 +585,12 @@ module_bays:
   face: rear
   dx_mm: 360.1
   dy_mm: 1.2
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 2400.0
+  poe_budget_watts: 2250.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 512.0

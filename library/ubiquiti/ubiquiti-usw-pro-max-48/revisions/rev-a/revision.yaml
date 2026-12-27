@@ -769,6 +769,9 @@ ports:
   exit_dir: out
   label: USP-RPS DC In
   max_power_watts: 100.0
+  supported_cables:
+  - power-dc
+  direction: input
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -786,3 +789,9 @@ ports:
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []
+power:
+  max_power_watts: 100.0
+  psu_count: 1
+  psu_redundant: true
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 341.2

@@ -5,13 +5,13 @@ release_year: 2024
 part_numbers:
 - USW-Pro-Max-16-PoE
 - UACC-Pro-Max-16-RM
-notes: Sub-width 325.1 mm 1U Layer 3 Etherlighting PoE++ switch (180W total PoE
-  budget) mounted flush left in a 19-inch rack via the official UACC-Pro-Max-16-RM
-  rack-mount kit. The right-side extended ear presents a flat, flush solid faceplate
-  from the front while remaining hollow behind the face to house the external 210W
-  AC/DC power adapter tray (visible on the left when viewed from the rear). Features
-  a single front row of 12x 1GbE PoE+ (32W max/port), 4x 2.5GbE PoE++ (60W max/port),
-  and 2x 10G SFP+ ports with a rear 54V DC barrel power input (210W max).
+notes: Sub-width 325.1 mm 1U Layer 3 Etherlighting PoE++ switch (180W total PoE budget)
+  mounted flush left in a 19-inch rack via the official UACC-Pro-Max-16-RM rack-mount
+  kit. The right-side extended ear presents a flat, flush solid faceplate from the
+  front while remaining hollow behind the face to house the external 210W AC/DC power
+  adapter tray (visible on the left when viewed from the rear). Features a single
+  front row of 12x 1GbE PoE+ (32W max/port), 4x 2.5GbE PoE++ (60W max/port), and 2x
+  10G SFP+ ports with a rear 54V DC barrel power input (210W max).
 u_height: 1
 is_full_depth: false
 depth_mm: 160.0
@@ -317,4 +317,14 @@ ports:
   exit_dir: out
   label: DC Power In (54V 210W)
   max_power_watts: 210.0
+  supported_cables:
+  - power-dc
+  direction: input
 drive_bay_arrays: []
+power:
+  max_power_watts: 210.0
+  poe_budget_watts: 180.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 68.0

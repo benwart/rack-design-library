@@ -409,7 +409,7 @@ ports:
   max_power_watts: 200.0
 - port_id: usp-rps
   face: rear
-  physical_connector: other
+  physical_connector: usp-rps
   category: power
   role: power
   dx_mm: 71.3
@@ -418,6 +418,14 @@ ports:
   ny: 0.57142857
   exit_dir: out
   label: USP-RPS
+  supported_cables:
+  - power-dc
+  direction: input
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []
+power:
+  max_power_watts: 150.0
+  psu_count: 1
+  psu_redundant: true
+  psu_hot_swap: false

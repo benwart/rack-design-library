@@ -1,17 +1,16 @@
-schema_version: "1.1.0"
+schema_version: 1.1.0
 rev_id: rev-a
 label: Rev A — 8-Bay 1U UniFi Remote KVM Rack Mount (UACC-UR-RM)
 release_year: 2026
 part_numbers:
 - UACC-UR-RM
-notes: >-
-  1U 19-inch 8-bay modular rack mount for Ubiquiti UniFi Remote KVM (UR) modules.
+notes: 1U 19-inch 8-bay modular rack mount for Ubiquiti UniFi Remote KVM (UR) modules.
   Chassis measures 442.6 x 60.0 x 43.7 mm (481.8 mm wide with included left/right
   19-inch rack hangers; 0.42 kg chassis / 0.515 kg with ears) in anodized aluminum
   alloy, galvanized steel, and polycarbonate, shipping with snap-in silver blank bay
   covers. Eight horizontal 1U bays accept unifi-remote-kvm modules inserted from the
-  front with 1.69" touchscreens flush on the front face and all 6 ports accessible at
-  the rear (78 mm UR module depth protrudes ~18 mm past the 60 mm rack mount depth).
+  front with 1.69" touchscreens flush on the front face and all 6 ports accessible
+  at the rear (78 mm UR module depth protrudes ~18 mm past the 60 mm rack mount depth).
 u_height: 1
 is_full_depth: false
 depth_mm: 60.0
@@ -46,6 +45,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-2
   width_mm: 46.0
   height_mm: 36.0
@@ -53,6 +53,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-3
   width_mm: 46.0
   height_mm: 36.0
@@ -60,6 +61,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-4
   width_mm: 46.0
   height_mm: 36.0
@@ -67,6 +69,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-5
   width_mm: 46.0
   height_mm: 36.0
@@ -74,6 +77,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-6
   width_mm: 46.0
   height_mm: 36.0
@@ -81,6 +85,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-7
   width_mm: 46.0
   height_mm: 36.0
@@ -88,6 +93,7 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface
 - id: bay-8
   width_mm: 46.0
   height_mm: 36.0
@@ -95,3 +101,4 @@ module_bays:
   accepted_form_factors:
   - unifi-remote-kvm
   face: both
+  bay_kind: interface

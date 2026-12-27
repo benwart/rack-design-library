@@ -442,7 +442,7 @@ ports:
   - fiber-om3-om4
 - port_id: usp-rps
   face: rear
-  physical_connector: other
+  physical_connector: usp-rps
   category: power
   role: power
   dx_mm: 69.87
@@ -451,6 +451,9 @@ ports:
   ny: 0.65444319
   exit_dir: out
   label: USP-RPS
+  supported_cables:
+  - power-dc
+  direction: input
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -466,3 +469,9 @@ ports:
   supported_cables:
   - power-ac
 drive_bay_arrays: []
+power:
+  max_power_watts: 870.0
+  poe_budget_watts: 720.0
+  psu_count: 1
+  psu_redundant: true
+  psu_hot_swap: false

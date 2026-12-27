@@ -304,3 +304,10 @@ ports:
   supported_cables:
   - power-ac
 drive_bay_arrays: []
+power:
+  max_power_watts: 60.0
+  poe_budget_watts: 42.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 61.4

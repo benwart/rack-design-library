@@ -1,6 +1,6 @@
 schema_version: 1.1.0
 rev_id: rev-a
-label: "Rev A \u2014 Gen2 48xGbE PoE+/PoE++ + 4x10G SFP+ (USP-RPS)"
+label: Rev A — Gen2 48xGbE PoE+/PoE++ + 4x10G SFP+ (USP-RPS)
 release_year: 2020
 part_numbers:
 - USW-Pro-48-POE
@@ -818,7 +818,7 @@ ports:
   max_power_watts: 660.0
 - port_id: usp-rps
   face: rear
-  physical_connector: other
+  physical_connector: usp-rps
   category: power
   role: power
   dx_mm: 70.0
@@ -827,6 +827,16 @@ ports:
   ny: 0.6231721
   exit_dir: out
   label: USP-RPS
+  supported_cables:
+  - power-dc
+  direction: input
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []
+power:
+  max_power_watts: 660.0
+  poe_budget_watts: 600.0
+  psu_count: 1
+  psu_redundant: true
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 204.7

@@ -772,3 +772,9 @@ ports:
   - power-ac
   max_power_watts: 60.0
 drive_bay_arrays: []
+power:
+  max_power_watts: 40.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 136.5

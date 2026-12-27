@@ -820,7 +820,7 @@ ports:
   - power-ac
 - port_id: usp-rps
   face: rear
-  physical_connector: other
+  physical_connector: usp-rps
   category: power
   role: power
   dx_mm: 69.8
@@ -829,4 +829,14 @@ ports:
   ny: 0.66591676
   exit_dir: out
   label: USP-RPS
+  supported_cables:
+  - power-dc
+  direction: input
 drive_bay_arrays: []
+power:
+  max_power_watts: 820.0
+  poe_budget_watts: 720.0
+  psu_count: 1
+  psu_redundant: true
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 341.2

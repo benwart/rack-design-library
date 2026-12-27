@@ -760,7 +760,7 @@ ports:
   max_speed_gbps: 25.0
 - port_id: usp-rps
   face: rear
-  physical_connector: other
+  physical_connector: usp-rps
   category: power
   role: power
   dx_mm: 69.5
@@ -769,6 +769,9 @@ ports:
   ny: 0.62992126
   exit_dir: out
   label: USP-RPS
+  supported_cables:
+  - power-dc
+  direction: input
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -786,3 +789,8 @@ ports:
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []
+power:
+  max_power_watts: 250.0
+  psu_count: 1
+  psu_redundant: true
+  psu_hot_swap: false

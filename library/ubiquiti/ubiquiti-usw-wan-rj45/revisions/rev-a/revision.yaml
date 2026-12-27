@@ -118,3 +118,8 @@ ports:
   supported_cables:
   - power-ac
 drive_bay_arrays: []
+power:
+  max_power_watts: 18.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

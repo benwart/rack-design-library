@@ -512,6 +512,9 @@ ports:
   ny: 0.19347582
   exit_dir: out
   label: GPS/1PPS SMA
+  supported_cables:
+  - coax
+  direction: input
 - port_id: mgmt
   face: rear
   physical_connector: rj45-mgmt
@@ -577,6 +580,8 @@ module_bays:
   face: rear
   dx_mm: 287.5
   dy_mm: 1.2
+  bay_kind: psu
+  hot_swappable: true
 - id: psu-bay-2
   width_mm: 75.0
   height_mm: 38.0
@@ -586,3 +591,12 @@ module_bays:
   face: rear
   dx_mm: 369.0
   dy_mm: 1.2
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 2400.0
+  poe_budget_watts: 2150.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 512.0
