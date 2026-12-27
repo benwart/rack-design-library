@@ -1,0 +1,500 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 22x2.5GbE + 2x10GbE PoE++ + 4x10G SFP+
+release_year: 2025
+part_numbers:
+- USW-Pro-HD-24-PoE
+notes: 1U Layer 3 Etherlighting rack switch featuring a single front row of 22x 2.5GbE
+  PoE++ (up to 64W/port) and 2x 10GbE PoE++ (up to 64W/port) RJ45 ports, 4x 10G SFP+
+  uplinks in a 2x2 stacked cage, and a 1.3-inch LCM touchscreen. Internal 660W AC/DC
+  PSU with 600W total PoE availability (60W excluding PoE), rear IEC C14 AC input,
+  and rear USP-RPS DC redundant power input.
+u_height: 1
+is_full_depth: false
+depth_mm: 400.0
+weight_kg: 6.3
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-1
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 65.4
+  dy_mm: 27.4
+  nx: 0.13551596
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 1
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-2
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 79.5
+  dy_mm: 27.4
+  nx: 0.1647327
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 2
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-3
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 93.6
+  dy_mm: 27.4
+  nx: 0.19394944
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 3
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-4
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 107.7
+  dy_mm: 27.4
+  nx: 0.22316618
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 4
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-5
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 121.8
+  dy_mm: 27.4
+  nx: 0.25238293
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 5
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-6
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 135.9
+  dy_mm: 27.4
+  nx: 0.28159967
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 6
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-7
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 150.0
+  dy_mm: 27.4
+  nx: 0.31081641
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 7
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-8
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 164.1
+  dy_mm: 27.4
+  nx: 0.34003315
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 8
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-9
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 181.4
+  dy_mm: 27.4
+  nx: 0.37588065
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 9
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-10
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 195.65
+  dy_mm: 27.4
+  nx: 0.40540821
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 10
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-11
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 209.9
+  dy_mm: 27.4
+  nx: 0.43493576
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 11
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-12
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 224.15
+  dy_mm: 27.4
+  nx: 0.46446332
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 12
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-13
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 238.4
+  dy_mm: 27.4
+  nx: 0.49399088
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 13
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-14
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 252.65
+  dy_mm: 27.4
+  nx: 0.52351844
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 14
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-15
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 266.9
+  dy_mm: 27.4
+  nx: 0.553046
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 15
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-16
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 281.15
+  dy_mm: 27.4
+  nx: 0.58257356
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 16
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-17
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 299.0
+  dy_mm: 27.4
+  nx: 0.61956071
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 17
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-18
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 313.05
+  dy_mm: 27.4
+  nx: 0.64867385
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 18
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-19
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 327.1
+  dy_mm: 27.4
+  nx: 0.67778699
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 19
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-20
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 341.15
+  dy_mm: 27.4
+  nx: 0.70690012
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 20
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-21
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 355.2
+  dy_mm: 27.4
+  nx: 0.73601326
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 21
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-22
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 369.25
+  dy_mm: 27.4
+  nx: 0.7651264
+  ny: 0.61642295
+  exit_dir: out
+  label: 2.5G 22
+  max_speed_gbps: 2.5
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-23
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 383.3
+  dy_mm: 27.4
+  nx: 0.79423954
+  ny: 0.61642295
+  exit_dir: out
+  label: 10G 23
+  max_speed_gbps: 10.0
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: eth-24
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 397.35
+  dy_mm: 27.4
+  nx: 0.82335267
+  ny: 0.61642295
+  exit_dir: out
+  label: 10G 24
+  max_speed_gbps: 10.0
+  poe_watts: 64.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: sfpp-1
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 417.0
+  dy_mm: 13.9
+  nx: 0.86406962
+  ny: 0.31271091
+  exit_dir: out
+  label: SFP+ 25
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-2
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 417.0
+  dy_mm: 29.25
+  nx: 0.86406962
+  ny: 0.65804274
+  exit_dir: out
+  label: SFP+ 26
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-3
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 433.25
+  dy_mm: 13.9
+  nx: 0.8977414
+  ny: 0.31271091
+  exit_dir: out
+  label: SFP+ 27
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-4
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 433.25
+  dy_mm: 29.25
+  nx: 0.8977414
+  ny: 0.65804274
+  exit_dir: out
+  label: SFP+ 28
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 415.9
+  dy_mm: 24.25
+  nx: 0.8617903
+  ny: 0.54555681
+  exit_dir: out
+  label: AC In
+  max_power_watts: 660.0
+  supported_cables:
+  - power-ac
+- port_id: usp-rps
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  dx_mm: 70.0
+  dy_mm: 28.0
+  nx: 0.14504766
+  ny: 0.62992126
+  exit_dir: out
+  label: USP-RPS DC In
+  max_power_watts: 660.0
+drive_bay_arrays: []
