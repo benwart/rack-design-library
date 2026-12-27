@@ -20,6 +20,7 @@ from rack_design_library.models import (
     DeviceDefinition,
     DeviceRevision,
     ModuleSpec,
+    RackModelSpec,
     ShelfItemCatalogSpec,
     StorageDriveSpec,
     SupportedSchemaVersion,
@@ -33,6 +34,7 @@ _CATALOG_FILE_MODELS: dict[str, type[BaseModel]] = {
     "modules.yaml": ModuleSpec,
     "shelf-items.yaml": ShelfItemCatalogSpec,
     "adapters.yaml": CableAdapterCatalogSpec,
+    "racks.yaml": RackModelSpec,
 }
 
 
@@ -58,7 +60,8 @@ SCHEMA_REGISTRY: dict[SupportedSchemaVersion, SchemaVersionDescriptor] = {
         label="v1.1.0 (current)",
         description=(
             "Adds port capabilities, cable adapters, drive interfaces, PCIe slots/cards, "
-            "sub-width mount kits, module bays/modules, rack shelves/items, and component catalogs."
+            "sub-width mount kits, module bays/modules, rack shelves/items, rack/cabinet "
+            "enclosures, and component catalogs."
         ),
     ),
 }

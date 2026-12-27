@@ -63,6 +63,7 @@ def _build_rich_library(tmp_path: Path) -> Path:
     img.save(rev_a_dir / "assets" / "rear-photo.png")
 
     rev_a_data = yaml.safe_load(rev_a_yaml.read_text(encoding="utf-8"))
+    rev_a_data["depth_mm"] = 715.5
     rev_a_data["variants"] = {
         "front": {
             "default": {"svg": "assets/front.svg"},
@@ -151,7 +152,7 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
         rasterize_svg_fn=fake_rasterize,
     )
 
-    assert index["schemaVersion"] == "1.0.0"
+    assert index["schemaVersion"] == "1.1.0"
     assert index["generatedBy"] == "rack-design-library"
     assert len(index["devices"]) == 1
     assert index["devices"][0]["sourceSchemaVersion"] == "1.1.0"
@@ -172,6 +173,7 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
     assert metadata["slug"] == "dell-poweredge-r740xd--rev-a-12lff"
     assert metadata["uHeight"] == 2
     assert metadata["isFullDepth"] is True
+    assert metadata["depthMm"] == 715.5
     assert metadata["driveBays"]["formFactor"] == "3.5"
     assert metadata["driveBays"]["count"] == 12
     assert metadata["driveBays"]["slots"][0]["label"] == "Bay 0"
@@ -368,14 +370,72 @@ def test_export_v1_4_fields_1based_bays_and_catalog_json(tmp_path: Path) -> None
         encoding="utf-8",
     )
 
+    (catalog_dir / "racks.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.1.0",
+                "items": [
+                    {
+                        "slug": "startech-rk1236bkf",
+                        "manufacturer": "StarTech.com",
+                        "name": "StarTech.com 12U Enclosed Cabinet",
+                        "u_height": 12,
+                        "width_mm": 600,
+                        "depth_mm": 914.0,
+                        "usable_depth_mm": 787.0,
+                        "side_cable_clearance_mm": 58.7,
+                        "finish": "powder-coated",
+                        "enclosure": {
+                            "front_door": {
+                                "material": "mesh",
+                                "lockable": True,
+                                "hinge_side": "left",
+                            },
+                            "top_panel": {
+                                "material": "perforated",
+                                "fans": {
+                                    "count": 2,
+                                    "diameter_mm": 120.0,
+                                    "placement": "top",
+                                    "airflow": "exhaust",
+                                },
+                            },
+                        },
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
     out_dir = tmp_path / "export-v14"
     index = export_rack_design(library_dir=library_dir, out_dir=out_dir)
 
+    assert index["schemaVersion"] == "1.1.0"
     assert index["catalog"]["drives"] == {"count": 1, "path": "catalog/drives.json"}
     assert index["catalog"]["cards"] == {"count": 1, "path": "catalog/cards.json"}
     assert index["catalog"]["modules"] == {"count": 0, "path": "catalog/modules.json"}
     assert index["catalog"]["shelfItems"] == {"count": 0, "path": "catalog/shelf-items.json"}
     assert index["catalog"]["adapters"] == {"count": 0, "path": "catalog/adapters.json"}
+    assert index["catalog"]["racks"] == {"count": 1, "path": "catalog/racks.json"}
+
+    racks_json = json.loads((out_dir / "catalog" / "racks.json").read_text(encoding="utf-8"))
+    assert len(racks_json) == 1
+    assert racks_json[0]["slug"] == "startech-rk1236bkf"
+    assert racks_json[0]["uHeight"] == 12
+    assert racks_json[0]["widthMm"] == 600
+    assert racks_json[0]["depthMm"] == 914.0
+    assert racks_json[0]["usableDepthMm"] == 787.0
+    assert racks_json[0]["sideCableClearanceMm"] == 58.7
+    assert racks_json[0]["finish"] == "powder-coated"
+    assert racks_json[0]["enclosure"]["frontDoor"]["hingeSide"] == "left"
+    assert racks_json[0]["enclosure"]["topPanel"]["fans"] == {
+        "count": 2,
+        "diameterMm": 120.0,
+        "placement": "top",
+        "airflow": "exhaust",
+    }
 
     drives_json = json.loads((out_dir / "catalog" / "drives.json").read_text(encoding="utf-8"))
     assert drives_json[0]["formFactor"] == "3.5"

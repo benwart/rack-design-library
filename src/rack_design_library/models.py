@@ -20,8 +20,8 @@ MAX_DRIVE_BAY_TEXT_LEN: int = 64
 MAX_PCIE_SLOTS: int = 32
 MAX_INSTALLED_CARDS: int = 32
 MAX_CARD_PORTS: int = 16
-MAX_MODULE_BAYS: int = 32
-MAX_INSTALLED_MODULES: int = 32
+MAX_MODULE_BAYS: int = 48
+MAX_INSTALLED_MODULES: int = 48
 MAX_MODULE_PORTS: int = 16
 MAX_MODULE_FORM_FACTORS: int = 16
 MAX_MODULE_BAY_SPAN: int = 16
@@ -38,6 +38,13 @@ MAX_SPEED_GBPS: float = 10_000.0
 MAX_BANDWIDTH_GBPS: float = 10_000.0
 MAX_POWER_WATTS: float = 100_000.0
 MAX_ADAPTER_LABEL_LEN: int = 64
+MAX_RACK_DEPTH_MM: float = 2500.0
+MAX_DEVICE_DEPTH_MM: float = 2500.0
+MAX_SIDE_CLEARANCE_MM: float = 500.0
+MAX_ENCLOSURE_FANS: int = 12
+MIN_FAN_DIAMETER_MM: float = 20.0
+MAX_FAN_DIAMETER_MM: float = 250.0
+MAX_ENCLOSURE_LABEL_LEN: int = 64
 SLUG_REGEX: str = r"^[a-z0-9_-]{1,64}$"
 CATALOG_SLUG_REGEX: str = r"^[a-z0-9._+-]{1,64}$"
 SEMVER_PATTERN: str = r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"
@@ -45,7 +52,7 @@ MAX_SCHEMA_VERSION_LEN: int = 32
 SupportedSchemaVersion = Literal["1.0.0", "1.1.0"]
 LEGACY_SCHEMA_VERSION: SupportedSchemaVersion = "1.0.0"
 CURRENT_SCHEMA_VERSION: SupportedSchemaVersion = "1.1.0"
-RACK_DESIGN_SCHEMA_VERSION: str = "1.0.0"
+RACK_DESIGN_SCHEMA_VERSION: str = "1.1.0"
 SUPPORTED_SCHEMA_VERSIONS: tuple[SupportedSchemaVersion, ...] = ("1.0.0", "1.1.0")
 
 _SLUG_PATTERN = re.compile(r"\A[a-z0-9_-]{1,64}\Z")
@@ -54,11 +61,103 @@ _SEMVER_RE = re.compile(r"\A(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)\Z")
 _ID_PATTERN = re.compile(r"\A[a-zA-Z0-9_-]{1,64}\Z")
 _PORT_ID_PATTERN = re.compile(r"\A[a-zA-Z0-9_.:/-]{1,64}\Z")
 _PHYSICAL_CONNECTOR_PATTERN = re.compile(r"\A[a-z0-9+_-]{1,32}\Z")
+_HEX_COLOR_PATTERN = re.compile(r"\A#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\Z")
 _BBOX_EPSILON_MM: float = 0.01
 _MAX_ASSET_PATH_LEN: int = 512
 
+SAFE_CSS_COLORS: frozenset[str] = frozenset(
+    {
+        "aqua",
+        "black",
+        "blue",
+        "coral",
+        "crimson",
+        "cyan",
+        "darkblue",
+        "darkcyan",
+        "darkgray",
+        "darkgreen",
+        "darkgrey",
+        "darkorange",
+        "darkred",
+        "darkslategray",
+        "darkslategrey",
+        "dimgray",
+        "dimgrey",
+        "dodgerblue",
+        "firebrick",
+        "forestgreen",
+        "fuchsia",
+        "gold",
+        "goldenrod",
+        "gray",
+        "green",
+        "grey",
+        "indigo",
+        "ivory",
+        "khaki",
+        "lavender",
+        "lightblue",
+        "lightgray",
+        "lightgreen",
+        "lightgrey",
+        "lightslategray",
+        "lightslategrey",
+        "lime",
+        "limegreen",
+        "magenta",
+        "maroon",
+        "mediumblue",
+        "mediumseagreen",
+        "mediumslateblue",
+        "navy",
+        "olive",
+        "orange",
+        "orangered",
+        "orchid",
+        "plum",
+        "purple",
+        "red",
+        "royalblue",
+        "salmon",
+        "seagreen",
+        "sienna",
+        "silver",
+        "skyblue",
+        "slateblue",
+        "slategray",
+        "slategrey",
+        "steelblue",
+        "tan",
+        "teal",
+        "tomato",
+        "turquoise",
+        "violet",
+        "white",
+        "yellow",
+        "yellowgreen",
+    }
+)
+
 # Literal type aliases
 ViewFace = Literal["front", "rear"]
+SideFace = Literal["left", "right"]
+ElevationFace = Literal["front", "rear", "left", "right"]
+ViewMode = Literal["front", "rear", "left", "right", "side-by-side", "4-wide", "2x2"]
+RackWidthMm = Literal[600, 800]
+RackFinish = Literal[
+    "matte-black",
+    "powder-coated",
+    "anodized-silver",
+    "brushed-aluminum",
+    "raw-steel",
+    "white",
+]
+EnclosureMaterial = Literal["open", "solid", "mesh", "perforated", "glass", "acrylic"]
+EnclosureFanPlacement = Literal["top", "bottom", "center", "front", "rear", "distributed"]
+EnclosureFanAirflow = Literal["intake", "exhaust"]
+EnclosureHingeSide = Literal["left", "right", "split"]
+ModuleBayFace = Literal["front", "rear", "both"]
 VariantState = Literal["default", "with-cover", "without-cover"]
 CropFrame = Literal["panel", "clear-opening"]
 ExitDirection = Literal["up", "down", "left", "right", "out"]
@@ -277,6 +376,20 @@ def validate_id(value: str) -> str:
         msg = f"Invalid identifier {value!r}: must match ^[a-zA-Z0-9_-]{{1,64}}$"
         raise ValueError(msg)
     return value
+
+
+def validate_color(value: str | None) -> str | None:
+    """Validate a CSS hex (#RGB/#RRGGBB) or safe named CSS color matching rack-design."""
+    if value is None:
+        return None
+    stripped = value.strip()
+    if stripped != value or not stripped:
+        msg = f"Invalid color {value!r}: must not have leading/trailing whitespace or be empty"
+        raise ValueError(msg)
+    if _HEX_COLOR_PATTERN.match(stripped) or stripped.lower() in SAFE_CSS_COLORS:
+        return stripped
+    msg = f"Invalid color {value!r}: expected #RGB, #RRGGBB, or a safe CSS color name"
+    raise ValueError(msg)
 
 
 def parse_semver(value: str) -> tuple[int, int, int]:
@@ -832,7 +945,7 @@ class ModuleBaySpec(BaseModel):
     accepted_form_factors: list[str] | None = Field(
         default=None, max_length=MAX_MODULE_FORM_FACTORS
     )
-    face: ViewFace | None = None
+    face: ModuleBayFace | None = None
     dx_mm: float | None = Field(default=None, ge=0.0, le=CLEAR_OPENING_MM)
     dy_mm: float | None = Field(default=None, ge=0.0, le=MAX_MODULE_DIMENSION_MM)
 
@@ -998,6 +1111,134 @@ class ShelfItemSpec(BaseModel):
         return self
 
 
+class EnclosureFanSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    count: int = Field(ge=1, le=MAX_ENCLOSURE_FANS)
+    diameter_mm: float | None = Field(default=None, gt=MIN_FAN_DIAMETER_MM, le=MAX_FAN_DIAMETER_MM)
+    placement: EnclosureFanPlacement | None = None
+    airflow: EnclosureFanAirflow | None = None
+
+
+class EnclosurePanelSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    material: EnclosureMaterial
+    color: str | None = None
+    opacity: float | None = Field(default=None, gt=0.0, le=1.0)
+    lockable: bool | None = None
+    hinge_side: EnclosureHingeSide | None = None
+    fans: EnclosureFanSpec | None = None
+    label: str | None = None
+
+    @field_validator("material", mode="before")
+    @classmethod
+    def _normalize_material(cls, value: object) -> object:
+        if isinstance(value, str) and value == "none":
+            return "open"
+        return value
+
+    @field_validator("color")
+    @classmethod
+    def _check_color(cls, value: str | None) -> str | None:
+        return validate_color(value)
+
+    @field_validator("label")
+    @classmethod
+    def _check_label(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value, max_len=MAX_ENCLOSURE_LABEL_LEN)
+
+
+class RackEnclosureSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    front_door: EnclosurePanelSpec | None = None
+    rear_door: EnclosurePanelSpec | None = None
+    left_panel: EnclosurePanelSpec | None = None
+    right_panel: EnclosurePanelSpec | None = None
+    top_panel: EnclosurePanelSpec | None = None
+
+    @field_validator(
+        "front_door", "rear_door", "left_panel", "right_panel", "top_panel", mode="before"
+    )
+    @classmethod
+    def _coerce_material_shorthand(cls, value: object) -> object:
+        if isinstance(value, str):
+            return {"material": value}
+        return value
+
+
+class RackModelSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str
+    manufacturer: str | None = None
+    name: str
+    u_height: int = Field(ge=1, le=60)
+    width_mm: RackWidthMm = 600
+    depth_mm: float = Field(gt=0.0, le=MAX_RACK_DEPTH_MM)
+    usable_depth_mm: float = Field(gt=0.0, le=MAX_RACK_DEPTH_MM)
+    side_cable_clearance_mm: float | None = Field(default=None, ge=0.0, le=MAX_SIDE_CLEARANCE_MM)
+    left_cable_clearance_mm: float | None = Field(default=None, ge=0.0, le=MAX_SIDE_CLEARANCE_MM)
+    right_cable_clearance_mm: float | None = Field(default=None, ge=0.0, le=MAX_SIDE_CLEARANCE_MM)
+    color: str | None = None
+    finish: RackFinish | None = None
+    enclosure: RackEnclosureSpec = Field(default_factory=RackEnclosureSpec)
+    notes: str | None = None
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, value: str) -> str:
+        return validate_catalog_slug(value)
+
+    @field_validator("manufacturer")
+    @classmethod
+    def _check_manufacturer(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value, max_len=128)
+
+    @field_validator("name")
+    @classmethod
+    def _check_name(cls, value: str) -> str:
+        return _validate_required_safe_label(value, max_len=128)
+
+    @field_validator("color")
+    @classmethod
+    def _check_color(cls, value: str | None) -> str | None:
+        return validate_color(value)
+
+    @model_validator(mode="after")
+    def _check_depth_bounds(self) -> RackModelSpec:
+        if self.usable_depth_mm > self.depth_mm:
+            msg = (
+                f"usable_depth_mm ({self.usable_depth_mm}) cannot exceed "
+                f"outer depth_mm ({self.depth_mm})"
+            )
+            raise ValueError(msg)
+        return self
+
+
+class RackCatalogFile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: SupportedSchemaVersion = CURRENT_SCHEMA_VERSION
+    items: list[RackModelSpec] = Field(default_factory=list)
+
+    @field_validator("schema_version", mode="before")
+    @classmethod
+    def _check_schema_version(cls, value: object) -> SupportedSchemaVersion:
+        return normalize_schema_version(value)
+
+    @model_validator(mode="after")
+    def _check_unique_slugs(self) -> RackCatalogFile:
+        seen: set[str] = set()
+        for item in self.items:
+            if item.slug in seen:
+                msg = f"Duplicate rack slug {item.slug!r} in rack catalog"
+                raise ValueError(msg)
+            seen.add(item.slug)
+        return self
+
+
 class ComponentCatalog(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -1006,10 +1247,11 @@ class ComponentCatalog(BaseModel):
     modules: list[ModuleSpec] = Field(default_factory=list)
     shelf_items: list[ShelfItemCatalogSpec] = Field(default_factory=list)
     adapters: list[CableAdapterCatalogSpec] = Field(default_factory=list)
+    racks: list[RackModelSpec] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _validate_unique_and_sort(self) -> ComponentCatalog:
-        for category_name in ("drives", "cards", "modules", "shelf_items", "adapters"):
+        for category_name in ("drives", "cards", "modules", "shelf_items", "adapters", "racks"):
             items = getattr(self, category_name)
             seen: set[str] = set()
             for item in items:
@@ -1028,6 +1270,7 @@ class ComponentCatalog(BaseModel):
             + len(self.modules)
             + len(self.shelf_items)
             + len(self.adapters)
+            + len(self.racks)
         )
 
 
@@ -1051,7 +1294,7 @@ class DeviceRevision(BaseModel):
     notes: str | None = None
     u_height: int = Field(ge=1, le=60)
     is_full_depth: bool = True
-    depth_mm: float | None = Field(default=None, gt=0.0)
+    depth_mm: float | None = Field(default=None, gt=0.0, le=MAX_DEVICE_DEPTH_MM)
     weight_kg: float | None = Field(default=None, gt=0.0)
     width_mm: float | None = Field(default=None, gt=0.0, le=CLEAR_OPENING_MM)
     mount_kit: DeviceMountKitSpec | None = None

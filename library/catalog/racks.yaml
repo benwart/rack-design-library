@@ -1,0 +1,109 @@
+schema_version: 1.1.0
+items:
+- slug: navepoint-42u-600x1000
+  manufacturer: NavePoint
+  name: NavePoint 42U Performance Series Server Cabinet (600x1000mm)
+  u_height: 42
+  width_mm: 600
+  depth_mm: 1000.0
+  usable_depth_mm: 860.0
+  side_cable_clearance_mm: 58.7
+  finish: matte-black
+  enclosure:
+    front_door:
+      material: glass
+      opacity: 0.35
+      lockable: true
+      hinge_side: left
+    rear_door:
+      material: mesh
+      lockable: true
+      hinge_side: split
+    left_panel:
+      material: solid
+      lockable: true
+    right_panel:
+      material: solid
+      lockable: true
+    top_panel:
+      material: perforated
+      fans:
+        count: 4
+        diameter_mm: 120.0
+        placement: top
+        airflow: exhaust
+  notes: Full-height 42U floor-standing cabinet with tempered glass front door, split mesh rear doors, removable locking side panels, and 4x120mm roof exhaust fans.
+- slug: startech-4postrack25u
+  manufacturer: StarTech.com
+  name: StarTech.com 25U 4-Post Open Frame Server Rack
+  u_height: 25
+  width_mm: 600
+  depth_mm: 1016.0
+  usable_depth_mm: 914.0
+  side_cable_clearance_mm: 58.7
+  finish: matte-black
+  enclosure:
+    front_door:
+      material: open
+    rear_door:
+      material: open
+    left_panel:
+      material: open
+    right_panel:
+      material: open
+    top_panel:
+      material: open
+  notes: Adjustable-depth 4-post open frame rack (22 to 40 in mounting depth) with casters and leveling feet.
+- slug: startech-rk1236bkf
+  manufacturer: StarTech.com
+  name: StarTech.com 12U Enclosed Server Rack Cabinet (36 in Deep)
+  u_height: 12
+  width_mm: 600
+  depth_mm: 914.0
+  usable_depth_mm: 787.0
+  side_cable_clearance_mm: 58.7
+  finish: powder-coated
+  enclosure:
+    front_door:
+      material: mesh
+      lockable: true
+      hinge_side: left
+    rear_door:
+      material: mesh
+      lockable: true
+      hinge_side: right
+    left_panel:
+      material: solid
+      lockable: true
+    right_panel:
+      material: solid
+      lockable: true
+    top_panel:
+      material: perforated
+      fans:
+        count: 2
+        diameter_mm: 120.0
+        placement: top
+        airflow: exhaust
+  notes: Compact 12U enclosed cabinet with lockable mesh front and rear doors, solid removable side panels, and dual 120mm roof exhaust fans.
+- slug: ubiquiti-u-rack-6u-tl
+  manufacturer: Ubiquiti
+  name: Ubiquiti UniFi Toolless Mini Rack (6U)
+  u_height: 6
+  width_mm: 600
+  depth_mm: 465.0
+  usable_depth_mm: 400.0
+  side_cable_clearance_mm: 58.7
+  finish: anodized-silver
+  enclosure:
+    front_door:
+      material: open
+    rear_door:
+      material: open
+    left_panel:
+      material: open
+    right_panel:
+      material: open
+    top_panel:
+      material: open
+  notes: Compact 6U open-frame toolless rack with anodized silver frame, lockable casters, and integrated 24-port blank patch panel.

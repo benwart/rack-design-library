@@ -49,6 +49,7 @@ async def default(
             "modules": len(comp_catalog.modules),
             "shelf_items": len(comp_catalog.shelf_items),
             "adapters": len(comp_catalog.adapters),
+            "racks": len(comp_catalog.racks),
         }
         if json_output:
             print(json.dumps({"devices": rows, "catalog": catalog_counts}, indent=2))

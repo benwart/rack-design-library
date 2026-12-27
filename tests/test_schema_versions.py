@@ -36,7 +36,7 @@ def test_semver_constants_and_parser() -> None:
     assert SEMVER_PATTERN == r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"
     assert MAX_SCHEMA_VERSION_LEN == 32
     assert CURRENT_SCHEMA_VERSION == "1.1.0"
-    assert RACK_DESIGN_SCHEMA_VERSION == "1.0.0"
+    assert RACK_DESIGN_SCHEMA_VERSION == "1.1.0"
     assert SUPPORTED_SCHEMA_VERSIONS == ("1.0.0", "1.1.0")
     assert set(SCHEMA_REGISTRY) == {"1.0.0", "1.1.0"}
 
@@ -202,7 +202,7 @@ def test_mixed_version_library_validate_export_and_docs(tmp_path: Path) -> None:
 
     export_dir = tmp_path / "export"
     index = export_rack_design(library_dir=lib_dir, out_dir=export_dir)
-    assert index["schemaVersion"] == "1.0.0"
+    assert index["schemaVersion"] == "1.1.0"
     by_rev = {d["revId"]: d for d in index["devices"]}
     assert by_rev["rev-a"]["sourceSchemaVersion"] == "1.0.0"
     assert by_rev["rev-b"]["sourceSchemaVersion"] == "1.1.0"

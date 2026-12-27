@@ -12,15 +12,20 @@ from rack_design_library.models import (
     IMAGE_VERTICAL_INSET_MM,
     MAX_BANDWIDTH_GBPS,
     MAX_CARD_PORTS,
+    MAX_DEVICE_DEPTH_MM,
     MAX_DRIVE_BAY_TEXT_LEN,
     MAX_DRIVE_BAYS,
+    MAX_ENCLOSURE_FANS,
+    MAX_FAN_DIAMETER_MM,
     MAX_MODULE_BAYS,
     MAX_PCIE_GEN,
     MAX_PCIE_SLOTS,
     MAX_POWER_WATTS,
+    MAX_RACK_DEPTH_MM,
     MAX_SHELF_DECK_THICKNESS_MM,
     MAX_SHELF_LOAD_KG,
     MAX_SPEED_GBPS,
+    MIN_FAN_DIAMETER_MM,
     MOUNTING_PITCH_MM,
     PANEL_WIDTH_MM,
     SLUG_REGEX,
@@ -36,6 +41,8 @@ from rack_design_library.models import (
     DeviceRevision,
     DriveBayArray,
     DriveBaySlot,
+    EnclosureFanSpec,
+    EnclosurePanelSpec,
     FaceVariants,
     InlineDriveSpec,
     InstalledCardSpec,
@@ -46,6 +53,9 @@ from rack_design_library.models import (
     NetBoxProvenance,
     PcieSlotSpec,
     PortSpec,
+    RackCatalogFile,
+    RackEnclosureSpec,
+    RackModelSpec,
     RackShelfSpec,
     ShelfItemCatalogSpec,
     ShelfItemSpec,
@@ -745,7 +755,23 @@ def test_mount_kit_module_bays_and_shelf_models() -> None:
     assert item.align == "left"
     assert kit.style == "extended-ear"
     assert shelf.max_load_kg == 20.0
-    assert MAX_MODULE_BAYS == 32
+    assert MAX_MODULE_BAYS == 48
+
+    dual_face_bay = ModuleBaySpec(id="bay-both", width_mm=108.0, face="both")
+    assert dual_face_bay.face == "both"
+
+    bays_48 = [{"id": f"bay-{i}", "width_mm": 10.0, "face": "both"} for i in range(48)]
+    rev_48 = _sample_device_revision(module_bays=bays_48)
+    assert len(rev_48.module_bays) == 48
+
+    with pytest.raises(ValidationError):
+        _sample_device_revision(
+            module_bays=[{"id": f"bay-{i}", "width_mm": 10.0} for i in range(49)]
+        )
+
+    assert _sample_device_revision(depth_mm=MAX_DEVICE_DEPTH_MM).depth_mm == MAX_DEVICE_DEPTH_MM
+    with pytest.raises(ValidationError):
+        _sample_device_revision(depth_mm=MAX_DEVICE_DEPTH_MM + 1.0)
 
     with pytest.raises(ValidationError):
         RackShelfSpec(deck_thickness_mm=MAX_SHELF_DECK_THICKNESS_MM + 1)
@@ -826,3 +852,118 @@ def test_device_revision_new_validators_and_component_catalog() -> None:
                 ),
             ]
         )
+
+
+def test_rack_model_and_enclosure_validation() -> None:
+    rack = RackModelSpec(
+        slug="acme-42u-cabinet",
+        manufacturer="Acme",
+        name="Acme 42U Enclosed Cabinet",
+        u_height=42,
+        width_mm=600,
+        depth_mm=1000.0,
+        usable_depth_mm=850.0,
+        side_cable_clearance_mm=58.7,
+        color="#111827",
+        finish="matte-black",
+        enclosure=RackEnclosureSpec(
+            front_door=EnclosurePanelSpec(
+                material="glass",
+                color="slategray",
+                opacity=0.35,
+                lockable=True,
+                hinge_side="left",
+                label="Tempered Glass",
+            ),
+            rear_door=EnclosurePanelSpec(material="mesh", lockable=True, hinge_side="split"),
+            left_panel="solid",  # type: ignore[arg-type]
+            right_panel="none",  # type: ignore[arg-type]
+            top_panel=EnclosurePanelSpec(
+                material="perforated",
+                fans=EnclosureFanSpec(
+                    count=4,
+                    diameter_mm=120.0,
+                    placement="top",
+                    airflow="exhaust",
+                ),
+            ),
+        ),
+    )
+    assert rack.enclosure.left_panel is not None
+    assert rack.enclosure.left_panel.material == "solid"
+    assert rack.enclosure.right_panel is not None
+    assert rack.enclosure.right_panel.material == "open"
+
+    catalog_file = RackCatalogFile(schema_version="1.1.0", items=[rack])
+    assert len(catalog_file.items) == 1
+
+    # Duplicate slug in RackCatalogFile rejected
+    with pytest.raises(ValidationError, match="Duplicate rack slug"):
+        RackCatalogFile(schema_version="1.1.0", items=[rack, rack])
+
+    # usable_depth_mm > depth_mm rejected
+    with pytest.raises(ValidationError, match="usable_depth_mm"):
+        RackModelSpec(
+            slug="bad-depth",
+            name="Bad Depth",
+            u_height=42,
+            width_mm=600,
+            depth_mm=800.0,
+            usable_depth_mm=850.0,
+        )
+
+    # depth_mm > MAX_RACK_DEPTH_MM rejected
+    with pytest.raises(ValidationError):
+        RackModelSpec(
+            slug="too-deep",
+            name="Too Deep",
+            u_height=42,
+            width_mm=600,
+            depth_mm=MAX_RACK_DEPTH_MM + 1.0,
+            usable_depth_mm=1000.0,
+        )
+
+    # Invalid color, opacity, fan count, fan diameter, and unsafe label rejected
+    with pytest.raises(ValidationError, match="Invalid color"):
+        EnclosurePanelSpec(material="solid", color="javascript:alert(1)")
+    with pytest.raises(ValidationError):
+        EnclosurePanelSpec(material="glass", opacity=0.0)
+    with pytest.raises(ValidationError):
+        EnclosurePanelSpec(material="glass", opacity=1.5)
+    with pytest.raises(ValidationError):
+        EnclosurePanelSpec(material="solid", label="<script>x</script>")
+    with pytest.raises(ValidationError):
+        EnclosureFanSpec(count=MAX_ENCLOSURE_FANS + 1)
+    with pytest.raises(ValidationError):
+        EnclosureFanSpec(count=2, diameter_mm=MIN_FAN_DIAMETER_MM)
+    with pytest.raises(ValidationError):
+        EnclosureFanSpec(count=2, diameter_mm=MAX_FAN_DIAMETER_MM + 1.0)
+
+
+def test_sample_library_racks_and_all_component_depths() -> None:
+    from rack_design_library.logic.library import list_devices, load_catalog
+
+    library_dir = Path(__file__).resolve().parent.parent / "library"
+    devices = list_devices(library_dir)
+    assert len(devices) >= 6
+    for loaded in devices:
+        for rev_id, rev in loaded.revisions.items():
+            assert rev.depth_mm is not None and 0 < rev.depth_mm <= MAX_DEVICE_DEPTH_MM, (
+                f"{loaded.device.slug}/{rev_id} missing valid depth_mm"
+            )
+
+    catalog = load_catalog(library_dir)
+    assert len(catalog.shelf_items) >= 3
+    for item in catalog.shelf_items:
+        assert item.depth_mm is not None and item.depth_mm > 0, (
+            f"shelf item {item.slug} missing positive depth_mm"
+        )
+
+    assert len(catalog.racks) >= 4
+    rack_slugs = {r.slug for r in catalog.racks}
+    assert {
+        "navepoint-42u-600x1000",
+        "startech-4postrack25u",
+        "startech-rk1236bkf",
+        "ubiquiti-u-rack-6u-tl",
+    }.issubset(rack_slugs)

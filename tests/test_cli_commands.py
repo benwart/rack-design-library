@@ -75,7 +75,7 @@ def test_library_list_and_validate_on_sample_library(
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out
-    assert "Checked 6 device(s), 9 revision(s), 14 catalog item(s), 0 issue(s)." in val_out
+    assert "Checked 6 device(s), 9 revision(s), 18 catalog item(s), 0 issue(s)." in val_out
 
 
 def test_library_validate_exits_nonzero_on_invalid_library(tmp_path: Path) -> None:

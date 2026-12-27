@@ -27,6 +27,7 @@ from rack_design_library.models import (
     FaceVariants,
     LoadedDevice,
     ModuleSpec,
+    RackModelSpec,
     ShelfItemCatalogSpec,
     StorageDriveSpec,
     make_export_slug,
@@ -41,6 +42,7 @@ _CATALOG_SPECS: tuple[tuple[str, str, type[BaseModel]], ...] = (
     ("modules", "modules.yaml", ModuleSpec),
     ("shelf_items", "shelf-items.yaml", ShelfItemCatalogSpec),
     ("adapters", "adapters.yaml", CableAdapterCatalogSpec),
+    ("racks", "racks.yaml", RackModelSpec),
 )
 
 _NON_SLUG_CHARS = re.compile(r"[^a-z0-9_-]+")

@@ -28,6 +28,8 @@ from rack_design_library.models import (
     DeviceMountKitSpec,
     DeviceRevision,
     DriveBayArray,
+    EnclosureFanSpec,
+    EnclosurePanelSpec,
     FaceVariants,
     InlineDriveSpec,
     LoadedDevice,
@@ -35,6 +37,8 @@ from rack_design_library.models import (
     ModuleSpec,
     PcieSlotSpec,
     PortSpec,
+    RackEnclosureSpec,
+    RackModelSpec,
     RackShelfSpec,
     ShelfItemCatalogSpec,
     StorageDriveSpec,
@@ -343,6 +347,72 @@ def _serialize_cable_adapter(adapter: CableAdapterCatalogSpec) -> dict[str, Any]
     return out
 
 
+def _serialize_enclosure_fan(fan: EnclosureFanSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {"count": fan.count}
+    if fan.diameter_mm is not None:
+        out["diameterMm"] = fan.diameter_mm
+    if fan.placement is not None:
+        out["placement"] = fan.placement
+    if fan.airflow is not None:
+        out["airflow"] = fan.airflow
+    return out
+
+
+def _serialize_enclosure_panel(panel: EnclosurePanelSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {"material": panel.material}
+    if panel.color is not None:
+        out["color"] = panel.color
+    if panel.opacity is not None:
+        out["opacity"] = panel.opacity
+    if panel.lockable is not None:
+        out["lockable"] = panel.lockable
+    if panel.hinge_side is not None:
+        out["hingeSide"] = panel.hinge_side
+    if panel.fans is not None:
+        out["fans"] = _serialize_enclosure_fan(panel.fans)
+    if panel.label is not None:
+        out["label"] = panel.label
+    return out
+
+
+def _serialize_rack_enclosure(enclosure: RackEnclosureSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if enclosure.front_door is not None:
+        out["frontDoor"] = _serialize_enclosure_panel(enclosure.front_door)
+    if enclosure.rear_door is not None:
+        out["rearDoor"] = _serialize_enclosure_panel(enclosure.rear_door)
+    if enclosure.left_panel is not None:
+        out["leftPanel"] = _serialize_enclosure_panel(enclosure.left_panel)
+    if enclosure.right_panel is not None:
+        out["rightPanel"] = _serialize_enclosure_panel(enclosure.right_panel)
+    if enclosure.top_panel is not None:
+        out["topPanel"] = _serialize_enclosure_panel(enclosure.top_panel)
+    return out
+
+
+def _serialize_rack_model(rack: RackModelSpec) -> dict[str, Any]:
+    out: dict[str, Any] = {"slug": rack.slug}
+    if rack.manufacturer is not None:
+        out["manufacturer"] = rack.manufacturer
+    out["name"] = rack.name
+    out["uHeight"] = rack.u_height
+    out["widthMm"] = rack.width_mm
+    out["depthMm"] = rack.depth_mm
+    out["usableDepthMm"] = rack.usable_depth_mm
+    if rack.side_cable_clearance_mm is not None:
+        out["sideCableClearanceMm"] = rack.side_cable_clearance_mm
+    if rack.left_cable_clearance_mm is not None:
+        out["leftCableClearanceMm"] = rack.left_cable_clearance_mm
+    if rack.right_cable_clearance_mm is not None:
+        out["rightCableClearanceMm"] = rack.right_cable_clearance_mm
+    if rack.color is not None:
+        out["color"] = rack.color
+    if rack.finish is not None:
+        out["finish"] = rack.finish
+    out["enclosure"] = _serialize_rack_enclosure(rack.enclosure)
+    return out
+
+
 def build_device_metadata(
     device: DeviceDefinition,
     revision: DeviceRevision,
@@ -376,6 +446,8 @@ def build_device_metadata(
     }
     if revision.width_mm is not None:
         metadata["widthMm"] = revision.width_mm
+    if revision.depth_mm is not None:
+        metadata["depthMm"] = revision.depth_mm
     if revision.mount_kit is not None:
         kit_out = _serialize_mount_kit(revision.mount_kit)
         if kit_out:
@@ -642,6 +714,11 @@ def export_rack_design(
             "adapters",
             "catalog/adapters.json",
             [_serialize_cable_adapter(a) for a in catalog.adapters],
+        ),
+        (
+            "racks",
+            "catalog/racks.json",
+            [_serialize_rack_model(r) for r in catalog.racks],
         ),
     )
     catalog_index: dict[str, dict[str, Any]] = {}
