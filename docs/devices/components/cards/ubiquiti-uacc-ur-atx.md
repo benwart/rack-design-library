@@ -37,4 +37,4 @@
 </table></div>
 
 <h2>Compatible Host Devices</h2>
-<div class="rdl-compat-block"><p><strong>2 compatible device(s):</strong></p><ul class="rdl-compat-list"><li><a href="../../dell/dell-poweredge-r740xd.md">Dell PowerEdge R740xd</a></li><li><a href="../../supermicro/supermicro-ssg-6029p.md">Supermicro SuperStorage SSG-6029P-E1CR12L</a></li></ul></div>
+<div class="rdl-compat-block"><p><strong>3 compatible device(s):</strong></p><ul class="rdl-compat-list"><li><a href="../../dell/dell-poweredge-r640.md">Dell PowerEdge R640</a></li><li><a href="../../dell/dell-poweredge-r740xd.md">Dell PowerEdge R740xd</a></li><li><a href="../../supermicro/supermicro-ssg-6029p.md">Supermicro SuperStorage SSG-6029P-E1CR12L</a></li></ul></div>

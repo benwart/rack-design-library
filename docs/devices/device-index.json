@@ -1,9 +1,45 @@
 {
   "schemaVersion": 1,
-  "deviceCount": 42,
-  "revisionCount": 45,
-  "catalogItemCount": 26,
+  "deviceCount": 69,
+  "revisionCount": 72,
+  "catalogItemCount": 37,
   "devices": [
+    {
+      "manufacturer": "Dell",
+      "manufacturer_slug": "dell",
+      "model": "PowerEdge R640",
+      "slug": "dell-poweredge-r640",
+      "device_type": "servers",
+      "device_type_title": "Servers",
+      "default_revision": "rev-10x25-sff",
+      "tags": [
+        "server",
+        "1u",
+        "sff",
+        "storage",
+        "dell",
+        "ready-node"
+      ],
+      "page": "devices/dell/dell-poweredge-r640.md",
+      "revisions": [
+        {
+          "rev_id": "rev-10x25-sff",
+          "schema_version": "1.1.0",
+          "label": "10x2.5\" SFF Front (Ready Node)",
+          "u_height": 1,
+          "depth_mm": 733.82,
+          "is_full_depth": true,
+          "part_numbers": [
+            "R640-10SFF",
+            "PER640-10X25"
+          ],
+          "port_count": 14,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 3,
+          "module_bays": 2
+        }
+      ]
+    },
     {
       "manufacturer": "Dell",
       "manufacturer_slug": "dell",
@@ -172,8 +208,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi EAV-Fiber",
       "slug": "ubiquiti-eav-fiber",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -209,8 +245,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi EAV-XG-24-PoE",
       "slug": "ubiquiti-eav-xg-24-poe",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -247,8 +283,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-24-PoE",
       "slug": "ubiquiti-ecs-24-poe",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -288,8 +324,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-24S",
       "slug": "ubiquiti-ecs-24s",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -325,8 +361,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-24S-PoE",
       "slug": "ubiquiti-ecs-24s-poe",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -362,8 +398,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-48-PoE",
       "slug": "ubiquiti-ecs-48-poe",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -400,8 +436,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-48S",
       "slug": "ubiquiti-ecs-48s",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -438,8 +474,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-48S-PoE",
       "slug": "ubiquiti-ecs-48s-poe",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -480,8 +516,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-Aggregation",
       "slug": "ubiquiti-ecs-aggregation",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -517,8 +553,8 @@
       "manufacturer_slug": "ubiquiti",
       "model": "UniFi ECS-Core",
       "slug": "ubiquiti-ecs-core",
-      "device_type": "module-trays",
-      "device_type_title": "Module Trays",
+      "device_type": "switches",
+      "device_type_title": "Switches",
       "default_revision": "rev-a",
       "tags": [
         "switch",
@@ -546,6 +582,376 @@
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi EF-Core",
+      "slug": "ubiquiti-ef-core",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "1u",
+        "100g",
+        "qsfp28",
+        "25g",
+        "sfp28",
+        "10g",
+        "enterprise",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ef-core.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4x 100G QSFP28 + 4x 25G SFP28 + 8x 10GbE + Dual 550W PSU",
+          "u_height": 1,
+          "depth_mm": 400.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "EF-Core"
+          ],
+          "port_count": 22,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 7
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi EFG",
+      "slug": "ubiquiti-efg",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "1u",
+        "25g",
+        "sfp28",
+        "10g",
+        "sfp-plus",
+        "enterprise",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-efg.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2x 25G SFP28 + 2x 10G SFP+ + 2x 2.5GbE + Dual 150W CRPS PSU",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "EFG"
+          ],
+          "port_count": 8,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Enterprise NAS",
+      "slug": "ubiquiti-enas",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "nas",
+        "storage",
+        "3u",
+        "sfp28",
+        "10gbe",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-enas.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16-Bay 3U NAS + Dual 25G SFP28 + Dual 550W CRPS PSU",
+          "u_height": 3,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ENAS"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 4
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Enterprise NVR",
+      "slug": "ubiquiti-envr",
+      "device_type": "nvrs",
+      "device_type_title": "NVRs",
+      "default_revision": "rev-a",
+      "tags": [
+        "nvr",
+        "storage",
+        "protect",
+        "access",
+        "3u",
+        "16-bay",
+        "sfp-plus",
+        "10g",
+        "enterprise",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-envr.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16-Bay 3U + 10GbE + 2x 10G SFP+ + Dual 550W CRPS",
+          "u_height": 3,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ENVR"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Enterprise NVR Core",
+      "slug": "ubiquiti-envr-core",
+      "device_type": "nvrs",
+      "device_type_title": "NVRs",
+      "default_revision": "rev-a",
+      "tags": [
+        "nvr",
+        "storage",
+        "protect",
+        "access",
+        "3u",
+        "16-bay",
+        "sfp28",
+        "25g",
+        "enterprise",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-envr-core.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16-Bay 3U + 2x 25G SFP28 + 2x SFF-8644 + Dual 550W CRPS",
+          "u_height": 3,
+          "depth_mm": 550.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ENVR-Core"
+          ],
+          "port_count": 7,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi 1U Blank OCD Panel",
+      "slug": "ubiquiti-uacc-rack-panel-blank-1u",
+      "device_type": "rack-panels",
+      "device_type_title": "Rack Panels",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-panel",
+        "ocd-panel",
+        "blank-panel",
+        "1u",
+        "ubiquiti",
+        "unifi"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-uacc-rack-panel-blank-1u.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U Blank OCD Panel (UACC-Rack-Panel-Blank-1U)",
+          "u_height": 1,
+          "depth_mm": 63.5,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UACC-Rack-Panel-Blank-1U"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi 2U Blank OCD Panel",
+      "slug": "ubiquiti-uacc-rack-panel-blank-2u",
+      "device_type": "rack-panels",
+      "device_type_title": "Rack Panels",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-panel",
+        "ocd-panel",
+        "blank-panel",
+        "2u",
+        "ubiquiti",
+        "unifi"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-uacc-rack-panel-blank-2u.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U Blank OCD Panel (UACC-Rack-Panel-Blank-2U)",
+          "u_height": 2,
+          "depth_mm": 63.5,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UACC-Rack-Panel-Blank-2U"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi 1U Brush OCD Panel",
+      "slug": "ubiquiti-uacc-rack-panel-brush-1u",
+      "device_type": "rack-panels",
+      "device_type_title": "Rack Panels",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-panel",
+        "ocd-panel",
+        "brush-panel",
+        "cable-management",
+        "1u",
+        "ubiquiti",
+        "unifi"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-uacc-rack-panel-brush-1u.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U Brush OCD Panel (UACC-Rack-Panel-Brush-1U)",
+          "u_height": 1,
+          "depth_mm": 63.5,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UACC-Rack-Panel-Brush-1U"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi 1U Vented OCD Panel",
+      "slug": "ubiquiti-uacc-rack-panel-vented-1u",
+      "device_type": "rack-panels",
+      "device_type_title": "Rack Panels",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-panel",
+        "ocd-panel",
+        "vented-panel",
+        "1u",
+        "ubiquiti",
+        "unifi"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-uacc-rack-panel-vented-1u.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U Vented OCD Panel (UACC-Rack-Panel-Vented-1U)",
+          "u_height": 1,
+          "depth_mm": 63.5,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UACC-Rack-Panel-Vented-1U"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi 2U Vented OCD Panel",
+      "slug": "ubiquiti-uacc-rack-panel-vented-2u",
+      "device_type": "rack-panels",
+      "device_type_title": "Rack Panels",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-panel",
+        "ocd-panel",
+        "vented-panel",
+        "2u",
+        "ubiquiti",
+        "unifi"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-uacc-rack-panel-vented-2u.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U Vented OCD Panel (UACC-Rack-Panel-Vented-2U)",
+          "u_height": 2,
+          "depth_mm": 63.5,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UACC-Rack-Panel-Vented-2U"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
         }
       ]
     },
@@ -581,6 +987,597 @@
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 8
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UCG-Industrial",
+      "slug": "ubiquiti-ucg-industrial",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "poe",
+        "sub-width",
+        "1u",
+        "10g",
+        "sfp-plus",
+        "industrial",
+        "wifi",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ucg-industrial.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4x 2.5GbE + 10GbE + 10G SFP+ PoE+++ 270W (UACC-UCG-Industrial-RM)",
+          "u_height": 1,
+          "depth_mm": 203.5,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UCG-Industrial",
+            "UACC-UCG-Industrial-RM"
+          ],
+          "port_count": 10,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UDM-Beast",
+      "slug": "ubiquiti-udm-beast",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "nvr",
+        "1u",
+        "25g",
+        "sfp28",
+        "10g",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-udm-beast.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2x 3.5\" HDD + 8x 10GbE + 2x 10G SFP+ + 2x 25G SFP28",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UDM-Beast"
+          ],
+          "port_count": 17,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UDM-Pro",
+      "slug": "ubiquiti-udm-pro",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "nvr",
+        "1u",
+        "10g",
+        "sfp-plus",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-udm-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x 1GbE + 1GbE WAN + 2x 10G SFP+ + 3.5\" HDD",
+          "u_height": 1,
+          "depth_mm": 285.6,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UDM-Pro"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UDM-Pro-Max",
+      "slug": "ubiquiti-udm-pro-max",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "nvr",
+        "1u",
+        "10g",
+        "sfp-plus",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-udm-pro-max.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2x 3.5\" HDD + 8x 1GbE + 2.5GbE WAN + 2x 10G SFP+",
+          "u_height": 1,
+          "depth_mm": 285.6,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UDM-Pro-Max"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UDM-SE",
+      "slug": "ubiquiti-udm-se",
+      "device_type": "cloud-gateways",
+      "device_type_title": "Cloud Gateways",
+      "default_revision": "rev-a",
+      "tags": [
+        "cloud-gateway",
+        "gateway",
+        "firewall",
+        "router",
+        "nvr",
+        "poe",
+        "1u",
+        "10g",
+        "sfp-plus",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-udm-se.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x 1GbE PoE (180W) + 2.5GbE WAN + 2x 10G SFP+ + 3.5\" HDD",
+          "u_height": 1,
+          "depth_mm": 285.6,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UDM-SE"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UNAS Pro",
+      "slug": "ubiquiti-unas-pro",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "nas",
+        "storage",
+        "2u",
+        "sfp-plus",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unas-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 7-Bay 2U NAS + 10G SFP+ + USP-RPS",
+          "u_height": 2,
+          "depth_mm": 325.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "UNAS-Pro"
+          ],
+          "port_count": 4,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UNAS Pro 4",
+      "slug": "ubiquiti-unas-pro-4",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "nas",
+        "storage",
+        "1u",
+        "sfp-plus",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unas-pro-4.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4-Bay 1U NAS + Dual 10G SFP+ + USP-RPS",
+          "u_height": 1,
+          "depth_mm": 400.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "UNAS-Pro-4"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UNAS Pro 8",
+      "slug": "ubiquiti-unas-pro-8",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "nas",
+        "storage",
+        "2u",
+        "sfp-plus",
+        "10gbe",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unas-pro-8.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8-Bay 2U NAS + 10GbE + Dual 10G SFP+ + Dual 550W PSU",
+          "u_height": 2,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "UNAS-Pro-8"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 4
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Network Video Recorder",
+      "slug": "ubiquiti-unvr",
+      "device_type": "nvrs",
+      "device_type_title": "NVRs",
+      "default_revision": "rev-a",
+      "tags": [
+        "nvr",
+        "storage",
+        "protect",
+        "access",
+        "1u",
+        "4-bay",
+        "sfp-plus",
+        "10g",
+        "usp-rps",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unvr.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4-Bay 1U + 1GbE + 10G SFP+",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UNVR"
+          ],
+          "port_count": 4,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Network Video Recorder G2",
+      "slug": "ubiquiti-unvr-g2",
+      "device_type": "nvrs",
+      "device_type_title": "NVRs",
+      "default_revision": "rev-a",
+      "tags": [
+        "nvr",
+        "storage",
+        "protect",
+        "access",
+        "1u",
+        "4-bay",
+        "sfp-plus",
+        "10g",
+        "2-5g",
+        "hdmi",
+        "usp-rps",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unvr-g2.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4-Bay 1U + 2.5GbE + 10G SFP+ + HDMI Viewport",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UNVR-G2"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Network Video Recorder G2 Pro",
+      "slug": "ubiquiti-unvr-g2-pro",
+      "device_type": "nvrs",
+      "device_type_title": "NVRs",
+      "default_revision": "rev-a",
+      "tags": [
+        "nvr",
+        "storage",
+        "protect",
+        "access",
+        "2u",
+        "8-bay",
+        "sfp-plus",
+        "10g",
+        "2-5g",
+        "hdmi",
+        "usp-rps",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unvr-g2-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8-Bay 2U + 2.5GbE + 10G SFP+ + HDMI Viewport",
+          "u_height": 2,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UNVR-G2-Pro"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Network Video Recorder Pro",
+      "slug": "ubiquiti-unvr-pro",
+      "device_type": "nvrs",
+      "device_type_title": "NVRs",
+      "default_revision": "rev-a",
+      "tags": [
+        "nvr",
+        "storage",
+        "protect",
+        "access",
+        "2u",
+        "7-bay",
+        "sfp-plus",
+        "10g",
+        "usp-rps",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-unvr-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 7-Bay 2U + Front 1GbE / 10G SFP+ + 1.3\" LCM",
+          "u_height": 2,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UNVR-Pro"
+          ],
+          "port_count": 4,
+          "drive_bay_arrays": 2,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UPS 2U Pro",
+      "slug": "ubiquiti-ups-2u-pro-us",
+      "device_type": "ups",
+      "device_type_title": "UPS",
+      "default_revision": "rev-a",
+      "tags": [
+        "ups",
+        "power-distribution",
+        "2u",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ups-2u-pro-us.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 1920VA Pure Sine Wave UPS (US, NEMA 5-20)",
+          "u_height": 2,
+          "depth_mm": 630.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "UPS-2U-Pro-US"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi UPS 2U",
+      "slug": "ubiquiti-ups-2u-us",
+      "device_type": "ups",
+      "device_type_title": "UPS",
+      "default_revision": "rev-a",
+      "tags": [
+        "ups",
+        "power-distribution",
+        "2u",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ups-2u-us.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 1440VA Line-Interactive UPS (US, NEMA 5-15)",
+          "u_height": 2,
+          "depth_mm": 300.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UPS-2U-US"
+          ],
+          "port_count": 12,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Power Distribution Pro",
+      "slug": "ubiquiti-usp-pdu-pro",
+      "device_type": "pdus",
+      "device_type_title": "PDUs",
+      "default_revision": "rev-a",
+      "tags": [
+        "pdu",
+        "power-distribution",
+        "2u",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usp-pdu-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 16-Outlet Smart PDU + 4x USB-C (US, 15A)",
+          "u_height": 2,
+          "depth_mm": 106.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USP-PDU-Pro"
+          ],
+          "port_count": 25,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi SmartPower RPS",
+      "slug": "ubiquiti-usp-rps",
+      "device_type": "power-distribution",
+      "device_type_title": "Power Distribution",
+      "default_revision": "rev-a",
+      "tags": [
+        "power-distribution",
+        "rps",
+        "1u",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usp-rps.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 6-Port 950W Redundant DC Power Supply",
+          "u_height": 1,
+          "depth_mm": 325.6,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USP-RPS"
+          ],
+          "port_count": 8,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
         }
       ]
     },

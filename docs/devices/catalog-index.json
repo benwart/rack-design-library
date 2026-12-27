@@ -4,7 +4,7 @@
     "drives": 3,
     "cards": 4,
     "modules": 3,
-    "shelf_items": 4,
+    "shelf_items": 15,
     "adapters": 3,
     "racks": 4,
     "cables": 5
@@ -28,8 +28,19 @@
   "shelf_items": [
     "apple-mac-mini-m4",
     "arris-s33-modem",
+    "ubiquiti-ucg-fiber",
+    "ubiquiti-ucg-max",
+    "ubiquiti-ucg-max-ns",
+    "ubiquiti-ucg-ultra",
+    "ubiquiti-udr-5g-max",
+    "ubiquiti-udr7",
+    "ubiquiti-unas-2",
+    "ubiquiti-unas-4",
+    "ubiquiti-unvr-instant",
+    "ubiquiti-ups-tower-us",
     "ubiquiti-ur",
-    "ubiquiti-usw-lite-16-poe"
+    "ubiquiti-usw-lite-16-poe",
+    "ubiquiti-ux7"
   ],
   "adapters": [
     "c14-to-c13-ext",

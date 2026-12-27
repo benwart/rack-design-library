@@ -48,13 +48,21 @@ _VARIANT_ORDER: tuple[tuple[str, str], ...] = (
 _DEVICE_TYPE_TAGS: tuple[tuple[str, str, str], ...] = (
     ("server", "servers", "Servers"),
     ("switch", "switches", "Switches"),
+    ("cloud-gateway", "cloud-gateways", "Cloud Gateways"),
+    ("gateway", "gateways", "Gateways"),
     ("router", "routers", "Routers"),
     ("firewall", "firewalls", "Firewalls"),
+    ("nvr", "nvrs", "NVRs"),
+    ("nas", "network-storage", "Network Storage"),
+    ("storage", "storage", "Storage"),
     ("pdu", "pdus", "PDUs"),
     ("ups", "ups", "UPS"),
+    ("power-distribution", "power-distribution", "Power Distribution"),
+    ("rps", "power-distribution", "Power Distribution"),
+    ("rack-panel", "rack-panels", "Rack Panels"),
+    ("ocd-panel", "rack-panels", "Rack Panels"),
     ("patch-panel", "patch-panels", "Patch Panels"),
     ("kvm", "kvms", "KVMs"),
-    ("storage", "storage", "Storage"),
 )
 
 
@@ -64,11 +72,13 @@ def _classify_device_type(loaded: LoadedDevice) -> tuple[str, str]:
     tags = set(loaded.device.tags)
     if default_rev.shelf is not None or "shelf" in tags:
         return ("shelves", "Shelves")
-    if default_rev.module_bays or "carrier-tray" in tags or "module-tray" in tags:
+    if "carrier-tray" in tags or "module-tray" in tags:
         return ("module-trays", "Module Trays")
     for tag, type_slug, type_title in _DEVICE_TYPE_TAGS:
         if tag in tags:
             return (type_slug, type_title)
+    if default_rev.module_bays:
+        return ("module-trays", "Module Trays")
     return ("other", "Other")
 
 

@@ -22,16 +22,16 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     docs_dir = tmp_path / "docs"
     summary = build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    assert summary["devices"] == 47
-    assert summary["revisions"] == 50
-    assert summary["catalogItems"] == 26
+    assert summary["devices"] == 69
+    assert summary["revisions"] == 72
+    assert summary["catalogItems"] == 37
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
-    assert index_meta["deviceCount"] == 47
-    assert index_meta["revisionCount"] == 50
-    assert index_meta["catalogItemCount"] == 26
+    assert index_meta["deviceCount"] == 69
+    assert index_meta["revisionCount"] == 72
+    assert index_meta["catalogItemCount"] == 37
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
@@ -432,8 +432,14 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
     for type_slug in (
         "cable-adapters",
         "carrier-modules",
+        "cloud-gateways",
         "module-trays",
+        "network-storage",
+        "nvrs",
         "pcie-add-in-cards",
+        "pdus",
+        "power-distribution",
+        "rack-panels",
         "racks-cabinets",
         "servers",
         "shelf-items",
@@ -441,6 +447,7 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
         "specialty-cables",
         "storage-drives",
         "switches",
+        "ups",
     ):
         assert f"(types/{type_slug}.md)" in landing_md
     assert "## All Devices" not in landing_md
@@ -471,6 +478,7 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
     assert "(../components/racks/ubiquiti-u-rack-6u-tl.md)" in ubiquiti_md
     assert "(../components/modules/ubiquiti-ur.md)" in ubiquiti_md
     assert "(../components/cables/ubiquiti-uacc-cable-uhs-5m.md)" in ubiquiti_md
+    assert "(../components/shelf-items/ubiquiti-ucg-ultra.md)" in ubiquiti_md
     assert "dell-poweredge-r740xd" not in ubiquiti_md
     assert "<svg" in ubiquiti_md
     assert "Switches" in ubiquiti_md
@@ -493,8 +501,14 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
     for type_slug in (
         "cable-adapters",
         "carrier-modules",
+        "cloud-gateways",
         "module-trays",
+        "network-storage",
+        "nvrs",
         "pcie-add-in-cards",
+        "pdus",
+        "power-distribution",
+        "rack-panels",
         "racks-cabinets",
         "servers",
         "shelf-items",
@@ -502,20 +516,39 @@ def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pa
         "specialty-cables",
         "storage-drives",
         "switches",
+        "ups",
     ):
         assert f"({type_slug}.md)" in types_index
 
     servers_md = (docs_dir / "devices" / "types" / "servers.md").read_text(encoding="utf-8")
+    assert "(../dell/dell-poweredge-r640.md)" in servers_md
     assert "(../dell/dell-poweredge-r740xd.md)" in servers_md
     assert "(../supermicro/supermicro-ssg-6029p.md)" in servers_md
     assert "ubiquiti-usw-pro-24-poe" not in servers_md
     assert "<svg" in servers_md
 
-    shelves_md = (docs_dir / "devices" / "types" / "shelves.md").read_text(encoding="utf-8")
-    assert "(../generic/generic-1u-cantilever-shelf.md)" in shelves_md
+    gateways_md = (docs_dir / "devices" / "types" / "cloud-gateways.md").read_text(encoding="utf-8")
+    assert "(../ubiquiti/ubiquiti-ef-core.md)" in gateways_md
+    assert "(../ubiquiti/ubiquiti-udm-pro.md)" in gateways_md
+
+    nvrs_md = (docs_dir / "devices" / "types" / "nvrs.md").read_text(encoding="utf-8")
+    assert "(../ubiquiti/ubiquiti-envr-core.md)" in nvrs_md
+    assert "(../ubiquiti/ubiquiti-unvr.md)" in nvrs_md
+
+    nas_md = (docs_dir / "devices" / "types" / "network-storage.md").read_text(encoding="utf-8")
+    assert "(../ubiquiti/ubiquiti-enas.md)" in nas_md
+    assert "(../ubiquiti/ubiquiti-unas-pro.md)" in nas_md
+
+    panels_md = (docs_dir / "devices" / "types" / "rack-panels.md").read_text(encoding="utf-8")
+    assert "(../ubiquiti/ubiquiti-uacc-rack-panel-blank-1u.md)" in panels_md
 
     trays_md = (docs_dir / "devices" / "types" / "module-trays.md").read_text(encoding="utf-8")
     assert "(../generic/generic-1u-module-tray-4bay.md)" in trays_md
+    assert "dell-poweredge-r640" not in trays_md
+    assert "ubiquiti-ef-core" not in trays_md
+
+    shelves_md = (docs_dir / "devices" / "types" / "shelves.md").read_text(encoding="utf-8")
+    assert "(../generic/generic-1u-cantilever-shelf.md)" in shelves_md
 
     # 4. Home page links remain consistent with unified catalog and omit separate Component Catalog
     home_md = (docs_dir / "index.md").read_text(encoding="utf-8")
@@ -610,10 +643,10 @@ def test_docs_gen_builds_component_detail_pages_thumbnails_and_cross_links(
     docs_dir = tmp_path / "docs"
     build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    # No separate docs/catalog dir; all 26 component pages live under docs/devices/components/
+    # No separate docs/catalog dir; all 37 component pages live under docs/devices/components/
     assert not (docs_dir / "catalog").exists()
     detail_files = list((docs_dir / "devices" / "components").rglob("*.md"))
-    assert len(detail_files) == 26
+    assert len(detail_files) == 37
 
     # Unified device type pages link to component detail pages and render inline thumbnails
     assert "(../components/modules/ubiquiti-ur.md)" in (
