@@ -1,0 +1,326 @@
+schema_version: 1.1.0
+rev_id: rev-10x25-sff
+label: 10x2.5" SFF Front (Ready Node)
+release_year: 2017
+part_numbers:
+- R640-10SFF
+- PER640-10X25
+notes: 1U 10-bay 2.5-inch SFF hot-swap front chassis (up to 10x NVMe/SAS/SATA) with
+  dual redundant hot-swap AC PSUs, 3x PCIe Gen3 x16 low-profile expansion slots, and
+  rNDC network daughter card.
+u_height: 1
+is_full_depth: true
+depth_mm: 733.82
+weight_kg: 21.9
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    with-cover:
+      svg: assets/front-with-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    without-cover:
+      svg: assets/front-without-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: idrac-direct
+  face: front
+  physical_connector: usb-mini-b
+  category: data
+  role: console
+  dx_mm: 26.0
+  dy_mm: 31.0
+  exit_dir: out
+  label: iDRAC Direct
+  supported_cables:
+  - usb
+- port_id: front-usb
+  face: front
+  physical_connector: usb-a
+  category: av
+  role: front-port
+  dx_mm: 448.0
+  dy_mm: 16.0
+  exit_dir: out
+  label: USB 2.0
+  supported_cables:
+  - usb
+- port_id: front-vga
+  face: front
+  physical_connector: vga
+  category: av
+  role: front-port
+  dx_mm: 448.0
+  dy_mm: 31.0
+  exit_dir: out
+  label: VGA
+  supported_cables:
+  - vga
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 46.875
+  dy_mm: 22.225
+  exit_dir: out
+  label: PSU 1
+  max_power_watts: 750.0
+  supported_cables:
+  - power-ac
+- port_id: idrac
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  dx_mm: 92.0
+  dy_mm: 22.225
+  exit_dir: out
+  label: iDRAC9
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: serial-1
+  face: rear
+  physical_connector: de-9
+  category: data
+  role: console
+  dx_mm: 116.0
+  dy_mm: 22.225
+  exit_dir: out
+  label: Serial
+  supported_cables:
+  - serial-rs232
+- port_id: usb-rear-1
+  face: rear
+  physical_connector: usb-a
+  category: av
+  role: rear-port
+  dx_mm: 140.0
+  dy_mm: 14.0
+  exit_dir: out
+  label: USB 3.0 1
+  supported_cables:
+  - usb
+- port_id: usb-rear-2
+  face: rear
+  physical_connector: usb-a
+  category: av
+  role: rear-port
+  dx_mm: 140.0
+  dy_mm: 30.5
+  exit_dir: out
+  label: USB 3.0 2
+  supported_cables:
+  - usb
+- port_id: vga-rear
+  face: rear
+  physical_connector: vga
+  category: av
+  role: rear-port
+  dx_mm: 168.0
+  dy_mm: 22.225
+  exit_dir: out
+  label: VGA
+  supported_cables:
+  - vga
+- port_id: ndc-1
+  face: rear
+  physical_connector: 1000base-t
+  category: data
+  role: interface
+  dx_mm: 214.0
+  dy_mm: 31.5
+  exit_dir: out
+  label: rNDC 1
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: ndc-2
+  face: rear
+  physical_connector: 1000base-t
+  category: data
+  role: interface
+  dx_mm: 232.0
+  dy_mm: 31.5
+  exit_dir: out
+  label: rNDC 2
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: ndc-3
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 252.0
+  dy_mm: 31.5
+  exit_dir: out
+  label: rNDC 3
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: ndc-4
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  dx_mm: 270.0
+  dy_mm: 31.5
+  exit_dir: out
+  label: rNDC 4
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 435.725
+  dy_mm: 22.225
+  exit_dir: out
+  label: PSU 2
+  max_power_watts: 750.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays:
+- id: front-sff
+  face: front
+  form_factor: '2.5'
+  count: 10
+  rows: 2
+  cols: 5
+  orientation: horizontal
+  media: nvme
+  supported_interfaces:
+  - nvme
+  - sas
+  - sata
+  max_speed_gbps: 32.0
+  pcie_gen: 3
+  pcie_lanes: 4
+  bbox:
+    x_mm: 40.0
+    y_mm: 10.5
+    w_mm: 392.0
+    h_mm: 30.0
+  slots:
+  - bay: 0
+    populated: true
+    media: nvme
+    label: SFF 0
+  - bay: 1
+    populated: true
+    media: nvme
+    label: SFF 1
+  - bay: 2
+    populated: true
+    media: nvme
+    label: SFF 2
+  - bay: 3
+    populated: true
+    media: nvme
+    label: SFF 3
+  - bay: 4
+    populated: true
+    media: nvme
+    label: SFF 4
+  - bay: 5
+    populated: true
+    media: nvme
+    label: SFF 5
+  - bay: 6
+    populated: true
+    media: nvme
+    label: SFF 6
+  - bay: 7
+    populated: true
+    media: nvme
+    label: SFF 7
+  - bay: 8
+    populated: true
+    media: nvme
+    label: SFF 8
+  - bay: 9
+    populated: true
+    media: nvme
+    label: SFF 9
+pcie_slots:
+- id: riser1-slot1
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 16
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 242.0
+  dy_mm: 12.0
+- id: riser1-slot2
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 16
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 358.0
+  dy_mm: 31.5
+- id: riser2-slot3
+  height: low-profile
+  orientation: horizontal
+  max_slot_width: 1
+  lanes: 16
+  pcie_gen: 3
+  max_power_watts: 75.0
+  face: rear
+  dx_mm: 358.0
+  dy_mm: 12.0
+module_bays:
+- id: psu-1
+  width_mm: 54.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - dell-epp-psu
+  face: rear
+  dx_mm: 4.0
+  dy_mm: 2.2
+  bay_kind: psu
+  hot_swappable: true
+- id: psu-2
+  width_mm: 54.0
+  height_mm: 36.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - dell-epp-psu
+  face: rear
+  dx_mm: 392.85
+  dy_mm: 2.2
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 750.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 2891.0
