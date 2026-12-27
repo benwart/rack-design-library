@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi EAV-XG-24-PoE
+slug: ubiquiti-eav-xg-24-poe
+default_revision: rev-a
+summary: 1U full-depth Enterprise Audio/Video Layer 3 Etherlighting switch with 24x
+  10GbE PoE+++ RJ45 ports, 4x 100G QSFP28 uplinks, rear SMA GPS/1PPS PTP timing input,
+  and dual hot-swappable 1,200W PSUs.
+tags:
+- switch
+- 1u
+- poe
+- ubiquiti
+- 10gbe
+- 100g
+- qsfp28
+- av
+- etherlighting
+sources:
+- label: Ubiquiti EAV-XG-24-PoE Tech Specs
+  url: https://store.ui.com/us/en/products/eav-xg-24-poe
