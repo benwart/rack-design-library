@@ -17,14 +17,17 @@ from rack_design_library.models import (
     MOUNTING_PITCH_MM,
     PANEL_WIDTH_MM,
     U_HEIGHT_MM,
+    AddInCardSpec,
     CropFrame,
     DeviceDefinition,
     DeviceRevision,
     DriveBayArray,
     DriveMediaType,
     EnclosureMaterial,
+    ModuleSpec,
     PortSpec,
     RackModelSpec,
+    ShelfItemCatalogSpec,
     VariantState,
     ViewFace,
     downcast_connector,
@@ -1667,3 +1670,864 @@ def render_rack_profile_svg(rack: RackModelSpec) -> str:
 
     ET.register_namespace("", SVG_NS)
     return sanitize_svg(ET.tostring(root, encoding="unicode"))
+
+
+def card_bracket_dimensions_mm(card: AddInCardSpec) -> tuple[float, float]:
+    """Return standard PCIe bracket (width_mm, height_mm) matching rack-design pcie-layout."""
+    width_mm = 80.0 if card.height == "low-profile" else 120.0
+    height_mm = 18.0 * card.slot_width
+    return (width_mm, height_mm)
+
+
+def module_dimensions_mm(module: ModuleSpec) -> tuple[float, float]:
+    """Return carrier module (width_mm, height_mm) with 38 mm default height."""
+    return (module.width_mm, module.height_mm if module.height_mm is not None else 38.0)
+
+
+def _resolve_component_port_xy(
+    port: PortSpec,
+    idx: int,
+    total: int,
+    width_mm: float,
+    height_mm: float,
+) -> tuple[float, float]:
+    if port.dx_mm is not None and port.dy_mm is not None:
+        return (port.dx_mm, port.dy_mm)
+    if port.nx is not None and port.ny is not None:
+        return (port.nx * width_mm, port.ny * height_mm)
+    margin = min(14.0, width_mm / (total + 1))
+    usable = max(0.0, width_mm - 2.0 * margin)
+    x = width_mm / 2.0 if total <= 1 else margin + (usable * idx) / (total - 1)
+    y = height_mm * 0.58
+    return (x, y)
+
+
+def _draw_component_port(
+    parent: ET.Element,
+    port: PortSpec,
+    *,
+    x: float,
+    y: float,
+    compact: bool = False,
+) -> None:
+    connector = downcast_connector(port.physical_connector)
+    port_g = _el(parent, "g", {"id": f"port-{port.port_id}"})
+
+    if connector in ("c13", "c14", "c19", "c20", "nema-5-15"):
+        w, h = (18.0, 12.0) if compact else (22.0, 14.0)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.5",
+                "fill": "#090d16",
+                "stroke": "#ef4444",
+                "stroke-width": "0.7",
+            },
+        )
+        for px_off, py_off in ((-4.2, 1.8), (0.0, -2.4), (4.2, 1.8)):
+            _el(
+                port_g,
+                "rect",
+                {
+                    "x": f"{x + px_off - 0.8:.2f}",
+                    "y": f"{y + py_off - 1.6:.2f}",
+                    "width": "1.6",
+                    "height": "3.2",
+                    "fill": "#cbd5e1",
+                },
+            )
+    elif connector == "hdmi":
+        w, h = (11.0, 4.2) if compact else (14.0, 5.0)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "0.9",
+                "fill": "#020617",
+                "stroke": "#f59e0b",
+                "stroke-width": "0.65",
+            },
+        )
+        _el(
+            port_g,
+            "line",
+            {
+                "x1": f"{x - w / 2 + 1.5:.2f}",
+                "y1": f"{y:.2f}",
+                "x2": f"{x + w / 2 - 1.5:.2f}",
+                "y2": f"{y:.2f}",
+                "stroke": "#fbbf24",
+                "stroke-width": "0.6",
+            },
+        )
+    elif connector == "usb-c":
+        w, h = (7.4, 3.0) if compact else (9.0, 3.6)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": f"{h / 2:.2f}",
+                "fill": "#020617",
+                "stroke": "#a78bfa",
+                "stroke-width": "0.6",
+            },
+        )
+        _el(
+            port_g,
+            "line",
+            {
+                "x1": f"{x - w / 2 + 1.4:.2f}",
+                "y1": f"{y:.2f}",
+                "x2": f"{x + w / 2 - 1.4:.2f}",
+                "y2": f"{y:.2f}",
+                "stroke": "#c4b5fd",
+                "stroke-width": "0.5",
+            },
+        )
+    elif connector in ("sfp", "sfp+", "sfp28", "qsfp", "qsfp+", "qsfp28", "qsfp-dd"):
+        w, h = (13.0, 8.6) if compact else (14.0, 9.2)
+        stroke = "#06b6d4" if connector in ("sfp28", "qsfp+", "qsfp28", "qsfp-dd") else "#38bdf8"
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "0.8",
+                "fill": "#020617",
+                "stroke": stroke,
+                "stroke-width": "0.65",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2 + 1.5:.2f}",
+                "y": f"{y - h / 2 + 1.0:.2f}",
+                "width": f"{w - 3.0:.2f}",
+                "height": "1.5",
+                "fill": stroke,
+            },
+        )
+    elif connector == "mini-sas":
+        w, h = (13.0, 7.6) if compact else (14.5, 8.4)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "0.8",
+                "fill": "#020617",
+                "stroke": "#22c55e",
+                "stroke-width": "0.65",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2 + 2.0:.2f}",
+                "y": f"{y - 1.2:.2f}",
+                "width": f"{w - 4.0:.2f}",
+                "height": "2.4",
+                "fill": "#334155",
+            },
+        )
+    elif connector in ("rj45", "console"):
+        w, h = (10.5, 8.6) if compact else (12.0, 10.0)
+        stroke = "#22d3ee" if connector == "console" else "#60a5fa"
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "0.8",
+                "fill": "#020617",
+                "stroke": stroke,
+                "stroke-width": "0.65",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 2.6:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": "5.2",
+                "height": "2.0",
+                "fill": "#475569",
+            },
+        )
+        if port.poe_watts is not None:
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + w / 2 - 1.4:.2f}",
+                    "cy": f"{y - h / 2 + 1.4:.2f}",
+                    "r": "0.8",
+                    "fill": "#f59e0b",
+                },
+            )
+    else:
+        w, h = (9.0, 6.0) if compact else (11.0, 7.0)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.0",
+                "fill": "#020617",
+                "stroke": "#a78bfa",
+                "stroke-width": "0.65",
+            },
+        )
+
+
+def _draw_ur_touchscreen_front(parent: ET.Element, width_mm: float, height_mm: float) -> None:
+    """Clean-room front faceplate for UniFi Remote KVM (UR) with 1.69-inch touchscreen."""
+    bezel_x = 3.0
+    bezel_y = 2.5
+    bezel_w = width_mm - 6.0
+    bezel_h = height_mm - 5.0
+    _el(
+        parent,
+        "rect",
+        {
+            "x": f"{bezel_x:.2f}",
+            "y": f"{bezel_y:.2f}",
+            "width": f"{bezel_w:.2f}",
+            "height": f"{bezel_h:.2f}",
+            "rx": "2.2",
+            "fill": "#090d16",
+            "stroke": "#475569",
+            "stroke-width": "0.6",
+        },
+    )
+    # 1.69" IPS display active viewport
+    scr_w = min(28.0, bezel_w - 6.0)
+    scr_h = min(23.0, bezel_h - 6.0)
+    scr_x = (width_mm - scr_w) / 2.0
+    scr_y = (height_mm - scr_h) / 2.0
+    _el(
+        parent,
+        "rect",
+        {
+            "id": "ur-touchscreen",
+            "x": f"{scr_x:.2f}",
+            "y": f"{scr_y:.2f}",
+            "width": f"{scr_w:.2f}",
+            "height": f"{scr_h:.2f}",
+            "rx": "1.6",
+            "fill": "#020617",
+            "stroke": "#38bdf8",
+            "stroke-width": "0.55",
+        },
+    )
+    # Subtle status ring & telemetry bars on display
+    _el(
+        parent,
+        "circle",
+        {
+            "cx": f"{scr_x + 6.5:.2f}",
+            "cy": f"{scr_y + scr_h / 2.0:.2f}",
+            "r": "3.2",
+            "fill": "none",
+            "stroke": "#14b8a6",
+            "stroke-width": "0.8",
+        },
+    )
+    for idx, bar_w in enumerate((11.0, 8.5, 6.0)):
+        _el(
+            parent,
+            "rect",
+            {
+                "x": f"{scr_x + 12.2:.2f}",
+                "y": f"{scr_y + 6.5 + idx * 3.8:.2f}",
+                "width": f"{bar_w:.1f}",
+                "height": "1.6",
+                "rx": "0.6",
+                "fill": "#38bdf8" if idx == 0 else "#475569",
+            },
+        )
+    _el(
+        parent,
+        "text",
+        {
+            "x": f"{width_mm / 2.0:.2f}",
+            "y": f"{scr_y + scr_h - 2.2:.2f}",
+            "text-anchor": "middle",
+            "font-family": "sans-serif",
+            "font-size": "3.2",
+            "font-weight": "600",
+            "fill": "#94a3b8",
+        },
+        text="UniFi UR",
+    )
+
+
+def _draw_vent_slots(
+    parent: ET.Element,
+    *,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    slot_w: float = 5.0,
+    slot_h: float = 2.0,
+    step_x: float = 8.0,
+    step_y: float = 5.0,
+) -> None:
+    y = y0
+    while y + slot_h <= y1:
+        x = x0
+        while x + slot_w <= x1:
+            _el(
+                parent,
+                "rect",
+                {
+                    "x": f"{x:.2f}",
+                    "y": f"{y:.2f}",
+                    "width": f"{slot_w:.2f}",
+                    "height": f"{slot_h:.2f}",
+                    "rx": "0.8",
+                    "fill": "#090d16",
+                },
+            )
+            x += step_x
+        y += step_y
+
+
+def render_module_svg(module: ModuleSpec, *, face: ViewFace = "front") -> str:
+    """Generate a sanitized clean-room SVG faceplate for a catalog carrier module."""
+    width_mm, height_mm = module_dimensions_mm(module)
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {
+            "viewBox": f"0 0 {width_mm:.2f} {height_mm:.2f}",
+            "width": f"{width_mm:.2f}mm",
+            "height": f"{height_mm:.2f}mm",
+        },
+    )
+    _el(root, "title", text=f"{module.name} ({module.slug}) - {face}")
+
+    body_g = _el(root, "g", {"id": f"module-{face}-body"})
+    _el(
+        body_g,
+        "rect",
+        {
+            "x": "0.5",
+            "y": "0.5",
+            "width": f"{width_mm - 1.0:.2f}",
+            "height": f"{height_mm - 1.0:.2f}",
+            "rx": "1.6",
+            "fill": "#1e293b",
+            "stroke": "#64748b",
+            "stroke-width": "0.7",
+        },
+    )
+
+    matching_ports = [p for p in module.ports if p.face == face]
+    compact = width_mm <= 60.0 or height_mm <= 38.0
+
+    if module.slug == "ubiquiti-ur" and face == "front":
+        _draw_ur_touchscreen_front(body_g, width_mm, height_mm)
+    elif module.slug == "jetkvm-compact-module" and face == "front":
+        # Compact OLED status screen on left side
+        _el(
+            body_g,
+            "rect",
+            {
+                "id": "jetkvm-oled",
+                "x": "6.0",
+                "y": "8.0",
+                "width": "24.0",
+                "height": "16.0",
+                "rx": "1.4",
+                "fill": "#020617",
+                "stroke": "#38bdf8",
+                "stroke-width": "0.6",
+            },
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": "18.0",
+                "y": "17.5",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "4.2",
+                "font-weight": "600",
+                "fill": "#38bdf8",
+            },
+            text="JetKVM",
+        )
+        _el(body_g, "circle", {"cx": "8.0", "cy": "29.5", "r": "1.3", "fill": "#22c55e"})
+    elif module.slug == "rpi5-compute-module" and face == "front":
+        _el(body_g, "circle", {"cx": "7.5", "cy": "8.0", "r": "1.3", "fill": "#22c55e"})
+        _el(body_g, "circle", {"cx": "12.0", "cy": "8.0", "r": "1.3", "fill": "#f59e0b"})
+        _draw_vent_slots(
+            body_g,
+            x0=6.0,
+            y0=14.0,
+            x1=36.0,
+            y1=height_mm - 5.0,
+            slot_w=5.0,
+            slot_h=2.0,
+            step_x=7.5,
+            step_y=4.5,
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": "17.0",
+                "y": "9.4",
+                "font-family": "sans-serif",
+                "font-size": "4.2",
+                "fill": "#cbd5e1",
+            },
+            text="RPi 5 Sled",
+        )
+    elif not matching_ports:
+        _draw_vent_slots(
+            body_g,
+            x0=6.0,
+            y0=7.0,
+            x1=width_mm - 6.0,
+            y1=height_mm - 9.0,
+            slot_w=6.0,
+            slot_h=2.2,
+            step_x=9.5,
+            step_y=5.0,
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": f"{width_mm / 2.0:.2f}",
+                "y": f"{height_mm - 3.5:.2f}",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "3.6",
+                "fill": "#94a3b8",
+            },
+            text=f"{module.name} ({face})"[:36],
+        )
+
+    if matching_ports:
+        ports_g = _el(root, "g", {"id": f"module-{face}-ports"})
+        for idx, port in enumerate(matching_ports):
+            px, py = _resolve_component_port_xy(port, idx, len(matching_ports), width_mm, height_mm)
+            _draw_component_port(ports_g, port, x=px, y=py, compact=compact)
+
+    ET.register_namespace("", SVG_NS)
+    return sanitize_svg(ET.tostring(root, encoding="unicode"))
+
+
+def render_shelf_item_svg(item: ShelfItemCatalogSpec, *, face: ViewFace = "front") -> str:
+    """Generate a sanitized clean-room SVG faceplate for a catalog desktop shelf item."""
+    width_mm = item.width_mm
+    height_mm = item.height_mm
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {
+            "viewBox": f"0 0 {width_mm:.2f} {height_mm:.2f}",
+            "width": f"{width_mm:.2f}mm",
+            "height": f"{height_mm:.2f}mm",
+        },
+    )
+    _el(root, "title", text=f"{item.name} ({item.slug}) - {face}")
+
+    is_light_chassis = item.slug in ("apple-mac-mini-m4", "ubiquiti-usw-lite-16-poe")
+    body_fill = (
+        "#cbd5e1"
+        if item.slug == "apple-mac-mini-m4"
+        else ("#e2e8f0" if item.slug == "ubiquiti-usw-lite-16-poe" else "#1e293b")
+    )
+    body_stroke = "#64748b" if is_light_chassis else "#64748b"
+    body_rx = "4.5" if item.slug == "apple-mac-mini-m4" else "2.0"
+
+    body_g = _el(root, "g", {"id": f"shelf-item-{face}-body"})
+    _el(
+        body_g,
+        "rect",
+        {
+            "x": "0.6",
+            "y": "0.6",
+            "width": f"{width_mm - 1.2:.2f}",
+            "height": f"{height_mm - 1.2:.2f}",
+            "rx": body_rx,
+            "fill": body_fill,
+            "stroke": body_stroke,
+            "stroke-width": "0.8",
+        },
+    )
+
+    matching_ports = [p for p in item.ports if p.face == face]
+    compact = width_mm <= 60.0 or len(matching_ports) >= 12
+
+    if item.slug == "ubiquiti-ur" and face == "front":
+        _draw_ur_touchscreen_front(body_g, width_mm, height_mm)
+    elif item.slug == "apple-mac-mini-m4" and face == "front":
+        # Two front USB-C silhouettes + 3.5mm audio + status LED
+        for ux in (width_mm * 0.28, width_mm * 0.40):
+            _el(
+                body_g,
+                "rect",
+                {
+                    "x": f"{ux - 4.0:.2f}",
+                    "y": f"{height_mm * 0.64 - 1.5:.2f}",
+                    "width": "8.0",
+                    "height": "3.0",
+                    "rx": "1.5",
+                    "fill": "#0f172a",
+                },
+            )
+        _el(
+            body_g,
+            "circle",
+            {
+                "cx": f"{width_mm * 0.52:.2f}",
+                "cy": f"{height_mm * 0.64:.2f}",
+                "r": "1.8",
+                "fill": "#0f172a",
+            },
+        )
+        _el(
+            body_g,
+            "circle",
+            {
+                "cx": f"{width_mm * 0.78:.2f}",
+                "cy": f"{height_mm * 0.64:.2f}",
+                "r": "1.2",
+                "fill": "#f8fafc",
+                "stroke": "#64748b",
+                "stroke-width": "0.4",
+            },
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": f"{width_mm / 2.0:.2f}",
+                "y": f"{height_mm * 0.34:.2f}",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "5.2",
+                "font-weight": "600",
+                "fill": "#334155",
+            },
+            text="Mac mini (M4)",
+        )
+    elif item.slug == "arris-s33-modem" and face == "front":
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "10.0",
+                "y": "10.0",
+                "width": f"{width_mm - 20.0:.2f}",
+                "height": f"{height_mm - 26.0:.2f}",
+                "rx": "2.4",
+                "fill": "#0f172a",
+                "stroke": "#334155",
+                "stroke-width": "0.7",
+            },
+        )
+        _draw_vent_slots(
+            body_g,
+            x0=16.0,
+            y0=18.0,
+            x1=width_mm - 16.0,
+            y1=height_mm - 24.0,
+            slot_w=8.0,
+            slot_h=2.5,
+            step_x=13.0,
+            step_y=8.0,
+        )
+        _el(
+            body_g,
+            "circle",
+            {
+                "cx": f"{width_mm / 2.0:.2f}",
+                "cy": f"{height_mm - 9.0:.2f}",
+                "r": "2.6",
+                "fill": "#38bdf8",
+            },
+        )
+    elif item.slug == "ubiquiti-usw-lite-16-poe" and face == "front":
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "5.0",
+                "y": "5.0",
+                "width": "12.0",
+                "height": "12.0",
+                "rx": "2.0",
+                "fill": "#0f172a",
+                "stroke": "#38bdf8",
+                "stroke-width": "0.6",
+            },
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": "11.0",
+                "y": "12.4",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "3.6",
+                "font-weight": "600",
+                "fill": "#38bdf8",
+            },
+            text="U",
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": "11.0",
+                "y": f"{height_mm - 5.0:.2f}",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "3.2",
+                "fill": "#334155",
+            },
+            text="16-PoE",
+        )
+    elif not matching_ports:
+        _draw_vent_slots(
+            body_g,
+            x0=8.0,
+            y0=8.0,
+            x1=width_mm - 8.0,
+            y1=height_mm - 10.0,
+            slot_w=6.5,
+            slot_h=2.2,
+            step_x=10.5,
+            step_y=5.5,
+        )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": f"{width_mm / 2.0:.2f}",
+                "y": f"{height_mm - 4.0:.2f}",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "4.0",
+                "fill": "#334155" if is_light_chassis else "#94a3b8",
+            },
+            text=f"{item.name} ({face})"[:40],
+        )
+
+    if matching_ports:
+        ports_g = _el(root, "g", {"id": f"shelf-item-{face}-ports"})
+        for idx, port in enumerate(matching_ports):
+            px, py = _resolve_component_port_xy(port, idx, len(matching_ports), width_mm, height_mm)
+            _draw_component_port(ports_g, port, x=px, y=py, compact=compact)
+
+    ET.register_namespace("", SVG_NS)
+    return sanitize_svg(ET.tostring(root, encoding="unicode"))
+
+
+def render_add_in_card_svg(card: AddInCardSpec, *, face: ViewFace = "rear") -> str:
+    """Generate a sanitized clean-room SVG for a PCIe add-in card (rear bracket or front PCB)."""
+    width_mm, height_mm = card_bracket_dimensions_mm(card)
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {
+            "viewBox": f"0 0 {width_mm:.2f} {height_mm:.2f}",
+            "width": f"{width_mm:.2f}mm",
+            "height": f"{height_mm:.2f}mm",
+        },
+    )
+    _el(root, "title", text=f"{card.name} ({card.slug}) - {face}")
+
+    body_g = _el(root, "g", {"id": f"card-{face}-body"})
+    if face == "rear":
+        # Metallic PCIe I/O bracket with left mounting flange
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "0.5",
+                "y": "0.5",
+                "width": f"{width_mm - 1.0:.2f}",
+                "height": f"{height_mm - 1.0:.2f}",
+                "rx": "1.2",
+                "fill": "#334155",
+                "stroke": "#94a3b8",
+                "stroke-width": "0.7",
+            },
+        )
+        # Mounting tab & screw hole on left flange
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "0.5",
+                "y": "0.5",
+                "width": "6.5",
+                "height": f"{height_mm - 1.0:.2f}",
+                "rx": "1.0",
+                "fill": "#475569",
+                "stroke": "#94a3b8",
+                "stroke-width": "0.5",
+            },
+        )
+        _el(
+            body_g,
+            "circle",
+            {
+                "cx": "3.8",
+                "cy": f"{height_mm / 2.0:.2f}",
+                "r": "1.6",
+                "fill": "#090d16",
+                "stroke": "#cbd5e1",
+                "stroke-width": "0.4",
+            },
+        )
+
+        matching_ports = [p for p in card.ports if p.face == "rear"]
+        if not matching_ports:
+            # Passive/GPU vented bracket (e.g. NVIDIA L4)
+            _draw_vent_slots(
+                body_g,
+                x0=10.5,
+                y0=3.5,
+                x1=width_mm - 6.0,
+                y1=height_mm - 3.5,
+                slot_w=5.0,
+                slot_h=2.4,
+                step_x=7.5,
+                step_y=4.4,
+            )
+        else:
+            # Ventilation cutouts in open right section if space remains
+            ports_g = _el(root, "g", {"id": "card-rear-ports"})
+            for idx, port in enumerate(matching_ports):
+                px, py = _resolve_component_port_xy(
+                    port, idx, len(matching_ports), width_mm, height_mm
+                )
+                _draw_component_port(ports_g, port, x=px, y=py, compact=True)
+    else:
+        # Front (internal PCB edge) view
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "0.5",
+                "y": "0.5",
+                "width": f"{width_mm - 1.0:.2f}",
+                "height": f"{height_mm - 1.0:.2f}",
+                "rx": "1.2",
+                "fill": "#0f2922" if card.lanes is not None else "#1e293b",
+                "stroke": "#14b8a6" if card.lanes is not None else "#64748b",
+                "stroke-width": "0.7",
+            },
+        )
+        if card.lanes is not None:
+            # Gold PCIe edge-connector strip along bottom
+            edge_w = min(width_mm - 16.0, 18.0 + card.lanes * 2.5)
+            _el(
+                body_g,
+                "rect",
+                {
+                    "x": f"{(width_mm - edge_w) / 2.0:.2f}",
+                    "y": f"{height_mm - 3.6:.2f}",
+                    "width": f"{edge_w:.2f}",
+                    "height": "2.4",
+                    "rx": "0.4",
+                    "fill": "#eab308",
+                },
+            )
+        else:
+            # ATX 2x5-pin internal header block for bracket-only cards like UACC-UR-ATX
+            for pin_idx in range(5):
+                for row_idx in range(2):
+                    _el(
+                        body_g,
+                        "circle",
+                        {
+                            "cx": f"{width_mm / 2.0 - 8.0 + pin_idx * 4.0:.2f}",
+                            "cy": f"{height_mm - 6.0 + row_idx * 2.6:.2f}",
+                            "r": "0.75",
+                            "fill": "#eab308",
+                        },
+                    )
+        _el(
+            body_g,
+            "text",
+            {
+                "x": f"{width_mm / 2.0:.2f}",
+                "y": f"{height_mm * 0.48:.2f}",
+                "text-anchor": "middle",
+                "font-family": "sans-serif",
+                "font-size": "4.0",
+                "fill": "#e2e8f0",
+            },
+            text=card.name[:32],
+        )
+
+    ET.register_namespace("", SVG_NS)
+    return sanitize_svg(ET.tostring(root, encoding="unicode"))
+
+
+def rasterize_component_svg_to_png(
+    svg_path: Path,
+    png_path: Path,
+    *,
+    width_mm: float,
+    height_mm: float,
+    px_per_mm: float = 6.0,
+) -> Path:
+    """Sanitize and rasterize a component SVG faceplate to an aspect-accurate PNG via resvg_py."""
+    if not svg_path.is_file():
+        msg = f"SVG input file not found: {svg_path}"
+        raise FileNotFoundError(msg)
+
+    sanitized = sanitize_svg(svg_path.read_text(encoding="utf-8"))
+    width_px = max(64, round(width_mm * px_per_mm))
+    height_px = max(32, round(height_mm * px_per_mm))
+
+    root = ET.fromstring(sanitized)
+    root.set("width", str(width_px))
+    root.set("height", str(height_px))
+
+    ET.register_namespace("", SVG_NS)
+    prepared_svg = ET.tostring(root, encoding="unicode")
+    png_bytes = resvg_py.svg_to_bytes(svg_string=prepared_svg, width=width_px, height=height_px)
+
+    png_path.parent.mkdir(parents=True, exist_ok=True)
+    png_path.write_bytes(png_bytes)
+    return png_path

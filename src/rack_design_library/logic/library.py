@@ -101,7 +101,12 @@ def _safe_load_yaml_mapping(path: Path) -> dict[str, Any]:
     return raw
 
 
-def resolve_contained_path(root: Path, rel_path: str) -> Path:
+def resolve_contained_path(
+    root: Path,
+    rel_path: str,
+    *,
+    reject_symlinks: bool = False,
+) -> Path:
     """Resolve ``rel_path`` inside ``root``, blocking traversal, absolutes, and escaping links."""
     if not rel_path or rel_path.startswith("/") or "\\" in rel_path:
         msg = f"Invalid relative asset path {rel_path!r}"
@@ -113,12 +118,30 @@ def resolve_contained_path(root: Path, rel_path: str) -> Path:
         raise LibraryError(msg)
 
     resolved_root = root.resolve(strict=True)
+    if reject_symlinks:
+        cursor = root
+        for part in rel_parts:
+            cursor = cursor / part
+            if cursor.is_symlink():
+                msg = f"Asset path {rel_path!r} must not traverse or reference a symlink"
+                raise LibraryError(msg)
+
     candidate = root / rel_path
     resolved_target = candidate.resolve(strict=False)
     if not resolved_target.is_relative_to(resolved_root):
         msg = f"Asset path {rel_path!r} escapes revision root {resolved_root}"
         raise LibraryError(msg)
     return resolved_target
+
+
+def iter_component_asset_paths(item: Any) -> Iterator[tuple[str, str]]:
+    """Yield ``(face, rel_path)`` for optional ``front_svg`` / ``rear_svg`` on a catalog item."""
+    front_svg = getattr(item, "front_svg", None)
+    if isinstance(front_svg, str):
+        yield ("front", front_svg)
+    rear_svg = getattr(item, "rear_svg", None)
+    if isinstance(rear_svg, str):
+        yield ("rear", rear_svg)
 
 
 def iter_revision_asset_paths(revision: DeviceRevision) -> Iterator[tuple[str, str, str]]:
@@ -235,6 +258,10 @@ def _load_catalog_file(
     except (ValidationError, SchemaVersionError) as exc:
         msg = f"Invalid catalog file {catalog_path}: {exc}"
         raise LibraryError(msg) from exc
+    catalog_dir = catalog_path.parent
+    for item in parsed:
+        for _, rel_path in iter_component_asset_paths(item):
+            resolve_contained_path(catalog_dir, rel_path, reject_symlinks=True)
     return parsed
 
 
@@ -337,6 +364,29 @@ def _validate_catalog_dir(library_dir: Path, report: ValidationReport) -> None:
                     )
                 )
             seen_slugs.add(item.slug)
+
+            for _, rel_path in iter_component_asset_paths(item):
+                try:
+                    resolved = resolve_contained_path(catalog_dir, rel_path, reject_symlinks=True)
+                except LibraryError as exc:
+                    report.issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            path=str(catalog_dir / rel_path),
+                            code="asset_path_escape",
+                            message=str(exc),
+                        )
+                    )
+                    continue
+                if not resolved.is_file():
+                    report.issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            path=str(catalog_dir / rel_path),
+                            code="missing_asset_file",
+                            message=f"Referenced catalog asset file does not exist: {rel_path}",
+                        )
+                    )
 
 
 def list_devices(

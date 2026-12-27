@@ -518,6 +518,11 @@ def validate_relative_asset_path(path: str, *, allowed_exts: tuple[str, ...]) ->
     return path
 
 
+def catalog_asset_slug(slug: str) -> str:
+    """Return a URL- and rack-design-imageHref-safe path segment for a catalog slug."""
+    return slug.replace("+", "-plus")
+
+
 def downcast_connector(physical_connector: str) -> RackDesignPortConnector:
     """Map a library physical_connector string to rack-design's closed 29-value PortConnector."""
     return _CONNECTOR_DOWNCAST_MAP.get(physical_connector.lower(), "other")
@@ -917,6 +922,8 @@ class AddInCardSpec(BaseModel):
     lanes: PcieLanes | None = None
     pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
     power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    front_svg: str | None = None
+    rear_svg: str | None = None
     ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_CARD_PORTS)
 
     @field_validator("slug")
@@ -933,6 +940,13 @@ class AddInCardSpec(BaseModel):
     @classmethod
     def _check_height(cls, value: object) -> object:
         return _normalize_pcie_height(value)
+
+    @field_validator("front_svg", "rear_svg")
+    @classmethod
+    def _check_svg_paths(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_relative_asset_path(value, allowed_exts=(".svg",))
 
     @model_validator(mode="after")
     def _check_ports(self) -> AddInCardSpec:
@@ -951,6 +965,8 @@ class InstalledCardSpec(BaseModel):
     lanes: PcieLanes | None = None
     pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
     power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
+    image_href: str | None = None
+    rear_image_href: str | None = None
     ports: list[PortSpec] | None = Field(default=None, max_length=MAX_CARD_PORTS)
 
     @field_validator("slot")
@@ -974,6 +990,13 @@ class InstalledCardSpec(BaseModel):
     @classmethod
     def _check_height(cls, value: object) -> object:
         return _normalize_pcie_height(value)
+
+    @field_validator("image_href", "rear_image_href")
+    @classmethod
+    def _check_image_hrefs(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_relative_asset_path(value, allowed_exts=(".png", ".jpg", ".jpeg", ".webp"))
 
     @model_validator(mode="after")
     def _check_ports(self) -> InstalledCardSpec:
@@ -1043,6 +1066,8 @@ class ModuleSpec(BaseModel):
     height_mm: float | None = Field(default=None, gt=0.0, le=MAX_MODULE_DIMENSION_MM)
     bay_span: int | None = Field(default=None, ge=1, le=MAX_MODULE_BAY_SPAN)
     form_factor: str | None = None
+    front_svg: str | None = None
+    rear_svg: str | None = None
     ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_MODULE_PORTS)
 
     @field_validator("slug")
@@ -1062,6 +1087,13 @@ class ModuleSpec(BaseModel):
             return None
         return validate_catalog_slug(value)
 
+    @field_validator("front_svg", "rear_svg")
+    @classmethod
+    def _check_svg_paths(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_relative_asset_path(value, allowed_exts=(".svg",))
+
     @model_validator(mode="after")
     def _check_ports(self) -> ModuleSpec:
         _check_unique_port_ids(self.ports, context=f"module {self.slug!r}")
@@ -1078,6 +1110,8 @@ class InstalledModuleSpec(BaseModel):
     height_mm: float | None = Field(default=None, gt=0.0, le=MAX_MODULE_DIMENSION_MM)
     bay_span: int | None = Field(default=None, ge=1, le=MAX_MODULE_BAY_SPAN)
     form_factor: str | None = None
+    image_href: str | None = None
+    rear_image_href: str | None = None
     ports: list[PortSpec] | None = Field(default=None, max_length=MAX_MODULE_PORTS)
 
     @field_validator("bay")
@@ -1096,6 +1130,13 @@ class InstalledModuleSpec(BaseModel):
     @classmethod
     def _check_name(cls, value: str | None) -> str | None:
         return _validate_safe_label(value)
+
+    @field_validator("image_href", "rear_image_href")
+    @classmethod
+    def _check_image_hrefs(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_relative_asset_path(value, allowed_exts=(".png", ".jpg", ".jpeg", ".webp"))
 
     @model_validator(mode="after")
     def _check_ports(self) -> InstalledModuleSpec:
@@ -1125,6 +1166,8 @@ class ShelfItemCatalogSpec(BaseModel):
     height_mm: float = Field(gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
     depth_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
     weight_kg: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_LOAD_KG)
+    front_svg: str | None = None
+    rear_svg: str | None = None
     ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_SHELF_ITEM_PORTS)
 
     @field_validator("slug")
@@ -1136,6 +1179,13 @@ class ShelfItemCatalogSpec(BaseModel):
     @classmethod
     def _check_name(cls, value: str) -> str:
         return _validate_required_safe_label(value)
+
+    @field_validator("front_svg", "rear_svg")
+    @classmethod
+    def _check_svg_paths(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_relative_asset_path(value, allowed_exts=(".svg",))
 
     @model_validator(mode="after")
     def _check_ports(self) -> ShelfItemCatalogSpec:
@@ -1156,6 +1206,8 @@ class ShelfItemSpec(BaseModel):
     align: DeviceHorizontalAlign | None = None
     x_offset_mm: float | None = Field(default=None, ge=0.0, le=CLEAR_OPENING_MM)
     face: ViewFace | None = None
+    image_href: str | None = None
+    rear_image_href: str | None = None
     ports: list[PortSpec] | None = Field(default=None, max_length=MAX_SHELF_ITEM_PORTS)
 
     @field_validator("id")
@@ -1174,6 +1226,13 @@ class ShelfItemSpec(BaseModel):
     @classmethod
     def _check_name(cls, value: str | None) -> str | None:
         return _validate_safe_label(value)
+
+    @field_validator("image_href", "rear_image_href")
+    @classmethod
+    def _check_image_hrefs(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_relative_asset_path(value, allowed_exts=(".png", ".jpg", ".jpeg", ".webp"))
 
     @model_validator(mode="after")
     def _check_ports(self) -> ShelfItemSpec:

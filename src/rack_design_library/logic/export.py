@@ -7,6 +7,11 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from rack_design_library.logic.faceplate_svg import (
+    card_bracket_dimensions_mm,
+    module_dimensions_mm,
+    rasterize_component_svg_to_png,
+)
 from rack_design_library.logic.imaging import open_image_safe
 from rack_design_library.logic.library import (
     LibraryError,
@@ -44,6 +49,7 @@ from rack_design_library.models import (
     RackShelfSpec,
     ShelfItemCatalogSpec,
     StorageDriveSpec,
+    catalog_asset_slug,
     default_cable_category,
     downcast_connector,
     make_export_slug,
@@ -51,6 +57,7 @@ from rack_design_library.models import (
 )
 
 RasterizeSvgFn = Callable[[Path, Path, int, CropFrame], None]
+RasterizeComponentSvgFn = Callable[[Path, Path, float, float], None]
 
 _ROLE_TO_METADATA_KEY: dict[str, str] = {
     "interface": "interfaces",
@@ -308,7 +315,47 @@ def _serialize_storage_drive(drive: StorageDriveSpec) -> dict[str, Any]:
     return out
 
 
-def _serialize_add_in_card(card: AddInCardSpec) -> dict[str, Any]:
+def _export_component_faceplate_hrefs(
+    *,
+    catalog_dir: Path,
+    out_dir: Path,
+    kind: str,
+    slug: str,
+    front_svg: str | None,
+    rear_svg: str | None,
+    width_mm: float,
+    height_mm: float,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None,
+) -> dict[str, str]:
+    if rasterize_component_svg_fn is None:
+        return {}
+    hrefs: dict[str, str] = {}
+    safe_slug = catalog_asset_slug(slug)
+    for field_key, face_name, svg_rel in (
+        ("imageHref", "front", front_svg),
+        ("rearImageHref", "rear", rear_svg),
+    ):
+        if svg_rel is None:
+            continue
+        svg_src = resolve_contained_path(catalog_dir, svg_rel, reject_symlinks=True)
+        if not svg_src.is_file():
+            continue
+        rel_href = f"assets/catalog/{kind}/{safe_slug}/{face_name}.png"
+        validate_relative_asset_path(rel_href, allowed_exts=(".png",))
+        dst_path = out_dir / rel_href
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        rasterize_component_svg_fn(svg_src, dst_path, width_mm, height_mm)
+        hrefs[field_key] = rel_href
+    return hrefs
+
+
+def _serialize_add_in_card(
+    card: AddInCardSpec,
+    *,
+    catalog_dir: Path | None = None,
+    out_dir: Path | None = None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
+) -> dict[str, Any]:
     out: dict[str, Any] = {
         "slug": card.slug,
         "name": card.name,
@@ -321,11 +368,32 @@ def _serialize_add_in_card(card: AddInCardSpec) -> dict[str, Any]:
         out["pcieGen"] = card.pcie_gen
     if card.power_watts is not None:
         out["powerWatts"] = card.power_watts
+    if catalog_dir is not None and out_dir is not None:
+        w_mm, h_mm = card_bracket_dimensions_mm(card)
+        out.update(
+            _export_component_faceplate_hrefs(
+                catalog_dir=catalog_dir,
+                out_dir=out_dir,
+                kind="cards",
+                slug=card.slug,
+                front_svg=card.front_svg,
+                rear_svg=card.rear_svg,
+                width_mm=w_mm,
+                height_mm=h_mm,
+                rasterize_component_svg_fn=rasterize_component_svg_fn,
+            )
+        )
     out["ports"] = [_serialize_port_coord(port) for port in card.ports]
     return out
 
 
-def _serialize_module(module: ModuleSpec) -> dict[str, Any]:
+def _serialize_module(
+    module: ModuleSpec,
+    *,
+    catalog_dir: Path | None = None,
+    out_dir: Path | None = None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
+) -> dict[str, Any]:
     out: dict[str, Any] = {
         "slug": module.slug,
         "name": module.name,
@@ -337,11 +405,32 @@ def _serialize_module(module: ModuleSpec) -> dict[str, Any]:
         out["baySpan"] = module.bay_span
     if module.form_factor is not None:
         out["formFactor"] = module.form_factor
+    if catalog_dir is not None and out_dir is not None:
+        w_mm, h_mm = module_dimensions_mm(module)
+        out.update(
+            _export_component_faceplate_hrefs(
+                catalog_dir=catalog_dir,
+                out_dir=out_dir,
+                kind="modules",
+                slug=module.slug,
+                front_svg=module.front_svg,
+                rear_svg=module.rear_svg,
+                width_mm=w_mm,
+                height_mm=h_mm,
+                rasterize_component_svg_fn=rasterize_component_svg_fn,
+            )
+        )
     out["ports"] = [_serialize_port_coord(port) for port in module.ports]
     return out
 
 
-def _serialize_shelf_item(item: ShelfItemCatalogSpec) -> dict[str, Any]:
+def _serialize_shelf_item(
+    item: ShelfItemCatalogSpec,
+    *,
+    catalog_dir: Path | None = None,
+    out_dir: Path | None = None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
+) -> dict[str, Any]:
     out: dict[str, Any] = {
         "slug": item.slug,
         "name": item.name,
@@ -352,6 +441,20 @@ def _serialize_shelf_item(item: ShelfItemCatalogSpec) -> dict[str, Any]:
         out["depthMm"] = item.depth_mm
     if item.weight_kg is not None:
         out["weightKg"] = item.weight_kg
+    if catalog_dir is not None and out_dir is not None:
+        out.update(
+            _export_component_faceplate_hrefs(
+                catalog_dir=catalog_dir,
+                out_dir=out_dir,
+                kind="shelf-items",
+                slug=item.slug,
+                front_svg=item.front_svg,
+                rear_svg=item.rear_svg,
+                width_mm=item.width_mm,
+                height_mm=item.height_mm,
+                rasterize_component_svg_fn=rasterize_component_svg_fn,
+            )
+        )
     out["ports"] = [_serialize_port_coord(port) for port in item.ports]
     return out
 
@@ -732,6 +835,7 @@ def export_rack_design(
     device_slug: str | None = None,
     include_default_aliases: bool = True,
     rasterize_svg_fn: RasterizeSvgFn | None = None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
 ) -> dict[str, Any]:
     """Export library devices to a deterministic rack-design bundle under ``out_dir``."""
     devices = list_devices(library_dir)
@@ -754,15 +858,58 @@ def export_rack_design(
             default_aliases=default_aliases,
         )
 
+    effective_component_rasterizer: RasterizeComponentSvgFn | None = rasterize_component_svg_fn
+    if effective_component_rasterizer is None and rasterize_svg_fn is not None:
+
+        def _default_component_rasterizer(
+            svg_p: Path, png_p: Path, w_mm: float, h_mm: float
+        ) -> None:
+            rasterize_component_svg_to_png(svg_p, png_p, width_mm=w_mm, height_mm=h_mm)
+
+        effective_component_rasterizer = _default_component_rasterizer
+
     catalog = load_catalog(library_dir)
+    catalog_dir = library_dir / "catalog"
     catalog_exports: tuple[tuple[str, str, list[dict[str, Any]]], ...] = (
         ("drives", "catalog/drives.json", [_serialize_storage_drive(d) for d in catalog.drives]),
-        ("cards", "catalog/cards.json", [_serialize_add_in_card(c) for c in catalog.cards]),
-        ("modules", "catalog/modules.json", [_serialize_module(m) for m in catalog.modules]),
+        (
+            "cards",
+            "catalog/cards.json",
+            [
+                _serialize_add_in_card(
+                    c,
+                    catalog_dir=catalog_dir,
+                    out_dir=out_dir,
+                    rasterize_component_svg_fn=effective_component_rasterizer,
+                )
+                for c in catalog.cards
+            ],
+        ),
+        (
+            "modules",
+            "catalog/modules.json",
+            [
+                _serialize_module(
+                    m,
+                    catalog_dir=catalog_dir,
+                    out_dir=out_dir,
+                    rasterize_component_svg_fn=effective_component_rasterizer,
+                )
+                for m in catalog.modules
+            ],
+        ),
         (
             "shelfItems",
             "catalog/shelf-items.json",
-            [_serialize_shelf_item(s) for s in catalog.shelf_items],
+            [
+                _serialize_shelf_item(
+                    s,
+                    catalog_dir=catalog_dir,
+                    out_dir=out_dir,
+                    rasterize_component_svg_fn=effective_component_rasterizer,
+                )
+                for s in catalog.shelf_items
+            ],
         ),
         (
             "adapters",
