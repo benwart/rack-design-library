@@ -1,0 +1,25 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi Network Video Recorder G2
+slug: ubiquiti-unvr-g2
+default_revision: rev-a
+summary: 1U rack-mount Network Video Recorder G2 with 4x hot-swap 2.5"/3.5" SATA drive
+  bays, rear 2.5GbE RJ45, 10G SFP+, built-in HDMI Viewport output, and USP-RPS redundant
+  DC input.
+tags:
+- nvr
+- storage
+- protect
+- access
+- 1u
+- 4-bay
+- sfp-plus
+- 10g
+- 2-5g
+- hdmi
+- usp-rps
+- ubiquiti
+sources:
+- label: Ubiquiti UNVR-G2 Tech Specs
+  url: https://store.ui.com/us/en/category/door-access-nvrs/products/unvr-g2

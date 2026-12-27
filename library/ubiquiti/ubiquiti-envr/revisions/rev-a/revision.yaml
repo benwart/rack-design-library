@@ -1,0 +1,187 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 16-Bay 3U + 10GbE + 2x 10G SFP+ + Dual 550W CRPS
+part_numbers:
+- ENVR
+notes: 3U full-depth (480.0 mm) Enterprise NVR with included 4-post sliding rails
+  (650-1000 mm post depth) and optional 3U front bezel. Front panel houses 16x hot-swap
+  2.5"/3.5" SATA bays in a 4x4 grid. Rear panel houses 10GbE RJ45, 2x 10G SFP+, five
+  circular exhaust fans, and dual hot-swappable 550W CRPS AC PSUs (410W max consumption,
+  310W drive budget).
+u_height: 3
+is_full_depth: true
+depth_mm: 480.0
+weight_kg: 16.6
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    with-cover:
+      svg: assets/front-with-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    without-cover:
+      svg: assets/front-without-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-10g
+  face: rear
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 42.0
+  dy_mm: 112.0
+  nx: 0.0870286
+  ny: 0.83989501
+  exit_dir: out
+  label: 10GbE
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+- port_id: sfp-plus-1
+  face: rear
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 62.0
+  dy_mm: 112.0
+  nx: 0.12847078
+  ny: 0.83989501
+  exit_dir: out
+  label: 10G SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp-plus-2
+  face: rear
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 80.0
+  dy_mm: 112.0
+  nx: 0.16576875
+  ny: 0.83989501
+  exit_dir: out
+  label: 10G SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 344.0
+  dy_mm: 104.0
+  nx: 0.71280564
+  ny: 0.77990251
+  exit_dir: out
+  label: PSU 1 AC In
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 432.0
+  dy_mm: 104.0
+  nx: 0.89515126
+  ny: 0.77990251
+  exit_dir: out
+  label: PSU 2 AC In
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays:
+- id: front-bays
+  face: front
+  form_factor: '3.5'
+  count: 16
+  rows: 4
+  cols: 4
+  orientation: horizontal
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 24.0
+    y_mm: 14.0
+    w_mm: 434.6
+    h_mm: 112.0
+  slots:
+  - bay: 0
+    label: Bay 1
+  - bay: 1
+    label: Bay 2
+  - bay: 2
+    label: Bay 3
+  - bay: 3
+    label: Bay 4
+  - bay: 4
+    label: Bay 5
+  - bay: 5
+    label: Bay 6
+  - bay: 6
+    label: Bay 7
+  - bay: 7
+    label: Bay 8
+  - bay: 8
+    label: Bay 9
+  - bay: 9
+    label: Bay 10
+  - bay: 10
+    label: Bay 11
+  - bay: 11
+    label: Bay 12
+  - bay: 12
+    label: Bay 13
+  - bay: 13
+    label: Bay 14
+  - bay: 14
+    label: Bay 15
+  - bay: 15
+    label: Bay 16
+module_bays:
+- id: psu-bay-1
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - crps-550w
+  face: rear
+  dx_mm: 274.0
+  dy_mm: 84.0
+  bay_kind: psu
+  hot_swappable: true
+- id: psu-bay-2
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - crps-550w
+  face: rear
+  dx_mm: 362.0
+  dy_mm: 84.0
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 410.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true

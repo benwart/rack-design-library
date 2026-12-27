@@ -1,0 +1,115 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 4-Bay 1U + 1GbE + 10G SFP+
+part_numbers:
+- UNVR
+notes: 1U rack-mount (325.0 mm depth) Network Video Recorder with included SGCC steel
+  rack brackets. Front panel houses 4x hot-swap 2.5"/3.5" SATA bays in a 1x4 grid.
+  Rear panel houses USP-RPS DC input, 1GbE RJ45, 10G SFP+, three circular exhaust
+  fans, and IEC C14 AC inlet (100W max consumption, 75W drive budget).
+u_height: 1
+is_full_depth: false
+depth_mm: 325.0
+weight_kg: 5.1
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: usp-rps
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  dx_mm: 68.0
+  dy_mm: 26.0
+  nx: 0.14090344
+  ny: 0.58492688
+  exit_dir: out
+  label: USP-RPS
+  max_power_watts: 100.0
+  supported_cables:
+  - power-dc
+- port_id: eth-1
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 120.0
+  dy_mm: 26.0
+  nx: 0.24865313
+  ny: 0.58492688
+  exit_dir: out
+  label: 1GbE
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfp-plus-1
+  face: rear
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 142.0
+  dy_mm: 26.0
+  nx: 0.29423954
+  ny: 0.58492688
+  exit_dir: out
+  label: 10G SFP+
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 422.0
+  dy_mm: 23.0
+  nx: 0.87443017
+  ny: 0.51743532
+  exit_dir: out
+  label: AC In
+  max_power_watts: 120.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays:
+- id: front-bays
+  face: front
+  form_factor: '3.5'
+  count: 4
+  rows: 1
+  cols: 4
+  orientation: horizontal
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 24.0
+    y_mm: 12.0
+    w_mm: 434.6
+    h_mm: 28.0
+  slots:
+  - bay: 0
+    label: Bay 1
+  - bay: 1
+    label: Bay 2
+  - bay: 2
+    label: Bay 3
+  - bay: 3
+    label: Bay 4
+power:
+  max_power_watts: 100.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

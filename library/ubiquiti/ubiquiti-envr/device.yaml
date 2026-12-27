@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi Enterprise NVR
+slug: ubiquiti-envr
+default_revision: rev-a
+summary: 3U full-depth Enterprise NVR with 16x hot-swap 2.5"/3.5" SATA drive bays,
+  10GbE RJ45, dual 10G SFP+ uplinks, and redundant hot-swappable 550W CRPS power supplies.
+tags:
+- nvr
+- storage
+- protect
+- access
+- 3u
+- 16-bay
+- sfp-plus
+- 10g
+- enterprise
+- ubiquiti
+sources:
+- label: Ubiquiti ENVR Tech Specs
+  url: https://store.ui.com/us/en/category/door-access-nvrs/products/envr
