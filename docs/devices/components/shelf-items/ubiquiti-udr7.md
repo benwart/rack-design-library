@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>110 mm (4.3 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>1.1 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>6</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>26W max · 15.4W PoE · 120V / 1.5A · 1x PSU · 89 BTU/hr</dd></div>
 </dl>
 
 <h2>Faceplates</h2>
@@ -37,7 +38,7 @@
 <tr><td><code>eth-2</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 2.5 Gbps · cat6, cat6a-utp</td><td>55.0</td><td>118.0</td><td>out</td><td>2.5GbE LAN 2</td></tr>
 <tr><td><code>eth-3</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 2.5 Gbps · cat6, cat6a-utp</td><td>55.0</td><td>134.0</td><td>out</td><td>2.5GbE LAN 3</td></tr>
 <tr><td><code>eth-4</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 2.5 Gbps · cat6, cat6a-utp</td><td>55.0</td><td>150.0</td><td>out</td><td>2.5GbE WAN</td></tr>
-<tr><td><code>ac-in</code></td><td>rear</td><td><code>c8</code></td><td><code>other</code></td><td>power</td><td>input · 50W · power-ac</td><td>55.0</td><td>168.0</td><td>out</td><td>AC In (C8)</td></tr>
+<tr><td><code>ac-in</code></td><td>rear</td><td><code>c8</code></td><td><code>c8</code></td><td>power</td><td>input · 50W · power-ac</td><td>55.0</td><td>168.0</td><td>out</td><td>AC In (C8)</td></tr>
 </tbody>
 </table></div>
 

@@ -40,7 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2022</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>USP-PDU-Pro</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-usp-pdu-pro--rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Power</dt><dd>1875W max · 1x PSU</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>1875W max · 125V / 15A · 1x PSU</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">
@@ -70,26 +70,26 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>usb-c-1</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · usb, power-dc</td><td>44.0</td><td>20.0</td><td>out</td><td>USB-C 1</td></tr>
-<tr><td><code>usb-c-2</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · usb, power-dc</td><td>62.0</td><td>20.0</td><td>out</td><td>USB-C 2</td></tr>
-<tr><td><code>usb-c-3</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · usb, power-dc</td><td>44.0</td><td>34.0</td><td>out</td><td>USB-C 3</td></tr>
-<tr><td><code>usb-c-4</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · usb, power-dc</td><td>62.0</td><td>34.0</td><td>out</td><td>USB-C 4</td></tr>
-<tr><td><code>ac-out-1</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>96.0</td><td>26.0</td><td>out</td><td>Outlet 1</td></tr>
-<tr><td><code>ac-out-2</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>126.0</td><td>26.0</td><td>out</td><td>Outlet 2</td></tr>
-<tr><td><code>ac-out-3</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>156.0</td><td>26.0</td><td>out</td><td>Outlet 3</td></tr>
-<tr><td><code>ac-out-4</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>186.0</td><td>26.0</td><td>out</td><td>Outlet 4</td></tr>
-<tr><td><code>ac-out-5</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>216.0</td><td>26.0</td><td>out</td><td>Outlet 5</td></tr>
-<tr><td><code>ac-out-6</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>246.0</td><td>26.0</td><td>out</td><td>Outlet 6</td></tr>
-<tr><td><code>ac-out-7</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>276.0</td><td>26.0</td><td>out</td><td>Outlet 7</td></tr>
-<tr><td><code>ac-out-8</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>306.0</td><td>26.0</td><td>out</td><td>Outlet 8</td></tr>
-<tr><td><code>ac-out-9</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>336.0</td><td>26.0</td><td>out</td><td>Outlet 9</td></tr>
-<tr><td><code>ac-out-10</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>366.0</td><td>26.0</td><td>out</td><td>Outlet 10</td></tr>
-<tr><td><code>ac-out-11</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>396.0</td><td>26.0</td><td>out</td><td>Outlet 11</td></tr>
-<tr><td><code>ac-out-12</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>426.0</td><td>26.0</td><td>out</td><td>Outlet 12</td></tr>
-<tr><td><code>ac-out-13</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>116.0</td><td>64.0</td><td>out</td><td>Outlet 13</td></tr>
-<tr><td><code>ac-out-14</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>176.0</td><td>64.0</td><td>out</td><td>Outlet 14</td></tr>
-<tr><td><code>ac-out-15</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>236.0</td><td>64.0</td><td>out</td><td>Outlet 15</td></tr>
-<tr><td><code>ac-out-16</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · power-ac</td><td>296.0</td><td>64.0</td><td>out</td><td>Outlet 16</td></tr>
+<tr><td><code>usb-c-1</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · bank: usb-c · switched · usb, power-dc</td><td>44.0</td><td>20.0</td><td>out</td><td>USB-C 1</td></tr>
+<tr><td><code>usb-c-2</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · bank: usb-c · switched · usb, power-dc</td><td>62.0</td><td>20.0</td><td>out</td><td>USB-C 2</td></tr>
+<tr><td><code>usb-c-3</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · bank: usb-c · switched · usb, power-dc</td><td>44.0</td><td>34.0</td><td>out</td><td>USB-C 3</td></tr>
+<tr><td><code>usb-c-4</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>power</td><td>output · 10W · bank: usb-c · switched · usb, power-dc</td><td>62.0</td><td>34.0</td><td>out</td><td>USB-C 4</td></tr>
+<tr><td><code>ac-out-1</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>96.0</td><td>26.0</td><td>out</td><td>Outlet 1</td></tr>
+<tr><td><code>ac-out-2</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>126.0</td><td>26.0</td><td>out</td><td>Outlet 2</td></tr>
+<tr><td><code>ac-out-3</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>156.0</td><td>26.0</td><td>out</td><td>Outlet 3</td></tr>
+<tr><td><code>ac-out-4</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>186.0</td><td>26.0</td><td>out</td><td>Outlet 4</td></tr>
+<tr><td><code>ac-out-5</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>216.0</td><td>26.0</td><td>out</td><td>Outlet 5</td></tr>
+<tr><td><code>ac-out-6</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>246.0</td><td>26.0</td><td>out</td><td>Outlet 6</td></tr>
+<tr><td><code>ac-out-7</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>276.0</td><td>26.0</td><td>out</td><td>Outlet 7</td></tr>
+<tr><td><code>ac-out-8</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>306.0</td><td>26.0</td><td>out</td><td>Outlet 8</td></tr>
+<tr><td><code>ac-out-9</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>336.0</td><td>26.0</td><td>out</td><td>Outlet 9</td></tr>
+<tr><td><code>ac-out-10</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>366.0</td><td>26.0</td><td>out</td><td>Outlet 10</td></tr>
+<tr><td><code>ac-out-11</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>396.0</td><td>26.0</td><td>out</td><td>Outlet 11</td></tr>
+<tr><td><code>ac-out-12</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>426.0</td><td>26.0</td><td>out</td><td>Outlet 12</td></tr>
+<tr><td><code>ac-out-13</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>116.0</td><td>64.0</td><td>out</td><td>Outlet 13</td></tr>
+<tr><td><code>ac-out-14</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>176.0</td><td>64.0</td><td>out</td><td>Outlet 14</td></tr>
+<tr><td><code>ac-out-15</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>236.0</td><td>64.0</td><td>out</td><td>Outlet 15</td></tr>
+<tr><td><code>ac-out-16</code></td><td>front</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1875W · bank: ac-switched · switched · power-ac</td><td>296.0</td><td>64.0</td><td>out</td><td>Outlet 16</td></tr>
 <tr><td><code>mgmt</code></td><td>front</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>0.1 Gbps · cat6, cat6a-utp</td><td>364.0</td><td>64.0</td><td>out</td><td>MGMT</td></tr>
 <tr><td><code>gbe-1</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>386.0</td><td>64.0</td><td>out</td><td>GbE 1</td></tr>
 <tr><td><code>gbe-2</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>408.0</td><td>64.0</td><td>out</td><td>GbE 2</td></tr>

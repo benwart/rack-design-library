@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>135 mm (5.3 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>1.3 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>2</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>60W max · 1x PSU</dd></div>
 </dl>
 
 <h2>Faceplates</h2>
@@ -27,6 +28,14 @@
 </div>
 </div>
 </div>
+
+<h3>Drive Bay Arrays</h3>
+<div class="rdl-table-wrap"><table>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<tbody>
+<tr><td><code>rear-lff</code></td><td>rear</td><td>3.5&quot;</td><td>2</td><td>2×1</td><td>horizontal</td><td>Yes</td><td>sata</td><td>sata</td><td>6 Gbps</td><td>—</td></tr>
+</tbody>
+</table></div>
 
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>

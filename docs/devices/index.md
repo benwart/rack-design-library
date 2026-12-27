@@ -22,7 +22,7 @@ Jump straight to rack devices and components grouped by vendor.
 - [StarTech.com (2)](manufacturers/startech-com.md)
 - [Supermicro (1)](manufacturers/supermicro.md)
 - [Tripp Lite (1)](manufacturers/tripp-lite.md)
-- [Ubiquiti (85)](manufacturers/ubiquiti.md)
+- [Ubiquiti (86)](manufacturers/ubiquiti.md)
 
 </div>
 </div>
@@ -44,7 +44,7 @@ Filter rack hardware, enclosures, modules, and accessories by role and form fact
 - [Network Storage (4)](types/network-storage.md)
 - [NVRs (6)](types/nvrs.md)
 - [PCIe Add-In Cards (4)](types/pcie-add-in-cards.md)
-- [PDUs (1)](types/pdus.md)
+- [PDUs (2)](types/pdus.md)
 - [Power Distribution (1)](types/power-distribution.md)
 - [Rack Panels (5)](types/rack-panels.md)
 - [Racks &amp; Cabinets (4)](types/racks-cabinets.md)

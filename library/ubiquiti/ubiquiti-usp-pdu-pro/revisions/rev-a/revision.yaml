@@ -40,6 +40,8 @@ ports:
     exit_dir: out
     label: USB-C 1
     max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
     supported_cables:
       - usb
       - power-dc
@@ -54,6 +56,8 @@ ports:
     exit_dir: out
     label: USB-C 2
     max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
     supported_cables:
       - usb
       - power-dc
@@ -68,6 +72,8 @@ ports:
     exit_dir: out
     label: USB-C 3
     max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
     supported_cables:
       - usb
       - power-dc
@@ -82,6 +88,8 @@ ports:
     exit_dir: out
     label: USB-C 4
     max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
     supported_cables:
       - usb
       - power-dc
@@ -96,6 +104,8 @@ ports:
     exit_dir: out
     label: Outlet 1
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-2
@@ -109,6 +119,8 @@ ports:
     exit_dir: out
     label: Outlet 2
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-3
@@ -122,6 +134,8 @@ ports:
     exit_dir: out
     label: Outlet 3
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-4
@@ -135,6 +149,8 @@ ports:
     exit_dir: out
     label: Outlet 4
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-5
@@ -148,6 +164,8 @@ ports:
     exit_dir: out
     label: Outlet 5
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-6
@@ -161,6 +179,8 @@ ports:
     exit_dir: out
     label: Outlet 6
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-7
@@ -174,6 +194,8 @@ ports:
     exit_dir: out
     label: Outlet 7
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-8
@@ -187,6 +209,8 @@ ports:
     exit_dir: out
     label: Outlet 8
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-9
@@ -200,6 +224,8 @@ ports:
     exit_dir: out
     label: Outlet 9
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-10
@@ -213,6 +239,8 @@ ports:
     exit_dir: out
     label: Outlet 10
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-11
@@ -226,6 +254,8 @@ ports:
     exit_dir: out
     label: Outlet 11
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-12
@@ -239,6 +269,8 @@ ports:
     exit_dir: out
     label: Outlet 12
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-13
@@ -252,6 +284,8 @@ ports:
     exit_dir: out
     label: Outlet 13
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-14
@@ -265,6 +299,8 @@ ports:
     exit_dir: out
     label: Outlet 14
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-15
@@ -278,6 +314,8 @@ ports:
     exit_dir: out
     label: Outlet 15
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: ac-out-16
@@ -291,6 +329,8 @@ ports:
     exit_dir: out
     label: Outlet 16
     max_power_watts: 1875.0
+    outlet_bank: ac-switched
+    switched: true
     supported_cables:
       - power-ac
   - port_id: mgmt
@@ -361,3 +401,5 @@ power:
   psu_redundant: false
   psu_hot_swap: false
   ups_battery_backup: false
+  nominal_voltage_v: 125.0
+  max_input_amps: 15.0

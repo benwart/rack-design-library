@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>110 mm (4.3 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>1.4 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>6</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>34.5W max · 15.4W PoE · 1x PSU · 115 BTU/hr</dd></div>
 </dl>
 
 <h2>Faceplates</h2>

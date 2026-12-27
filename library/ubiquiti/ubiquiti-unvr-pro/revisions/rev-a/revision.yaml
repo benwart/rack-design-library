@@ -88,10 +88,14 @@ drive_bay_arrays:
 - id: front-bays-top
   face: front
   form_factor: '3.5'
+  accepted_form_factors:
+  - '3.5'
+  - '2.5'
   count: 3
   rows: 1
   cols: 3
   orientation: horizontal
+  hot_swap: true
   media: sata
   supported_interfaces:
   - sata
@@ -111,10 +115,14 @@ drive_bay_arrays:
 - id: front-bays-bottom
   face: front
   form_factor: '3.5'
+  accepted_form_factors:
+  - '3.5'
+  - '2.5'
   count: 4
   rows: 1
   cols: 4
   orientation: horizontal
+  hot_swap: true
   media: sata
   supported_interfaces:
   - sata

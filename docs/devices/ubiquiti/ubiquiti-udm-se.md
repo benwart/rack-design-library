@@ -65,9 +65,9 @@
 </div>
 <h3>Drive Bay Arrays</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
 <tbody>
-<tr><td><code>front-nvr-hdd</code></td><td>front</td><td>3.5"</td><td>1</td><td>1×1</td><td>horizontal</td><td>sata</td><td>sata</td><td>6 Gbps</td><td>x=208.0, y=8.0, 104.0×28.5 mm</td></tr>
+<tr><td><code>front-nvr-hdd</code></td><td>front</td><td>3.5&quot;</td><td>1</td><td>1×1</td><td>horizontal</td><td>—</td><td>sata</td><td>sata</td><td>6 Gbps</td><td>x=208.0, y=8.0, 104.0×28.5 mm</td></tr>
 </tbody>
 </table></div>
 <div class="rdl-compat-block"><p><strong>Compatible Catalog Drives:</strong></p><ul class="rdl-compat-list"><li><a href="../components/drives/wd-red-pro-3.5-sata.md">WD Red Pro 3.5&quot; SATA</a></li></ul></div>

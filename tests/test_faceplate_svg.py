@@ -524,3 +524,61 @@ def test_v1_11_component_faceplate_svg_renderers_and_png_rasterization(tmp_path:
         assert ch == 18.0 * card.slot_width
         assert sanitize_svg(render_add_in_card_svg(card, face="front")).startswith("<svg ")
         assert sanitize_svg(render_add_in_card_svg(card, face="rear")).startswith("<svg ")
+
+
+def test_v1_12_zero_u_pdu_and_ac_connector_icons() -> None:
+    from rack_design_library.logic.faceplate_svg import render_device_depth_svg
+
+    device = DeviceDefinition(
+        manufacturer="Ubiquiti",
+        manufacturer_slug="ubiquiti",
+        model="USP-PDU-HD",
+        slug="ubiquiti-usp-pdu-hd",
+        default_revision="rev-a",
+    )
+    revision = DeviceRevision(
+        schema_version="1.1.0",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=0,
+        width_mm=55.0,
+        height_mm=1485.0,
+        depth_mm=56.0,
+        ports=[
+            PortSpec(
+                port_id="ac-out-1",
+                face="front",
+                physical_connector="nema-5-20r",
+                role="power",
+                dx_mm=27.5,
+                dy_mm=80.0,
+            ),
+            PortSpec(
+                port_id="ac-c8",
+                face="front",
+                physical_connector="c8",
+                role="power",
+                dx_mm=27.5,
+                dy_mm=200.0,
+            ),
+            PortSpec(
+                port_id="ac-in",
+                face="front",
+                physical_connector="nema-l5-30p",
+                role="power",
+                dx_mm=27.5,
+                dy_mm=1435.0,
+            ),
+        ],
+    )
+    front_svg = render_faceplate_svg(device, revision, face="front")
+    assert sanitize_svg(front_svg).startswith("<svg ")
+    assert 'viewBox="0 0 55.00 1485.00"' in front_svg
+    assert 'id="zero-u-chassis"' in front_svg
+    assert 'id="port-ac-out-1"' in front_svg
+    assert 'id="port-ac-c8"' in front_svg
+    assert 'id="port-ac-in"' in front_svg
+
+    depth_svg = render_device_depth_svg(device, revision)
+    assert sanitize_svg(depth_svg).startswith("<svg ")
+    assert "0U" in depth_svg

@@ -45,7 +45,7 @@ def test_library_list_and_validate_on_sample_library(
     _run_cli(["library", "list", "--library-dir", str(SAMPLE_LIBRARY), "--json"])
     payload = json.loads(capsys.readouterr().out)
     slugs = [entry["slug"] for entry in payload]
-    assert len(slugs) == 69
+    assert len(slugs) == 70
     assert slugs == sorted(slugs)
     for expected_slug in (
         "dell-poweredge-r640",
@@ -53,6 +53,7 @@ def test_library_list_and_validate_on_sample_library(
         "generic-1u-cantilever-shelf",
         "generic-1u-module-tray-4bay",
         "supermicro-ssg-6029p",
+        "ubiquiti-usp-pdu-hd",
         "ubiquiti-usw-pro-24-poe",
         "ubiquiti-usw-pro-max-16",
         "ubiquiti-uacc-ur-rm",
@@ -96,7 +97,7 @@ def test_library_list_and_validate_on_sample_library(
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out
-    assert "Checked 69 device(s), 72 revision(s), 37 catalog item(s), 0 issue(s)." in val_out
+    assert "Checked 70 device(s), 73 revision(s), 37 catalog item(s), 0 issue(s)." in val_out
 
 
 def test_library_validate_exits_nonzero_on_invalid_library(tmp_path: Path) -> None:
@@ -296,13 +297,14 @@ def test_faceplate_render_svg_rasterize_and_export_rack_design(tmp_path: Path) -
         ]
     )
     index = json.loads((bundle_dir / "index.json").read_text(encoding="utf-8"))
-    assert len(index["devices"]) == 72
+    assert len(index["devices"]) == 73
     assert index["catalog"]["drives"]["count"] == 3
     assert index["catalog"]["cards"]["count"] == 4
     assert index["catalog"]["modules"]["count"] == 3
     assert index["catalog"]["shelfItems"]["count"] == 15
     assert index["catalog"]["adapters"]["count"] == 3
     assert index["catalog"]["cables"]["count"] == 5
+    assert index["catalog"]["zeroUPdus"]["count"] == 2
 
     shelf_items = json.loads(
         (bundle_dir / "catalog" / "shelf-items.json").read_text(encoding="utf-8")

@@ -45,6 +45,11 @@ MAX_CABLE_BEND_RADIUS_MM: float = 1000.0
 MAX_ADAPTER_LABEL_LEN: int = 64
 MAX_RACK_DEPTH_MM: float = 2500.0
 MAX_DEVICE_DEPTH_MM: float = 2500.0
+MAX_DEVICE_HEIGHT_MM: float = 2500.0
+MAX_UPS_BATTERY_WH: float = 1_000_000.0
+MAX_UPS_RUNTIME_MIN: float = 100_000.0
+MAX_NOMINAL_VOLTAGE_V: float = 1000.0
+MAX_INPUT_AMPS: float = 1000.0
 MAX_SIDE_CLEARANCE_MM: float = 500.0
 MAX_ENCLOSURE_FANS: int = 12
 MIN_FAN_DIAMETER_MM: float = 20.0
@@ -187,7 +192,7 @@ CableType = Literal[
 PortDirection = Literal["input", "output", "bidirectional"]
 ModuleBayKind = Literal["interface", "psu", "fan", "storage"]
 PortRole = Literal["interface", "power", "console", "front-port", "rear-port"]
-DriveBayFormFactor = Literal["2.5", "3.5"]
+DriveBayFormFactor = Literal["2.5", "3.5", "m.2"]
 DriveBayOrientation = Literal["horizontal", "vertical"]
 DriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata", "empty"]
 DriveInterface = Literal["sata", "sas", "nvme"]
@@ -214,7 +219,7 @@ AirflowDirection = Literal[
     "mixed",
 ]
 
-# Closed 29-value union matching rack-design/packages/core/src/types.ts PortConnector
+# Closed 32-value union matching rack-design/packages/core/src/types.ts PortConnector
 RackDesignPortConnector = Literal[
     "rj45",
     "sfp",
@@ -232,11 +237,14 @@ RackDesignPortConnector = Literal[
     "usb-c",
     "sata",
     "mini-sas",
+    "c8",
     "c13",
     "c14",
     "c19",
     "c20",
     "nema-5-15",
+    "nema-5-20",
+    "nema-l5-30",
     "usp-rps",
     "dc-barrel",
     "dc-terminal",
@@ -301,6 +309,10 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "sff-8644": "mini-sas",
     "slim-sas": "mini-sas",
     "oculink": "mini-sas",
+    "c8": "c8",
+    "iec-60320-c8": "c8",
+    "c7": "c8",
+    "iec-60320-c7": "c8",
     "c13": "c13",
     "iec-60320-c13": "c13",
     "c14": "c14",
@@ -314,7 +326,12 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "nema-5-15": "nema-5-15",
     "nema-5-15p": "nema-5-15",
     "nema-5-15r": "nema-5-15",
-    "nema-5-20": "nema-5-15",
+    "nema-5-20": "nema-5-20",
+    "nema-5-20p": "nema-5-20",
+    "nema-5-20r": "nema-5-20",
+    "nema-l5-30": "nema-l5-30",
+    "nema-l5-30p": "nema-l5-30",
+    "nema-l5-30r": "nema-l5-30",
     "usp-rps": "usp-rps",
     "dc-barrel": "dc-barrel",
     "dc-terminal": "dc-terminal",
@@ -329,7 +346,19 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
 }
 
 _POWER_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
-    {"c13", "c14", "c19", "c20", "nema-5-15", "usp-rps", "dc-barrel", "dc-terminal"}
+    {
+        "c8",
+        "c13",
+        "c14",
+        "c19",
+        "c20",
+        "nema-5-15",
+        "nema-5-20",
+        "nema-l5-30",
+        "usp-rps",
+        "dc-barrel",
+        "dc-terminal",
+    }
 )
 _AV_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset({"hdmi", "vga", "usb-a", "usb-c"})
 _AV_OTHER_PHYSICAL: frozenset[str] = frozenset({"displayport", "mini-dp", "dvi", "audio"})
@@ -524,7 +553,7 @@ def catalog_asset_slug(slug: str) -> str:
 
 
 def downcast_connector(physical_connector: str) -> RackDesignPortConnector:
-    """Map a library physical_connector string to rack-design's closed 29-value PortConnector."""
+    """Map a library physical_connector string to rack-design's closed 32-value PortConnector."""
     return _CONNECTOR_DOWNCAST_MAP.get(physical_connector.lower(), "other")
 
 
@@ -680,10 +709,12 @@ class DriveBayArray(BaseModel):
     id: str
     face: ViewFace = "front"
     form_factor: DriveBayFormFactor
+    accepted_form_factors: list[DriveBayFormFactor] | None = Field(default=None, max_length=3)
     count: int = Field(ge=1, le=MAX_DRIVE_BAYS)
     rows: int | None = Field(default=None, ge=1)
     cols: int | None = Field(default=None, ge=1)
     orientation: DriveBayOrientation = "horizontal"
+    hot_swap: bool | None = None
     media: DriveMediaType | None = None
     supported_interfaces: list[DriveInterface] | None = Field(default=None, max_length=3)
     max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
@@ -696,6 +727,13 @@ class DriveBayArray(BaseModel):
     @classmethod
     def _check_id(cls, value: str) -> str:
         return validate_slug(value)
+
+    @field_validator("accepted_form_factors")
+    @classmethod
+    def _check_accepted_form_factors(
+        cls, value: list[DriveBayFormFactor] | None
+    ) -> list[DriveBayFormFactor] | None:
+        return _dedupe_preserving_order(value)
 
     @field_validator("supported_interfaces")
     @classmethod
@@ -735,6 +773,15 @@ class PortSpec(BaseModel):
     max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
     poe_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
     max_bandwidth_gbps: float | None = Field(default=None, gt=0.0, le=MAX_BANDWIDTH_GBPS)
+    outlet_bank: str | None = None
+    switched: bool | None = None
+    battery_backed: bool | None = None
+    surge_protected: bool | None = None
+
+    @field_validator("outlet_bank")
+    @classmethod
+    def _check_outlet_bank(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value, max_len=MAX_ADAPTER_LABEL_LEN)
 
     @field_validator("port_id")
     @classmethod
@@ -845,6 +892,12 @@ class DevicePowerSpec(BaseModel):
         default=None, ge=0.0, le=MAX_HEAT_DISSIPATION_BTU_HR
     )
     ups_battery_backup: bool | None = None
+    ups_capacity_va: float | None = Field(default=None, ge=0.0, le=MAX_POWER_WATTS)
+    ups_battery_wh: float | None = Field(default=None, ge=0.0, le=MAX_UPS_BATTERY_WH)
+    ups_runtime_full_load_min: float | None = Field(default=None, ge=0.0, le=MAX_UPS_RUNTIME_MIN)
+    ups_runtime_half_load_min: float | None = Field(default=None, ge=0.0, le=MAX_UPS_RUNTIME_MIN)
+    nominal_voltage_v: float | None = Field(default=None, gt=0.0, le=MAX_NOMINAL_VOLTAGE_V)
+    max_input_amps: float | None = Field(default=None, gt=0.0, le=MAX_INPUT_AMPS)
 
 
 class StorageDriveSpec(BaseModel):
@@ -1161,6 +1214,7 @@ class ShelfItemCatalogSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     slug: str
+    manufacturer: str | None = None
     name: str
     width_mm: float = Field(gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
     height_mm: float = Field(gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
@@ -1168,12 +1222,19 @@ class ShelfItemCatalogSpec(BaseModel):
     weight_kg: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_LOAD_KG)
     front_svg: str | None = None
     rear_svg: str | None = None
+    drive_bays: list[DriveBayArray] = Field(default_factory=list)
+    power: DevicePowerSpec | None = None
     ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_SHELF_ITEM_PORTS)
 
     @field_validator("slug")
     @classmethod
     def _check_slug(cls, value: str) -> str:
         return validate_catalog_slug(value)
+
+    @field_validator("manufacturer")
+    @classmethod
+    def _check_manufacturer(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value, max_len=128)
 
     @field_validator("name")
     @classmethod
@@ -1198,6 +1259,7 @@ class ShelfItemSpec(BaseModel):
 
     id: str
     slug: str | None = None
+    manufacturer: str | None = None
     name: str | None = None
     width_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
     height_mm: float | None = Field(default=None, gt=0.0, le=MAX_SHELF_ITEM_DIMENSION_MM)
@@ -1208,6 +1270,8 @@ class ShelfItemSpec(BaseModel):
     face: ViewFace | None = None
     image_href: str | None = None
     rear_image_href: str | None = None
+    drive_bays: list[DriveBayArray] | None = None
+    power: DevicePowerSpec | None = None
     ports: list[PortSpec] | None = Field(default=None, max_length=MAX_SHELF_ITEM_PORTS)
 
     @field_validator("id")
@@ -1221,6 +1285,11 @@ class ShelfItemSpec(BaseModel):
         if value is None:
             return None
         return validate_catalog_slug(value)
+
+    @field_validator("manufacturer")
+    @classmethod
+    def _check_manufacturer(cls, value: str | None) -> str | None:
+        return _validate_safe_label(value, max_len=128)
 
     @field_validator("name")
     @classmethod
@@ -1432,11 +1501,12 @@ class DeviceRevision(BaseModel):
     release_year: int | None = Field(default=None, ge=1980, le=2100)
     part_numbers: list[str] = Field(default_factory=list)
     notes: str | None = None
-    u_height: int = Field(ge=1, le=60)
+    u_height: int = Field(ge=0, le=60)
     is_full_depth: bool = True
     depth_mm: float | None = Field(default=None, gt=0.0, le=MAX_DEVICE_DEPTH_MM)
     weight_kg: float | None = Field(default=None, gt=0.0)
     width_mm: float | None = Field(default=None, gt=0.0, le=CLEAR_OPENING_MM)
+    height_mm: float | None = Field(default=None, gt=0.0, le=MAX_DEVICE_HEIGHT_MM)
     mount_kit: DeviceMountKitSpec | None = None
     shelf: RackShelfSpec | None = None
     airflow: AirflowDirection | None = None
@@ -1463,8 +1533,12 @@ class DeviceRevision(BaseModel):
     def _validate_geometry_and_ports(self) -> DeviceRevision:
         if self.schema_version == "1.0.0":
             v1_1_violations: list[str] = []
+            if self.u_height == 0:
+                v1_1_violations.append("u_height=0 (0U vertical PDU)")
             if self.width_mm is not None:
                 v1_1_violations.append("width_mm")
+            if self.height_mm is not None:
+                v1_1_violations.append("height_mm")
             if self.mount_kit is not None:
                 v1_1_violations.append("mount_kit")
             if self.shelf is not None:
@@ -1485,19 +1559,28 @@ class DeviceRevision(BaseModel):
                         port.max_power_watts,
                         port.poe_watts,
                         port.max_bandwidth_gbps,
+                        port.outlet_bank,
+                        port.switched,
+                        port.battery_backed,
+                        port.surge_protected,
                     )
                 ):
                     v1_1_violations.append(f"ports[{port.port_id}] capability fields")
                     break
             for array in self.drive_bay_arrays:
-                if any(
-                    val is not None
-                    for val in (
-                        array.supported_interfaces,
-                        array.max_speed_gbps,
-                        array.pcie_gen,
-                        array.pcie_lanes,
+                if (
+                    any(
+                        val is not None
+                        for val in (
+                            array.accepted_form_factors,
+                            array.hot_swap,
+                            array.supported_interfaces,
+                            array.max_speed_gbps,
+                            array.pcie_gen,
+                            array.pcie_lanes,
+                        )
                     )
+                    or array.form_factor == "m.2"
                 ):
                     v1_1_violations.append(f"drive_bay_arrays[{array.id}] interface fields")
                     break
@@ -1512,25 +1595,40 @@ class DeviceRevision(BaseModel):
                 )
                 raise ValueError(msg)
 
-        max_height_mm = self.u_height * U_HEIGHT_MM
+        if self.u_height == 0:
+            if self.width_mm is None or self.height_mm is None:
+                msg = "0U vertical devices (u_height=0) must specify both width_mm and height_mm"
+                raise ValueError(msg)
+            max_width_mm = self.width_mm
+            max_height_mm = self.height_mm
+        else:
+            max_width_mm = PANEL_WIDTH_MM
+            max_height_mm = self.u_height * U_HEIGHT_MM
+
         seen_port_ids: set[str] = set()
         for port in self.ports:
             if port.port_id in seen_port_ids:
                 msg = f"Duplicate port_id {port.port_id!r} in revision {self.rev_id!r}"
                 raise ValueError(msg)
             seen_port_ids.add(port.port_id)
+            if port.dx_mm is not None and port.dx_mm > max_width_mm:
+                msg = (
+                    f"Port {port.port_id!r} dx_mm={port.dx_mm} exceeds "
+                    f"device width ({max_width_mm:.2f} mm)"
+                )
+                raise ValueError(msg)
             if port.dy_mm is not None and port.dy_mm > max_height_mm:
                 msg = (
                     f"Port {port.port_id!r} dy_mm={port.dy_mm} exceeds "
-                    f"u_height * U_HEIGHT_MM ({max_height_mm:.2f} mm)"
+                    f"device height ({max_height_mm:.2f} mm)"
                 )
                 raise ValueError(msg)
 
         for array in self.drive_bay_arrays:
             if array.bbox is None:
                 continue
-            if array.bbox.x_mm + array.bbox.w_mm > PANEL_WIDTH_MM + _BBOX_EPSILON_MM:
-                msg = f"Drive bay array {array.id!r} bbox exceeds PANEL_WIDTH_MM"
+            if array.bbox.x_mm + array.bbox.w_mm > max_width_mm + _BBOX_EPSILON_MM:
+                msg = f"Drive bay array {array.id!r} bbox exceeds device width"
                 raise ValueError(msg)
             if array.bbox.y_mm + array.bbox.h_mm > max_height_mm + _BBOX_EPSILON_MM:
                 msg = f"Drive bay array {array.id!r} bbox exceeds device height"

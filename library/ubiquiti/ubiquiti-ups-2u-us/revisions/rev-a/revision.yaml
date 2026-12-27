@@ -53,6 +53,10 @@ ports:
     exit_dir: out
     label: Battery Out 1
     max_power_watts: 1000.0
+    outlet_bank: battery-surge
+    switched: false
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ups-out-2
@@ -66,6 +70,10 @@ ports:
     exit_dir: out
     label: Battery Out 2
     max_power_watts: 1000.0
+    outlet_bank: battery-surge
+    switched: false
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ups-out-3
@@ -79,6 +87,10 @@ ports:
     exit_dir: out
     label: Battery Out 3
     max_power_watts: 1000.0
+    outlet_bank: battery-surge
+    switched: false
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ups-out-4
@@ -92,6 +104,10 @@ ports:
     exit_dir: out
     label: Battery Out 4
     max_power_watts: 1000.0
+    outlet_bank: battery-surge
+    switched: false
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: surge-out-1
@@ -105,6 +121,10 @@ ports:
     exit_dir: out
     label: Surge Out 1
     max_power_watts: 1000.0
+    outlet_bank: surge-only
+    switched: false
+    battery_backed: false
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: surge-out-2
@@ -118,6 +138,10 @@ ports:
     exit_dir: out
     label: Surge Out 2
     max_power_watts: 1000.0
+    outlet_bank: surge-only
+    switched: false
+    battery_backed: false
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: surge-out-3
@@ -131,6 +155,10 @@ ports:
     exit_dir: out
     label: Surge Out 3
     max_power_watts: 1000.0
+    outlet_bank: surge-only
+    switched: false
+    battery_backed: false
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: surge-out-4
@@ -144,6 +172,10 @@ ports:
     exit_dir: out
     label: Surge Out 4
     max_power_watts: 1000.0
+    outlet_bank: surge-only
+    switched: false
+    battery_backed: false
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: surge-in
@@ -189,3 +221,9 @@ power:
   psu_redundant: false
   psu_hot_swap: false
   ups_battery_backup: true
+  ups_capacity_va: 1440.0
+  ups_battery_wh: 216.0
+  ups_runtime_full_load_min: 2.3
+  ups_runtime_half_load_min: 8.0
+  nominal_voltage_v: 120.0
+  max_input_amps: 12.0

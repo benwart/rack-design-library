@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>127.6 mm (5.0 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>0.519 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>6</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>16.1W max · 1x PSU · 55 BTU/hr</dd></div>
 </dl>
 
 <h2>Faceplates</h2>
@@ -27,6 +28,14 @@
 </div>
 </div>
 </div>
+
+<h3>Drive Bay Arrays</h3>
+<div class="rdl-table-wrap"><table>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<tbody>
+<tr><td><code>side-nvme</code></td><td>rear</td><td>M.2</td><td>1</td><td>1×1</td><td>horizontal</td><td>No</td><td>nvme</td><td>nvme</td><td>—</td><td>—</td></tr>
+</tbody>
+</table></div>
 
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>

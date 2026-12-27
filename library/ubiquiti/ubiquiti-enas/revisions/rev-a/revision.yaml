@@ -6,10 +6,10 @@ part_numbers:
   - ENAS
 notes: >-
   3U full-depth (480.0 mm) 16-bay 3.5"/2.5" SATA hot-swap enterprise NAS (4x4
-  horizontal grid). Rear panel includes 2x hot-swap M.2 NVMe cache bays (modeled
-  as storage module_bays), 1x console port, 1x 10GbE RJ45, 2x 25G SFP28, 2x
-  SFF-8644 (24G) expansion ports for UACC-ESE-16, and dual hot-swappable 550W
-  CRPS AC PSUs (550W max, 450W drive budget).
+  horizontal grid). Rear panel includes 2x hot-swap M.2 NVMe cache bays, 1x
+  console port, 1x 10GbE RJ45, 2x 25G SFP28, 2x SFF-8644 (24G) expansion ports
+  for UACC-ESE-16, and dual hot-swappable 550W CRPS AC PSUs (550W max, 450W
+  drive budget).
 u_height: 3
 is_full_depth: true
 depth_mm: 480.0
@@ -137,10 +137,14 @@ drive_bay_arrays:
   - id: front-lff
     face: front
     form_factor: "3.5"
+    accepted_form_factors:
+      - "3.5"
+      - "2.5"
     count: 16
     rows: 4
     cols: 4
     orientation: horizontal
+    hot_swap: true
     media: sata
     supported_interfaces:
       - sata
@@ -167,29 +171,26 @@ drive_bay_arrays:
       - {bay: 13, populated: false, media: sata, label: Bay 14}
       - {bay: 14, populated: false, media: sata, label: Bay 15}
       - {bay: 15, populated: false, media: sata, label: Bay 16}
+  - id: rear-nvme-cache
+    face: rear
+    form_factor: m.2
+    count: 2
+    rows: 1
+    cols: 2
+    orientation: horizontal
+    hot_swap: true
+    media: nvme
+    supported_interfaces:
+      - nvme
+    bbox:
+      x_mm: 216.0
+      y_mm: 100.0
+      w_mm: 60.0
+      h_mm: 14.0
+    slots:
+      - {bay: 0, populated: false, media: nvme, label: M.2 Cache 1}
+      - {bay: 1, populated: false, media: nvme, label: M.2 Cache 2}
 module_bays:
-  - id: nvme-cache-1
-    width_mm: 28.0
-    height_mm: 14.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - m2-nvme
-    face: rear
-    bay_kind: storage
-    hot_swappable: true
-    dx_mm: 216.0
-    dy_mm: 100.0
-  - id: nvme-cache-2
-    width_mm: 28.0
-    height_mm: 14.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - m2-nvme
-    face: rear
-    bay_kind: storage
-    hot_swappable: true
-    dx_mm: 248.0
-    dy_mm: 100.0
   - id: psu-bay-1
     width_mm: 74.0
     height_mm: 40.0

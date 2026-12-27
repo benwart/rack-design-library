@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>220 mm (8.7 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>1.04 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>9</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>60W max · 40W PoE · 120V / 1.5A · 1x PSU</dd></div>
 </dl>
 
 <h2>Faceplates</h2>
@@ -28,6 +29,14 @@
 </div>
 </div>
 
+<h3>Drive Bay Arrays</h3>
+<div class="rdl-table-wrap"><table>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<tbody>
+<tr><td><code>internal-hdd</code></td><td>rear</td><td>3.5&quot;</td><td>1</td><td>1×1</td><td>horizontal</td><td>No</td><td>sata</td><td>sata</td><td>6 Gbps</td><td>—</td></tr>
+</tbody>
+</table></div>
+
 <h3>Ports</h3>
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
@@ -40,7 +49,7 @@
 <tr><td><code>poe-6</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · PoE 15.4W · cat6, cat6a-utp</td><td>104.0</td><td>23.5</td><td>out</td><td>PoE 6</td></tr>
 <tr><td><code>uplink</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp</td><td>126.0</td><td>23.5</td><td>out</td><td>1GbE Uplink</td></tr>
 <tr><td><code>hdmi-viewport</code></td><td>rear</td><td><code>hdmi</code></td><td><code>hdmi</code></td><td>interface</td><td>output · 18 Gbps BW · hdmi</td><td>154.0</td><td>23.5</td><td>out</td><td>HDMI Viewport</td></tr>
-<tr><td><code>ac-in</code></td><td>rear</td><td><code>c8</code></td><td><code>other</code></td><td>power</td><td>input · 60W · power-ac</td><td>190.0</td><td>23.5</td><td>out</td><td>AC In (C8)</td></tr>
+<tr><td><code>ac-in</code></td><td>rear</td><td><code>c8</code></td><td><code>c8</code></td><td>power</td><td>input · 60W · power-ac</td><td>190.0</td><td>23.5</td><td>out</td><td>AC In (C8)</td></tr>
 </tbody>
 </table></div>
 

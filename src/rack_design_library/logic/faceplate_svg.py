@@ -785,26 +785,76 @@ def _draw_drive_bay_array(parent: ET.Element, array: DriveBayArray) -> None:
         )
 
 
-def _draw_port(parent: ET.Element, port: PortSpec, u_height: int) -> None:
-    panel_h = u_height * U_HEIGHT_MM
-    x = (
-        port.dx_mm
-        if port.dx_mm is not None
-        else (port.nx * PANEL_WIDTH_MM if port.nx is not None else None)
-    )
-    y = (
-        port.dy_mm
-        if port.dy_mm is not None
-        else (port.ny * panel_h if port.ny is not None else None)
-    )
-    if x is None or y is None:
-        return
+def _draw_ac_connector_icon(
+    port_g: ET.Element,
+    connector: str,
+    x: float,
+    y: float,
+    *,
+    compact: bool = False,
+) -> bool:
+    """Draw AC power connector icon (c8, c13/14/19/20, nema-5-15, nema-5-20, nema-l5-30)."""
+    if connector == "c8":
+        w, h = (14.0, 8.5) if compact else (16.0, 9.5)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": f"{h / 2:.2f}",
+                "fill": "#090d16",
+                "stroke": "#ef4444",
+                "stroke-width": "0.75",
+            },
+        )
+        pin_dx = w * 0.22
+        for px_off in (-pin_dx, pin_dx):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + px_off:.2f}",
+                    "cy": f"{y:.2f}",
+                    "r": "1.3",
+                    "fill": "#cbd5e1",
+                },
+            )
+        return True
 
-    connector = downcast_connector(port.physical_connector)
-    port_g = _el(parent, "g", {"id": f"port-{port.port_id}"})
+    if connector == "nema-l5-30":
+        r = 8.5 if compact else 10.5
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#ef4444",
+                "stroke-width": "0.85",
+            },
+        )
+        # 3 curved twist-lock slots arranged radially
+        r_in = r * 0.56
+        for dx_off, dy_off in ((0.0, -r_in), (-r_in * 0.86, r_in * 0.5), (r_in * 0.86, r_in * 0.5)):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + dx_off:.2f}",
+                    "cy": f"{y + dy_off:.2f}",
+                    "r": "1.4",
+                    "fill": "#cbd5e1",
+                },
+            )
+        return True
 
-    if connector in ("c13", "c14", "c19", "c20", "nema-5-15"):
-        w, h = 24.0, 16.0
+    if connector == "nema-5-20":
+        w, h = (18.0, 13.0) if compact else (24.0, 16.0)
         _el(
             port_g,
             "rect",
@@ -819,20 +869,121 @@ def _draw_port(parent: ET.Element, port: PortSpec, u_height: int) -> None:
                 "stroke-width": "0.8",
             },
         )
-        # Three IEC prongs
-        for px_off, py_off in ((-5.0, 2.0), (0.0, -3.0), (5.0, 2.0)):
+        # T-slot neutral (left), vertical hot (right), ground (bottom center)
+        sx = w / 24.0
+        sy = h / 16.0
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 5.5 * sx:.2f}",
+                "y": f"{y - 4.2 * sy:.2f}",
+                "width": f"{1.8 * sx:.2f}",
+                "height": f"{5.0 * sy:.2f}",
+                "fill": "#cbd5e1",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 5.5 * sx:.2f}",
+                "y": f"{y - 2.6 * sy:.2f}",
+                "width": f"{4.0 * sx:.2f}",
+                "height": f"{1.6 * sy:.2f}",
+                "fill": "#cbd5e1",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x + 3.8 * sx:.2f}",
+                "y": f"{y - 4.2 * sy:.2f}",
+                "width": f"{1.8 * sx:.2f}",
+                "height": f"{5.0 * sy:.2f}",
+                "fill": "#cbd5e1",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y + 3.5 * sy:.2f}",
+                "r": f"{1.4 * sx:.2f}",
+                "fill": "#cbd5e1",
+            },
+        )
+        return True
+
+    if connector in ("c13", "c14", "c19", "c20", "nema-5-15"):
+        w, h = (18.0, 12.0) if compact else (24.0, 16.0)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.5",
+                "fill": "#090d16",
+                "stroke": "#ef4444",
+                "stroke-width": "0.8" if not compact else "0.7",
+            },
+        )
+        offsets = (
+            ((-4.2, 1.8), (0.0, -2.4), (4.2, 1.8))
+            if compact
+            else ((-5.0, 2.0), (0.0, -3.0), (5.0, 2.0))
+        )
+        pw, ph = (1.6, 3.2) if compact else (2.0, 4.0)
+        for px_off, py_off in offsets:
             _el(
                 port_g,
                 "rect",
                 {
-                    "x": f"{x + px_off - 1.0:.2f}",
-                    "y": f"{y + py_off - 2.0:.2f}",
-                    "width": "2.0",
-                    "height": "4.0",
+                    "x": f"{x + px_off - pw / 2:.2f}",
+                    "y": f"{y + py_off - ph / 2:.2f}",
+                    "width": f"{pw:.1f}",
+                    "height": f"{ph:.1f}",
                     "fill": "#cbd5e1",
                 },
             )
-    elif connector in ("usp-rps", "dc-terminal"):
+        return True
+
+    return False
+
+
+def _draw_port(
+    parent: ET.Element,
+    port: PortSpec,
+    u_height: int,
+    *,
+    canvas_w_mm: float = PANEL_WIDTH_MM,
+    canvas_h_mm: float | None = None,
+) -> None:
+    panel_h = canvas_h_mm if canvas_h_mm is not None else u_height * U_HEIGHT_MM
+    x = (
+        port.dx_mm
+        if port.dx_mm is not None
+        else (port.nx * canvas_w_mm if port.nx is not None else None)
+    )
+    y = (
+        port.dy_mm
+        if port.dy_mm is not None
+        else (port.ny * panel_h if port.ny is not None else None)
+    )
+    if x is None or y is None:
+        return
+
+    connector = downcast_connector(port.physical_connector)
+    port_g = _el(parent, "g", {"id": f"port-{port.port_id}"})
+
+    if _draw_ac_connector_icon(port_g, connector, x, y, compact=canvas_w_mm < 100.0):
+        return
+    if connector in ("usp-rps", "dc-terminal"):
         w = 24.0 if connector == "usp-rps" else 16.0
         h = 12.0 if connector == "usp-rps" else 11.0
         _el(
@@ -1126,6 +1277,91 @@ def _draw_bezel_cover(
     )
 
 
+def _render_zero_u_pdu_svg(
+    device: DeviceDefinition,
+    revision: DeviceRevision,
+    *,
+    face: ViewFace,
+    variant: VariantState,
+) -> str:
+    width_mm = revision.width_mm or 55.0
+    height_mm = revision.height_mm or 1485.0
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {
+            "viewBox": f"0 0 {width_mm:.2f} {height_mm:.2f}",
+            "width": f"{width_mm:.2f}mm",
+            "height": f"{height_mm:.2f}mm",
+        },
+    )
+    _el(
+        root,
+        "title",
+        text=f"{device.manufacturer} {device.model} ({revision.rev_id}) - {face} ({variant})",
+    )
+
+    chassis_g = _el(root, "g", {"id": "zero-u-chassis"})
+    # Top and bottom mounting brackets
+    bracket_h = min(18.0, height_mm * 0.04)
+    for by in (0.0, height_mm - bracket_h):
+        _el(
+            chassis_g,
+            "rect",
+            {
+                "x": f"{width_mm * 0.12:.2f}",
+                "y": f"{by:.2f}",
+                "width": f"{width_mm * 0.76:.2f}",
+                "height": f"{bracket_h:.2f}",
+                "rx": "1.5",
+                "fill": "#334155",
+                "stroke": "#64748b",
+                "stroke-width": "0.6",
+            },
+        )
+        _el(
+            chassis_g,
+            "circle",
+            {
+                "cx": f"{width_mm / 2.0:.2f}",
+                "cy": f"{by + bracket_h / 2.0:.2f}",
+                "r": "2.4",
+                "fill": "#020617",
+                "stroke": "#94a3b8",
+                "stroke-width": "0.5",
+            },
+        )
+
+    # Vertical strip body
+    _el(
+        chassis_g,
+        "rect",
+        {
+            "x": "1.0",
+            "y": f"{bracket_h:.2f}",
+            "width": f"{width_mm - 2.0:.2f}",
+            "height": f"{height_mm - 2.0 * bracket_h:.2f}",
+            "rx": "2.5",
+            "fill": "#1e293b",
+            "stroke": "#475569",
+            "stroke-width": "0.8",
+        },
+    )
+
+    ports_g = _el(root, "g", {"id": f"{face}-ports"})
+    for port in revision.ports:
+        if port.face == face:
+            _draw_port(
+                ports_g,
+                port,
+                0,
+                canvas_w_mm=width_mm,
+                canvas_h_mm=height_mm,
+            )
+
+    ET.register_namespace("", SVG_NS)
+    return sanitize_svg(ET.tostring(root, encoding="unicode"))
+
+
 def render_faceplate_svg(
     device: DeviceDefinition,
     revision: DeviceRevision,
@@ -1134,6 +1370,9 @@ def render_faceplate_svg(
     variant: VariantState = "default",
 ) -> str:
     """Generate a sanitized EIA-310 SVG faceplate for the given face and cover state."""
+    if revision.u_height == 0:
+        return _render_zero_u_pdu_svg(device, revision, face=face, variant=variant)
+
     panel_h = revision.u_height * U_HEIGHT_MM
     root = ET.Element(
         f"{{{SVG_NS}}}svg",
@@ -1368,7 +1607,10 @@ def render_device_depth_svg(
 
     # Device side chassis body
     chassis_w = max(14.0, rail_span_px * (depth_mm / scale_depth)) if depth_mm > 0 else 40.0
-    chassis_h = min(50.0, max(20.0, 14.0 + revision.u_height * 8.0))
+    if revision.u_height == 0:
+        chassis_h = rail_h - 6.0
+    else:
+        chassis_h = min(50.0, max(20.0, 14.0 + revision.u_height * 8.0))
     chassis_y = rail_y0 + (rail_h - chassis_h) / 2.0
 
     # Front ear flange
@@ -1713,35 +1955,9 @@ def _draw_component_port(
     connector = downcast_connector(port.physical_connector)
     port_g = _el(parent, "g", {"id": f"port-{port.port_id}"})
 
-    if connector in ("c13", "c14", "c19", "c20", "nema-5-15"):
-        w, h = (18.0, 12.0) if compact else (22.0, 14.0)
-        _el(
-            port_g,
-            "rect",
-            {
-                "x": f"{x - w / 2:.2f}",
-                "y": f"{y - h / 2:.2f}",
-                "width": f"{w:.2f}",
-                "height": f"{h:.2f}",
-                "rx": "1.5",
-                "fill": "#090d16",
-                "stroke": "#ef4444",
-                "stroke-width": "0.7",
-            },
-        )
-        for px_off, py_off in ((-4.2, 1.8), (0.0, -2.4), (4.2, 1.8)):
-            _el(
-                port_g,
-                "rect",
-                {
-                    "x": f"{x + px_off - 0.8:.2f}",
-                    "y": f"{y + py_off - 1.6:.2f}",
-                    "width": "1.6",
-                    "height": "3.2",
-                    "fill": "#cbd5e1",
-                },
-            )
-    elif connector == "hdmi":
+    if _draw_ac_connector_icon(port_g, connector, x, y, compact=compact):
+        return
+    if connector == "hdmi":
         w, h = (11.0, 4.2) if compact else (14.0, 5.0)
         _el(
             port_g,

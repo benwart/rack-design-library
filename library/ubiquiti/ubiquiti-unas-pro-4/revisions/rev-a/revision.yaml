@@ -6,9 +6,9 @@ part_numbers:
   - UNAS-Pro-4
 notes: >-
   1U full-depth (400.0 mm) 4-bay 3.5"/2.5" SATA hot-swap rack NAS (4x1
-  horizontal grid). Rear panel houses 2x M.2 NVMe cache bays (non-hot-swap,
-  modeled as storage module_bays), 1x USP-RPS DC input, 1x 1GbE RJ45, 2x 10G
-  SFP+, and 1x IEC C14 AC inlet (150W max, 125W drive budget).
+  horizontal grid). Rear panel houses 2x M.2 NVMe cache bays (non-hot-swap),
+  1x USP-RPS DC input, 1x 1GbE RJ45, 2x 10G SFP+, and 1x IEC C14 AC inlet
+  (150W max, 125W drive budget).
 u_height: 1
 is_full_depth: true
 depth_mm: 400.0
@@ -95,10 +95,14 @@ drive_bay_arrays:
   - id: front-lff
     face: front
     form_factor: "3.5"
+    accepted_form_factors:
+      - "3.5"
+      - "2.5"
     count: 4
     rows: 1
     cols: 4
     orientation: horizontal
+    hot_swap: true
     media: sata
     supported_interfaces:
       - sata
@@ -113,29 +117,25 @@ drive_bay_arrays:
       - {bay: 1, populated: false, media: sata, label: Bay 2}
       - {bay: 2, populated: false, media: sata, label: Bay 3}
       - {bay: 3, populated: false, media: sata, label: Bay 4}
-module_bays:
-  - id: nvme-cache-1
-    width_mm: 28.0
-    height_mm: 14.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - m2-nvme
+  - id: rear-nvme-cache
     face: rear
-    bay_kind: storage
-    hot_swappable: false
-    dx_mm: 220.0
-    dy_mm: 15.0
-  - id: nvme-cache-2
-    width_mm: 28.0
-    height_mm: 14.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - m2-nvme
-    face: rear
-    bay_kind: storage
-    hot_swappable: false
-    dx_mm: 252.0
-    dy_mm: 15.0
+    form_factor: m.2
+    count: 2
+    rows: 1
+    cols: 2
+    orientation: horizontal
+    hot_swap: false
+    media: nvme
+    supported_interfaces:
+      - nvme
+    bbox:
+      x_mm: 220.0
+      y_mm: 15.0
+      w_mm: 60.0
+      h_mm: 14.0
+    slots:
+      - {bay: 0, populated: false, media: nvme, label: M.2 Cache 1}
+      - {bay: 1, populated: false, media: nvme, label: M.2 Cache 2}
 power:
   max_power_watts: 150.0
   psu_count: 1

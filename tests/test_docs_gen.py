@@ -22,15 +22,15 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     docs_dir = tmp_path / "docs"
     summary = build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    assert summary["devices"] == 69
-    assert summary["revisions"] == 72
+    assert summary["devices"] == 70
+    assert summary["revisions"] == 73
     assert summary["catalogItems"] == 37
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
-    assert index_meta["deviceCount"] == 69
-    assert index_meta["revisionCount"] == 72
+    assert index_meta["deviceCount"] == 70
+    assert index_meta["revisionCount"] == 73
     assert index_meta["catalogItemCount"] == 37
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
@@ -700,3 +700,39 @@ def test_docs_gen_builds_component_detail_pages_thumbnails_and_cross_links(
         docs_dir / "devices" / "components" / "cards" / "ubiquiti-uacc-ur-atx.md"
     ).read_text(encoding="utf-8")
     assert "../../dell/dell-poweredge-r740xd.md" in atx_card_md
+
+
+def test_docs_gen_v1_12_zero_u_pdu_multi_array_and_shelf_item_metadata(
+    tmp_path: Path,
+) -> None:
+    docs_dir = tmp_path / "docs"
+    build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
+
+    pdu_hd_md = (docs_dir / "devices" / "ubiquiti" / "ubiquiti-usp-pdu-hd.md").read_text(
+        encoding="utf-8"
+    )
+    assert "0U vertical (1485 mm × 55 mm)" in pdu_hd_md
+    assert "<code>nema-l5-30</code>" in pdu_hd_md
+    assert "bank: bank-1" in pdu_hd_md
+    assert "125V / 30A" in pdu_hd_md
+
+    ups_pro_md = (docs_dir / "devices" / "ubiquiti" / "ubiquiti-ups-2u-pro-us.md").read_text(
+        encoding="utf-8"
+    )
+    assert "1920 VA" in ups_pro_md
+    assert "720 Wh battery" in ups_pro_md
+    assert "<code>nema-5-20</code>" in ups_pro_md
+    assert "battery-backed" in ups_pro_md
+
+    enas_md = (docs_dir / "devices" / "ubiquiti" / "ubiquiti-enas.md").read_text(encoding="utf-8")
+    assert "3.5&quot; / 2.5&quot;" in enas_md
+    assert "<td>M.2</td>" in enas_md
+    assert "<th>Hot-Swap</th>" in enas_md
+
+    unas_4_md = (
+        docs_dir / "devices" / "components" / "shelf-items" / "ubiquiti-unas-4.md"
+    ).read_text(encoding="utf-8")
+    assert "<h3>Drive Bay Arrays</h3>" in unas_4_md
+    assert "<td>M.2</td>" in unas_4_md
+    assert "<dt>Power</dt>" in unas_4_md
+    assert "90W max" in unas_4_md

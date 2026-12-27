@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>288 mm (11.3 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>8.17 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>14</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>1000 VA · 600W max · 120V / 12A · 108 Wh battery · runtime 2m full / 7m half · 1x PSU · UPS battery backup</dd></div>
 </dl>
 
 <h2>Faceplates</h2>
@@ -33,16 +34,16 @@
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
 <tr><td><code>mgmt</code></td><td>rear</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 0.1 Gbps · cat6, cat6a-utp</td><td>49.5</td><td>24.0</td><td>out</td><td>10/100 MGMT</td></tr>
-<tr><td><code>ups-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>28.0</td><td>58.0</td><td>out</td><td>Battery+Surge 1</td></tr>
-<tr><td><code>ups-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>28.0</td><td>92.0</td><td>out</td><td>Battery+Surge 2</td></tr>
-<tr><td><code>ups-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>28.0</td><td>126.0</td><td>out</td><td>Battery+Surge 3</td></tr>
-<tr><td><code>ups-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>28.0</td><td>160.0</td><td>out</td><td>Battery+Surge 4</td></tr>
-<tr><td><code>ups-out-5</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>28.0</td><td>194.0</td><td>out</td><td>Battery+Surge 5</td></tr>
-<tr><td><code>surge-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>71.0</td><td>58.0</td><td>out</td><td>Surge Only 1</td></tr>
-<tr><td><code>surge-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>71.0</td><td>92.0</td><td>out</td><td>Surge Only 2</td></tr>
-<tr><td><code>surge-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>71.0</td><td>126.0</td><td>out</td><td>Surge Only 3</td></tr>
-<tr><td><code>surge-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>71.0</td><td>160.0</td><td>out</td><td>Surge Only 4</td></tr>
-<tr><td><code>surge-out-5</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · power-ac</td><td>71.0</td><td>194.0</td><td>out</td><td>Surge Only 5</td></tr>
+<tr><td><code>ups-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>28.0</td><td>58.0</td><td>out</td><td>Battery+Surge 1</td></tr>
+<tr><td><code>ups-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>28.0</td><td>92.0</td><td>out</td><td>Battery+Surge 2</td></tr>
+<tr><td><code>ups-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>28.0</td><td>126.0</td><td>out</td><td>Battery+Surge 3</td></tr>
+<tr><td><code>ups-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>28.0</td><td>160.0</td><td>out</td><td>Battery+Surge 4</td></tr>
+<tr><td><code>ups-out-5</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>28.0</td><td>194.0</td><td>out</td><td>Battery+Surge 5</td></tr>
+<tr><td><code>surge-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: surge-only · surge-protected · power-ac</td><td>71.0</td><td>58.0</td><td>out</td><td>Surge Only 1</td></tr>
+<tr><td><code>surge-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: surge-only · surge-protected · power-ac</td><td>71.0</td><td>92.0</td><td>out</td><td>Surge Only 2</td></tr>
+<tr><td><code>surge-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: surge-only · surge-protected · power-ac</td><td>71.0</td><td>126.0</td><td>out</td><td>Surge Only 3</td></tr>
+<tr><td><code>surge-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: surge-only · surge-protected · power-ac</td><td>71.0</td><td>160.0</td><td>out</td><td>Surge Only 4</td></tr>
+<tr><td><code>surge-out-5</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 600W · bank: surge-only · surge-protected · power-ac</td><td>71.0</td><td>194.0</td><td>out</td><td>Surge Only 5</td></tr>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>nema-5-15p</code></td><td><code>nema-5-15</code></td><td>power</td><td>input · 1440W · power-ac</td><td>28.0</td><td>248.0</td><td>out</td><td>AC In (5-15P)</td></tr>
 <tr><td><code>surge-eth-in</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp</td><td>64.0</td><td>248.0</td><td>out</td><td>GbE Surge In</td></tr>
 <tr><td><code>surge-eth-out</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp</td><td>82.0</td><td>248.0</td><td>out</td><td>GbE Surge Out</td></tr>

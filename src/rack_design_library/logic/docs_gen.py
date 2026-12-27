@@ -25,7 +25,9 @@ from rack_design_library.models import (
     CableAdapterCatalogSpec,
     CableCatalogSpec,
     ComponentCatalog,
+    DevicePowerSpec,
     DeviceRevision,
+    DriveBayArray,
     EnclosurePanelSpec,
     FaceVariants,
     LoadedDevice,
@@ -420,17 +422,78 @@ def _format_device_depths(loaded: LoadedDevice) -> str:
     return ", ".join(_format_depth_mm(d) for d in depths)
 
 
+def _format_form_factor_label(form_factor: str) -> str:
+    if form_factor == "m.2":
+        return "M.2"
+    return f'{form_factor}"'
+
+
+def _format_drive_bay_form_factor(arr: DriveBayArray) -> str:
+    if arr.accepted_form_factors:
+        return " / ".join(_format_form_factor_label(ff) for ff in arr.accepted_form_factors)
+    return _format_form_factor_label(arr.form_factor)
+
+
+def _format_power_summary(pwr: DevicePowerSpec | None) -> str:
+    if pwr is None:
+        return ""
+    pwr_bits: list[str] = []
+    if pwr.ups_capacity_va is not None:
+        pwr_bits.append(f"{pwr.ups_capacity_va:g} VA")
+    if pwr.max_power_watts is not None:
+        pwr_bits.append(f"{pwr.max_power_watts:g}W max")
+    if pwr.poe_budget_watts is not None:
+        pwr_bits.append(f"{pwr.poe_budget_watts:g}W PoE")
+    if pwr.nominal_voltage_v is not None and pwr.max_input_amps is not None:
+        pwr_bits.append(f"{pwr.nominal_voltage_v:g}V / {pwr.max_input_amps:g}A")
+    elif pwr.nominal_voltage_v is not None:
+        pwr_bits.append(f"{pwr.nominal_voltage_v:g}V")
+    elif pwr.max_input_amps is not None:
+        pwr_bits.append(f"{pwr.max_input_amps:g}A max")
+    if pwr.ups_battery_wh is not None:
+        pwr_bits.append(f"{pwr.ups_battery_wh:g} Wh battery")
+    if pwr.ups_runtime_full_load_min is not None or pwr.ups_runtime_half_load_min is not None:
+        rt_parts: list[str] = []
+        if pwr.ups_runtime_full_load_min is not None:
+            rt_parts.append(f"{pwr.ups_runtime_full_load_min:g}m full")
+        if pwr.ups_runtime_half_load_min is not None:
+            rt_parts.append(f"{pwr.ups_runtime_half_load_min:g}m half")
+        pwr_bits.append(f"runtime {' / '.join(rt_parts)}")
+    if pwr.psu_count is not None:
+        psu_desc = f"{pwr.psu_count}x PSU"
+        flags = [
+            f
+            for f, enabled in (
+                ("redundant", pwr.psu_redundant),
+                ("hot-swap", pwr.psu_hot_swap),
+            )
+            if enabled
+        ]
+        if flags:
+            psu_desc += f" ({', '.join(flags)})"
+        pwr_bits.append(psu_desc)
+    if pwr.ups_battery_backup:
+        pwr_bits.append("UPS battery backup")
+    if pwr.heat_dissipation_btu_hr is not None:
+        pwr_bits.append(f"{pwr.heat_dissipation_btu_hr:g} BTU/hr")
+    return " · ".join(pwr_bits)
+
+
 def _revision_summary_text(rev: DeviceRevision) -> str:
-    parts: list[str] = [f"{rev.u_height}U"]
+    if rev.u_height == 0 and rev.width_mm is not None and rev.height_mm is not None:
+        parts: list[str] = [f"0U vertical ({rev.width_mm:g}×{rev.height_mm:g} mm)"]
+    else:
+        parts = [f"{rev.u_height}U"]
     if rev.depth_mm is not None:
         parts.append(_format_depth_mm(rev.depth_mm))
-    if rev.width_mm is not None:
+    if rev.u_height > 0 and rev.width_mm is not None:
         parts.append(f"{rev.width_mm:.1f} mm wide")
     if rev.shelf is not None:
         parts.append(f"{rev.shelf.mount_style or 'rack'} shelf")
     if rev.drive_bay_arrays:
         bay_desc = ", ".join(
-            f'{arr.count}x{arr.form_factor}" {arr.face}' for arr in rev.drive_bay_arrays
+            f"{arr.count}x{_format_drive_bay_form_factor(arr)} {arr.face}"
+            for arr in rev.drive_bay_arrays
         )
         parts.append(bay_desc)
     if rev.module_bays:
@@ -658,26 +721,41 @@ def _format_port_capabilities(port: PortSpec) -> str:
         bits.append(f"PoE {port.poe_watts:g}W")
     if port.max_power_watts is not None:
         bits.append(f"{port.max_power_watts:g}W")
+    if port.outlet_bank is not None:
+        bits.append(f"bank: {port.outlet_bank}")
+    if port.switched:
+        bits.append("switched")
+    if port.battery_backed:
+        bits.append("battery-backed")
+    if port.surge_protected:
+        bits.append("surge-protected")
     if port.supported_cables:
         bits.append(", ".join(port.supported_cables))
     return " · ".join(bits) if bits else "—"
 
 
-def _compatible_drives_for_revision(
-    rev: DeviceRevision, catalog: ComponentCatalog | None
+def _compatible_drives_for_arrays(
+    arrays: list[DriveBayArray], catalog: ComponentCatalog | None
 ) -> list[StorageDriveSpec]:
-    if catalog is None or not rev.drive_bay_arrays:
+    if catalog is None or not arrays:
         return []
     matched: list[StorageDriveSpec] = []
     for drive in catalog.drives:
-        for arr in rev.drive_bay_arrays:
-            if arr.form_factor != drive.form_factor:
+        for arr in arrays:
+            accepted = set(arr.accepted_form_factors or (arr.form_factor,))
+            if drive.form_factor not in accepted:
                 continue
             if arr.supported_interfaces and drive.interface not in arr.supported_interfaces:
                 continue
             matched.append(drive)
             break
     return matched
+
+
+def _compatible_drives_for_revision(
+    rev: DeviceRevision, catalog: ComponentCatalog | None
+) -> list[StorageDriveSpec]:
+    return _compatible_drives_for_arrays(rev.drive_bay_arrays, catalog)
 
 
 def _compatible_cards_for_revision(
@@ -731,13 +809,19 @@ def _render_compat_links_html(
     )
 
 
-def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | None = None) -> str:
-    if not rev.drive_bay_arrays:
+def _render_drive_bays_arrays_table(
+    arrays: list[DriveBayArray],
+    catalog: ComponentCatalog | None = None,
+    *,
+    drive_link_prefix: str = "../components/drives",
+) -> str:
+    if not arrays:
         return ""
     rows_html: list[str] = []
-    for arr in rev.drive_bay_arrays:
+    for arr in arrays:
         grid = f"{arr.rows}×{arr.cols}" if arr.rows and arr.cols else "—"
         ifaces = ", ".join(arr.supported_interfaces) if arr.supported_interfaces else "—"
+        hot_swap_str = "Yes" if arr.hot_swap is True else ("No" if arr.hot_swap is False else "—")
         speed_bits: list[str] = []
         if arr.max_speed_gbps is not None:
             speed_bits.append(f"{arr.max_speed_gbps:g} Gbps")
@@ -755,10 +839,11 @@ def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | No
             "<tr>"
             f"<td><code>{_esc(arr.id)}</code></td>"
             f"<td>{_esc(arr.face)}</td>"
-            f'<td>{_esc(arr.form_factor)}"</td>'
+            f"<td>{_esc(_format_drive_bay_form_factor(arr))}</td>"
             f"<td>{arr.count}</td>"
             f"<td>{_esc(grid)}</td>"
             f"<td>{_esc(arr.orientation)}</td>"
+            f"<td>{_esc(hot_swap_str)}</td>"
             f"<td>{_esc(arr.media or '—')}</td>"
             f"<td>{_esc(ifaces)}</td>"
             f"<td>{_esc(speed_str)}</td>"
@@ -768,8 +853,8 @@ def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | No
     compat = _render_compat_links_html(
         "Compatible Catalog Drives",
         [
-            (d.name, f"../components/drives/{catalog_asset_slug(d.slug)}.md")
-            for d in _compatible_drives_for_revision(rev, catalog)
+            (d.name, f"{drive_link_prefix}/{catalog_asset_slug(d.slug)}.md")
+            for d in _compatible_drives_for_arrays(arrays, catalog)
         ],
     )
     return (
@@ -777,7 +862,7 @@ def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | No
         '<div class="rdl-table-wrap"><table>\n'
         "<thead><tr>"
         "<th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th>"
-        "<th>Grid</th><th>Orientation</th><th>Media</th>"
+        "<th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th>"
         "<th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th>"
         "</tr></thead>\n"
         "<tbody>\n"
@@ -785,6 +870,10 @@ def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | No
         + "\n</tbody>\n</table></div>"
         + (f"\n{compat}" if compat else "")
     )
+
+
+def _render_drive_bays_table(rev: DeviceRevision, catalog: ComponentCatalog | None = None) -> str:
+    return _render_drive_bays_arrays_table(rev.drive_bay_arrays, catalog)
 
 
 def _render_pcie_slots_table(rev: DeviceRevision, catalog: ComponentCatalog | None = None) -> str:
@@ -948,10 +1037,16 @@ def _render_revision_panel(
         else "—"
     )
 
+    height_val = (
+        f"0U vertical ({rev.height_mm:g} mm × {rev.width_mm:g} mm)"
+        if rev.u_height == 0 and rev.height_mm is not None and rev.width_mm is not None
+        else f"{rev.u_height}U ({rev.u_height * 44.45:.2f} mm)"
+    )
+
     specs: list[tuple[str, str]] = [
         ("Revision ID", f"<code>{_esc(rev.rev_id)}</code>"),
         ("Schema Version", f"<code>{_esc(rev.schema_version)}</code>"),
-        ("Height", f"{rev.u_height}U ({rev.u_height * 44.45:.2f} mm)"),
+        ("Height", _esc(height_val)),
         ("Depth", depth_val),
         ("Weight", f"{rev.weight_kg:.1f} kg" if rev.weight_kg is not None else "—"),
         ("Airflow", _esc(rev.airflow) if rev.airflow else "—"),
@@ -959,7 +1054,7 @@ def _render_revision_panel(
         ("Part Numbers", part_nums_val),
         ("Export Slug", f"<code>{_esc(device.slug)}--{_esc(rev.rev_id)}</code>"),
     ]
-    if rev.width_mm is not None:
+    if rev.u_height > 0 and rev.width_mm is not None:
         specs.append(("Chassis Width", f"{rev.width_mm:.1f} mm (sub-width)"))
     if rev.mount_kit is not None:
         kit_bits = [
@@ -990,31 +1085,9 @@ def _render_revision_panel(
         ]
         specs.append(("Rack Shelf", _esc(" · ".join(shelf_bits)) if shelf_bits else "—"))
     if rev.power is not None:
-        pwr = rev.power
-        pwr_bits: list[str] = []
-        if pwr.max_power_watts is not None:
-            pwr_bits.append(f"{pwr.max_power_watts:g}W max")
-        if pwr.poe_budget_watts is not None:
-            pwr_bits.append(f"{pwr.poe_budget_watts:g}W PoE")
-        if pwr.psu_count is not None:
-            psu_desc = f"{pwr.psu_count}x PSU"
-            flags = [
-                f
-                for f, enabled in (
-                    ("redundant", pwr.psu_redundant),
-                    ("hot-swap", pwr.psu_hot_swap),
-                )
-                if enabled
-            ]
-            if flags:
-                psu_desc += f" ({', '.join(flags)})"
-            pwr_bits.append(psu_desc)
-        if pwr.ups_battery_backup:
-            pwr_bits.append("UPS battery backup")
-        if pwr.heat_dissipation_btu_hr is not None:
-            pwr_bits.append(f"{pwr.heat_dissipation_btu_hr:g} BTU/hr")
-        if pwr_bits:
-            specs.append(("Power", _esc(" · ".join(pwr_bits))))
+        pwr_summary = _format_power_summary(rev.power)
+        if pwr_summary:
+            specs.append(("Power", _esc(pwr_summary)))
 
     spec_items = "\n".join(
         f'<div class="rdl-spec-item"><dt>{label}</dt><dd>{val}</dd></div>' for label, val in specs
@@ -1540,6 +1613,9 @@ def _render_shelf_item_detail_markdown(
         ("Weight", f"{item.weight_kg:g} kg" if item.weight_kg is not None else "—"),
         ("Ports", str(len(item.ports))),
     ]
+    pwr_summary = _format_power_summary(item.power)
+    if pwr_summary:
+        specs.append(("Power", _esc(pwr_summary)))
     lines: list[str] = [
         f"# {_esc(item.name)}",
         "",
@@ -1559,6 +1635,12 @@ def _render_shelf_item_detail_markdown(
     )
     if faceplates:
         lines.extend([faceplates, ""])
+    bays_html = _render_drive_bays_arrays_table(
+        item.drive_bays,
+        drive_link_prefix="../drives",
+    )
+    if bays_html:
+        lines.extend([bays_html, ""])
     ports_html = _render_ports_list_table(item.ports)
     if ports_html:
         lines.extend([ports_html, ""])

@@ -10,6 +10,7 @@
 <div class="rdl-spec-item"><dt>Depth</dt><dd>117 mm (4.6 in)</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>0.443 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>3</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>22W max · 1x PSU · 75 BTU/hr</dd></div>
 </dl>
 
 <h2>Faceplates</h2>

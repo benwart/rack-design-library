@@ -233,6 +233,9 @@ def test_eia310_constants_match_contract() -> None:
         ("sff-8644", "mini-sas", "data"),
         ("slim-sas", "mini-sas", "data"),
         ("oculink", "mini-sas", "data"),
+        ("c8", "c8", "power"),
+        ("iec-60320-c8", "c8", "power"),
+        ("c7", "c8", "power"),
         ("c13", "c13", "power"),
         ("iec-60320-c13", "c13", "power"),
         ("c14", "c14", "power"),
@@ -246,7 +249,12 @@ def test_eia310_constants_match_contract() -> None:
         ("nema-5-15", "nema-5-15", "power"),
         ("nema-5-15p", "nema-5-15", "power"),
         ("nema-5-15r", "nema-5-15", "power"),
-        ("nema-5-20", "nema-5-15", "power"),
+        ("nema-5-20", "nema-5-20", "power"),
+        ("nema-5-20p", "nema-5-20", "power"),
+        ("nema-5-20r", "nema-5-20", "power"),
+        ("nema-l5-30", "nema-l5-30", "power"),
+        ("nema-l5-30p", "nema-l5-30", "power"),
+        ("nema-l5-30r", "nema-l5-30", "power"),
         ("usp-rps", "usp-rps", "power"),
         ("dc-barrel", "dc-barrel", "power"),
         ("dc-terminal", "dc-terminal", "power"),
@@ -1079,3 +1087,126 @@ def test_v1_10_power_direction_bay_kind_and_cable_catalog_models() -> None:
         )
     with pytest.raises(ValidationError):
         DevicePowerSpec(psu_count=0)
+
+
+def test_v1_12_zero_u_pdu_ups_power_m2_combo_and_shelf_item_models() -> None:
+    from rack_design_library.models import DevicePowerSpec
+
+    # #8: 0U vertical PDU validation
+    zero_u = DeviceRevision(
+        schema_version="1.1.0",
+        rev_id="rev-a",
+        label="0U Vertical PDU",
+        u_height=0,
+        width_mm=55.0,
+        height_mm=1485.0,
+        depth_mm=56.0,
+        ports=[
+            PortSpec(
+                port_id="ac-in",
+                face="front",
+                physical_connector="nema-l5-30p",
+                role="power",
+                direction="input",
+                dx_mm=27.5,
+                dy_mm=1435.0,
+            ),
+            PortSpec(
+                port_id="out-1",
+                face="front",
+                physical_connector="nema-5-20r",
+                role="power",
+                direction="output",
+                dx_mm=27.5,
+                dy_mm=80.0,
+                outlet_bank="bank-1",
+                switched=True,
+                battery_backed=False,
+                surge_protected=True,
+            ),
+        ],
+        power=DevicePowerSpec(
+            max_power_watts=3750.0,
+            ups_capacity_va=1920.0,
+            ups_battery_wh=720.0,
+            ups_runtime_full_load_min=9.0,
+            ups_runtime_half_load_min=22.0,
+            nominal_voltage_v=125.0,
+            max_input_amps=30.0,
+        ),
+    )
+    assert zero_u.u_height == 0
+    assert zero_u.height_mm == 1485.0
+    assert zero_u.ports[1].outlet_bank == "bank-1"
+
+    # 0U vertical PDU requires width_mm and height_mm
+    with pytest.raises(ValidationError, match="width_mm and height_mm"):
+        DeviceRevision(schema_version="1.1.0", rev_id="rev-a", label="Bad 0U", u_height=0)
+
+    # 0U vertical PDU rejects port dx_mm > width_mm
+    with pytest.raises(ValidationError, match="dx_mm"):
+        DeviceRevision(
+            schema_version="1.1.0",
+            rev_id="rev-a",
+            label="Bad 0U Port",
+            u_height=0,
+            width_mm=55.0,
+            height_mm=1485.0,
+            ports=[
+                PortSpec(
+                    port_id="bad-x",
+                    face="front",
+                    physical_connector="nema-5-15r",
+                    dx_mm=60.0,
+                    dy_mm=100.0,
+                )
+            ],
+        )
+
+    # Legacy 1.0.0 rejects 0U vertical PDU
+    with pytest.raises(ValidationError, match="1.0.0"):
+        DeviceRevision(
+            schema_version="1.0.0",
+            rev_id="rev-a",
+            label="Legacy 0U",
+            u_height=0,
+            width_mm=55.0,
+            height_mm=1485.0,
+        )
+
+    # #9: M.2 & combo drive bay arrays + ShelfItemCatalogSpec drive_bays/power
+    combo = DriveBayArray(
+        id="front-combo",
+        face="front",
+        form_factor="3.5",
+        accepted_form_factors=["3.5", "2.5", "3.5"],
+        count=4,
+        rows=1,
+        cols=4,
+        hot_swap=True,
+    )
+    assert combo.accepted_form_factors == ["3.5", "2.5"]
+    assert combo.hot_swap is True
+
+    m2 = DriveBayArray(
+        id="rear-m2",
+        face="rear",
+        form_factor="m.2",
+        count=2,
+        rows=1,
+        cols=2,
+        hot_swap=False,
+        supported_interfaces=["nvme"],
+    )
+    shelf_item = ShelfItemCatalogSpec(
+        slug="test-unas-4",
+        manufacturer="Ubiquiti",
+        name="Test UNAS 4",
+        width_mm=129.0,
+        height_mm=224.5,
+        depth_mm=246.0,
+        drive_bays=[combo, m2],
+        power=DevicePowerSpec(max_power_watts=90.0, psu_count=1),
+    )
+    assert len(shelf_item.drive_bays) == 2
+    assert shelf_item.power is not None and shelf_item.power.max_power_watts == 90.0

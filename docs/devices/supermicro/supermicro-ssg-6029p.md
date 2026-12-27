@@ -71,9 +71,9 @@
 </div>
 <h3>Drive Bay Arrays</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
 <tbody>
-<tr><td><code>front-lff</code></td><td>front</td><td>3.5"</td><td>12</td><td>3×4</td><td>horizontal</td><td>sas</td><td>sas, sata</td><td>12 Gbps</td><td>x=26.0, y=12.0, 430.0×71.0 mm</td></tr>
+<tr><td><code>front-lff</code></td><td>front</td><td>3.5&quot;</td><td>12</td><td>3×4</td><td>horizontal</td><td>—</td><td>sas</td><td>sas, sata</td><td>12 Gbps</td><td>x=26.0, y=12.0, 430.0×71.0 mm</td></tr>
 </tbody>
 </table></div>
 <div class="rdl-compat-block"><p><strong>Compatible Catalog Drives:</strong></p><ul class="rdl-compat-list"><li><a href="../components/drives/seagate-exos-3.5-sas.md">Seagate Exos X20 3.5&quot; SAS</a></li><li><a href="../components/drives/wd-red-pro-3.5-sata.md">WD Red Pro 3.5&quot; SATA</a></li></ul></div>
@@ -145,10 +145,10 @@
 </div>
 <h3>Drive Bay Arrays</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
 <tbody>
-<tr><td><code>front-lff</code></td><td>front</td><td>3.5"</td><td>12</td><td>3×4</td><td>horizontal</td><td>sas</td><td>sas, sata</td><td>12 Gbps</td><td>x=26.0, y=12.0, 430.0×71.0 mm</td></tr>
-<tr><td><code>rear-nvme</code></td><td>rear</td><td>2.5"</td><td>2</td><td>2×1</td><td>horizontal</td><td>nvme</td><td>nvme</td><td>32 Gbps · Gen3 x4</td><td>x=360.0, y=28.0, 84.0×44.0 mm</td></tr>
+<tr><td><code>front-lff</code></td><td>front</td><td>3.5&quot;</td><td>12</td><td>3×4</td><td>horizontal</td><td>—</td><td>sas</td><td>sas, sata</td><td>12 Gbps</td><td>x=26.0, y=12.0, 430.0×71.0 mm</td></tr>
+<tr><td><code>rear-nvme</code></td><td>rear</td><td>2.5&quot;</td><td>2</td><td>2×1</td><td>horizontal</td><td>—</td><td>nvme</td><td>nvme</td><td>32 Gbps · Gen3 x4</td><td>x=360.0, y=28.0, 84.0×44.0 mm</td></tr>
 </tbody>
 </table></div>
 <div class="rdl-compat-block"><p><strong>Compatible Catalog Drives:</strong></p><ul class="rdl-compat-list"><li><a href="../components/drives/samsung-pm9a3-2.5-nvme.md">Samsung PM9A3 2.5&quot; U.2 NVMe</a></li><li><a href="../components/drives/seagate-exos-3.5-sas.md">Seagate Exos X20 3.5&quot; SAS</a></li><li><a href="../components/drives/wd-red-pro-3.5-sata.md">WD Red Pro 3.5&quot; SATA</a></li></ul></div>

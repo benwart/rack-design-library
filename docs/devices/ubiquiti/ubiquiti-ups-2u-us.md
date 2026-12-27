@@ -40,7 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2025</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>UPS-2U-US</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-ups-2u-us--rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Power</dt><dd>1000W max · 1x PSU · UPS battery backup</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>1440 VA · 1000W max · 120V / 12A · 216 Wh battery · runtime 2.3m full / 8m half · 1x PSU · UPS battery backup</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">
@@ -71,14 +71,14 @@
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>nema-5-15p</code></td><td><code>nema-5-15</code></td><td>power</td><td>input · 1000W · power-ac</td><td>46.0</td><td>64.0</td><td>out</td><td>AC In (5-15P)</td></tr>
-<tr><td><code>ups-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>116.0</td><td>28.0</td><td>out</td><td>Battery Out 1</td></tr>
-<tr><td><code>ups-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>156.0</td><td>28.0</td><td>out</td><td>Battery Out 2</td></tr>
-<tr><td><code>ups-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>196.0</td><td>28.0</td><td>out</td><td>Battery Out 3</td></tr>
-<tr><td><code>ups-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>236.0</td><td>28.0</td><td>out</td><td>Battery Out 4</td></tr>
-<tr><td><code>surge-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>116.0</td><td>62.0</td><td>out</td><td>Surge Out 1</td></tr>
-<tr><td><code>surge-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>156.0</td><td>62.0</td><td>out</td><td>Surge Out 2</td></tr>
-<tr><td><code>surge-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>196.0</td><td>62.0</td><td>out</td><td>Surge Out 3</td></tr>
-<tr><td><code>surge-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · power-ac</td><td>236.0</td><td>62.0</td><td>out</td><td>Surge Out 4</td></tr>
+<tr><td><code>ups-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>116.0</td><td>28.0</td><td>out</td><td>Battery Out 1</td></tr>
+<tr><td><code>ups-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>156.0</td><td>28.0</td><td>out</td><td>Battery Out 2</td></tr>
+<tr><td><code>ups-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>196.0</td><td>28.0</td><td>out</td><td>Battery Out 3</td></tr>
+<tr><td><code>ups-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: battery-surge · battery-backed · surge-protected · power-ac</td><td>236.0</td><td>28.0</td><td>out</td><td>Battery Out 4</td></tr>
+<tr><td><code>surge-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: surge-only · surge-protected · power-ac</td><td>116.0</td><td>62.0</td><td>out</td><td>Surge Out 1</td></tr>
+<tr><td><code>surge-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: surge-only · surge-protected · power-ac</td><td>156.0</td><td>62.0</td><td>out</td><td>Surge Out 2</td></tr>
+<tr><td><code>surge-out-3</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: surge-only · surge-protected · power-ac</td><td>196.0</td><td>62.0</td><td>out</td><td>Surge Out 3</td></tr>
+<tr><td><code>surge-out-4</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1000W · bank: surge-only · surge-protected · power-ac</td><td>236.0</td><td>62.0</td><td>out</td><td>Surge Out 4</td></tr>
 <tr><td><code>surge-in</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>396.0</td><td>32.0</td><td>out</td><td>Surge In</td></tr>
 <tr><td><code>surge-out</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>418.0</td><td>32.0</td><td>out</td><td>Surge Out</td></tr>
 <tr><td><code>mgmt</code></td><td>rear</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>0.1 Gbps · cat6, cat6a-utp</td><td>418.0</td><td>64.0</td><td>out</td><td>MGMT</td></tr>

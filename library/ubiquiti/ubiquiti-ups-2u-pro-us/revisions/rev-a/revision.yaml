@@ -9,9 +9,8 @@ notes: >-
   (1920VA / 1920W, 120V AC, 16A max / 20A breaker) with 3.7-inch front
   touchscreen and hot-swappable 72V 10Ah (720Wh) lead-acid battery pack
   (9 min full load, 22 min half load). Rear panel provides attached NEMA 5-20P
-  cord, 8x individually switched NEMA 5-20R battery+surge outlets (downcast to
-  nema-5-15 in rack-design), EPO terminal, 10/100 RJ45 management, and 1GbE
-  RJ45 surge in/out.
+  cord, 8x individually switched NEMA 5-20R battery+surge outlets, EPO terminal,
+  10/100 RJ45 management, and 1GbE RJ45 surge in/out.
 u_height: 2
 is_full_depth: true
 depth_mm: 630.0
@@ -32,7 +31,7 @@ variants:
 ports:
   - port_id: ac-in
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20p
     category: power
     role: power
     direction: input
@@ -45,7 +44,7 @@ ports:
       - power-ac
   - port_id: ac-out-1
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -54,11 +53,15 @@ ports:
     exit_dir: out
     label: Outlet 1
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-2
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -67,11 +70,15 @@ ports:
     exit_dir: out
     label: Outlet 2
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-3
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -80,11 +87,15 @@ ports:
     exit_dir: out
     label: Outlet 3
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-4
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -93,11 +104,15 @@ ports:
     exit_dir: out
     label: Outlet 4
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-5
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -106,11 +121,15 @@ ports:
     exit_dir: out
     label: Outlet 5
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-6
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -119,11 +138,15 @@ ports:
     exit_dir: out
     label: Outlet 6
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-7
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -132,11 +155,15 @@ ports:
     exit_dir: out
     label: Outlet 7
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: ac-out-8
     face: rear
-    physical_connector: nema-5-20
+    physical_connector: nema-5-20r
     category: power
     role: power
     direction: output
@@ -145,6 +172,10 @@ ports:
     exit_dir: out
     label: Outlet 8
     max_power_watts: 1920.0
+    outlet_bank: battery-surge
+    switched: true
+    battery_backed: true
+    surge_protected: true
     supported_cables:
       - power-ac
   - port_id: epo
@@ -201,3 +232,9 @@ power:
   psu_redundant: false
   psu_hot_swap: false
   ups_battery_backup: true
+  ups_capacity_va: 1920.0
+  ups_battery_wh: 720.0
+  ups_runtime_full_load_min: 9.0
+  ups_runtime_half_load_min: 22.0
+  nominal_voltage_v: 120.0
+  max_input_amps: 16.0

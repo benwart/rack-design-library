@@ -35,6 +35,7 @@ from rack_design_library.models import (
 _BAY_NOMINAL_MM: dict[DriveBayFormFactor, tuple[float, float]] = {
     "3.5": (101.6, 26.1),
     "2.5": (70.0, 15.0),
+    "m.2": (80.0, 22.0),
 }
 
 _CATEGORY_COLORS: dict[CableCategory, tuple[int, int, int]] = {

@@ -77,9 +77,9 @@
 </div>
 <h3>Drive Bay Arrays</h3>
 <div class="rdl-table-wrap"><table>
-<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
+<thead><tr><th>Array ID</th><th>Face</th><th>Form Factor</th><th>Count</th><th>Grid</th><th>Orientation</th><th>Hot-Swap</th><th>Media</th><th>Interfaces</th><th>Speed / PCIe</th><th>Bounding Box (mm)</th></tr></thead>
 <tbody>
-<tr><td><code>front-sff</code></td><td>front</td><td>2.5"</td><td>10</td><td>2×5</td><td>horizontal</td><td>nvme</td><td>nvme, sas, sata</td><td>32 Gbps · Gen3 x4</td><td>x=40.0, y=10.5, 392.0×30.0 mm</td></tr>
+<tr><td><code>front-sff</code></td><td>front</td><td>2.5&quot;</td><td>10</td><td>2×5</td><td>horizontal</td><td>—</td><td>nvme</td><td>nvme, sas, sata</td><td>32 Gbps · Gen3 x4</td><td>x=40.0, y=10.5, 392.0×30.0 mm</td></tr>
 </tbody>
 </table></div>
 <div class="rdl-compat-block"><p><strong>Compatible Catalog Drives:</strong></p><ul class="rdl-compat-list"><li><a href="../components/drives/samsung-pm9a3-2.5-nvme.md">Samsung PM9A3 2.5&quot; U.2 NVMe</a></li></ul></div>

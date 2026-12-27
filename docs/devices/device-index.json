@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "deviceCount": 69,
-  "revisionCount": 72,
+  "deviceCount": 70,
+  "revisionCount": 73,
   "catalogItemCount": 37,
   "devices": [
     {
@@ -695,9 +695,9 @@
             "ENAS"
           ],
           "port_count": 9,
-          "drive_bay_arrays": 1,
+          "drive_bay_arrays": 2,
           "pcie_slots": 0,
-          "module_bays": 4
+          "module_bays": 2
         }
       ]
     },
@@ -1248,9 +1248,9 @@
             "UNAS-Pro-4"
           ],
           "port_count": 5,
-          "drive_bay_arrays": 1,
+          "drive_bay_arrays": 2,
           "pcie_slots": 0,
-          "module_bays": 2
+          "module_bays": 0
         }
       ]
     },
@@ -1283,9 +1283,9 @@
             "UNAS-Pro-8"
           ],
           "port_count": 5,
-          "drive_bay_arrays": 1,
+          "drive_bay_arrays": 2,
           "pcie_slots": 0,
-          "module_bays": 4
+          "module_bays": 2
         }
       ]
     },
@@ -1509,6 +1509,40 @@
             "UPS-2U-US"
           ],
           "port_count": 12,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "Power Distribution Hi-Density (USP-PDU-HD)",
+      "slug": "ubiquiti-usp-pdu-hd",
+      "device_type": "pdus",
+      "device_type_title": "PDUs",
+      "default_revision": "rev-a",
+      "tags": [
+        "pdu",
+        "power-distribution",
+        "zero-u",
+        "vertical-pdu",
+        "unifi"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usp-pdu-hd.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 0U Vertical 24-Outlet Smart PDU + 4x USB-C (US, NEMA L5-30P 30A)",
+          "u_height": 0,
+          "depth_mm": 56.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USP-PDU-HD"
+          ],
+          "port_count": 33,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0

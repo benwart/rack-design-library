@@ -572,3 +572,82 @@ def test_export_v1_11_component_faceplate_pngs_and_port_coords(tmp_path: Path) -
         for entry in json.loads(raw_text):
             assert "imageHref" not in entry
             assert "rearImageHref" not in entry
+
+
+def test_export_v1_12_zero_u_pdu_ac_connectors_multi_array_and_shelf_items(
+    tmp_path: Path,
+) -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = tmp_path / "export-v1-12"
+    index = export_rack_design(
+        library_dir=repo_root / "library",
+        out_dir=out_dir,
+        include_default_aliases=False,
+    )
+
+    # #8: 0U vertical PDU catalog and payload
+    assert index["catalog"]["zeroUPdus"]["count"] >= 1
+    assert index["catalog"]["zeroUPdus"]["path"] == "catalog/zero-u-pdus.json"
+    zero_u_pdus = json.loads((out_dir / "catalog" / "zero-u-pdus.json").read_text(encoding="utf-8"))
+    pdu_hd = next(p for p in zero_u_pdus if p["slug"] == "ubiquiti-usp-pdu-hd--rev-a")
+    assert pdu_hd["widthMm"] == 55.0
+    assert pdu_hd["heightMm"] == 1485.0
+    assert pdu_hd["power"]["maxPowerWatts"] == 3750.0
+    assert pdu_hd["power"]["nominalVoltageV"] == 125.0
+    assert pdu_hd["power"]["maxInputAmps"] == 30.0
+    ac_in = next(p for p in pdu_hd["ports"] if p["portId"] == "ac-in")
+    assert ac_in["connector"] == "nema-l5-30"
+    out_1 = next(p for p in pdu_hd["ports"] if p["portId"] == "ac-out-1")
+    assert out_1["outletBank"] == "bank-1"
+    assert out_1["switched"] is True
+
+    # #8: UPS-2U-Pro-US native nema-5-20 and UPS power metadata
+    ups_pro = json.loads(
+        (out_dir / "devices" / "ubiquiti-ups-2u-pro-us--rev-a.json").read_text(encoding="utf-8")
+    )
+    ups_meta = ups_pro["metadata"]
+    assert ups_meta["power"]["upsCapacityVa"] == 1920.0
+    assert ups_meta["power"]["upsBatteryWh"] == 720.0
+    assert ups_meta["power"]["upsRuntimeFullLoadMin"] == 9.0
+    assert ups_meta["power"]["upsRuntimeHalfLoadMin"] == 22.0
+    assert ups_meta["power"]["nominalVoltageV"] == 120.0
+    assert ups_meta["power"]["maxInputAmps"] == 16.0
+    ups_out_1 = next(p for p in ups_meta["powerPorts"] if p["name"] == "ac-out-1")
+    assert ups_out_1["connector"] == "nema-5-20"
+    assert ups_out_1["batteryBacked"] is True
+    assert ups_out_1["surgeProtected"] is True
+    assert ups_out_1["switched"] is True
+
+    # #9: ENAS exports multi-array driveBays (front 3.5/2.5 combo + rear M.2 NVMe)
+    enas = json.loads(
+        (out_dir / "devices" / "ubiquiti-enas--rev-a.json").read_text(encoding="utf-8")
+    )
+    enas_bays = enas["metadata"]["driveBays"]
+    assert isinstance(enas_bays, list)
+    assert len(enas_bays) == 2
+    assert enas_bays[0]["acceptedFormFactors"] == ["3.5", "2.5"]
+    assert enas_bays[0]["hotSwap"] is True
+    assert enas_bays[1]["formFactor"] == "m.2"
+    assert enas_bays[1]["face"] == "rear"
+    assert enas_bays[1]["count"] == 2
+
+    # #9: Shelf items export driveBays, power, and native c8 connector
+    shelf_items = {
+        s["slug"]: s
+        for s in json.loads((out_dir / "catalog" / "shelf-items.json").read_text(encoding="utf-8"))
+    }
+    unas_4 = shelf_items["ubiquiti-unas-4"]
+    assert isinstance(unas_4["driveBays"], list)
+    assert len(unas_4["driveBays"]) == 2
+    assert unas_4["driveBays"][0]["acceptedFormFactors"] == ["3.5", "2.5"]
+    assert unas_4["driveBays"][1]["formFactor"] == "m.2"
+    assert unas_4["power"]["maxPowerWatts"] == 90.0
+
+    ups_tower = shelf_items["ubiquiti-ups-tower-us"]
+    assert ups_tower["power"]["upsCapacityVa"] == 1000.0
+    assert ups_tower["power"]["upsBatteryWh"] == 108.0
+
+    udr7 = shelf_items["ubiquiti-udr7"]
+    udr7_ac = next(p for p in udr7["ports"] if p["portId"] == "ac-in")
+    assert udr7_ac["connector"] == "c8"
+    assert udr7["power"]["maxPowerWatts"] == 26.0

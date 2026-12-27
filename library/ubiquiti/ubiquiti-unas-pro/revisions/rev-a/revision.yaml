@@ -82,10 +82,14 @@ drive_bay_arrays:
   - id: front-lff
     face: front
     form_factor: "3.5"
+    accepted_form_factors:
+      - "3.5"
+      - "2.5"
     count: 7
     rows: 2
     cols: 4
     orientation: horizontal
+    hot_swap: true
     media: sata
     supported_interfaces:
       - sata

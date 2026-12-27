@@ -6,9 +6,9 @@ part_numbers:
   - UNAS-Pro-8
 notes: >-
   2U full-depth (480.0 mm) 8-bay 3.5"/2.5" SATA hot-swap rack NAS (4x2
-  horizontal grid). Rear panel houses 2x M.2 NVMe cache bays (non-hot-swap,
-  modeled as storage module_bays), 1x 10GbE RJ45, 2x 10G SFP+, and dual
-  hot-swappable 550W AC PSUs (250W max, 225W drive budget).
+  horizontal grid). Rear panel houses 2x M.2 NVMe cache bays (non-hot-swap),
+  1x 10GbE RJ45, 2x 10G SFP+, and dual hot-swappable 550W AC PSUs (250W max,
+  225W drive budget).
 u_height: 2
 is_full_depth: true
 depth_mm: 480.0
@@ -95,10 +95,14 @@ drive_bay_arrays:
   - id: front-lff
     face: front
     form_factor: "3.5"
+    accepted_form_factors:
+      - "3.5"
+      - "2.5"
     count: 8
     rows: 2
     cols: 4
     orientation: horizontal
+    hot_swap: true
     media: sata
     supported_interfaces:
       - sata
@@ -117,29 +121,26 @@ drive_bay_arrays:
       - {bay: 5, populated: false, media: sata, label: Bay 6}
       - {bay: 6, populated: false, media: sata, label: Bay 7}
       - {bay: 7, populated: false, media: sata, label: Bay 8}
+  - id: rear-nvme-cache
+    face: rear
+    form_factor: m.2
+    count: 2
+    rows: 1
+    cols: 2
+    orientation: horizontal
+    hot_swap: false
+    media: nvme
+    supported_interfaces:
+      - nvme
+    bbox:
+      x_mm: 180.0
+      y_mm: 60.0
+      w_mm: 60.0
+      h_mm: 14.0
+    slots:
+      - {bay: 0, populated: false, media: nvme, label: M.2 Cache 1}
+      - {bay: 1, populated: false, media: nvme, label: M.2 Cache 2}
 module_bays:
-  - id: nvme-cache-1
-    width_mm: 28.0
-    height_mm: 14.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - m2-nvme
-    face: rear
-    bay_kind: storage
-    hot_swappable: false
-    dx_mm: 180.0
-    dy_mm: 60.0
-  - id: nvme-cache-2
-    width_mm: 28.0
-    height_mm: 14.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - m2-nvme
-    face: rear
-    bay_kind: storage
-    hot_swappable: false
-    dx_mm: 212.0
-    dy_mm: 60.0
   - id: psu-bay-1
     width_mm: 74.0
     height_mm: 38.0

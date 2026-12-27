@@ -68,13 +68,14 @@ _ROLE_TO_METADATA_KEY: dict[str, str] = {
 }
 
 
-def _select_primary_drive_bays(arrays: list[DriveBayArray]) -> DriveBayArray | None:
+def _serialize_drive_bay_arrays(
+    arrays: list[DriveBayArray],
+) -> dict[str, Any] | list[dict[str, Any]] | None:
     if not arrays:
         return None
-    for array in arrays:
-        if array.face == "front":
-            return array
-    return arrays[0]
+    if len(arrays) == 1:
+        return _serialize_drive_bays(arrays[0])
+    return [_serialize_drive_bays(array) for array in arrays]
 
 
 def _serialize_inline_drive(drive: InlineDriveSpec) -> dict[str, Any]:
@@ -103,12 +104,21 @@ def _serialize_drive_bays(array: DriveBayArray) -> dict[str, Any]:
         "formFactor": array.form_factor,
         "count": array.count,
     }
+    if array.accepted_form_factors:
+        result["acceptedFormFactors"] = list(array.accepted_form_factors)
     if array.rows is not None:
         result["rows"] = array.rows
     if array.cols is not None:
         result["cols"] = array.cols
     result["orientation"] = array.orientation
     result["face"] = array.face
+    if array.hot_swap is not None:
+        result["hotSwap"] = array.hot_swap
+    if array.bbox is not None:
+        result["dxMm"] = array.bbox.x_mm
+        result["dyMm"] = array.bbox.y_mm
+        result["widthMm"] = array.bbox.w_mm
+        result["heightMm"] = array.bbox.h_mm
     if array.media is not None:
         result["media"] = array.media
     if array.supported_interfaces:
@@ -158,6 +168,14 @@ def _attach_port_capabilities(entry: dict[str, Any], port: PortSpec) -> None:
         entry["poeWatts"] = port.poe_watts
     if port.max_bandwidth_gbps is not None:
         entry["maxBandwidthGbps"] = port.max_bandwidth_gbps
+    if port.outlet_bank is not None:
+        entry["outletBank"] = port.outlet_bank
+    if port.switched is not None:
+        entry["switched"] = port.switched
+    if port.battery_backed is not None:
+        entry["batteryBacked"] = port.battery_backed
+    if port.surge_protected is not None:
+        entry["surgeProtected"] = port.surge_protected
 
 
 def _serialize_port_spec(port: PortSpec) -> dict[str, Any]:
@@ -293,6 +311,18 @@ def _serialize_device_power(power: DevicePowerSpec) -> dict[str, Any]:
         out["heatDissipationBtuHr"] = power.heat_dissipation_btu_hr
     if power.ups_battery_backup is not None:
         out["upsBatteryBackup"] = power.ups_battery_backup
+    if power.ups_capacity_va is not None:
+        out["upsCapacityVa"] = power.ups_capacity_va
+    if power.ups_battery_wh is not None:
+        out["upsBatteryWh"] = power.ups_battery_wh
+    if power.ups_runtime_full_load_min is not None:
+        out["upsRuntimeFullLoadMin"] = power.ups_runtime_full_load_min
+    if power.ups_runtime_half_load_min is not None:
+        out["upsRuntimeHalfLoadMin"] = power.ups_runtime_half_load_min
+    if power.nominal_voltage_v is not None:
+        out["nominalVoltageV"] = power.nominal_voltage_v
+    if power.max_input_amps is not None:
+        out["maxInputAmps"] = power.max_input_amps
     return out
 
 
@@ -431,12 +461,12 @@ def _serialize_shelf_item(
     out_dir: Path | None = None,
     rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
 ) -> dict[str, Any]:
-    out: dict[str, Any] = {
-        "slug": item.slug,
-        "name": item.name,
-        "widthMm": item.width_mm,
-        "heightMm": item.height_mm,
-    }
+    out: dict[str, Any] = {"slug": item.slug}
+    if item.manufacturer is not None:
+        out["manufacturer"] = item.manufacturer
+    out["name"] = item.name
+    out["widthMm"] = item.width_mm
+    out["heightMm"] = item.height_mm
     if item.depth_mm is not None:
         out["depthMm"] = item.depth_mm
     if item.weight_kg is not None:
@@ -455,6 +485,13 @@ def _serialize_shelf_item(
                 rasterize_component_svg_fn=rasterize_component_svg_fn,
             )
         )
+    serialized_bays = _serialize_drive_bay_arrays(item.drive_bays)
+    if serialized_bays is not None:
+        out["driveBays"] = serialized_bays
+    if item.power is not None:
+        power_out = _serialize_device_power(item.power)
+        if power_out:
+            out["power"] = power_out
     out["ports"] = [_serialize_port_coord(port) for port in item.ports]
     return out
 
@@ -599,6 +636,8 @@ def build_device_metadata(
     }
     if revision.width_mm is not None:
         metadata["widthMm"] = revision.width_mm
+    if revision.height_mm is not None:
+        metadata["heightMm"] = revision.height_mm
     if revision.depth_mm is not None:
         metadata["depthMm"] = revision.depth_mm
     if revision.mount_kit is not None:
@@ -609,9 +648,9 @@ def build_device_metadata(
         shelf_out = _serialize_shelf(revision.shelf)
         if shelf_out:
             metadata["shelf"] = shelf_out
-    primary_bays = _select_primary_drive_bays(revision.drive_bay_arrays)
-    if primary_bays is not None:
-        metadata["driveBays"] = _serialize_drive_bays(primary_bays)
+    serialized_bays = _serialize_drive_bay_arrays(revision.drive_bay_arrays)
+    if serialized_bays is not None:
+        metadata["driveBays"] = serialized_bays
     if revision.pcie_slots:
         metadata["pcieSlots"] = [_serialize_pcie_slot(slot) for slot in revision.pcie_slots]
     if revision.module_bays:
@@ -621,6 +660,40 @@ def build_device_metadata(
         if power_out:
             metadata["power"] = power_out
     return metadata
+
+
+def build_zero_u_pdu_spec(
+    device: DeviceDefinition,
+    revision: DeviceRevision,
+    *,
+    export_slug: str | None = None,
+    image_href: str | None = None,
+) -> dict[str, Any]:
+    """Project a 0U vertical PDU revision into rack-design ZeroUPduCatalogSpec."""
+    slug = export_slug or make_export_slug(device.slug, revision.rev_id)
+    out: dict[str, Any] = {
+        "slug": slug,
+        "manufacturer": device.manufacturer,
+        "name": f"{device.manufacturer} {device.model}",
+        "heightMm": revision.height_mm,
+        "widthMm": revision.width_mm,
+    }
+    if revision.depth_mm is not None:
+        out["depthMm"] = revision.depth_mm
+    if revision.weight_kg is not None:
+        out["weightKg"] = revision.weight_kg
+    if image_href is not None:
+        out["imageHref"] = image_href
+    if revision.power is not None:
+        power_out = _serialize_device_power(revision.power)
+        if power_out:
+            out["power"] = power_out
+    out["ports"] = [
+        _serialize_port_coord(port)
+        for port in revision.ports
+        if port.dx_mm is not None or port.nx is not None
+    ]
+    return out
 
 
 def build_port_overlay(
@@ -676,28 +749,43 @@ def _export_variant_asset(
     asset_ref: AssetRef,
     revision: DeviceRevision,
     rasterize_svg_fn: RasterizeSvgFn | None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
 ) -> str | None:
     filename = f"{face}.png" if variant_name == "default" else f"{face}-{variant_name}.png"
     rel_href = f"assets/{export_slug}/{filename}"
     validate_relative_asset_path(rel_href, allowed_exts=(".png",))
     dst_path = out_dir / rel_href
 
-    if asset_ref.svg is not None and rasterize_svg_fn is not None:
+    if asset_ref.svg is not None:
         svg_src = resolve_contained_path(rev_dir, asset_ref.svg)
         if svg_src.is_file():
-            dst_path.parent.mkdir(parents=True, exist_ok=True)
-            rasterize_svg_fn(svg_src, dst_path, revision.u_height, "clear-opening")
-            return rel_href
+            if (
+                revision.u_height == 0
+                and revision.width_mm is not None
+                and revision.height_mm is not None
+                and rasterize_component_svg_fn is not None
+            ):
+                dst_path.parent.mkdir(parents=True, exist_ok=True)
+                rasterize_component_svg_fn(svg_src, dst_path, revision.width_mm, revision.height_mm)
+                return rel_href
+            if revision.u_height >= 1 and rasterize_svg_fn is not None:
+                dst_path.parent.mkdir(parents=True, exist_ok=True)
+                rasterize_svg_fn(svg_src, dst_path, revision.u_height, "clear-opening")
+                return rel_href
 
     if asset_ref.raster is not None:
         raster_src = resolve_contained_path(rev_dir, asset_ref.raster)
         if raster_src.is_file():
-            _export_raster_as_clear_opening_png(
-                raster_src,
-                dst_path,
-                u_height=revision.u_height,
-                crop_frame=revision.crop_frame,
-            )
+            if revision.u_height == 0:
+                dst_path.parent.mkdir(parents=True, exist_ok=True)
+                open_image_safe(raster_src).save(dst_path, format="PNG")
+            else:
+                _export_raster_as_clear_opening_png(
+                    raster_src,
+                    dst_path,
+                    u_height=revision.u_height,
+                    crop_frame=revision.crop_frame,
+                )
             return rel_href
 
     return None
@@ -710,6 +798,7 @@ def _build_placement_and_faceplates(
     export_slug: str,
     revision: DeviceRevision,
     rasterize_svg_fn: RasterizeSvgFn | None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     variant_hrefs: dict[str, dict[str, str]] = {"front": {}, "rear": {}}
     svg_sources: dict[str, dict[str, str]] = {"front": {}, "rear": {}}
@@ -740,6 +829,7 @@ def _build_placement_and_faceplates(
                 asset_ref=asset_ref,
                 revision=revision,
                 rasterize_svg_fn=rasterize_svg_fn,
+                rasterize_component_svg_fn=rasterize_component_svg_fn,
             )
             if exported_href is not None:
                 variant_hrefs[face_name][variant_name] = exported_href
@@ -752,7 +842,7 @@ def _build_placement_and_faceplates(
     placement["variants"] = variant_hrefs
 
     faceplates: dict[str, Any] = {
-        "cropFrame": "clear-opening",
+        "cropFrame": "vertical-0u" if revision.u_height == 0 else "clear-opening",
         "svgSources": svg_sources,
     }
     return placement, faceplates
@@ -772,8 +862,10 @@ def _export_loaded_device(
     out_dir: Path,
     include_default_aliases: bool,
     rasterize_svg_fn: RasterizeSvgFn | None,
+    rasterize_component_svg_fn: RasterizeComponentSvgFn | None,
     index_devices: list[dict[str, Any]],
     default_aliases: dict[str, str],
+    zero_u_pdus: list[dict[str, Any]],
 ) -> None:
     device = loaded.device
     for rev_id in sorted(loaded.revisions):
@@ -786,6 +878,7 @@ def _export_loaded_device(
             export_slug=export_slug,
             revision=revision,
             rasterize_svg_fn=rasterize_svg_fn,
+            rasterize_component_svg_fn=rasterize_component_svg_fn,
         )
 
         payload: dict[str, Any] = {
@@ -799,6 +892,16 @@ def _export_loaded_device(
             "placementDefaults": placement,
             "faceplates": faceplates,
         }
+        if revision.u_height == 0:
+            zero_u_spec = build_zero_u_pdu_spec(
+                device,
+                revision,
+                export_slug=export_slug,
+                image_href=placement.get("imageHref"),
+            )
+            payload["zeroUPdu"] = zero_u_spec
+            zero_u_pdus.append(zero_u_spec)
+
         payload_rel = f"devices/{export_slug}.json"
         _write_json(out_dir / payload_rel, payload)
 
@@ -819,12 +922,21 @@ def _export_loaded_device(
 
         if include_default_aliases and is_default:
             default_aliases[device.slug] = export_slug
-            alias_payload = {
+            alias_payload: dict[str, Any] = {
                 **payload,
                 "aliasOf": export_slug,
                 "metadata": build_device_metadata(device, revision, export_slug=device.slug),
                 "overlay": build_port_overlay(device, revision, export_slug=device.slug),
             }
+            if revision.u_height == 0:
+                alias_zero_u = build_zero_u_pdu_spec(
+                    device,
+                    revision,
+                    export_slug=device.slug,
+                    image_href=placement.get("imageHref"),
+                )
+                alias_payload["zeroUPdu"] = alias_zero_u
+                zero_u_pdus.append(alias_zero_u)
             _write_json(out_dir / f"devices/{device.slug}.json", alias_payload)
 
 
@@ -845,19 +957,6 @@ def export_rack_design(
             msg = f"Device {device_slug!r} not found in {library_dir}"
             raise LibraryError(msg)
 
-    index_devices: list[dict[str, Any]] = []
-    default_aliases: dict[str, str] = {}
-
-    for loaded in devices:
-        _export_loaded_device(
-            loaded,
-            out_dir=out_dir,
-            include_default_aliases=include_default_aliases,
-            rasterize_svg_fn=rasterize_svg_fn,
-            index_devices=index_devices,
-            default_aliases=default_aliases,
-        )
-
     effective_component_rasterizer: RasterizeComponentSvgFn | None = rasterize_component_svg_fn
     if effective_component_rasterizer is None and rasterize_svg_fn is not None:
 
@@ -867,6 +966,22 @@ def export_rack_design(
             rasterize_component_svg_to_png(svg_p, png_p, width_mm=w_mm, height_mm=h_mm)
 
         effective_component_rasterizer = _default_component_rasterizer
+
+    index_devices: list[dict[str, Any]] = []
+    default_aliases: dict[str, str] = {}
+    zero_u_pdus: list[dict[str, Any]] = []
+
+    for loaded in devices:
+        _export_loaded_device(
+            loaded,
+            out_dir=out_dir,
+            include_default_aliases=include_default_aliases,
+            rasterize_svg_fn=rasterize_svg_fn,
+            rasterize_component_svg_fn=effective_component_rasterizer,
+            index_devices=index_devices,
+            default_aliases=default_aliases,
+            zero_u_pdus=zero_u_pdus,
+        )
 
     catalog = load_catalog(library_dir)
     catalog_dir = library_dir / "catalog"
@@ -925,6 +1040,11 @@ def export_rack_design(
             "cables",
             "catalog/cables.json",
             [_serialize_cable_catalog(c) for c in catalog.cables],
+        ),
+        (
+            "zeroUPdus",
+            "catalog/zero-u-pdus.json",
+            zero_u_pdus,
         ),
     )
     catalog_index: dict[str, dict[str, Any]] = {}

@@ -61,9 +61,11 @@ SCHEMA_REGISTRY: dict[SupportedSchemaVersion, SchemaVersionDescriptor] = {
         version="1.1.0",
         label="v1.1.0 (current)",
         description=(
-            "Adds port capabilities, cable adapters, drive interfaces, PCIe slots/cards, "
-            "sub-width mount kits, module bays/modules, rack shelves/items, rack/cabinet "
-            "enclosures, and component catalogs."
+            "Adds port capabilities and outlet metadata, 0U vertical port-bearing PDUs, "
+            "AC connectors (c8, nema-5-20, nema-l5-30), UPS/PDU power metadata, cable adapters, "
+            "M.2/combo/multi-array drive bays, PCIe slots/cards, sub-width mount kits, "
+            "module bays/modules, rack shelves/items with drive bays and power, "
+            "rack/cabinet enclosures, and component catalogs."
         ),
     ),
 }

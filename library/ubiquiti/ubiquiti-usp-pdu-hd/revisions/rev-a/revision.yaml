@@ -1,0 +1,576 @@
+schema_version: "1.1.0"
+rev_id: rev-a
+label: Rev A — 0U Vertical 24-Outlet Smart PDU + 4x USB-C (US, NEMA L5-30P 30A)
+release_year: 2024
+part_numbers:
+  - USP-PDU-HD
+notes: >-
+  0U vertical rack-mount smart PDU (1485.0 x 55.0 x 56.0 mm, 6.3 kg) for 36U+
+  cabinets, rated 125V AC 30A max (24A derated, 3750W max / 3000W continuous)
+  with attached 3m NEMA L5-30P locking input cord. Front strip houses 24x
+  individually switched NEMA 5-15R outlets in two 12-outlet banks (Bank 1 ports
+  1-12 and Bank 2 ports 17-28, each bank rated 15A max / 1875W), 4x switched
+  USB-C power ports (5V 2A each, 20W total), 1.3-inch auto-rotating touchscreen,
+  1x 10/100 MbE RJ45 management port, and 3x 1GbE RJ45 network redundancy ports.
+u_height: 0
+is_full_depth: false
+width_mm: 55.0
+height_mm: 1485.0
+depth_mm: 56.0
+weight_kg: 6.3
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+  - port_id: ac-out-1
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 60.0
+    exit_dir: out
+    label: Bank 1 Outlet 1
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-2
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 105.0
+    exit_dir: out
+    label: Bank 1 Outlet 2
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-3
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 150.0
+    exit_dir: out
+    label: Bank 1 Outlet 3
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-4
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 195.0
+    exit_dir: out
+    label: Bank 1 Outlet 4
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-5
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 240.0
+    exit_dir: out
+    label: Bank 1 Outlet 5
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-6
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 285.0
+    exit_dir: out
+    label: Bank 1 Outlet 6
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-7
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 330.0
+    exit_dir: out
+    label: Bank 1 Outlet 7
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-8
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 375.0
+    exit_dir: out
+    label: Bank 1 Outlet 8
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-9
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 420.0
+    exit_dir: out
+    label: Bank 1 Outlet 9
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-10
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 465.0
+    exit_dir: out
+    label: Bank 1 Outlet 10
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-11
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 510.0
+    exit_dir: out
+    label: Bank 1 Outlet 11
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-12
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 555.0
+    exit_dir: out
+    label: Bank 1 Outlet 12
+    max_power_watts: 1875.0
+    outlet_bank: bank-1
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: usb-c-1
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 18.0
+    dy_mm: 640.0
+    exit_dir: out
+    label: USB-C 1
+    max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: usb-c-2
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 37.0
+    dy_mm: 640.0
+    exit_dir: out
+    label: USB-C 2
+    max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: usb-c-3
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 18.0
+    dy_mm: 660.0
+    exit_dir: out
+    label: USB-C 3
+    max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: usb-c-4
+    face: front
+    physical_connector: usb-c
+    category: power
+    role: power
+    direction: output
+    dx_mm: 37.0
+    dy_mm: 660.0
+    exit_dir: out
+    label: USB-C 4
+    max_power_watts: 10.0
+    outlet_bank: usb-c
+    switched: true
+    supported_cables:
+      - usb
+      - power-dc
+  - port_id: mgmt
+    face: front
+    physical_connector: rj45-mgmt
+    role: interface
+    dx_mm: 18.0
+    dy_mm: 775.0
+    exit_dir: out
+    label: MGMT
+    max_speed_gbps: 0.1
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: gbe-1
+    face: front
+    physical_connector: 1000base-t
+    role: interface
+    dx_mm: 37.0
+    dy_mm: 775.0
+    exit_dir: out
+    label: GbE 1
+    max_speed_gbps: 1.0
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: gbe-2
+    face: front
+    physical_connector: 1000base-t
+    role: interface
+    dx_mm: 18.0
+    dy_mm: 800.0
+    exit_dir: out
+    label: GbE 2
+    max_speed_gbps: 1.0
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: gbe-3
+    face: front
+    physical_connector: 1000base-t
+    role: interface
+    dx_mm: 37.0
+    dy_mm: 800.0
+    exit_dir: out
+    label: GbE 3
+    max_speed_gbps: 1.0
+    supported_cables:
+      - cat6
+      - cat6a-utp
+  - port_id: ac-out-13
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 865.0
+    exit_dir: out
+    label: Bank 2 Outlet 13
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-14
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 910.0
+    exit_dir: out
+    label: Bank 2 Outlet 14
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-15
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 955.0
+    exit_dir: out
+    label: Bank 2 Outlet 15
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-16
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1000.0
+    exit_dir: out
+    label: Bank 2 Outlet 16
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-17
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1045.0
+    exit_dir: out
+    label: Bank 2 Outlet 17
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-18
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1090.0
+    exit_dir: out
+    label: Bank 2 Outlet 18
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-19
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1135.0
+    exit_dir: out
+    label: Bank 2 Outlet 19
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-20
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1180.0
+    exit_dir: out
+    label: Bank 2 Outlet 20
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-21
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1225.0
+    exit_dir: out
+    label: Bank 2 Outlet 21
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-22
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1270.0
+    exit_dir: out
+    label: Bank 2 Outlet 22
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-23
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1315.0
+    exit_dir: out
+    label: Bank 2 Outlet 23
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-out-24
+    face: front
+    physical_connector: nema-5-15r
+    category: power
+    role: power
+    direction: output
+    dx_mm: 27.5
+    dy_mm: 1360.0
+    exit_dir: out
+    label: Bank 2 Outlet 24
+    max_power_watts: 1875.0
+    outlet_bank: bank-2
+    switched: true
+    battery_backed: false
+    surge_protected: false
+    supported_cables:
+      - power-ac
+  - port_id: ac-in
+    face: front
+    physical_connector: nema-l5-30p
+    category: power
+    role: power
+    direction: input
+    dx_mm: 27.5
+    dy_mm: 1435.0
+    exit_dir: out
+    label: AC In (L5-30P)
+    max_power_watts: 3750.0
+    supported_cables:
+      - power-ac
+drive_bay_arrays: []
+power:
+  max_power_watts: 3750.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  ups_battery_backup: false
+  nominal_voltage_v: 125.0
+  max_input_amps: 30.0

@@ -29,7 +29,7 @@
 <div class="rdl-rev-panels">
 <section class="rdl-rev-panel" data-revision-panel="rev-a" id="rev-panel-rev-a" aria-labelledby="rev-heading-rev-a">
 <h2 id="rev-heading-rev-a">Rev A — 2U 1920VA Pure Sine Wave UPS (US, NEMA 5-20) <span class="rdl-badge rdl-badge--default">Default Revision</span></h2>
-<p class="rdl-rev-notes">2U full-depth (630.0 mm, 32.0 kg) line-interactive pure sine wave UPS (1920VA / 1920W, 120V AC, 16A max / 20A breaker) with 3.7-inch front touchscreen and hot-swappable 72V 10Ah (720Wh) lead-acid battery pack (9 min full load, 22 min half load). Rear panel provides attached NEMA 5-20P cord, 8x individually switched NEMA 5-20R battery+surge outlets (downcast to nema-5-15 in rack-design), EPO terminal, 10/100 RJ45 management, and 1GbE RJ45 surge in/out.</p>
+<p class="rdl-rev-notes">2U full-depth (630.0 mm, 32.0 kg) line-interactive pure sine wave UPS (1920VA / 1920W, 120V AC, 16A max / 20A breaker) with 3.7-inch front touchscreen and hot-swappable 72V 10Ah (720Wh) lead-acid battery pack (9 min full load, 22 min half load). Rear panel provides attached NEMA 5-20P cord, 8x individually switched NEMA 5-20R battery+surge outlets, EPO terminal, 10/100 RJ45 management, and 1GbE RJ45 surge in/out.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
 <div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
@@ -40,7 +40,7 @@
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2025</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>UPS-2U-Pro-US</code></dd></div>
 <div class="rdl-spec-item"><dt>Export Slug</dt><dd><code>ubiquiti-ups-2u-pro-us--rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Power</dt><dd>1920W max · 1x PSU · UPS battery backup</dd></div>
+<div class="rdl-spec-item"><dt>Power</dt><dd>1920 VA · 1920W max · 120V / 16A · 720 Wh battery · runtime 9m full / 22m half · 1x PSU · UPS battery backup</dd></div>
 </dl>
 <h3>Faceplates &amp; Variants</h3>
 <div class="rdl-variants-grid">
@@ -70,15 +70,15 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>ac-in</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>input · 1920W · power-ac</td><td>46.0</td><td>64.0</td><td>out</td><td>AC In (5-20P)</td></tr>
-<tr><td><code>ac-out-1</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>110.0</td><td>28.0</td><td>out</td><td>Outlet 1</td></tr>
-<tr><td><code>ac-out-2</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>146.0</td><td>28.0</td><td>out</td><td>Outlet 2</td></tr>
-<tr><td><code>ac-out-3</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>182.0</td><td>28.0</td><td>out</td><td>Outlet 3</td></tr>
-<tr><td><code>ac-out-4</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>218.0</td><td>28.0</td><td>out</td><td>Outlet 4</td></tr>
-<tr><td><code>ac-out-5</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>110.0</td><td>62.0</td><td>out</td><td>Outlet 5</td></tr>
-<tr><td><code>ac-out-6</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>146.0</td><td>62.0</td><td>out</td><td>Outlet 6</td></tr>
-<tr><td><code>ac-out-7</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>182.0</td><td>62.0</td><td>out</td><td>Outlet 7</td></tr>
-<tr><td><code>ac-out-8</code></td><td>rear</td><td><code>nema-5-20</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 1920W · power-ac</td><td>218.0</td><td>62.0</td><td>out</td><td>Outlet 8</td></tr>
+<tr><td><code>ac-in</code></td><td>rear</td><td><code>nema-5-20p</code></td><td><code>nema-5-20</code></td><td>power</td><td>input · 1920W · power-ac</td><td>46.0</td><td>64.0</td><td>out</td><td>AC In (5-20P)</td></tr>
+<tr><td><code>ac-out-1</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>110.0</td><td>28.0</td><td>out</td><td>Outlet 1</td></tr>
+<tr><td><code>ac-out-2</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>146.0</td><td>28.0</td><td>out</td><td>Outlet 2</td></tr>
+<tr><td><code>ac-out-3</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>182.0</td><td>28.0</td><td>out</td><td>Outlet 3</td></tr>
+<tr><td><code>ac-out-4</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>218.0</td><td>28.0</td><td>out</td><td>Outlet 4</td></tr>
+<tr><td><code>ac-out-5</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>110.0</td><td>62.0</td><td>out</td><td>Outlet 5</td></tr>
+<tr><td><code>ac-out-6</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>146.0</td><td>62.0</td><td>out</td><td>Outlet 6</td></tr>
+<tr><td><code>ac-out-7</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>182.0</td><td>62.0</td><td>out</td><td>Outlet 7</td></tr>
+<tr><td><code>ac-out-8</code></td><td>rear</td><td><code>nema-5-20r</code></td><td><code>nema-5-20</code></td><td>power</td><td>output · 1920W · bank: battery-surge · switched · battery-backed · surge-protected · power-ac</td><td>218.0</td><td>62.0</td><td>out</td><td>Outlet 8</td></tr>
 <tr><td><code>epo</code></td><td>rear</td><td><code>dc-terminal</code></td><td><code>dc-terminal</code></td><td>console</td><td>power-dc</td><td>344.0</td><td>44.0</td><td>out</td><td>EPO</td></tr>
 <tr><td><code>mgmt</code></td><td>rear</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>0.1 Gbps · cat6, cat6a-utp</td><td>392.0</td><td>64.0</td><td>out</td><td>MGMT</td></tr>
 <tr><td><code>surge-in</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>416.0</td><td>64.0</td><td>out</td><td>Surge In</td></tr>
