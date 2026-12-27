@@ -10,7 +10,9 @@ from PIL import Image
 from rack_design_library.logic.extraction import build_drive_bay_array, stamp_port_grid
 from rack_design_library.logic.faceplate_svg import (
     rasterize_svg_to_png,
+    render_device_depth_svg,
     render_faceplate_svg,
+    render_rack_profile_svg,
     sanitize_svg,
 )
 from rack_design_library.logic.imaging import target_dimensions_px
@@ -337,3 +339,56 @@ def test_rasterize_svg_to_png_clear_opening_and_panel(tmp_path: Path) -> None:
     rasterize_svg_to_png(svg_path, panel_png, u_height=2, crop_frame="panel", px_per_mm=2.0)
     with Image.open(panel_png) as img:
         assert img.size == target_dimensions_px(2, "panel", 2.0)
+
+
+def test_dual_face_module_bay_and_side_profile_svgs() -> None:
+    from rack_design_library.models import (
+        EnclosureFanSpec,
+        EnclosurePanelSpec,
+        ModuleBaySpec,
+        RackEnclosureSpec,
+        RackModelSpec,
+    )
+
+    device, revision = _sample_device_and_revision()
+    dual_rev = revision.model_copy(
+        update={
+            "depth_mm": 450.0,
+            "is_full_depth": False,
+            "module_bays": [ModuleBaySpec(id="dual-bay-1", width_mm=108.0, face="both")],
+        }
+    )
+    front_svg = render_faceplate_svg(device, dual_rev, face="front")
+    rear_svg = render_faceplate_svg(device, dual_rev, face="rear")
+    assert 'id="module-bay-dual-bay-1"' in front_svg
+    assert 'id="module-bay-dual-bay-1"' in rear_svg
+
+    depth_svg = render_device_depth_svg(device, dual_rev)
+    assert sanitize_svg(depth_svg).startswith("<svg ")
+    assert 'class="rdl-depth-svg"' in depth_svg
+    assert "450 mm (17.7 in)" in depth_svg
+
+    rack = RackModelSpec(
+        slug="test-12u-cab",
+        manufacturer="Acme",
+        name="Acme 12U Cabinet",
+        u_height=12,
+        width_mm=600,
+        depth_mm=900.0,
+        usable_depth_mm=780.0,
+        enclosure=RackEnclosureSpec(
+            front_door=EnclosurePanelSpec(material="glass", opacity=0.35, lockable=True),
+            rear_door=EnclosurePanelSpec(material="mesh", lockable=True),
+            left_panel=EnclosurePanelSpec(material="solid"),
+            right_panel=EnclosurePanelSpec(material="solid"),
+            top_panel=EnclosurePanelSpec(
+                material="perforated",
+                fans=EnclosureFanSpec(count=2, diameter_mm=120.0, airflow="exhaust"),
+            ),
+        ),
+    )
+    rack_svg = render_rack_profile_svg(rack)
+    assert sanitize_svg(rack_svg).startswith("<svg ")
+    assert 'class="rdl-rack-profile-svg"' in rack_svg
+    assert "900 mm (35.4 in)" in rack_svg
+    assert "780 mm usable" in rack_svg

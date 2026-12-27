@@ -22,7 +22,9 @@ from rack_design_library.models import (
     DeviceRevision,
     DriveBayArray,
     DriveMediaType,
+    EnclosureMaterial,
     PortSpec,
+    RackModelSpec,
     VariantState,
     ViewFace,
     downcast_connector,
@@ -573,7 +575,7 @@ def _draw_pcie_slots(parent: ET.Element, revision: DeviceRevision, face: ViewFac
 
 
 def _draw_module_bays(parent: ET.Element, revision: DeviceRevision, face: ViewFace) -> None:
-    matching = [bay for bay in revision.module_bays if (bay.face or "front") == face]
+    matching = [bay for bay in revision.module_bays if (bay.face or "front") in (face, "both")]
     if not matching:
         return
 
@@ -1102,3 +1104,439 @@ def rasterize_svg_to_png(
     png_path.parent.mkdir(parents=True, exist_ok=True)
     png_path.write_bytes(png_bytes)
     return png_path
+
+
+def _panel_material_class(material: EnclosureMaterial) -> str:
+    if material == "open":
+        return "rdl-side-panel-open"
+    if material in ("glass", "acrylic"):
+        return "rdl-side-panel-glass"
+    if material in ("mesh", "perforated"):
+        return "rdl-side-panel-mesh"
+    return "rdl-side-panel-solid"
+
+
+def render_device_depth_svg(
+    device: DeviceDefinition,
+    revision: DeviceRevision,
+    *,
+    reference_depth_mm: float = 1000.0,
+) -> str:
+    """Generate a theme-adaptive side-profile depth preview SVG for a device revision."""
+    depth_mm = revision.depth_mm if revision.depth_mm is not None else 0.0
+    scale_depth = max(reference_depth_mm, depth_mm + 100.0) if depth_mm > 0 else reference_depth_mm
+    usable_ref_mm = max(100.0, scale_depth - 150.0)
+
+    vb_w = 360.0
+    vb_h = 116.0
+    rail_x0 = 36.0
+    rail_span_px = 296.0
+    rail_y0 = 20.0
+    rail_h = 62.0
+
+    usable_x1 = rail_x0 + rail_span_px * (usable_ref_mm / scale_depth)
+    outer_x1 = rail_x0 + rail_span_px
+
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {
+            "viewBox": f"0 0 {vb_w:.0f} {vb_h:.0f}",
+            "class": "rdl-depth-svg",
+            "role": "img",
+            "aria-label": (
+                f"{device.manufacturer} {device.model} ({revision.rev_id}) side depth profile"
+            ),
+        },
+    )
+    depth_in = depth_mm / 25.4
+    _el(
+        root,
+        "title",
+        text=(
+            f"{device.manufacturer} {device.model} ({revision.rev_id}) side profile — "
+            f"{depth_mm:g} mm ({depth_in:.1f} in)"
+        ),
+    )
+
+    # Reference rack enclosure outline (outer depth)
+    _el(
+        root,
+        "rect",
+        {
+            "x": f"{rail_x0:.1f}",
+            "y": f"{rail_y0:.1f}",
+            "width": f"{rail_span_px:.1f}",
+            "height": f"{rail_h:.1f}",
+            "rx": "3",
+            "class": "rdl-side-rack-frame",
+            "fill": "none",
+            "stroke": "#64748b",
+            "stroke-width": "1",
+            "stroke-dasharray": "4 3",
+        },
+    )
+
+    # Usable depth rear rail marker
+    _el(
+        root,
+        "line",
+        {
+            "x1": f"{usable_x1:.1f}",
+            "y1": f"{rail_y0:.1f}",
+            "x2": f"{usable_x1:.1f}",
+            "y2": f"{rail_y0 + rail_h:.1f}",
+            "class": "rdl-side-usable-rail",
+            "stroke": "#94a3b8",
+            "stroke-width": "1",
+            "stroke-dasharray": "2 2",
+        },
+    )
+
+    # Front mounting rail bar
+    _el(
+        root,
+        "rect",
+        {
+            "x": f"{rail_x0 - 4.0:.1f}",
+            "y": f"{rail_y0:.1f}",
+            "width": "4.0",
+            "height": f"{rail_h:.1f}",
+            "rx": "1",
+            "class": "rdl-side-front-rail",
+            "fill": "#475569",
+        },
+    )
+
+    # Top labels
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{rail_x0:.1f}",
+            "y": "13.0",
+            "class": "rdl-side-muted",
+            "font-family": "sans-serif",
+            "font-size": "8.5",
+            "fill": "#64748b",
+        },
+        text="Front rail",
+    )
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{outer_x1:.1f}",
+            "y": "13.0",
+            "text-anchor": "end",
+            "class": "rdl-side-muted",
+            "font-family": "sans-serif",
+            "font-size": "8.5",
+            "fill": "#64748b",
+        },
+        text=f"Ref rack: {scale_depth:g} mm ({usable_ref_mm:g} mm usable)",
+    )
+
+    # Device side chassis body
+    chassis_w = max(14.0, rail_span_px * (depth_mm / scale_depth)) if depth_mm > 0 else 40.0
+    chassis_h = min(50.0, max(20.0, 14.0 + revision.u_height * 8.0))
+    chassis_y = rail_y0 + (rail_h - chassis_h) / 2.0
+
+    # Front ear flange
+    _el(
+        root,
+        "rect",
+        {
+            "x": f"{rail_x0 - 2.0:.1f}",
+            "y": f"{chassis_y - 2.0:.1f}",
+            "width": "3.0",
+            "height": f"{chassis_h + 4.0:.1f}",
+            "rx": "0.8",
+            "class": "rdl-side-ear",
+            "fill": "#0f766e",
+        },
+    )
+
+    _el(
+        root,
+        "rect",
+        {
+            "x": f"{rail_x0 + 1.0:.1f}",
+            "y": f"{chassis_y:.1f}",
+            "width": f"{chassis_w:.1f}",
+            "height": f"{chassis_h:.1f}",
+            "rx": "2.5",
+            "class": "rdl-side-chassis",
+            "fill": "#ccfbf1",
+            "stroke": "#0f766e",
+            "stroke-width": "1.4",
+        },
+    )
+
+    # U-height label inside chassis
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{rail_x0 + 1.0 + chassis_w / 2.0:.1f}",
+            "y": f"{chassis_y + chassis_h / 2.0 + 3.0:.1f}",
+            "text-anchor": "middle",
+            "class": "rdl-side-text",
+            "font-family": "sans-serif",
+            "font-size": "9.0",
+            "font-weight": "600",
+            "fill": "#0f172a",
+        },
+        text=f"{revision.u_height}U",
+    )
+
+    # Depth dimension line & callout below rack frame
+    dim_y = rail_y0 + rail_h + 13.0
+    dim_x1 = rail_x0 + 1.0 + chassis_w
+    _el(
+        root,
+        "line",
+        {
+            "x1": f"{rail_x0 + 1.0:.1f}",
+            "y1": f"{dim_y:.1f}",
+            "x2": f"{dim_x1:.1f}",
+            "y2": f"{dim_y:.1f}",
+            "class": "rdl-side-dim-line",
+            "stroke": "#0f766e",
+            "stroke-width": "1.2",
+        },
+    )
+    for tick_x in (rail_x0 + 1.0, dim_x1):
+        _el(
+            root,
+            "line",
+            {
+                "x1": f"{tick_x:.1f}",
+                "y1": f"{dim_y - 3.5:.1f}",
+                "x2": f"{tick_x:.1f}",
+                "y2": f"{dim_y + 3.5:.1f}",
+                "class": "rdl-side-dim-line",
+                "stroke": "#0f766e",
+                "stroke-width": "1.2",
+            },
+        )
+
+    depth_class = "Full depth" if revision.is_full_depth else "Short / half depth"
+    dim_label = f"{depth_mm:g} mm ({depth_in:.1f} in) · {depth_class}"
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{rail_x0:.1f}",
+            "y": f"{vb_h - 6.0:.1f}",
+            "class": "rdl-side-text",
+            "font-family": "sans-serif",
+            "font-size": "9.0",
+            "font-weight": "600",
+            "fill": "#0f172a",
+        },
+        text=dim_label,
+    )
+
+    ET.register_namespace("", SVG_NS)
+    return sanitize_svg(ET.tostring(root, encoding="unicode"))
+
+
+def render_rack_profile_svg(rack: RackModelSpec) -> str:
+    """Generate a theme-adaptive side-profile preview SVG for a rack/cabinet model."""
+    vb_w = 220.0
+    vb_h = 112.0
+
+    # Scale box proportionally while keeping both compact 6U and 42U racks legible
+    max_box_w = 132.0
+    max_box_h = 68.0
+    box_w = max(62.0, min(max_box_w, (rack.depth_mm / 1050.0) * max_box_w))
+    box_h = max(30.0, min(max_box_h, 24.0 + (rack.u_height / 42.0) * (max_box_h - 24.0)))
+    box_x = 42.0 + (max_box_w - box_w) / 2.0
+    box_y = 18.0 + (max_box_h - box_h) / 2.0
+
+    enc = rack.enclosure
+    side_mat: EnclosureMaterial = (
+        enc.left_panel.material
+        if enc.left_panel is not None
+        else (enc.right_panel.material if enc.right_panel is not None else "open")
+    )
+    front_mat: EnclosureMaterial = enc.front_door.material if enc.front_door is not None else "open"
+    rear_mat: EnclosureMaterial = enc.rear_door.material if enc.rear_door is not None else "open"
+    top_mat: EnclosureMaterial = enc.top_panel.material if enc.top_panel is not None else "open"
+
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {
+            "viewBox": f"0 0 {vb_w:.0f} {vb_h:.0f}",
+            "class": "rdl-rack-profile-svg",
+            "role": "img",
+            "aria-label": f"{rack.name} side profile",
+        },
+    )
+    _el(
+        root,
+        "title",
+        text=(
+            f"{rack.name} — {rack.u_height}U, {rack.width_mm}x{rack.depth_mm:g} mm "
+            f"({rack.usable_depth_mm:g} mm usable)"
+        ),
+    )
+
+    # Side panel body
+    body_attrs: dict[str, str] = {
+        "x": f"{box_x:.1f}",
+        "y": f"{box_y:.1f}",
+        "width": f"{box_w:.1f}",
+        "height": f"{box_h:.1f}",
+        "rx": "2",
+        "class": f"rdl-side-cabinet {_panel_material_class(side_mat)}",
+        "fill": "#f8fafc" if side_mat == "open" else "#e2e8f0",
+        "stroke": "#475569",
+        "stroke-width": "1.2",
+    }
+    if side_mat == "open":
+        body_attrs["stroke-dasharray"] = "3 2"
+    _el(root, "rect", body_attrs)
+
+    # Usable depth internal mounting rails
+    slack_ratio = max(0.0, (rack.depth_mm - rack.usable_depth_mm) / rack.depth_mm)
+    front_setback_px = box_w * slack_ratio * 0.4
+    usable_w_px = max(8.0, box_w * (rack.usable_depth_mm / rack.depth_mm))
+    front_rail_x = box_x + front_setback_px
+    rear_rail_x = min(box_x + box_w - 2.0, front_rail_x + usable_w_px)
+
+    for rx in (front_rail_x, rear_rail_x):
+        _el(
+            root,
+            "line",
+            {
+                "x1": f"{rx:.1f}",
+                "y1": f"{box_y + 2.0:.1f}",
+                "x2": f"{rx:.1f}",
+                "y2": f"{box_y + box_h - 2.0:.1f}",
+                "class": "rdl-side-dim-line",
+                "stroke": "#0f766e",
+                "stroke-width": "1.3",
+            },
+        )
+
+    # Front door (left edge) & rear door (right edge) indicators
+    for edge_x, mat, panel in (
+        (box_x - 3.0, front_mat, enc.front_door),
+        (box_x + box_w, rear_mat, enc.rear_door),
+    ):
+        if mat == "open":
+            continue
+        door_attrs: dict[str, str] = {
+            "x": f"{edge_x:.1f}",
+            "y": f"{box_y:.1f}",
+            "width": "3.0",
+            "height": f"{box_h:.1f}",
+            "rx": "0.8",
+            "class": f"rdl-side-door {_panel_material_class(mat)}",
+            "fill": "#0f766e" if mat in ("glass", "acrylic") else "#475569",
+        }
+        if mat in ("mesh", "perforated"):
+            door_attrs["stroke"] = "#94a3b8"
+            door_attrs["stroke-width"] = "0.6"
+            door_attrs["stroke-dasharray"] = "2 1.5"
+        _el(root, "rect", door_attrs)
+        if panel is not None and panel.lockable:
+            _el(
+                root,
+                "circle",
+                {
+                    "cx": f"{edge_x + 1.5:.1f}",
+                    "cy": f"{box_y + box_h / 2.0:.1f}",
+                    "r": "1.3",
+                    "class": "rdl-side-ear",
+                    "fill": "#0f766e",
+                },
+            )
+
+    # Top panel fan indicators
+    if top_mat != "open":
+        _el(
+            root,
+            "line",
+            {
+                "x1": f"{box_x:.1f}",
+                "y1": f"{box_y:.1f}",
+                "x2": f"{box_x + box_w:.1f}",
+                "y2": f"{box_y:.1f}",
+                "class": "rdl-side-top-cap",
+                "stroke": "#334155",
+                "stroke-width": "2.0",
+            },
+        )
+    if enc.top_panel is not None and enc.top_panel.fans is not None:
+        fan_count = min(enc.top_panel.fans.count, 4)
+        span = box_w * 0.6
+        start_x = box_x + (box_w - span) / 2.0
+        step = span / max(1, fan_count)
+        for idx in range(fan_count):
+            fx = start_x + step * (idx + 0.5)
+            _el(
+                root,
+                "circle",
+                {
+                    "cx": f"{fx:.1f}",
+                    "cy": f"{box_y - 4.5:.1f}",
+                    "r": "3.0",
+                    "class": "rdl-side-fan",
+                    "fill": "none",
+                    "stroke": "#0f766e",
+                    "stroke-width": "1.0",
+                },
+            )
+
+    # U-height label on left
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{box_x - 8.0:.1f}",
+            "y": f"{box_y + box_h / 2.0 + 3.0:.1f}",
+            "text-anchor": "end",
+            "class": "rdl-side-text",
+            "font-family": "sans-serif",
+            "font-size": "9.0",
+            "font-weight": "600",
+            "fill": "#0f172a",
+        },
+        text=f"{rack.u_height}U",
+    )
+
+    # Outer & usable depth labels below
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{box_x + box_w / 2.0:.1f}",
+            "y": f"{vb_h - 14.0:.1f}",
+            "text-anchor": "middle",
+            "class": "rdl-side-text",
+            "font-family": "sans-serif",
+            "font-size": "8.5",
+            "font-weight": "600",
+            "fill": "#0f172a",
+        },
+        text=f"{rack.depth_mm:g} mm ({rack.depth_mm / 25.4:.1f} in)",
+    )
+    _el(
+        root,
+        "text",
+        {
+            "x": f"{box_x + box_w / 2.0:.1f}",
+            "y": f"{vb_h - 3.0:.1f}",
+            "text-anchor": "middle",
+            "class": "rdl-side-muted",
+            "font-family": "sans-serif",
+            "font-size": "7.5",
+            "fill": "#64748b",
+        },
+        text=f"{rack.usable_depth_mm:g} mm usable",
+    )
+
+    ET.register_namespace("", SVG_NS)
+    return sanitize_svg(ET.tostring(root, encoding="unicode"))

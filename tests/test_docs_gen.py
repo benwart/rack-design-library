@@ -24,14 +24,14 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
 
     assert summary["devices"] == 6
     assert summary["revisions"] == 9
-    assert summary["catalogItems"] == 14
+    assert summary["catalogItems"] == 18
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
     assert index_meta["deviceCount"] == 6
     assert index_meta["revisionCount"] == 9
-    assert index_meta["catalogItemCount"] == 14
+    assert index_meta["catalogItemCount"] == 18
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
@@ -57,9 +57,24 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     assert "R740XD-12LFF" in dell_md
     assert "R740XD-24SFF" in dell_md
 
-    # All cover variants & synthetic photo + overlay rendered for rev-a-12lff
+    # All cover variants, side-profile depth preview, & synthetic photo + overlay rendered
     assert 'data-variant="with-cover"' in dell_md
     assert 'data-variant="without-cover"' in dell_md
+    assert 'data-variant="depth-profile"' in dell_md
+    assert 'class="rdl-depth-svg"' in dell_md
+    assert "715.5 mm (28.2 in)" in dell_md
+
+    # Manufacturer and type catalog pages include Depth column
+    dell_mfr_md = (docs_dir / "devices" / "manufacturers" / "dell.md").read_text(encoding="utf-8")
+    assert "| Depth |" in dell_mfr_md
+    assert "715.5 mm (28.2 in)" in dell_mfr_md
+
+    # Racks & Cabinets section rendered with side-profile preview SVGs
+    cat_md = (docs_dir / "catalog" / "index.md").read_text(encoding="utf-8")
+    assert "## Racks & Cabinets" in cat_md
+    assert 'class="rdl-rack-profile-svg"' in cat_md
+    assert "ubiquiti-u-rack-6u-tl" in cat_md
+    assert "startech-rk1236bkf" in cat_md
     assert "front-photo.png" in dell_md
     assert "front-default-overlay.png" in dell_md
     assert (
@@ -324,10 +339,38 @@ def test_docs_gen_renders_v1_4_device_sections_and_component_catalog(tmp_path: P
         ),
         encoding="utf-8",
     )
+    (catalog_dir / "racks.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.1.0",
+                "items": [
+                    {
+                        "slug": "acme-12u-cab",
+                        "manufacturer": "Acme | [Racks]",
+                        "name": 'Acme 12U | [Cab] "Pro"',
+                        "u_height": 12,
+                        "width_mm": 600,
+                        "depth_mm": 900.0,
+                        "usable_depth_mm": 780.0,
+                        "finish": "matte-black",
+                        "enclosure": {
+                            "front_door": {"material": "glass", "opacity": 0.4, "lockable": True},
+                            "top_panel": {
+                                "material": "perforated",
+                                "fans": {"count": 2, "diameter_mm": 120.0, "airflow": "exhaust"},
+                            },
+                        },
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
 
     docs_dir = tmp_path / "docs"
     summary = build_docs_pages(library_dir=lib_dir, docs_dir=docs_dir)
-    assert summary["catalogItems"] == 2
+    assert summary["catalogItems"] == 3
 
     dev_md = (docs_dir / "devices" / "acme" / "acme-combo.md").read_text(encoding="utf-8")
     assert "Chassis Width" in dev_md
@@ -339,17 +382,22 @@ def test_docs_gen_renders_v1_4_device_sections_and_component_catalog(tmp_path: P
     assert "10 Gbps · PoE 30W · dac-twinax" in dev_md
 
     cat_md = (docs_dir / "catalog" / "index.md").read_text(encoding="utf-8")
+    assert "## Racks & Cabinets" in cat_md
     assert "## Storage Drives" in cat_md
     assert "## Cable Adapters" in cat_md
     assert "wd-red-pro-3.5-sata" in cat_md
+    assert "acme-12u-cab" in cat_md
     # Markdown pipe/bracket characters escaped
     assert "&#124;" in cat_md
     assert "&#91;18TB&#93;" in cat_md
     assert "&#91;Pro&#93;" in cat_md
+    assert "&#91;Cab&#93;" in cat_md
 
     cat_json = json.loads((docs_dir / "catalog" / "catalog-index.json").read_text(encoding="utf-8"))
     assert cat_json["counts"]["drives"] == 1
     assert cat_json["counts"]["adapters"] == 1
+    assert cat_json["counts"]["racks"] == 1
+    assert cat_json["racks"] == ["acme-12u-cab"]
 
 
 def test_build_docs_pages_generates_categorical_landing_manufacturer_and_type_pages(

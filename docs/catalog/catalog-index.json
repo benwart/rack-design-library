@@ -5,7 +5,8 @@
     "cards": 3,
     "modules": 2,
     "shelf_items": 3,
-    "adapters": 3
+    "adapters": 3,
+    "racks": 4
   },
   "drives": [
     "samsung-pm9a3-2.5-nvme",
@@ -30,5 +31,11 @@
     "c14-to-c13-ext",
     "sfp+-to-rj45",
     "usb-c-to-hdmi"
+  ],
+  "racks": [
+    "navepoint-42u-600x1000",
+    "startech-4postrack25u",
+    "startech-rk1236bkf",
+    "ubiquiti-u-rack-6u-tl"
   ]
 }

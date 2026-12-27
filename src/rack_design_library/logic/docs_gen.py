@@ -10,15 +10,22 @@ from pathlib import Path
 from typing import Any
 
 from rack_design_library.logic.extraction import render_verification_overlay
-from rack_design_library.logic.faceplate_svg import SVG_NS, sanitize_svg
+from rack_design_library.logic.faceplate_svg import (
+    SVG_NS,
+    render_device_depth_svg,
+    render_rack_profile_svg,
+    sanitize_svg,
+)
 from rack_design_library.logic.library import list_devices, load_catalog, resolve_contained_path
 from rack_design_library.models import (
     AssetRef,
     ComponentCatalog,
     DeviceRevision,
+    EnclosurePanelSpec,
     FaceVariants,
     LoadedDevice,
     PortSpec,
+    RackModelSpec,
     ViewFace,
     downcast_connector,
 )
@@ -139,10 +146,27 @@ def _prepare_inline_svg(
     return ET.tostring(root, encoding="unicode")
 
 
+def _format_depth_mm(depth_mm: float | None, *, include_inches: bool = True) -> str:
+    if depth_mm is None:
+        return "—"
+    if include_inches:
+        return f"{depth_mm:g} mm ({depth_mm / 25.4:.1f} in)"
+    return f"{depth_mm:g} mm"
+
+
+def _format_device_depths(loaded: LoadedDevice) -> str:
+    depths = sorted({r.depth_mm for r in loaded.revisions.values() if r.depth_mm is not None})
+    if not depths:
+        return "—"
+    return ", ".join(_format_depth_mm(d) for d in depths)
+
+
 def _revision_summary_text(rev: DeviceRevision) -> str:
     parts: list[str] = [f"{rev.u_height}U"]
+    if rev.depth_mm is not None:
+        parts.append(_format_depth_mm(rev.depth_mm))
     if rev.width_mm is not None:
-        parts.append(f"{rev.width_mm:.1f} mm")
+        parts.append(f"{rev.width_mm:.1f} mm wide")
     if rev.shelf is not None:
         parts.append(f"{rev.shelf.mount_style or 'rack'} shelf")
     if rev.drive_bay_arrays:
@@ -342,6 +366,24 @@ def _render_variant_cards(
                     + "\n</div>\n</div>"
                 )
 
+    if rev.depth_mm is not None:
+        depth_svg = render_device_depth_svg(device, rev)
+        depth_badge = "full-depth" if rev.is_full_depth else "half-depth"
+        cards.append(
+            '<div class="rdl-variant-card" data-face="side" data-variant="depth-profile">\n'
+            '<div class="rdl-variant-header">'
+            '<span class="rdl-variant-title">Side Profile — Depth</span>'
+            f'<span class="rdl-badge">{_esc(depth_badge)}</span>'
+            "</div>\n"
+            '<div class="rdl-variant-body">\n'
+            f'<figure class="rdl-figure">'
+            f'<div class="rdl-svg-frame">{depth_svg}</div>'
+            f"<figcaption>Side-profile depth preview: "
+            f"{_esc(_format_depth_mm(rev.depth_mm))}</figcaption>"
+            f"</figure>\n"
+            "</div>\n</div>"
+        )
+
     return '<div class="rdl-variants-grid">\n' + "\n".join(cards) + "\n</div>"
 
 
@@ -521,9 +563,9 @@ def _render_revision_panel(loaded: LoadedDevice, rev: DeviceRevision, docs_dir: 
         ' <span class="rdl-badge rdl-badge--default">Default Revision</span>' if is_default else ""
     )
     depth_val = (
-        f"{rev.depth_mm:.1f} mm"
+        f"{_format_depth_mm(rev.depth_mm)} · {'Full depth' if rev.is_full_depth else 'Half depth'}"
         if rev.depth_mm is not None
-        else ("Full" if rev.is_full_depth else "Half")
+        else ("Full depth" if rev.is_full_depth else "Half depth")
     )
     part_nums_val = (
         ", ".join(f"<code>{_esc(pn)}</code>" for pn in rev.part_numbers)
@@ -747,14 +789,15 @@ def _render_manufacturer_page_markdown(
         "",
         f"{len(devices)} device(s) across {rev_total} hardware revision(s).",
         "",
-        "| Preview | Model | Type | Height | Revisions | Summary |",
-        "|---|---|---|---|---|---|",
+        "| Preview | Model | Type | Height | Depth | Revisions | Summary |",
+        "|---|---|---|---|---|---|---|",
     ]
     for loaded in devices:
         dev = loaded.device
         type_slug, type_title = _classify_device_type(loaded)
         rel_link = f"../{dev.manufacturer_slug}/{dev.slug}.md"
         heights = ", ".join(sorted({f"{r.u_height}U" for r in loaded.revisions.values()}))
+        depths = _format_device_depths(loaded)
         rev_count = len(loaded.revisions)
         rev_label = "revision" if rev_count == 1 else "revisions"
         thumb_cell = _render_thumb_cell(loaded)
@@ -762,7 +805,7 @@ def _render_manufacturer_page_markdown(
         lines.append(
             f"| {thumb_cell} | [{_esc_md(dev.model)}]({rel_link}) | "
             f"[{_esc_md(type_title)}](../types/{type_slug}.md) | "
-            f"{heights} | {rev_count} {rev_label} | {summary_txt} |"
+            f"{heights} | {_esc_md(depths)} | {rev_count} {rev_label} | {summary_txt} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -808,13 +851,14 @@ def _render_type_page_markdown(
         "",
         f"{len(devices)} device(s) across {rev_total} hardware revision(s).",
         "",
-        "| Preview | Manufacturer | Model | Height | Revisions | Summary |",
-        "|---|---|---|---|---|---|",
+        "| Preview | Manufacturer | Model | Height | Depth | Revisions | Summary |",
+        "|---|---|---|---|---|---|---|",
     ]
     for loaded in devices:
         dev = loaded.device
         rel_link = f"../{dev.manufacturer_slug}/{dev.slug}.md"
         heights = ", ".join(sorted({f"{r.u_height}U" for r in loaded.revisions.values()}))
+        depths = _format_device_depths(loaded)
         rev_count = len(loaded.revisions)
         rev_label = "revision" if rev_count == 1 else "revisions"
         thumb_cell = _render_thumb_cell(loaded)
@@ -823,10 +867,38 @@ def _render_type_page_markdown(
             f"| {thumb_cell} | "
             f"[{_esc_md(dev.manufacturer)}](../manufacturers/{dev.manufacturer_slug}.md) | "
             f"[{_esc_md(dev.model)}]({rel_link}) | "
-            f"{heights} | {rev_count} {rev_label} | {summary_txt} |"
+            f"{heights} | {_esc_md(depths)} | {rev_count} {rev_label} | {summary_txt} |"
         )
     lines.append("")
     return "\n".join(lines)
+
+
+def _format_panel_summary(label: str, panel: EnclosurePanelSpec | None) -> str | None:
+    if panel is None:
+        return None
+    bits = [f"{label}: {panel.material}"]
+    if panel.lockable:
+        bits.append("lockable")
+    if panel.hinge_side:
+        bits.append(f"{panel.hinge_side} hinge")
+    if panel.fans is not None:
+        dia = f"{panel.fans.diameter_mm:g}mm" if panel.fans.diameter_mm else ""
+        airflow = f" {panel.fans.airflow}" if panel.fans.airflow else ""
+        bits.append(f"{panel.fans.count}x{dia}{airflow} fans".strip())
+    return " (".join([bits[0], ", ".join(bits[1:])]) + ")" if len(bits) > 1 else bits[0]
+
+
+def _format_rack_enclosure(rack: RackModelSpec) -> str:
+    enc = rack.enclosure
+    parts = [
+        _format_panel_summary("Front", enc.front_door),
+        _format_panel_summary("Rear", enc.rear_door),
+        _format_panel_summary("Left", enc.left_panel),
+        _format_panel_summary("Right", enc.right_panel),
+        _format_panel_summary("Top", enc.top_panel),
+    ]
+    active = [p for p in parts if p is not None]
+    return "; ".join(active) if active else "Open frame"
 
 
 def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
@@ -834,16 +906,40 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
         "# Component Catalog",
         "",
         "Searchable reusable hardware component catalogs exported to `rack-design` "
-        "(`catalog/*.json`) for storage drives, PCIe add-in cards, carrier modules, "
-        "shelf items, and cable adapters.",
+        "(`catalog/*.json`) for racks & cabinets, storage drives, PCIe add-in cards, "
+        "carrier modules, shelf items, and cable adapters.",
         "",
-        f"**Catalog Totals:** {len(catalog.drives)} drives · {len(catalog.cards)} add-in cards · "
+        f"**Catalog Totals:** {len(catalog.racks)} racks & cabinets · "
+        f"{len(catalog.drives)} drives · {len(catalog.cards)} add-in cards · "
         f"{len(catalog.modules)} modules · {len(catalog.shelf_items)} shelf items · "
         f"{len(catalog.adapters)} cable adapters.",
         "",
-        "## Storage Drives",
+        "## Racks & Cabinets",
         "",
     ]
+    if catalog.racks:
+        lines.extend(
+            [
+                "| Preview | Slug | Model | Size (U · W × D) | Usable Depth | Enclosure | Finish |",
+                "|---|---|---|---|---|---|---|",
+            ]
+        )
+        for rack in catalog.racks:
+            profile_svg = render_rack_profile_svg(rack).replace("\r", " ").replace("\n", " ")
+            thumb = f'<span class="rdl-rack-thumb" aria-hidden="true">{profile_svg}</span>'
+            size_str = f"{rack.u_height}U · {rack.width_mm} × {_format_depth_mm(rack.depth_mm)}"
+            usable_str = _format_depth_mm(rack.usable_depth_mm)
+            enc_str = _format_rack_enclosure(rack)
+            finish_str = rack.finish or "—"
+            lines.append(
+                f"| {thumb} | `{_esc_md(rack.slug)}` | {_esc_md(rack.name)} | "
+                f"{_esc_md(size_str)} | {_esc_md(usable_str)} | "
+                f"{_esc_md(enc_str)} | {_esc_md(finish_str)} |"
+            )
+    else:
+        lines.append("_No racks or cabinets registered._")
+
+    lines.extend(["", "## Storage Drives", ""])
     if catalog.drives:
         lines.extend(
             [
@@ -937,7 +1033,11 @@ def _render_component_catalog_markdown(catalog: ComponentCatalog) -> str:
             ]
         )
         for item in catalog.shelf_items:
-            depth = f"×{item.depth_mm:g}" if item.depth_mm is not None else ""
+            depth = (
+                f"×{item.depth_mm:g} ({item.depth_mm / 25.4:.1f} in)"
+                if item.depth_mm is not None
+                else ""
+            )
             dims = f"{item.width_mm:g}×{item.height_mm:g}{depth}"
             weight = f"{item.weight_kg:g} kg" if item.weight_kg is not None else "—"
             ports_str = (
@@ -1005,7 +1105,8 @@ def _render_home_index_markdown(
         "[Manufacturer](devices/manufacturers/index.md) or "
         "[Device Type](devices/types/index.md), or compare multi-revision faceplates",
         "- [Component Catalog](catalog/index.md) — "
-        "Reusable storage drives, PCIe cards, modules, shelf items, and cable adapters",
+        "Reusable racks & cabinets, storage drives, PCIe cards, modules, shelf items, "
+        "and cable adapters",
         (
             "- [Standards & Architecture](standards.md) — "
             "NetBox, Redfish, EIA-310-D, and copyright boundary"
@@ -1062,6 +1163,8 @@ def build_docs_pages(
                         "schema_version": loaded.revisions[rev_id].schema_version,
                         "label": loaded.revisions[rev_id].label,
                         "u_height": loaded.revisions[rev_id].u_height,
+                        "depth_mm": loaded.revisions[rev_id].depth_mm,
+                        "is_full_depth": loaded.revisions[rev_id].is_full_depth,
                         "part_numbers": loaded.revisions[rev_id].part_numbers,
                         "port_count": len(loaded.revisions[rev_id].ports),
                         "drive_bay_arrays": len(loaded.revisions[rev_id].drive_bay_arrays),
@@ -1115,12 +1218,14 @@ def build_docs_pages(
             "modules": len(catalog.modules),
             "shelf_items": len(catalog.shelf_items),
             "adapters": len(catalog.adapters),
+            "racks": len(catalog.racks),
         },
         "drives": [d.slug for d in catalog.drives],
         "cards": [c.slug for c in catalog.cards],
         "modules": [m.slug for m in catalog.modules],
         "shelf_items": [s.slug for s in catalog.shelf_items],
         "adapters": [a.slug for a in catalog.adapters],
+        "racks": [r.slug for r in catalog.racks],
     }
     comp_catalog_json = catalog_docs_dir / "catalog-index.json"
     comp_catalog_json.write_text(

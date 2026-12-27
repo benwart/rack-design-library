@@ -27,7 +27,7 @@ All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **pan
 ## Multi-Version SemVer `schema_version` Policy
 
 - Every `device.yaml`, `revision.yaml`, and `library/catalog/*.yaml` declares its own SemVer `schema_version` (`"1.0.0"` or `"1.1.0"`). Legacy integer `1` is normalized to `"1.0.0"` on read.
-- `"1.0.0"` covers base EIA-310 devices, ports, and drive bays; `"1.1.0"` (`CURRENT_SCHEMA_VERSION`) adds port capabilities, drive-bay interfaces, `pcie_slots`, `module_bays`, `width_mm` + `mount_kit`, `shelf`, and `library/catalog/*.yaml`.
+- `"1.0.0"` covers base EIA-310 devices, ports, and drive bays; `"1.1.0"` (`CURRENT_SCHEMA_VERSION`) adds port capabilities, drive-bay interfaces, `pcie_slots`, `module_bays` (up to 48 bays with `front`/`rear`/`both` faces), `width_mm` + `mount_kit`, `shelf`, rack/cabinet enclosures (`racks.yaml`), and `library/catalog/*.yaml`.
 - Different devices and revisions in the same `library/` can coexist on `"1.0.0"` and `"1.1.0"` simultaneously; `validate` and `export` never mutate files on disk.
 - Use `uv run rack-lib library upgrade --to 1.1.0 --path <file-or-dir> [--dry-run]` to explicitly upgrade older YAML files when adopting `1.1.0` fields.
 
@@ -35,7 +35,7 @@ All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **pan
 
 ### Step 1: Research Specs & Record Sources
 Gather authoritative hardware facts from:
-1. Manufacturer technical guide / QuickSpecs PDF (U-height, depth mm, weight kg, airflow, drive-bay layout, PSU wattage, rear I/O).
+1. Manufacturer technical guide / QuickSpecs PDF (U-height, **exact chassis `depth_mm`** and `is_full_depth`, weight kg, airflow, drive-bay layout, PSU wattage, rear I/O). Always record accurate `depth_mm` (<= 2500 mm) so `rack-design` v1.1.0 depth validation and side views work accurately.
 2. NetBox `devicetype-library` YAML (if available) for canonical port names and connector types.
 3. DMTF Redfish / vendor SKU tables for exact revision identifiers (`rev_id`, `part_numbers`, `release_year`).
 
@@ -76,11 +76,12 @@ Populate `ports`, `drive_bay_arrays`, and optional v1.3+ hardware fields in `lib
 - Annotate port capabilities when known: `supported_cables`, `max_speed_gbps`, `poe_watts`, `max_power_watts`, and `max_bandwidth_gbps`.
 - Use `build_drive_bay_array(...)` for `2.5"` / `3.5"` horizontal or vertical drive-bay grids with exact `bbox`, `slots`, and optional `supported_interfaces`, `max_speed_gbps`, `pcie_gen`, and `pcie_lanes`.
 - Add `pcie_slots` (rear/front expansion slots with `id`, `height`, `orientation`, `max_slot_width`, `lanes`, `pcie_gen`, `max_power_watts`, and `dx_mm`/`dy_mm`) for servers and appliances.
-- Add `module_bays` (`id`, `width_mm`, `height_mm`, `max_bay_span`, `accepted_form_factors`, `face`) for modular carrier trays and switches.
+- Always populate `depth_mm` (exact manufacturer chassis depth in mm, `0 < depth_mm <= 2500`) and consistent `is_full_depth` (`true` for full-depth servers/chassis, `false` for shallow switches, shelves, and carrier trays); `export` writes `depthMm` directly into `DeviceMetadata`.
+- Add `module_bays` (`id`, `width_mm`, `height_mm`, `max_bay_span`, `accepted_form_factors`, `face`: `front` | `rear` | `both`, up to 48 bays) for modular carrier trays and switches.
 - For sub-width hardware (`width_mm < 450.85`), set `width_mm` and `mount_kit` (`style`: `rack-ears`, `extended-ear`, or `shelf`; `spans_full_width`; `ear_side`).
 - For rack shelves, set `shelf` (`mount_style`, `support_direction`, `support_u`, `deck_thickness_mm`, `usable_width_mm`, `clearance_u`, `max_load_kg`).
 - Use specific `physical_connector` strings (`rj45-mgmt`, `sfp28`, `qsfp28`, `c14`, `vga`, `usb-a`, `mini-sas-hd`, etc.); `rack-design` downcasting happens automatically on export.
-- Reusable non-chassis components belong in `library/catalog/{drives,cards,modules,shelf-items,adapters}.yaml` (`schema_version: 1`, `items: [...]`) and are automatically validated and exported to `catalog/*.json`.
+- Reusable non-chassis components belong in `library/catalog/{drives,cards,modules,shelf-items,adapters,racks}.yaml` (`schema_version: 1.1.0`, `items: [...]`) and are automatically validated and exported to `catalog/*.json`. Branded rack/cabinet models (e.g., Ubiquiti, StarTech.com, NavePoint) belong in `library/catalog/racks.yaml` with `u_height`, `width_mm` (`600` or `800`), `depth_mm`, `usable_depth_mm`, `side_cable_clearance_mm`, `finish`, and `enclosure` (front/rear doors, left/right/top panels, and optional `fans`), whereas generic racks live in `rack-design`.
 
 ### Step 5: Verify Alignment Offline
 Overlay the authored ports and drive bays onto the rectified reference photo:

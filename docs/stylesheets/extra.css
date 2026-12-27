@@ -594,3 +594,96 @@
   outline: 2px solid var(--rdl-accent);
   outline-offset: 2px;
 }
+
+/* Theme-adaptive side-profile depth & rack cabinet SVGs */
+.rdl-depth-svg,
+.rdl-rack-profile-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rdl-rack-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--rdl-svg-bg);
+  border: 1px solid var(--rdl-border);
+  vertical-align: middle;
+}
+
+.rdl-side-rack-frame {
+  fill: var(--rdl-surface);
+  stroke: var(--rdl-border);
+}
+
+.rdl-side-usable-rail {
+  stroke: var(--rdl-muted);
+}
+
+.rdl-side-front-rail {
+  fill: var(--rdl-muted);
+}
+
+.rdl-side-ear {
+  fill: var(--rdl-accent);
+}
+
+.rdl-side-chassis {
+  fill: var(--rdl-accent-soft);
+  stroke: var(--rdl-accent);
+}
+
+.rdl-side-dim-line {
+  stroke: var(--rdl-accent);
+}
+
+.rdl-side-text {
+  fill: var(--rdl-text);
+}
+
+.rdl-side-muted {
+  fill: var(--rdl-muted);
+}
+
+.rdl-side-cabinet {
+  stroke: var(--rdl-muted);
+}
+
+.rdl-side-panel-open {
+  fill: none;
+}
+
+.rdl-side-panel-solid {
+  fill: var(--rdl-surface-hover);
+}
+
+.rdl-side-panel-mesh {
+  fill: var(--rdl-surface-alt);
+}
+
+.rdl-side-panel-glass {
+  fill: var(--rdl-accent-soft);
+}
+
+.rdl-side-door.rdl-side-panel-solid,
+.rdl-side-door.rdl-side-panel-mesh {
+  fill: var(--rdl-muted);
+}
+
+.rdl-side-door.rdl-side-panel-glass {
+  fill: var(--rdl-accent);
+  opacity: 0.65;
+}
+
+.rdl-side-top-cap {
+  stroke: var(--rdl-text);
+}
+
+.rdl-side-fan {
+  fill: var(--rdl-surface);
+  stroke: var(--rdl-accent);
+}
