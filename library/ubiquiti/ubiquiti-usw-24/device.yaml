@@ -1,0 +1,18 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi USW-24
+slug: ubiquiti-usw-24
+default_revision: rev-a
+summary: 1U Layer 2 fanless 24-port 1GbE managed rack switch with 2x 1G SFP uplinks
+  and 1.3-inch LCM touchscreen.
+tags:
+- switch
+- 1u
+- ubiquiti
+- unifi
+- layer2
+- fanless
+sources:
+- label: Ubiquiti USW-24 Tech Specs
+  url: https://store.ui.com/us/en/products/usw-24
