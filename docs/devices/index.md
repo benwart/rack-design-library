@@ -17,7 +17,7 @@ Jump straight to hardware grouped by vendor.
 - [Dell (1)](manufacturers/dell.md)
 - [Generic (2)](manufacturers/generic.md)
 - [Supermicro (1)](manufacturers/supermicro.md)
-- [Ubiquiti (2)](manufacturers/ubiquiti.md)
+- [Ubiquiti (38)](manufacturers/ubiquiti.md)
 
 </div>
 </div>
@@ -32,10 +32,10 @@ Filter hardware by rack role and form factor.
 
 <div class="rdl-pill-list" markdown="1">
 
-- [Module Trays (1)](types/module-trays.md)
+- [Module Trays (12)](types/module-trays.md)
 - [Servers (2)](types/servers.md)
 - [Shelves (1)](types/shelves.md)
-- [Switches (2)](types/switches.md)
+- [Switches (27)](types/switches.md)
 
 </div>
 </div>

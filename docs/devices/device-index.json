@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "deviceCount": 6,
-  "revisionCount": 9,
-  "catalogItemCount": 18,
+  "deviceCount": 42,
+  "revisionCount": 45,
+  "catalogItemCount": 21,
   "devices": [
     {
       "manufacturer": "Dell",
@@ -170,6 +170,702 @@
     {
       "manufacturer": "Ubiquiti",
       "manufacturer_slug": "ubiquiti",
+      "model": "UniFi EAV-Fiber",
+      "slug": "ubiquiti-eav-fiber",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "fiber",
+        "sfp-plus",
+        "qsfp28",
+        "av",
+        "ptp",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-eav-fiber.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 20x10G SFP+ + 2x100G QSFP28 (Enterprise AV Fiber)",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "EAV-Fiber"
+          ],
+          "port_count": 27,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi EAV-XG-24-PoE",
+      "slug": "ubiquiti-eav-xg-24-poe",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "ubiquiti",
+        "10gbe",
+        "100g",
+        "qsfp28",
+        "av",
+        "etherlighting"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-eav-xg-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 24x10GbE PoE+++ + 4x100G QSFP28 + GPS/1PPS",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "EAV-XG-24-PoE"
+          ],
+          "port_count": 33,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-24-PoE",
+      "slug": "ubiquiti-ecs-24-poe",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "full-depth",
+        "enterprise",
+        "poe",
+        "poe-ppp",
+        "10gbe",
+        "multi-gig",
+        "sfp28",
+        "etherlighting",
+        "redundant-psu",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x 2.5GbE PoE+++ + 16x 10GbE PoE+++ + 2x 25G SFP28",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-24-PoE"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-24S",
+      "slug": "ubiquiti-ecs-24s",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "enterprise",
+        "multi-gig",
+        "10gbe",
+        "sfp28",
+        "qsfp28",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-24s.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16x10GbE + 8x2.5GbE + 4x25G SFP28 + 2x100G QSFP28",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-24S"
+          ],
+          "port_count": 34,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-24S-PoE",
+      "slug": "ubiquiti-ecs-24s-poe",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "10gbe",
+        "25g",
+        "stacking",
+        "enterprise",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-24s-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16x10GbE + 8x2.5GbE PoE+++, 4x25G SFP28, 2x100G QSFP28 Stack",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-24S-PoE"
+          ],
+          "port_count": 34,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-48-PoE",
+      "slug": "ubiquiti-ecs-48-poe",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "full-depth",
+        "poe",
+        "10gbe",
+        "25g",
+        "etherlighting",
+        "enterprise",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-48-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16x2.5GbE + 32x10GbE PoE+++ + 4x25G SFP28",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-48-PoE"
+          ],
+          "port_count": 54,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-48S",
+      "slug": "ubiquiti-ecs-48s",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "enterprise",
+        "etherlighting",
+        "multi-gig",
+        "sfp28",
+        "qsfp28",
+        "stackable",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-48s.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x2.5GbE + 16x10GbE + 4x25G SFP28 + 2x100G QSFP28",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-48S"
+          ],
+          "port_count": 58,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-48S-PoE",
+      "slug": "ubiquiti-ecs-48s-poe",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "poe-ppp",
+        "multigig",
+        "10gbe",
+        "sfp28",
+        "qsfp28",
+        "etherlighting",
+        "enterprise",
+        "full-depth",
+        "redundant-psu",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-48s-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x2.5GbE + 16x10GbE PoE+++ + 4x25G SFP28 + 2x100G QSFP28",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-48S-PoE"
+          ],
+          "port_count": 58,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-Aggregation",
+      "slug": "ubiquiti-ecs-aggregation",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "aggregation",
+        "enterprise",
+        "sfp28",
+        "qsfp28",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-aggregation.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 48x 25G SFP28 + 6x 100G QSFP28",
+          "u_height": 1,
+          "depth_mm": 496.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-Aggregation"
+          ],
+          "port_count": 56,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi ECS-Core",
+      "slug": "ubiquiti-ecs-core",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "qsfp28",
+        "100g",
+        "core",
+        "enterprise",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-ecs-core.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x 100G QSFP28 + Dual Hot-Swap 550W PSU",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "ECS-Core"
+          ],
+          "port_count": 36,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi Remote KVM Rack Mount",
+      "slug": "ubiquiti-uacc-ur-rm",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "kvm",
+        "rack-mount",
+        "carrier-tray",
+        "modular",
+        "1u",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-uacc-ur-rm.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8-Bay 1U UniFi Remote KVM Rack Mount (UACC-UR-RM)",
+          "u_height": 1,
+          "depth_mm": 60.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "UACC-UR-RM"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 8
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-16-POE",
+      "slug": "ubiquiti-usw-16-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "fanless",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-16-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Gen2 16xGbE (8xPoE+) + 2x1G SFP",
+          "u_height": 1,
+          "depth_mm": 200.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-16-POE"
+          ],
+          "port_count": 19,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-24",
+      "slug": "ubiquiti-usw-24",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "ubiquiti",
+        "unifi",
+        "layer2",
+        "fanless"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-24.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Gen2 24xGbE + 2x1G SFP",
+          "u_height": 1,
+          "depth_mm": 200.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-24"
+          ],
+          "port_count": 27,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-24-POE",
+      "slug": "ubiquiti-usw-24-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "poe-plus",
+        "fanless",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Gen2 24xGbE (16 PoE+) + 2x1G SFP",
+          "u_height": 1,
+          "depth_mm": 200.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-24-POE"
+          ],
+          "port_count": 27,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-48",
+      "slug": "ubiquiti-usw-48",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "fanless",
+        "layer-2",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-48.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 48xGbE + 4x1G SFP",
+          "u_height": 1,
+          "depth_mm": 285.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-48"
+          ],
+          "port_count": 53,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-48-POE",
+      "slug": "ubiquiti-usw-48-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-48-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Gen2 48xGbE (32 PoE+ / 16 non-PoE) + 4x1G SFP",
+          "u_height": 1,
+          "depth_mm": 285.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-48-POE"
+          ],
+          "port_count": 53,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Aggregation",
+      "slug": "ubiquiti-usw-aggregation",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "aggregation",
+        "sfp-plus",
+        "10g",
+        "fanless",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-aggregation.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x10G SFP+ Fanless Aggregation Switch",
+          "u_height": 1,
+          "depth_mm": 120.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Aggregation"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-LR-Switch-8-PoE",
+      "slug": "ubiquiti-usw-lr-switch-8-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "sub-width",
+        "half-width",
+        "poe",
+        "poe-type4",
+        "long-range",
+        "lcm"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-lr-switch-8-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x100MbE PoE+++ + 1GbE/1G SFP Combo (Half-Width 1U)",
+          "u_height": 1,
+          "depth_mm": 260.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-LR-Switch-8-PoE"
+          ],
+          "port_count": 11,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Mission-Critical",
+      "slug": "ubiquiti-usw-mission-critical",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "ups",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-mission-critical.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 9xGbE PoE+/PoE++ + 368Wh Li-Ion UPS (US)",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USW-Mission-Critical-US",
+            "USW-Mission-Critical"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
       "model": "UniFi USW-Pro-24-PoE",
       "slug": "ubiquiti-usw-pro-24-poe",
       "device_type": "switches",
@@ -218,6 +914,146 @@
     {
       "manufacturer": "Ubiquiti",
       "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-48-POE",
+      "slug": "ubiquiti-usw-pro-48-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "ubiquiti",
+        "layer-3"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-48-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Gen2 48xGbE PoE+/PoE++ + 4x10G SFP+ (USP-RPS)",
+          "u_height": 1,
+          "depth_mm": 400.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-48-POE"
+          ],
+          "port_count": 54,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Aggregation",
+      "slug": "ubiquiti-usw-pro-aggregation",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "aggregation",
+        "sfp-plus",
+        "sfp28",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-aggregation.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 28x10G SFP+ + 4x25G SFP28",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-Aggregation"
+          ],
+          "port_count": 34,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-HD-24",
+      "slug": "ubiquiti-usw-pro-hd-24",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "multi-gig",
+        "10gbe",
+        "sfp-plus",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-hd-24.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 22x2.5GbE + 2x10GbE + 4x10G SFP+ (USP-RPS)",
+          "u_height": 1,
+          "depth_mm": 285.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-HD-24"
+          ],
+          "port_count": 30,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-HD-24-PoE",
+      "slug": "ubiquiti-usw-pro-hd-24-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "multi-gig",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-hd-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 22x2.5GbE + 2x10GbE PoE++ + 4x10G SFP+",
+          "u_height": 1,
+          "depth_mm": 400.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-HD-24-PoE"
+          ],
+          "port_count": 30,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
       "model": "UniFi USW-Pro-Max-16",
       "slug": "ubiquiti-usw-pro-max-16",
       "device_type": "switches",
@@ -243,6 +1079,473 @@
             "UACC-Pro-Max-16-RM"
           ],
           "port_count": 19,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Max-16-PoE",
+      "slug": "ubiquiti-usw-pro-max-16-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "sub-width",
+        "etherlighting",
+        "poe",
+        "poe-plus-plus"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-max-16-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 12xGbE PoE+ + 4x2.5GbE PoE++ + 2x10G SFP+ (UACC-Pro-Max-16-RM)",
+          "u_height": 1,
+          "depth_mm": 160.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-Max-16-PoE",
+            "UACC-Pro-Max-16-RM"
+          ],
+          "port_count": 19,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Max-24",
+      "slug": "ubiquiti-usw-pro-max-24",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "ubiquiti",
+        "etherlighting"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-max-24.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16x1G + 8x2.5G + 2x10G SFP+ + USP-RPS",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-Max-24"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Max-24-PoE",
+      "slug": "ubiquiti-usw-pro-max-24-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "poe-pp",
+        "2500base-t",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-max-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16x1GbE + 8x2.5GbE PoE++ + 2x10G SFP+",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-Max-24-PoE"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Max-48",
+      "slug": "ubiquiti-usw-pro-max-48",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "ubiquiti",
+        "etherlighting",
+        "layer-3",
+        "multigig",
+        "sfp-plus"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-max-48.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x1GbE + 16x2.5GbE + 4x10G SFP+ (Non-PoE)",
+          "u_height": 1,
+          "depth_mm": 325.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-Max-48"
+          ],
+          "port_count": 54,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-Max-48-PoE",
+      "slug": "ubiquiti-usw-pro-max-48-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-max-48-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x1GbE + 16x2.5GbE PoE+/PoE++ + 4x10G SFP+",
+          "u_height": 1,
+          "depth_mm": 400.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-Max-48-PoE"
+          ],
+          "port_count": 54,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-XG-10-PoE",
+      "slug": "ubiquiti-usw-pro-xg-10-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "10gbe",
+        "poe",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-xg-10-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 10x10GbE PoE+++ + 2x10G SFP+",
+          "u_height": 1,
+          "depth_mm": 285.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-Pro-XG-10-PoE"
+          ],
+          "port_count": 14,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-XG-24",
+      "slug": "ubiquiti-usw-pro-xg-24",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "ubiquiti",
+        "10gbe",
+        "multi-gig",
+        "sfp28",
+        "etherlighting"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-xg-24.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x2.5GbE + 16x10GbE + 2x25G SFP28",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USW-Pro-XG-24"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-XG-24-PoE",
+      "slug": "ubiquiti-usw-pro-xg-24-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "poe-ppp",
+        "2500base-t",
+        "10gbase-t",
+        "sfp28",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-xg-24-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 8x2.5GbE + 16x10GbE PoE+++ + 2x25G SFP28",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USW-Pro-XG-24-PoE"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-XG-48",
+      "slug": "ubiquiti-usw-pro-xg-48",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "10gbe",
+        "multi-gig",
+        "sfp28",
+        "etherlighting",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-xg-48.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 16x2.5GbE + 32x10GbE + 4x25G SFP28",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USW-Pro-XG-48"
+          ],
+          "port_count": 54,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-XG-48-PoE",
+      "slug": "ubiquiti-usw-pro-xg-48-poe",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "poe",
+        "10gbe",
+        "multi-gig",
+        "sfp28",
+        "etherlighting",
+        "full-depth",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-xg-48-poe.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x10GbE + 16x2.5GbE PoE+++ + 4x25G SFP28",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USW-Pro-XG-48-PoE"
+          ],
+          "port_count": 54,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-Pro-XG-Aggregation",
+      "slug": "ubiquiti-usw-pro-xg-aggregation",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "aggregation",
+        "sfp28",
+        "25g",
+        "etherlighting",
+        "full-depth",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-pro-xg-aggregation.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 32x 25G SFP28 + USP-RPS",
+          "u_height": 1,
+          "depth_mm": 480.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "USW-Pro-XG-Aggregation"
+          ],
+          "port_count": 34,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-WAN",
+      "slug": "ubiquiti-usw-wan",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "1u",
+        "wan",
+        "high-availability",
+        "10g",
+        "sfpp",
+        "redundant-power",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-wan.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 3x10G SFP+ + 1xGbE MGMT + Dual AC",
+          "u_height": 1,
+          "depth_mm": 120.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-WAN"
+          ],
+          "port_count": 6,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Ubiquiti",
+      "manufacturer_slug": "ubiquiti",
+      "model": "UniFi USW-WAN-RJ45",
+      "slug": "ubiquiti-usw-wan-rj45",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "wan",
+        "high-availability",
+        "1u",
+        "10gbe",
+        "ubiquiti"
+      ],
+      "page": "devices/ubiquiti/ubiquiti-usw-wan-rj45.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 3x10GbE RJ45 WAN + 1x1GbE MGMT + Dual AC",
+          "u_height": 1,
+          "depth_mm": 120.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "USW-WAN-RJ45"
+          ],
+          "port_count": 6,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0

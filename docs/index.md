@@ -2,7 +2,7 @@
 
 EIA-310 19-inch rack hardware device library with multi-revision specifications, exact millimeter port coordinates, drive-bay arrays, sanitized clean-room SVG faceplates, and deterministic `rack-design` export bundles.
 
-**Catalog Summary:** 6 devices across 9 hardware revisions and 18 reusable catalog components.
+**Catalog Summary:** 42 devices across 45 hardware revisions and 21 reusable catalog components.
 
 ## Quick Links
 
