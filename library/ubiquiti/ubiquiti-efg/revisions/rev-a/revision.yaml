@@ -1,0 +1,176 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2x 25G SFP28 + 2x 10G SFP+ + 2x 2.5GbE + Dual 150W CRPS PSU
+release_year: 2024
+part_numbers:
+- EFG
+notes: 1U Enterprise Fortress Gateway (442.4 x 325.0 x 43.7 mm) with 1.3-inch front
+  LCM touchscreen, 2x 2.5GbE RJ45, 2x 10G SFP+, and 2x 25G SFP28 ports (default WAN
+  on 1x 25G SFP28 + 1x 2.5GbE RJ45; up to 5 WAN ports). Rear houses dual hot-swappable
+  150W CRPS AC/DC PSUs (UACC-PSU-12V-150W, IEC C14).
+u_height: 1
+is_full_depth: false
+depth_mm: 325.0
+weight_kg: 6.5
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth25g-1
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 375.0
+  dy_mm: 14.5
+  nx: 0.77704103
+  ny: 0.32620922
+  exit_dir: out
+  label: 2.5G 1
+  max_speed_gbps: 2.5
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-2
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 375.0
+  dy_mm: 29.5
+  nx: 0.77704103
+  ny: 0.66366704
+  exit_dir: out
+  label: 2.5G 2 WAN
+  max_speed_gbps: 2.5
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfpp-3
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 393.0
+  dy_mm: 14.5
+  nx: 0.814339
+  ny: 0.32620922
+  exit_dir: out
+  label: 10G 3
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfpp-4
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 393.0
+  dy_mm: 29.5
+  nx: 0.814339
+  ny: 0.66366704
+  exit_dir: out
+  label: 10G 4
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp28-5
+  face: front
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 410.0
+  dy_mm: 14.5
+  nx: 0.84956486
+  ny: 0.32620922
+  exit_dir: out
+  label: 25G 5 WAN
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: sfp28-6
+  face: front
+  physical_connector: sfp28
+  role: interface
+  dx_mm: 410.0
+  dy_mm: 29.5
+  nx: 0.84956486
+  ny: 0.66366704
+  exit_dir: out
+  label: 25G 6
+  max_speed_gbps: 25.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 336.0
+  dy_mm: 22.0
+  nx: 0.69622876
+  ny: 0.49493813
+  exit_dir: out
+  label: PSU 1 AC In
+  category: power
+  direction: input
+  max_power_watts: 150.0
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 414.0
+  dy_mm: 22.0
+  nx: 0.85785329
+  ny: 0.49493813
+  exit_dir: out
+  label: PSU 2 AC In
+  category: power
+  direction: input
+  max_power_watts: 150.0
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+module_bays:
+- id: psu-bay-1
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - crps-1u
+  face: rear
+  dx_mm: 286.0
+  dy_mm: 3.2
+  bay_kind: psu
+  hot_swappable: true
+- id: psu-bay-2
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - crps-1u
+  face: rear
+  dx_mm: 364.0
+  dy_mm: 3.2
+  bay_kind: psu
+  hot_swappable: true
+power:
+  max_power_watts: 82.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: true
+  heat_dissipation_btu_hr: 280.0

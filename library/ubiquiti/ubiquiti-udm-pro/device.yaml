@@ -1,0 +1,25 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi UDM-Pro
+slug: ubiquiti-udm-pro
+default_revision: rev-a
+summary: 1U Dream Machine Pro Cloud Gateway with 8x 1GbE RJ45 switch, 1GbE WAN, 2x
+  10G SFP+, 3.5-inch SATA NVR bay, and USP-RPS backup.
+tags:
+- cloud-gateway
+- gateway
+- firewall
+- router
+- nvr
+- 1u
+- 10g
+- sfp-plus
+- ubiquiti
+sources:
+- label: Ubiquiti UDM-Pro Tech Specs
+  url: https://store.ui.com/us/en/category/all-cloud-gateways/products/udm-pro
+- label: Ubiquiti UDM-Pro Datasheet
+  url: https://dl.ui.com/ds/udm-pro.pdf
+- label: Ubiquiti UDM-Pro Quick Installation Guide
+  url: https://dl.ui.com/qig/udm-pro

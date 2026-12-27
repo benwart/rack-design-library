@@ -1,0 +1,24 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi UDM-Beast
+slug: ubiquiti-udm-beast
+default_revision: rev-a
+summary: 1U Dream Machine Beast Cloud Gateway with dual 3.5-inch SATA NVR bays, 2x
+  1GbE RJ45, 8x 10GbE RJ45, 2x 10G SFP+, 2x 25G SFP28, rear Console, and USP-RPS backup.
+tags:
+- cloud-gateway
+- gateway
+- firewall
+- router
+- nvr
+- 1u
+- 25g
+- sfp28
+- 10g
+- ubiquiti
+sources:
+- label: Ubiquiti UDM-Beast Tech Specs
+  url: https://store.ui.com/us/en/category/all-cloud-gateways/products/udm-beast
+- label: Ubiquiti UDM-Beast Quick Installation Guide
+  url: https://ui.com/qig/udm-beast

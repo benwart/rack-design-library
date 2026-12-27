@@ -1,0 +1,31 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi UCG-Industrial
+slug: ubiquiti-ucg-industrial
+default_revision: rev-a
+summary: Ruggedized fanless 1U sub-width Cloud Gateway Industrial (270W PoE+++, 4x
+  2.5GbE, 1x 10GbE, 1x 10G SFP+, WiFi 7) with official UACC-UCG-Industrial-RM 19-inch
+  rack-mount kit and right-side 350W PSU tray.
+tags:
+- cloud-gateway
+- gateway
+- firewall
+- router
+- poe
+- sub-width
+- 1u
+- 10g
+- sfp-plus
+- industrial
+- wifi
+- ubiquiti
+sources:
+- label: Ubiquiti UCG-Industrial Tech Specs
+  url: https://store.ui.com/us/en/category/all-cloud-gateways/products/ucg-industrial
+- label: Ubiquiti UCG-Industrial Quick Installation Guide
+  url: https://ui.com/qig/ucg-industrial
+- label: Ubiquiti UACC-UCG-Industrial-RM Rack Mount Kit
+  url: https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-ucg-industrial-rm
+- label: Ubiquiti UACC-UCG-Industrial-RM Quick Installation Guide
+  url: https://ui.com/qig/uacc-ucg-industrial-rm

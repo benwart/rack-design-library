@@ -1,0 +1,25 @@
+schema_version: 1.1.0
+manufacturer: Ubiquiti
+manufacturer_slug: ubiquiti
+model: UniFi EFG
+slug: ubiquiti-efg
+default_revision: rev-a
+summary: 1U Enterprise Fortress Gateway with 2x 2.5GbE RJ45, 2x 10G SFP+, 2x 25G SFP28,
+  and dual hot-swappable 150W CRPS AC power modules.
+tags:
+- cloud-gateway
+- gateway
+- firewall
+- router
+- 1u
+- 25g
+- sfp28
+- 10g
+- sfp-plus
+- enterprise
+- ubiquiti
+sources:
+- label: Ubiquiti EFG Tech Specs
+  url: https://store.ui.com/us/en/category/all-cloud-gateways/products/efg
+- label: Ubiquiti EFG Quick Installation Guide
+  url: https://ui.com/qig/efg

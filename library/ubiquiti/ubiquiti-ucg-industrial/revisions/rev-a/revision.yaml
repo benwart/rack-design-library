@@ -1,0 +1,193 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 4x 2.5GbE + 10GbE + 10G SFP+ PoE+++ 270W (UACC-UCG-Industrial-RM)
+release_year: 2026
+part_numbers:
+- UCG-Industrial
+- UACC-UCG-Industrial-RM
+notes: Fanless ruggedized Cloud Gateway Industrial (307.9 mm standalone width with
+  removable side handles; 264.5 mm mounted width with handles detached) installed
+  flush left in a 19-inch 1U rack via the official UACC-UCG-Industrial-RM kit (71.0
+  mm left hanger + 202.2 mm right hanger enclosing the 54V DC 350W external power
+  brick behind a flat front faceplate with removable top lid). Front panel includes
+  pre-installed 128 GB microSD slot, dual Nano-SIM slots, 2x 2.5GbE PoE+ (30W), 2x
+  2.5GbE PoE+++ (90W), 1x 10GbE PoE+++ (90W), 1x 10G SFP+, 4-pin 48V ATX DC input
+  (75W PoE budget), and 54V DC barrel input (270W PoE budget). Rear panel houses two
+  external WiFi 7 SMA antenna connectors.
+u_height: 1
+is_full_depth: false
+depth_mm: 203.5
+weight_kg: 3.9
+width_mm: 264.5
+mount_kit:
+  slug: uacc-ucg-industrial-rm
+  name: Ubiquiti UACC-UCG-Industrial-RM Rack Mount Kit
+  style: extended-ear
+  spans_full_width: true
+  ear_side: right
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth25g-1
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 108.0
+  dy_mm: 23.0
+  nx: 0.22378782
+  ny: 0.51743532
+  exit_dir: out
+  label: 2.5G 1 PoE+
+  max_speed_gbps: 2.5
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-2
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 126.0
+  dy_mm: 23.0
+  nx: 0.26108579
+  ny: 0.51743532
+  exit_dir: out
+  label: 2.5G 2 PoE+
+  max_speed_gbps: 2.5
+  poe_watts: 30.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-3
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 144.0
+  dy_mm: 23.0
+  nx: 0.29838375
+  ny: 0.51743532
+  exit_dir: out
+  label: 2.5G 3 PoE+++
+  max_speed_gbps: 2.5
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth25g-4
+  face: front
+  physical_connector: rj45
+  role: interface
+  dx_mm: 162.0
+  dy_mm: 23.0
+  nx: 0.33568172
+  ny: 0.51743532
+  exit_dir: out
+  label: 2.5G 4 WAN PoE+++
+  max_speed_gbps: 2.5
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: eth10g-5
+  face: front
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 180.0
+  dy_mm: 23.0
+  nx: 0.37297969
+  ny: 0.51743532
+  exit_dir: out
+  label: 10G 5 WAN PoE+++
+  max_speed_gbps: 10.0
+  poe_watts: 90.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+- port_id: sfpp-6
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 198.0
+  dy_mm: 23.0
+  nx: 0.41027766
+  ny: 0.51743532
+  exit_dir: out
+  label: 10G 6 WAN
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+- port_id: dc-atx-in
+  face: front
+  physical_connector: dc-terminal
+  role: power
+  dx_mm: 217.0
+  dy_mm: 23.0
+  nx: 0.44964774
+  ny: 0.51743532
+  exit_dir: out
+  label: ATX 48V DC In
+  category: power
+  direction: input
+  max_power_watts: 103.0
+  supported_cables:
+  - power-dc
+- port_id: dc-barrel-in
+  face: front
+  physical_connector: dc-barrel
+  role: power
+  dx_mm: 231.0
+  dy_mm: 23.0
+  nx: 0.47865727
+  ny: 0.51743532
+  exit_dir: out
+  label: 54V DC In
+  category: power
+  direction: input
+  max_power_watts: 350.0
+  supported_cables:
+  - power-dc
+- port_id: sma-1
+  face: rear
+  physical_connector: sma
+  role: interface
+  dx_mm: 272.5
+  dy_mm: 22.5
+  nx: 0.56464981
+  ny: 0.50618673
+  exit_dir: out
+  label: WiFi 7 Ant 1
+  supported_cables:
+  - coax
+- port_id: sma-2
+  face: rear
+  physical_connector: sma
+  role: interface
+  dx_mm: 396.5
+  dy_mm: 22.5
+  nx: 0.82159138
+  ny: 0.50618673
+  exit_dir: out
+  label: WiFi 7 Ant 2
+  supported_cables:
+  - coax
+drive_bay_arrays: []
+power:
+  max_power_watts: 28.0
+  poe_budget_watts: 270.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
+  heat_dissipation_btu_hr: 95.0
