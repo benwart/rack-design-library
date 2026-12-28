@@ -1,14 +1,13 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 7-Bay 2U NAS + 10G SFP+ + USP-RPS
 release_year: 2024
 part_numbers:
-  - UNAS-Pro
-notes: >-
-  2U full-depth (325.0 mm) 7-bay 3.5"/2.5" SATA hot-swap rack NAS (2x4 grid with
-  1.3-inch LCM touchscreen occupying top-left slot). Front right houses 1x 1GbE
-  RJ45 and 1x 10G SFP+. Rear panel houses 1x USP-RPS DC input and 1x IEC C14 AC
-  inlet (160W max, 200W internal PSU, 135W drive budget).
+- UNAS-Pro
+notes: 2U full-depth (325.0 mm) 7-bay 3.5"/2.5" SATA hot-swap rack NAS (2x4 grid with
+  1.3-inch LCM touchscreen occupying top-left slot). Front right houses 1x 1GbE RJ45
+  and 1x 10G SFP+. Rear panel houses 1x USP-RPS DC input and 1x IEC C14 AC inlet (160W
+  max, 200W internal PSU, 135W drive budget).
 u_height: 2
 is_full_depth: true
 depth_mm: 325.0
@@ -27,107 +26,136 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-  - port_id: eth-1
-    face: front
-    physical_connector: 1000base-t
-    role: interface
-    dx_mm: 438.0
-    dy_mm: 22.0
-    exit_dir: out
-    label: 1GbE
-    max_speed_gbps: 1.0
-    supported_cables:
-      - cat6
-      - cat6a-utp
-  - port_id: sfp-plus-1
-    face: front
-    physical_connector: sfp+
-    role: interface
-    dx_mm: 458.0
-    dy_mm: 22.0
-    exit_dir: out
-    label: 10G SFP+
-    max_speed_gbps: 10.0
-    supported_cables:
-      - dac-twinax
-      - fiber-om3-om4
-      - fiber-os2
-  - port_id: usp-rps-in
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: input
-    dx_mm: 56.0
-    dy_mm: 44.4
-    exit_dir: out
-    label: USP-RPS DC In
-    max_power_watts: 160.0
-    supported_cables:
-      - power-dc
-  - port_id: ac-in
-    face: rear
-    physical_connector: c14
-    category: power
-    role: power
-    direction: input
-    dx_mm: 422.0
-    dy_mm: 44.4
-    exit_dir: out
-    label: AC In
-    max_power_watts: 200.0
-    supported_cables:
-      - power-ac
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 417.5
+  dy_mm: 27.0
+  exit_dir: out
+  label: 1GbE
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  nx: 0.8651
+  ny: 0.3037
+- port_id: sfp-plus-1
+  face: front
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 437.5
+  dy_mm: 28.5
+  exit_dir: out
+  label: 10G SFP+
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+  nx: 0.9065
+  ny: 0.3206
+- port_id: usp-rps-in
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: input
+  dx_mm: 67.0
+  dy_mm: 71.0
+  exit_dir: out
+  label: USP-RPS DC In
+  max_power_watts: 160.0
+  supported_cables:
+  - power-dc
+  nx: 0.1388
+  ny: 0.7987
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 417.0
+  dy_mm: 66.5
+  exit_dir: out
+  label: AC In
+  max_power_watts: 200.0
+  supported_cables:
+  - power-ac
+  nx: 0.8641
+  ny: 0.748
 drive_bay_arrays:
-  - id: front-bays-top
-    face: front
-    form_factor: "3.5"
-    accepted_form_factors:
-      - "3.5"
-      - "2.5"
-    count: 3
-    rows: 1
-    cols: 3
-    orientation: horizontal
-    hot_swap: true
+- id: front-bays-top
+  face: front
+  form_factor: '3.5'
+  accepted_form_factors:
+  - '3.5'
+  - '2.5'
+  count: 3
+  rows: 1
+  cols: 3
+  orientation: horizontal
+  hot_swap: true
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 56.0
+    y_mm: 11.0
+    w_mm: 328.0
+    h_mm: 31.0
+  slots:
+  - bay: 0
+    populated: false
     media: sata
-    supported_interfaces:
-      - sata
-    max_speed_gbps: 6.0
-    bbox:
-      x_mm: 56.0
-      y_mm: 14.0
-      w_mm: 326.0
-      h_mm: 31.0
-    slots:
-      - {bay: 0, populated: false, media: sata, label: Bay 1}
-      - {bay: 1, populated: false, media: sata, label: Bay 2}
-      - {bay: 2, populated: false, media: sata, label: Bay 3}
-  - id: front-bays-bottom
-    face: front
-    form_factor: "3.5"
-    accepted_form_factors:
-      - "3.5"
-      - "2.5"
-    count: 4
-    rows: 1
-    cols: 4
-    orientation: horizontal
-    hot_swap: true
+    label: Bay 1
+  - bay: 1
+    populated: false
     media: sata
-    supported_interfaces:
-      - sata
-    max_speed_gbps: 6.0
-    bbox:
-      x_mm: 24.0
-      y_mm: 49.0
-      w_mm: 434.6
-      h_mm: 31.0
-    slots:
-      - {bay: 3, populated: false, media: sata, label: Bay 4}
-      - {bay: 4, populated: false, media: sata, label: Bay 5}
-      - {bay: 5, populated: false, media: sata, label: Bay 6}
-      - {bay: 6, populated: false, media: sata, label: Bay 7}
+    label: Bay 2
+  - bay: 2
+    populated: false
+    media: sata
+    label: Bay 3
+- id: front-bays-bottom
+  face: front
+  form_factor: '3.5'
+  accepted_form_factors:
+  - '3.5'
+  - '2.5'
+  count: 4
+  rows: 1
+  cols: 4
+  orientation: horizontal
+  hot_swap: true
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 22.0
+    y_mm: 49.0
+    w_mm: 438.0
+    h_mm: 31.0
+  slots:
+  - bay: 3
+    populated: false
+    media: sata
+    label: Bay 4
+  - bay: 4
+    populated: false
+    media: sata
+    label: Bay 5
+  - bay: 5
+    populated: false
+    media: sata
+    label: Bay 6
+  - bay: 6
+    populated: false
+    media: sata
+    label: Bay 7
 power:
   max_power_watts: 160.0
   psu_count: 1

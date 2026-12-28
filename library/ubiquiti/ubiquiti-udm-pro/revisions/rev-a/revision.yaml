@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 8x 1GbE + 1GbE WAN + 2x 10G SFP+ + 3.5" HDD
 release_year: 2020
@@ -30,10 +30,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 329.0
-  dy_mm: 14.5
-  nx: 0.681724
-  ny: 0.32620922
+  dx_mm: 338.0
+  dy_mm: 13.5
+  nx: 0.7004
+  ny: 0.3037
   exit_dir: out
   label: 1G 1
   max_speed_gbps: 1.0
@@ -44,24 +44,25 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 329.0
-  dy_mm: 29.5
-  nx: 0.681724
-  ny: 0.66366704
+  dx_mm: 338.0
+  dy_mm: 30.5
+  nx: 0.7004
+  ny: 0.6862
   exit_dir: out
   label: 1G 2
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 344.0
-  dy_mm: 14.5
-  nx: 0.71280564
-  ny: 0.32620922
+  dx_mm: 354.0
+  dy_mm: 13.5
+  nx: 0.7335
+  ny: 0.3037
   exit_dir: out
   label: 1G 3
   max_speed_gbps: 1.0
@@ -72,24 +73,25 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 344.0
-  dy_mm: 29.5
-  nx: 0.71280564
-  ny: 0.66366704
+  dx_mm: 354.0
+  dy_mm: 30.5
+  nx: 0.7335
+  ny: 0.6862
   exit_dir: out
   label: 1G 4
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 359.0
-  dy_mm: 14.5
-  nx: 0.74388728
-  ny: 0.32620922
+  dx_mm: 370.0
+  dy_mm: 13.5
+  nx: 0.7667
+  ny: 0.3037
   exit_dir: out
   label: 1G 5
   max_speed_gbps: 1.0
@@ -100,24 +102,25 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 359.0
-  dy_mm: 29.5
-  nx: 0.74388728
-  ny: 0.66366704
+  dx_mm: 370.0
+  dy_mm: 30.5
+  nx: 0.7667
+  ny: 0.6862
   exit_dir: out
   label: 1G 6
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 374.0
-  dy_mm: 14.5
-  nx: 0.77496892
-  ny: 0.32620922
+  dx_mm: 386.0
+  dy_mm: 13.5
+  nx: 0.7998
+  ny: 0.3037
   exit_dir: out
   label: 1G 7
   max_speed_gbps: 1.0
@@ -128,24 +131,25 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 374.0
-  dy_mm: 29.5
-  nx: 0.77496892
-  ny: 0.66366704
+  dx_mm: 386.0
+  dy_mm: 30.5
+  nx: 0.7998
+  ny: 0.6862
   exit_dir: out
   label: 1G 8
   max_speed_gbps: 1.0
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: wan-9
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 404.0
-  dy_mm: 29.5
-  nx: 0.8371322
-  ny: 0.66366704
+  dx_mm: 418.0
+  dy_mm: 30.5
+  nx: 0.8661
+  ny: 0.6862
   exit_dir: out
   label: 1G WAN 9
   max_speed_gbps: 1.0
@@ -156,10 +160,10 @@ ports:
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 422.0
-  dy_mm: 14.5
-  nx: 0.87443017
-  ny: 0.32620922
+  dx_mm: 436.5
+  dy_mm: 13.5
+  nx: 0.9045
+  ny: 0.3037
   exit_dir: out
   label: 10G WAN 10
   max_speed_gbps: 10.0
@@ -171,10 +175,10 @@ ports:
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 422.0
-  dy_mm: 29.5
-  nx: 0.87443017
-  ny: 0.66366704
+  dx_mm: 436.5
+  dy_mm: 30.5
+  nx: 0.9045
+  ny: 0.6862
   exit_dir: out
   label: 10G LAN 11
   max_speed_gbps: 10.0
@@ -186,10 +190,10 @@ ports:
   face: rear
   physical_connector: usp-rps
   role: power
-  dx_mm: 78.0
-  dy_mm: 23.0
-  nx: 0.16162453
-  ny: 0.51743532
+  dx_mm: 67.0
+  dy_mm: 28.0
+  nx: 0.1388
+  ny: 0.6299
   exit_dir: out
   label: USP-RPS DC In
   category: power
@@ -201,10 +205,10 @@ ports:
   face: rear
   physical_connector: c14
   role: power
-  dx_mm: 404.0
-  dy_mm: 22.0
-  nx: 0.8371322
-  ny: 0.49493813
+  dx_mm: 416.0
+  dy_mm: 25.0
+  nx: 0.862
+  ny: 0.5624
   exit_dir: out
   label: AC Power In
   category: power
@@ -225,10 +229,10 @@ drive_bay_arrays:
   - sata
   max_speed_gbps: 6.0
   bbox:
-    x_mm: 208.0
-    y_mm: 8.0
-    w_mm: 104.0
-    h_mm: 28.5
+    x_mm: 206.0
+    y_mm: 7.5
+    w_mm: 109.0
+    h_mm: 30.0
   slots:
   - bay: 0
     populated: false

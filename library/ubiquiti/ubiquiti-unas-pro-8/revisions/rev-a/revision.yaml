@@ -1,14 +1,12 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 8-Bay 2U NAS + 10GbE + Dual 10G SFP+ + Dual 550W PSU
 release_year: 2025
 part_numbers:
-  - UNAS-Pro-8
-notes: >-
-  2U full-depth (480.0 mm) 8-bay 3.5"/2.5" SATA hot-swap rack NAS (4x2
-  horizontal grid). Rear panel houses 2x M.2 NVMe cache bays (non-hot-swap),
-  1x 10GbE RJ45, 2x 10G SFP+, and dual hot-swappable 550W AC PSUs (250W max,
-  225W drive budget).
+- UNAS-Pro-8
+notes: 2U full-depth (480.0 mm) 8-bay 3.5"/2.5" SATA hot-swap rack NAS (4x2 horizontal
+  grid). Rear panel houses 2x M.2 NVMe cache bays (non-hot-swap), 1x 10GbE RJ45, 2x
+  10G SFP+, and dual hot-swappable 550W AC PSUs (250W max, 225W drive budget).
 u_height: 2
 is_full_depth: true
 depth_mm: 480.0
@@ -27,142 +25,184 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-  - port_id: eth-1
-    face: rear
-    physical_connector: 10gbase-t
-    role: interface
-    dx_mm: 48.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: 10GbE
-    max_speed_gbps: 10.0
-    supported_cables:
-      - cat6a-utp
-      - cat6a-shielded
-  - port_id: sfp-plus-1
-    face: rear
-    physical_connector: sfp+
-    role: interface
-    dx_mm: 74.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: 10G SFP+ 1
-    max_speed_gbps: 10.0
-    supported_cables:
-      - dac-twinax
-      - fiber-om3-om4
-      - fiber-os2
-  - port_id: sfp-plus-2
-    face: rear
-    physical_connector: sfp+
-    role: interface
-    dx_mm: 94.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: 10G SFP+ 2
-    max_speed_gbps: 10.0
-    supported_cables:
-      - dac-twinax
-      - fiber-om3-om4
-      - fiber-os2
-  - port_id: psu-1
-    face: rear
-    physical_connector: c14
-    category: power
-    role: power
-    direction: input
-    dx_mm: 342.0
-    dy_mm: 62.0
-    exit_dir: out
-    label: PSU 1 AC In
-    max_power_watts: 550.0
-    supported_cables:
-      - power-ac
-  - port_id: psu-2
-    face: rear
-    physical_connector: c14
-    category: power
-    role: power
-    direction: input
-    dx_mm: 422.0
-    dy_mm: 62.0
-    exit_dir: out
-    label: PSU 2 AC In
-    max_power_watts: 550.0
-    supported_cables:
-      - power-ac
+- port_id: eth-1
+  face: rear
+  physical_connector: 10gbase-t
+  role: interface
+  dx_mm: 43.0
+  dy_mm: 72.0
+  exit_dir: out
+  label: 10GbE
+  max_speed_gbps: 10.0
+  supported_cables:
+  - cat6a-utp
+  - cat6a-shielded
+  nx: 0.0891
+  ny: 0.8099
+- port_id: sfp-plus-1
+  face: rear
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 62.5
+  dy_mm: 73.5
+  exit_dir: out
+  label: 10G SFP+ 1
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+  nx: 0.1295
+  ny: 0.8268
+- port_id: sfp-plus-2
+  face: rear
+  physical_connector: sfp+
+  role: interface
+  dx_mm: 80.0
+  dy_mm: 73.5
+  exit_dir: out
+  label: 10G SFP+ 2
+  max_speed_gbps: 10.0
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  - fiber-os2
+  nx: 0.1658
+  ny: 0.8268
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 348.5
+  dy_mm: 64.0
+  exit_dir: out
+  label: PSU 1 AC In
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+  nx: 0.7221
+  ny: 0.7199
+  rotation_deg: 270
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 433.0
+  dy_mm: 64.0
+  exit_dir: out
+  label: PSU 2 AC In
+  max_power_watts: 550.0
+  supported_cables:
+  - power-ac
+  nx: 0.8972
+  ny: 0.7199
+  rotation_deg: 270
 drive_bay_arrays:
-  - id: front-lff
-    face: front
-    form_factor: "3.5"
-    accepted_form_factors:
-      - "3.5"
-      - "2.5"
-    count: 8
-    rows: 2
-    cols: 4
-    orientation: horizontal
-    hot_swap: true
+- id: front-lff
+  face: front
+  form_factor: '3.5'
+  accepted_form_factors:
+  - '3.5'
+  - '2.5'
+  count: 8
+  rows: 2
+  cols: 4
+  orientation: horizontal
+  hot_swap: true
+  media: sata
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 22.0
+    y_mm: 12.0
+    w_mm: 438.0
+    h_mm: 66.0
+  slots:
+  - bay: 0
+    populated: false
     media: sata
-    supported_interfaces:
-      - sata
-    max_speed_gbps: 6.0
-    bbox:
-      x_mm: 24.0
-      y_mm: 10.0
-      w_mm: 434.6
-      h_mm: 68.9
-    slots:
-      - {bay: 0, populated: false, media: sata, label: Bay 1}
-      - {bay: 1, populated: false, media: sata, label: Bay 2}
-      - {bay: 2, populated: false, media: sata, label: Bay 3}
-      - {bay: 3, populated: false, media: sata, label: Bay 4}
-      - {bay: 4, populated: false, media: sata, label: Bay 5}
-      - {bay: 5, populated: false, media: sata, label: Bay 6}
-      - {bay: 6, populated: false, media: sata, label: Bay 7}
-      - {bay: 7, populated: false, media: sata, label: Bay 8}
-  - id: rear-nvme-cache
-    face: rear
-    form_factor: m.2
-    count: 2
-    rows: 1
-    cols: 2
-    orientation: horizontal
-    hot_swap: false
+    label: Bay 1
+  - bay: 1
+    populated: false
+    media: sata
+    label: Bay 2
+  - bay: 2
+    populated: false
+    media: sata
+    label: Bay 3
+  - bay: 3
+    populated: false
+    media: sata
+    label: Bay 4
+  - bay: 4
+    populated: false
+    media: sata
+    label: Bay 5
+  - bay: 5
+    populated: false
+    media: sata
+    label: Bay 6
+  - bay: 6
+    populated: false
+    media: sata
+    label: Bay 7
+  - bay: 7
+    populated: false
+    media: sata
+    label: Bay 8
+- id: rear-nvme-cache
+  face: rear
+  form_factor: m.2
+  count: 2
+  rows: 1
+  cols: 2
+  orientation: horizontal
+  hot_swap: false
+  media: nvme
+  supported_interfaces:
+  - nvme
+  bbox:
+    x_mm: 34.0
+    y_mm: 14.0
+    w_mm: 80.0
+    h_mm: 28.0
+  slots:
+  - bay: 0
+    populated: false
     media: nvme
-    supported_interfaces:
-      - nvme
-    bbox:
-      x_mm: 180.0
-      y_mm: 60.0
-      w_mm: 60.0
-      h_mm: 14.0
-    slots:
-      - {bay: 0, populated: false, media: nvme, label: M.2 Cache 1}
-      - {bay: 1, populated: false, media: nvme, label: M.2 Cache 2}
+    label: M.2 Cache 1
+  - bay: 1
+    populated: false
+    media: nvme
+    label: M.2 Cache 2
 module_bays:
-  - id: psu-bay-1
-    width_mm: 74.0
-    height_mm: 38.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - hot-swap-psu-1u
-    face: rear
-    bay_kind: psu
-    hot_swappable: true
-    dx_mm: 290.0
-    dy_mm: 44.0
-  - id: psu-bay-2
-    width_mm: 74.0
-    height_mm: 38.0
-    max_bay_span: 1
-    accepted_form_factors:
-      - hot-swap-psu-1u
-    face: rear
-    bay_kind: psu
-    hot_swappable: true
-    dx_mm: 370.0
-    dy_mm: 44.0
+- id: psu-bay-1
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-psu-1u
+  face: rear
+  bay_kind: psu
+  hot_swappable: true
+  dx_mm: 290.0
+  dy_mm: 44.0
+- id: psu-bay-2
+  width_mm: 74.0
+  height_mm: 38.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - hot-swap-psu-1u
+  face: rear
+  bay_kind: psu
+  hot_swappable: true
+  dx_mm: 370.0
+  dy_mm: 44.0
 power:
   max_power_watts: 250.0
   psu_count: 2

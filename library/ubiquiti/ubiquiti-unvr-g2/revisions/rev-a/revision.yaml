@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 4-Bay 1U + 2.5GbE + 10G SFP+ + HDMI Viewport
 part_numbers:
@@ -31,10 +31,10 @@ ports:
   physical_connector: usp-rps
   category: power
   role: power
-  dx_mm: 68.0
-  dy_mm: 26.0
-  nx: 0.14090344
-  ny: 0.58492688
+  dx_mm: 67.0
+  dy_mm: 27.5
+  nx: 0.1388
+  ny: 0.6187
   exit_dir: out
   label: USP-RPS
   max_power_watts: 100.0
@@ -44,10 +44,10 @@ ports:
   face: rear
   physical_connector: rj45
   role: interface
-  dx_mm: 122.0
-  dy_mm: 26.0
-  nx: 0.25279735
-  ny: 0.58492688
+  dx_mm: 116.5
+  dy_mm: 28.0
+  nx: 0.2414
+  ny: 0.6299
   exit_dir: out
   label: 2.5GbE
   max_speed_gbps: 2.5
@@ -59,10 +59,10 @@ ports:
   face: rear
   physical_connector: sfp+
   role: interface
-  dx_mm: 142.0
-  dy_mm: 26.0
-  nx: 0.29423954
-  ny: 0.58492688
+  dx_mm: 135.5
+  dy_mm: 29.0
+  nx: 0.2808
+  ny: 0.6524
   exit_dir: out
   label: 10G SFP+
   max_speed_gbps: 10.0
@@ -76,10 +76,10 @@ ports:
   category: av
   role: interface
   direction: output
-  dx_mm: 164.0
-  dy_mm: 26.0
-  nx: 0.33982594
-  ny: 0.58492688
+  dx_mm: 156.5
+  dy_mm: 30.5
+  nx: 0.3243
+  ny: 0.6862
   exit_dir: out
   label: HDMI Viewport
   supported_cables:
@@ -89,10 +89,10 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 422.0
-  dy_mm: 23.0
-  nx: 0.87443017
-  ny: 0.51743532
+  dx_mm: 419.5
+  dy_mm: 25.0
+  nx: 0.8692
+  ny: 0.5624
   exit_dir: out
   label: AC In
   max_power_watts: 100.0
@@ -115,10 +115,10 @@ drive_bay_arrays:
   - sata
   max_speed_gbps: 6.0
   bbox:
-    x_mm: 24.0
-    y_mm: 12.0
-    w_mm: 434.6
-    h_mm: 28.0
+    x_mm: 22.0
+    y_mm: 7.5
+    w_mm: 438.0
+    h_mm: 30.0
   slots:
   - bay: 0
     label: Bay 1
