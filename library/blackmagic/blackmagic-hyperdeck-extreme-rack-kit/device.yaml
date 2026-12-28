@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 manufacturer: Blackmagic Design
 manufacturer_slug: blackmagic
 model: HyperDeck Extreme Rack Kit
@@ -13,5 +13,5 @@ tags:
 - 3u
 - blackmagic
 sources:
-- label: Blackmagic HyperDeck Extreme Product Page
-  url: https://www.blackmagicdesign.com/products/hyperdeckextreme
+- label: Blackmagic HyperDeck Extreme Accessories (Rack Kit)
+  url: https://www.blackmagicdesign.com/products/hyperdeckextreme/accessories

@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 2U Dual 100G QSFP28 SMPTE 2110 ISO Recorder
 part_numbers:
@@ -24,209 +24,285 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
+- port_id: usb-c-front
+  face: front
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 44.0
+  dy_mm: 44.45
+  nx: 0.09117281
+  ny: 0.5
+  exit_dir: out
+  label: USB-C Config (Front)
+  supported_cables:
+  - usb
 - port_id: headphone-out
   face: front
   physical_connector: trs
   category: audio
   role: interface
   direction: output
-  dx_mm: 436.0
-  dy_mm: 44.5
-  nx: 0.9034397
-  ny: 0.50056243
+  dx_mm: 61.0
+  dy_mm: 44.45
+  nx: 0.12639867
+  ny: 0.5
   exit_dir: out
   label: Headphones 6.35mm
   supported_cables:
   - audio-trs
-- port_id: qsfp28-1
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 56.0
-  dy_mm: 44.5
-  nx: 0.11603813
-  ny: 0.50056243
-  exit_dir: out
-  label: 100G Ethernet 1 (SMPTE 2110)
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: qsfp28-2
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 92.0
-  dy_mm: 44.5
-  nx: 0.19063407
-  ny: 0.50056243
-  exit_dir: out
-  label: 100G Ethernet 2 (SMPTE 2110)
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: eth-10g-1
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 134.0
-  dy_mm: 44.5
-  nx: 0.27766266
-  ny: 0.50056243
-  exit_dir: out
-  label: 10G Ethernet 1
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  av_protocol: smpte-2110
-- port_id: eth-10g-2
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 162.0
-  dy_mm: 44.5
-  nx: 0.33568172
-  ny: 0.50056243
-  exit_dir: out
-  label: 10G Ethernet 2
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  av_protocol: smpte-2110
-- port_id: sdi-out-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 204.0
-  dy_mm: 44.5
-  nx: 0.42271032
-  ny: 0.50056243
-  exit_dir: out
-  label: 12G-SDI Out 1
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-out-2
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 226.0
-  dy_mm: 44.5
-  nx: 0.46829673
-  ny: 0.50056243
-  exit_dir: out
-  label: 12G-SDI Out 2
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: ref-in
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 252.0
-  dy_mm: 44.5
-  nx: 0.52217157
-  ny: 0.50056243
-  exit_dir: out
-  label: Ref In
-  supported_cables:
-  - sync-coax
-  impedance_ohms: 75.0
-- port_id: ref-out
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 274.0
-  dy_mm: 44.5
-  nx: 0.56775798
-  ny: 0.50056243
-  exit_dir: out
-  label: Ref Out
-  supported_cables:
-  - sync-coax
-  impedance_ohms: 75.0
-- port_id: hdmi-out
-  face: rear
-  physical_connector: hdmi
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 308.0
-  dy_mm: 44.5
-  nx: 0.6382097
-  ny: 0.50056243
-  exit_dir: out
-  label: HDMI Monitor Out
-  supported_cables:
-  - hdmi
-- port_id: usb-c
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 340.0
-  dy_mm: 44.5
-  nx: 0.7045172
-  ny: 0.50056243
-  exit_dir: out
-  label: USB-C Config
-  supported_cables:
-  - usb
-  max_speed_gbps: 5.0
 - port_id: ac-in-1
   face: rear
   physical_connector: c14
   category: power
   role: power
   direction: input
-  dx_mm: 390.0
-  dy_mm: 44.5
-  nx: 0.80812267
-  ny: 0.50056243
+  dx_mm: 48.0
+  dy_mm: 64.0
+  nx: 0.09946125
+  ny: 0.71991001
   exit_dir: out
   label: AC Power In 1
   supported_cables:
   - power-ac
+  max_power_watts: 100.0
 - port_id: ac-in-2
   face: rear
   physical_connector: c14
   category: power
   role: power
   direction: input
-  dx_mm: 434.0
-  dy_mm: 44.5
-  nx: 0.89929548
-  ny: 0.50056243
+  dx_mm: 80.0
+  dy_mm: 64.0
+  nx: 0.16576875
+  ny: 0.71991001
   exit_dir: out
   label: AC Power In 2
   supported_cables:
   - power-ac
+  max_power_watts: 100.0
+- port_id: eth-mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 114.0
+  dy_mm: 68.0
+  nx: 0.23622047
+  ny: 0.76490439
+  exit_dir: out
+  label: 1G Management
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: rs422-in
+  face: rear
+  physical_connector: db9
+  category: data
+  role: console
+  direction: input
+  dx_mm: 144.0
+  dy_mm: 46.0
+  nx: 0.29838375
+  ny: 0.51743532
+  exit_dir: out
+  label: RS-422 Remote In
+  supported_cables:
+  - serial-rs422
+- port_id: rs422-out
+  face: rear
+  physical_connector: db9
+  category: data
+  role: console
+  direction: output
+  dx_mm: 182.0
+  dy_mm: 46.0
+  nx: 0.37712391
+  ny: 0.51743532
+  exit_dir: out
+  label: RS-422 Remote Out
+  supported_cables:
+  - serial-rs422
+- port_id: eth-ptp-1
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 140.0
+  dy_mm: 68.0
+  nx: 0.29009532
+  ny: 0.76490439
+  exit_dir: out
+  label: 2110 PTP Clock 1
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: eth-ptp-2
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 162.0
+  dy_mm: 68.0
+  nx: 0.33568172
+  ny: 0.76490439
+  exit_dir: out
+  label: 2110 PTP Clock 2
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: eth-10g-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 188.0
+  dy_mm: 68.0
+  nx: 0.38955657
+  ny: 0.76490439
+  exit_dir: out
+  label: 10G Control 1
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-10g-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 210.0
+  dy_mm: 68.0
+  nx: 0.43514298
+  ny: 0.76490439
+  exit_dir: out
+  label: 10G Control 2
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: qsfp28-video-1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 238.0
+  dy_mm: 68.0
+  nx: 0.49316204
+  ny: 0.76490439
+  exit_dir: out
+  label: 100G 2110 IP Video 1
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: qsfp28-video-2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 264.0
+  dy_mm: 68.0
+  nx: 0.54703688
+  ny: 0.76490439
+  exit_dir: out
+  label: 100G 2110 IP Video 2
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: qsfp28-eth-1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 296.0
+  dy_mm: 68.0
+  nx: 0.61334438
+  ny: 0.76490439
+  exit_dir: out
+  label: 100G Ethernet 1
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: qsfp28-eth-2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 322.0
+  dy_mm: 68.0
+  nx: 0.66721923
+  ny: 0.76490439
+  exit_dir: out
+  label: 100G Ethernet 2
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: sdi-out-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 348.0
+  dy_mm: 68.0
+  nx: 0.72109407
+  ny: 0.76490439
+  exit_dir: out
+  label: 12G-SDI Monitor Out 1
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 366.0
+  dy_mm: 68.0
+  nx: 0.75839204
+  ny: 0.76490439
+  exit_dir: out
+  label: 12G-SDI Monitor Out 2
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 388.0
+  dy_mm: 68.0
+  nx: 0.80397845
+  ny: 0.76490439
+  exit_dir: out
+  label: HDMI Monitor Out
+  supported_cables:
+  - hdmi
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

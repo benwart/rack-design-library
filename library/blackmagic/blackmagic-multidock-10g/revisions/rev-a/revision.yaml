@@ -1,10 +1,10 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
-label: Rev A — 1U 4-Bay 2.5-inch SATA + 4x USB-C 10G
+label: Rev A — 1U 4-Bay 2.5-inch SATA + 2x USB-C 10G
 part_numbers:
 - W-DOC-02
-notes: 1U rackmount 4-bay 2.5-inch SATA SSD dock with 4x rear USB-C 10Gb/s ports (independent/shared
-  modes) and internal AC PSU.
+notes: 1U rackmount 4-bay 2.5-inch SATA SSD dock with 2x rear USB-C 10Gb/s ports (2+2
+  / 4-drive mode switch) and internal AC PSU.
 u_height: 1
 is_full_depth: false
 depth_mm: 153.0
@@ -23,81 +23,51 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: usb-c-1
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 96.0
-  dy_mm: 24.0
-  nx: 0.1989225
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C 10G 1
-  supported_cables:
-  - usb
-  max_speed_gbps: 10.0
-- port_id: usb-c-2
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 130.0
-  dy_mm: 24.0
-  nx: 0.26937422
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C 10G 2
-  supported_cables:
-  - usb
-  max_speed_gbps: 10.0
-- port_id: usb-c-3
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 164.0
-  dy_mm: 24.0
-  nx: 0.33982594
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C 10G 3
-  supported_cables:
-  - usb
-  max_speed_gbps: 10.0
-- port_id: usb-c-4
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 198.0
-  dy_mm: 24.0
-  nx: 0.41027766
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C 10G 4
-  supported_cables:
-  - usb
-  max_speed_gbps: 10.0
 - port_id: ac-in
   face: rear
   physical_connector: c14
   category: power
   role: power
   direction: input
-  dx_mm: 424.0
-  dy_mm: 24.0
-  nx: 0.87857439
-  ny: 0.53993251
+  dx_mm: 44.0
+  dy_mm: 22.225
+  nx: 0.09117281
+  ny: 0.5
   exit_dir: out
   label: AC Power In
   supported_cables:
   - power-ac
   max_power_watts: 45.0
+- port_id: usb-c-a
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 76.0
+  dy_mm: 31.0
+  nx: 0.15748031
+  ny: 0.69741282
+  exit_dir: out
+  label: USB-C A (10Gb/s)
+  supported_cables:
+  - usb
+  max_speed_gbps: 10.0
+- port_id: usb-c-b
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 96.0
+  dy_mm: 31.0
+  nx: 0.1989225
+  ny: 0.69741282
+  exit_dir: out
+  label: USB-C B (10Gb/s)
+  supported_cables:
+  - usb
+  max_speed_gbps: 10.0
 drive_bay_arrays:
 - id: front-sata-25
   face: front
