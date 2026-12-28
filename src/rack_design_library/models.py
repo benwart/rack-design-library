@@ -697,6 +697,7 @@ class SourceLink(BaseModel):
 
     label: str = Field(min_length=1, max_length=128)
     url: str
+    shared_product_page: bool = False
 
     @field_validator("url")
     @classmethod

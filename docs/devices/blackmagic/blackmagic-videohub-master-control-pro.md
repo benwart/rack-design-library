@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-videohub-master-control-pro` · **Default Revision:** `rev-a` · **Tags:** `video`, `control-panel`, `videohub`, `poe`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub" rel="noopener noreferrer">Videohub Master Control Pro Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHB-08" rel="noopener noreferrer">Videohub Master Control Pro Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHB-08" rel="noopener noreferrer">Videohub Master Control Pro Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-videohub-master-control-pro" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-videohub-master-control-pro">Hardware Revision</label>

@@ -14,7 +14,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: ATEM Constellation Product Page
-  url: https://www.blackmagicdesign.com/products/atemconstellation
 - label: ATEM 2 M/E Constellation HD Tech Specs
   url: https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-26

@@ -15,7 +15,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: Blackmagic 2110 IP Converter 8x12G SFP Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
 - label: Blackmagic 2110 IP Converter 8x12G SFP Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-07

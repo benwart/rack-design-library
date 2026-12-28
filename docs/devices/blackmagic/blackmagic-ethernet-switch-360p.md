@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-ethernet-switch-360p` · **Default Revision:** `rev-a` · **Tags:** `switch`, `ethernet`, `10gbe`, `100g`, `qsfp28`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicethernetswitch" rel="noopener noreferrer">Blackmagic Ethernet Switch 360P Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagicethernetswitch/techspecs/W-ESW-01" rel="noopener noreferrer">Blackmagic Ethernet Switch 360P Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicethernetswitch/techspecs/W-ESW-01" rel="noopener noreferrer">Blackmagic Ethernet Switch 360P Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-ethernet-switch-360p" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-ethernet-switch-360p">Hardware Revision</label>

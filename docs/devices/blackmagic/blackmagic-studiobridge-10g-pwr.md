@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-studiobridge-10g-pwr` · **Default Revision:** `rev-a` · **Tags:** `video`, `bridge`, `smpte-2110`, `100g`, `qsfp28`, `10gbe`, `poe-pp`, `2u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter" rel="noopener noreferrer">Blackmagic StudioBridge 10G PWR Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-31" rel="noopener noreferrer">Blackmagic StudioBridge 10G PWR Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-31" rel="noopener noreferrer">Blackmagic StudioBridge 10G PWR Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-studiobridge-10g-pwr" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-studiobridge-10g-pwr">Hardware Revision</label>

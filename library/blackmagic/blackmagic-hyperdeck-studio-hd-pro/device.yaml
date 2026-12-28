@@ -14,7 +14,5 @@ tags:
 - hdmi
 - 1u
 sources:
-- label: Blackmagic HyperDeck Studio Product Page
-  url: https://www.blackmagicdesign.com/products/hyperdeckstudio
 - label: HyperDeck Studio HD Pro Tech Specs (W-HYD-13)
   url: https://www.blackmagicdesign.com/products/hyperdeckstudio/techspecs/W-HYD-13

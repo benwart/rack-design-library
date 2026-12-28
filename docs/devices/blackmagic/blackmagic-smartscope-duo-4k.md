@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-smartscope-duo-4k` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `monitor`, `waveform`, `6g-sdi`, `video`, `3u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/smartview" rel="noopener noreferrer">Blackmagic SmartView Product Page</a> · <a href="https://www.blackmagicdesign.com/products/smartview/techspecs/W-HDL-07" rel="noopener noreferrer">SmartScope Duo 4K Tech Specs (W-HDL-07)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/smartview/techspecs/W-HDL-07" rel="noopener noreferrer">SmartScope Duo 4K Tech Specs (W-HDL-07)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-smartscope-duo-4k" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-smartscope-duo-4k">Hardware Revision</label>

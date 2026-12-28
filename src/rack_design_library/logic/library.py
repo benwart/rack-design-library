@@ -6,6 +6,7 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlsplit, urlunsplit
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -49,6 +50,20 @@ _CATALOG_SPECS: tuple[tuple[str, str, type[BaseModel]], ...] = (
 
 _NON_SLUG_CHARS = re.compile(r"[^a-z0-9_-]+")
 _MULTI_DASH = re.compile(r"-{2,}")
+
+
+def _normalize_source_url(url: str) -> str:
+    """Normalize a source URL for cross-device duplicate detection."""
+    parts = urlsplit(url)
+    return urlunsplit(
+        (
+            parts.scheme.lower(),
+            parts.netloc.lower(),
+            parts.path.rstrip("/"),
+            parts.query,
+            parts.fragment,
+        )
+    )
 
 
 class LibraryError(Exception):
@@ -554,6 +569,8 @@ def validate_library(
             )
             return report
 
+    source_url_occurrences: dict[str, list[tuple[str, bool]]] = {}
+
     for dev_dir in device_dirs:
         report.devices_checked += 1
         device_yaml = dev_dir / "device.yaml"
@@ -609,6 +626,12 @@ def validate_library(
                 )
             )
 
+        for source in device.sources:
+            norm_url = _normalize_source_url(source.url)
+            source_url_occurrences.setdefault(norm_url, []).append(
+                (device.slug, source.shared_product_page)
+            )
+
         revisions_root = dev_dir / "revisions"
         if not revisions_root.is_dir():
             report.issues.append(
@@ -644,6 +667,26 @@ def validate_library(
                     ),
                 )
             )
+
+    for norm_url, occurrences in sorted(source_url_occurrences.items()):
+        colliding_slugs = sorted({slug for slug, _ in occurrences})
+        if len(colliding_slugs) < 2:
+            continue
+        if all(shared for _, shared in occurrences):
+            continue
+        slug_list = ", ".join(colliding_slugs)
+        report.issues.append(
+            ValidationIssue(
+                severity="error",
+                path=str(library_dir),
+                code="duplicate_source_url",
+                message=(
+                    f"Source URL {norm_url!r} is shared across multiple devices "
+                    f"({slug_list}); use a unique SKU-specific URL per device or set "
+                    "'shared_product_page: true' on every sharing entry"
+                ),
+            )
+        )
 
     if device_slug is None:
         _validate_catalog_dir(library_dir, report)

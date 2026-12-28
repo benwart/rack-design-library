@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-atem-monitoring-rack-panel-40` · **Default Revision:** `rev-a` · **Tags:** `atem`, `monitoring`, `broadcast`, `2u`, `blackmagic`, `smpte-2110`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellationip" rel="noopener noreferrer">ATEM Constellation IP Product Page</a> · <a href="https://www.blackmagicdesign.com/products/atemconstellationip/techspecs/W-ABP-16" rel="noopener noreferrer">ATEM Monitoring Rack Panel 40 Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellationip/techspecs/W-ABP-16" rel="noopener noreferrer">ATEM Monitoring Rack Panel 40 Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-atem-monitoring-rack-panel-40" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-atem-monitoring-rack-panel-40">Hardware Revision</label>

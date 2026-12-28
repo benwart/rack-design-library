@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-updowncross-100g` · **Default Revision:** `rev-a` · **Tags:** `video`, `converter`, `smpte-2110`, `100g`, `qsfp28`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter" rel="noopener noreferrer">Blackmagic UpDownCross 100G Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-20" rel="noopener noreferrer">Blackmagic UpDownCross 100G Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-20" rel="noopener noreferrer">Blackmagic UpDownCross 100G Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-updowncross-100g" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-updowncross-100g">Hardware Revision</label>

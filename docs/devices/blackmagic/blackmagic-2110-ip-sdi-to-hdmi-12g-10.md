@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-2110-ip-sdi-to-hdmi-12g-10` · **Default Revision:** `rev-a` · **Tags:** `video`, `audio`, `converter`, `smpte-2110`, `12g-sdi`, `hdmi`, `xlr`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter" rel="noopener noreferrer">Blackmagic 2110 IP SDI to HDMI 12G-10 Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-11" rel="noopener noreferrer">Blackmagic 2110 IP SDI to HDMI 12G-10 Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-11" rel="noopener noreferrer">Blackmagic 2110 IP SDI to HDMI 12G-10 Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-2110-ip-sdi-to-hdmi-12g-10" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-2110-ip-sdi-to-hdmi-12g-10">Hardware Revision</label>

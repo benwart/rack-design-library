@@ -14,7 +14,5 @@ tags:
 - 10gbe
 - 1u
 sources:
-- label: Blackmagic Cloud Store Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini
 - label: Blackmagic Cloud Store Ultra 24TB Tech Specs (W-CLD-15)
   url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-15

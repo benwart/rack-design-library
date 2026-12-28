@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-atem-4-m-e-constellation-4k-plus` · **Default Revision:** `rev-a` · **Tags:** `atem`, `switcher`, `12g-sdi`, `4k`, `4u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellation" rel="noopener noreferrer">ATEM Constellation Product Page</a> · <a href="https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-45" rel="noopener noreferrer">ATEM 4 M/E Constellation 4K Plus Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-45" rel="noopener noreferrer">ATEM 4 M/E Constellation 4K Plus Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-atem-4-m-e-constellation-4k-plus" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-atem-4-m-e-constellation-4k-plus">Hardware Revision</label>

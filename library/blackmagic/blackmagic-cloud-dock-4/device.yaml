@@ -14,7 +14,5 @@ tags:
 - 10gbe
 - 1u
 sources:
-- label: Blackmagic Cloud Dock Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini
 - label: Blackmagic Cloud Dock 4 Tech Specs (W-CLD-07)
   url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-07

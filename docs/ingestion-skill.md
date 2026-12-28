@@ -4,7 +4,7 @@ The repository ships a reusable AI ingestion skill at `skills/rack-device-ingest
 
 ## 7-Step Pipeline
 
-1. **Research & Provenance Check:** Gather authoritative specs (U-height, depth, weight, airflow, part numbers, port inventory, drive-bay layout) from vendor technical guides or NetBox. Store any temporary reference photos strictly in gitignored `.cache/ingest/<slug>/`.
+1. **Research & Provenance Check:** Gather authoritative specs (U-height, depth, weight, airflow, part numbers, port inventory, drive-bay layout) from vendor technical guides or NetBox. Record a unique, SKU-specific manufacturer spec/product URL per device in `device.yaml` under `sources` (use `shared_product_page: true` only for true multi-SKU single-page kits where the vendor publishes no per-SKU URL). Store any temporary reference photos strictly in gitignored `.cache/ingest/<slug>/`.
 2. **Scaffold Revision:** Run `rack-lib library import-netbox` or `rack-lib library init-revision`.
 3. **Offline Rectification:** Detect candidate corners with `rack-lib image auto-quad` and warp with `rack-lib image rectify` to exact EIA-310 dimensions.
 4. **Deterministic Port, Bay, Expansion & Chassis Placement:** Author `ports` (with optional `supported_cables`, `max_speed_gbps`, `poe_watts`, `max_power_watts`), `drive_bay_arrays` (with `supported_interfaces`, `max_speed_gbps`, `pcie_gen`/`pcie_lanes`), `pcie_slots`, `module_bays`, sub-width `width_mm` + `mount_kit`, and `shelf` specs in `revision.yaml` using `stamp_port_grid(...)` and `build_drive_bay_array(...)` in panel-frame millimeters. Reusable drives, add-in cards, modules, shelf items, and cable adapters live in `library/catalog/*.yaml`.

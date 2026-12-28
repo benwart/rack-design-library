@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-sdi-expander-8x12g` · **Default Revision:** `rev-a` · **Tags:** `video`, `converter`, `smpte-2110`, `12g-sdi`, `100g`, `qsfp28`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter" rel="noopener noreferrer">Blackmagic SDI Expander 8x12G Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-30" rel="noopener noreferrer">Blackmagic SDI Expander 8x12G Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-30" rel="noopener noreferrer">Blackmagic SDI Expander 8x12G Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-sdi-expander-8x12g" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-sdi-expander-8x12g">Hardware Revision</label>

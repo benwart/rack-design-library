@@ -15,7 +15,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: Blackmagic Ethernet Switch 360P Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch
 - label: Blackmagic Ethernet Switch 360P Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch/techspecs/W-ESW-01

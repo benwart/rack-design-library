@@ -17,7 +17,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: Blackmagic 2110 IP SDI to HDMI 12G-10 Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
 - label: Blackmagic 2110 IP SDI to HDMI 12G-10 Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-11

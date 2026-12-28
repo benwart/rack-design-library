@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-teranex-express` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `converter`, `teranex`, `12g-sdi`, `video`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/teranex" rel="noopener noreferrer">Blackmagic Teranex Product Page</a> · <a href="https://www.blackmagicdesign.com/products/teranex/techspecs/W-TER-03" rel="noopener noreferrer">Teranex Express Tech Specs (W-TER-03)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/teranex/techspecs/W-TER-03" rel="noopener noreferrer">Teranex Express Tech Specs (W-TER-03)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-teranex-express" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-teranex-express">Hardware Revision</label>

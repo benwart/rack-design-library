@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-hyperdeck-studio-hd-pro` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `recorder`, `hyperdeck`, `3g-sdi`, `hdmi`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio" rel="noopener noreferrer">Blackmagic HyperDeck Studio Product Page</a> · <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio/techspecs/W-HYD-13" rel="noopener noreferrer">HyperDeck Studio HD Pro Tech Specs (W-HYD-13)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio/techspecs/W-HYD-13" rel="noopener noreferrer">HyperDeck Studio HD Pro Tech Specs (W-HYD-13)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-hyperdeck-studio-hd-pro" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-hyperdeck-studio-hd-pro">Hardware Revision</label>

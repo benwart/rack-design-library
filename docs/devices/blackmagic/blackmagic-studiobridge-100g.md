@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-studiobridge-100g` · **Default Revision:** `rev-a` · **Tags:** `video`, `bridge`, `smpte-2110`, `100g`, `qsfp28`, `sfp-plus`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter" rel="noopener noreferrer">Blackmagic StudioBridge 100G Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-32" rel="noopener noreferrer">Blackmagic StudioBridge 100G Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-32" rel="noopener noreferrer">Blackmagic StudioBridge 100G Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-studiobridge-100g" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-studiobridge-100g">Hardware Revision</label>

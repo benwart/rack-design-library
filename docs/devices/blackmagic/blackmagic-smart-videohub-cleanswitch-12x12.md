@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-smart-videohub-cleanswitch-12x12` · **Default Revision:** `rev-a` · **Tags:** `video`, `router`, `videohub`, `6g-sdi`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub" rel="noopener noreferrer">Smart Videohub CleanSwitch 12x12 Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-05" rel="noopener noreferrer">Smart Videohub CleanSwitch 12x12 Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-05" rel="noopener noreferrer">Smart Videohub CleanSwitch 12x12 Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-smart-videohub-cleanswitch-12x12" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-smart-videohub-cleanswitch-12x12">Hardware Revision</label>

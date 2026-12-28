@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-hyperdeck-studio-4k-pro` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `recorder`, `hyperdeck`, `12g-sdi`, `10gbe`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio" rel="noopener noreferrer">Blackmagic HyperDeck Studio Product Page</a> · <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio/techspecs/W-HYD-14" rel="noopener noreferrer">HyperDeck Studio 4K Pro Tech Specs (W-HYD-14)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio/techspecs/W-HYD-14" rel="noopener noreferrer">HyperDeck Studio 4K Pro Tech Specs (W-HYD-14)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-hyperdeck-studio-4k-pro" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-hyperdeck-studio-4k-pro">Hardware Revision</label>

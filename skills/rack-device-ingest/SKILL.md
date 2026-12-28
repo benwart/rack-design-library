@@ -24,6 +24,12 @@ Use this skill when adding a new 19-inch rack device or hardware revision to `ra
 - **Batch-Ingest Guardrail**: Even when ingesting multiple devices in a batch, **every single device** MUST have its dimensions (`width_mm`, `depth_mm`), `u_height`, and bay/port orientation verified individually from its own datasheet, dimension diagram image, or product photo before authoring `revision.yaml` or SVGs.
 - **Drive-Bay & Physical Geometry Sanity Check**: Always cross-check drive-bay dimensions and orientation against `u_height` and the front product photo (e.g. vertical 3.5" drives require `>= 2U` whereas horizontal 3.5" drives fit in `1U`; confirm actual bay orientation visually from the front photo before writing `drive_bay_arrays` or rendering SVGs).
 
+## Unique SKU-Specific Source URL Rule (Mandatory)
+
+- Every `device.yaml` **must** record a unique, SKU-specific manufacturer spec or product URL under `sources` (for example, `https://www.blackmagicdesign.com/products/<series>/techspecs/<SKU>` or a per-model product page) rather than a generic family/series landing page reused across different devices.
+- Do **not** attach a shared family/series landing page URL alongside a SKU-specific URL or reuse it across multiple models. `rack-lib library validate` normalizes `device.sources[].url` (lowercase scheme/host, stripped trailing slash) and fails with `duplicate_source_url` if two or more devices share the same URL.
+- **Exception (`shared_product_page: true`)**: Strictly for true multi-SKU single-page kits where the vendor publishes no per-SKU URL and sells multiple variants on one product page (for example, Ubiquiti OCD rack panels at `.../products/uacc-rack-panel-ocd`), set `shared_product_page: true` on that source entry in every sharing `device.yaml`.
+
 ## EIA-310-D Mechanical Reference
 
 All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **panel frame** in millimeters:
@@ -47,7 +53,7 @@ Gather authoritative hardware facts from:
 3. NetBox `devicetype-library` YAML (if available) for canonical port names and connector types.
 4. DMTF Redfish / vendor SKU tables for exact revision identifiers (`rev_id`, `part_numbers`, `release_year`).
 
-Record public documentation URLs in `device.yaml` under `sources`. Save all downloaded reference photos and dimension diagrams strictly inside `.cache/ingest/<device-slug>/`.
+Record unique, SKU-specific public documentation URLs in `device.yaml` under `sources` (never reuse a shared family/series landing page across devices; use `shared_product_page: true` only for true multi-SKU single-page vendor kits). Save all downloaded reference photos and dimension diagrams strictly inside `.cache/ingest/<device-slug>/`.
 
 ### Step 2: Scaffold Device & Revision
 If a NetBox YAML exists:

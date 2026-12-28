@@ -16,7 +16,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: Blackmagic 2110 IP Converter 4x12G PWR Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
 - label: Blackmagic 2110 IP Converter 4x12G PWR Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-06

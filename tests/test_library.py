@@ -410,3 +410,125 @@ def test_catalog_component_svg_containment_and_symlink_rejection(tmp_path: Path)
     symlink_report = validate_library(library_dir)
     assert not symlink_report.ok
     assert any(i.code == "asset_path_escape" for i in symlink_report.issues)
+
+
+def _create_device_with_sources(
+    library_dir: Path,
+    *,
+    manufacturer: str,
+    model: str,
+    slug: str,
+    sources: list[dict[str, object]],
+) -> Path:
+    """Create a minimal valid device with explicit sources and a front SVG."""
+    rev_yaml = init_revision(
+        library_dir=library_dir,
+        manufacturer=manufacturer,
+        model=model,
+        slug=slug,
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+    )
+    rev_dir = rev_yaml.parent
+    (rev_dir / "assets" / "front.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45"></svg>',
+        encoding="utf-8",
+    )
+    rev_data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
+    rev_data["variants"] = {"front": {"default": {"svg": "assets/front.svg"}}}
+    rev_yaml.write_text(yaml.safe_dump(rev_data, sort_keys=False), encoding="utf-8")
+
+    device_yaml = rev_dir.parent.parent / "device.yaml"
+    device_data = yaml.safe_load(device_yaml.read_text(encoding="utf-8"))
+    device_data["sources"] = sources
+    device_yaml.write_text(yaml.safe_dump(device_data, sort_keys=False), encoding="utf-8")
+    return device_yaml
+
+
+def test_validate_library_rejects_duplicate_source_urls(tmp_path: Path) -> None:
+    library_dir = tmp_path / "library"
+    _create_device_with_sources(
+        library_dir,
+        manufacturer="Acme",
+        model="Switch 10G",
+        slug="acme-switch-10g",
+        sources=[{"label": "Acme Switch Family", "url": "https://example.com/products/switches"}],
+    )
+    _create_device_with_sources(
+        library_dir,
+        manufacturer="Acme",
+        model="Switch 25G",
+        slug="acme-switch-25g",
+        sources=[{"label": "Acme Switch Family", "url": "https://example.com/products/switches"}],
+    )
+
+    report = validate_library(library_dir)
+    assert not report.ok
+    dup_issues = [i for i in report.issues if i.code == "duplicate_source_url"]
+    assert len(dup_issues) == 1
+    assert dup_issues[0].severity == "error"
+    assert "https://example.com/products/switches" in dup_issues[0].message
+    assert "acme-switch-10g" in dup_issues[0].message
+    assert "acme-switch-25g" in dup_issues[0].message
+
+
+def test_validate_library_normalizes_source_urls_for_duplicate_detection(tmp_path: Path) -> None:
+    library_dir = tmp_path / "library"
+    _create_device_with_sources(
+        library_dir,
+        manufacturer="Acme",
+        model="Router A",
+        slug="acme-router-a",
+        sources=[{"label": "Spec A", "url": "https://Example.COM/products/routers/"}],
+    )
+    _create_device_with_sources(
+        library_dir,
+        manufacturer="Acme",
+        model="Router B",
+        slug="acme-router-b",
+        sources=[{"label": "Spec B", "url": "https://example.com/products/routers"}],
+    )
+
+    report = validate_library(library_dir, strict=True)
+    assert not report.ok
+    dup_issues = [i for i in report.issues if i.code == "duplicate_source_url"]
+    assert len(dup_issues) == 1
+    assert "https://example.com/products/routers" in dup_issues[0].message
+    assert "acme-router-a" in dup_issues[0].message
+    assert "acme-router-b" in dup_issues[0].message
+
+
+def test_validate_library_allows_shared_product_page_opt_in_when_all_devices_declare_it(
+    tmp_path: Path,
+) -> None:
+    library_dir = tmp_path / "library"
+    shared_url = "https://store.example.com/products/panel-kit"
+    _create_device_with_sources(
+        library_dir,
+        manufacturer="Acme",
+        model="Panel 1U",
+        slug="acme-panel-1u",
+        sources=[{"label": "Panel Kit", "url": shared_url, "shared_product_page": True}],
+    )
+    panel_2u_yaml = _create_device_with_sources(
+        library_dir,
+        manufacturer="Acme",
+        model="Panel 2U",
+        slug="acme-panel-2u",
+        sources=[{"label": "Panel Kit", "url": shared_url}],
+    )
+
+    # Partial opt-in (only one device sets shared_product_page: true) still fails
+    partial_report = validate_library(library_dir, strict=True)
+    assert not partial_report.ok
+    assert any(i.code == "duplicate_source_url" for i in partial_report.issues)
+
+    # Full opt-in (every sharing device sets shared_product_page: true) passes
+    panel_2u_data = yaml.safe_load(panel_2u_yaml.read_text(encoding="utf-8"))
+    panel_2u_data["sources"][0]["shared_product_page"] = True
+    panel_2u_yaml.write_text(yaml.safe_dump(panel_2u_data, sort_keys=False), encoding="utf-8")
+
+    full_report = validate_library(library_dir, strict=True)
+    assert full_report.ok
+    assert not full_report.issues

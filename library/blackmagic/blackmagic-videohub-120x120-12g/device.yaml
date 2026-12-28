@@ -15,7 +15,5 @@ tags:
 - redundant-psu
 - blackmagic
 sources:
-- label: Blackmagic Videohub 120x120 12G Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
 - label: Blackmagic Videohub 120x120 12G Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-10

@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-2110-ip-converter-4x12g-pwr` · **Default Revision:** `rev-a` · **Tags:** `video`, `converter`, `smpte-2110`, `12g-sdi`, `poe-pp`, `10gbe`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter" rel="noopener noreferrer">Blackmagic 2110 IP Converter 4x12G PWR Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-06" rel="noopener noreferrer">Blackmagic 2110 IP Converter 4x12G PWR Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-06" rel="noopener noreferrer">Blackmagic 2110 IP Converter 4x12G PWR Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-2110-ip-converter-4x12g-pwr" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-2110-ip-converter-4x12g-pwr">Hardware Revision</label>

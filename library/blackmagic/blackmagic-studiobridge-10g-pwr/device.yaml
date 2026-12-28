@@ -17,7 +17,5 @@ tags:
 - 2u
 - blackmagic
 sources:
-- label: Blackmagic StudioBridge 10G PWR Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
 - label: Blackmagic StudioBridge 10G PWR Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-31

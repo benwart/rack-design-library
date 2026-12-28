@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-atem-2-m-e-constellation-4k` · **Default Revision:** `rev-a` · **Tags:** `atem`, `switcher`, `12g-sdi`, `4k`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellation" rel="noopener noreferrer">ATEM Constellation Product Page</a> · <a href="https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-41" rel="noopener noreferrer">ATEM 2 M/E Constellation 4K Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-41" rel="noopener noreferrer">ATEM 2 M/E Constellation 4K Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-atem-2-m-e-constellation-4k" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-atem-2-m-e-constellation-4k">Hardware Revision</label>

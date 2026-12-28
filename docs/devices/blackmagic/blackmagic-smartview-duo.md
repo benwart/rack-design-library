@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-smartview-duo` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `monitor`, `3g-sdi`, `video`, `3u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/smartview" rel="noopener noreferrer">Blackmagic SmartView Product Page</a> · <a href="https://www.blackmagicdesign.com/products/smartview/techspecs/W-HDL-05" rel="noopener noreferrer">SmartView Duo Tech Specs (W-HDL-05)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/smartview/techspecs/W-HDL-05" rel="noopener noreferrer">SmartView Duo Tech Specs (W-HDL-05)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-smartview-duo" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-smartview-duo">Hardware Revision</label>

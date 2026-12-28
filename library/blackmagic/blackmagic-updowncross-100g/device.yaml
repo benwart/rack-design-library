@@ -15,7 +15,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: Blackmagic UpDownCross 100G Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
 - label: Blackmagic UpDownCross 100G Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-20

@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-videohub-20x20-12g` · **Default Revision:** `rev-a` · **Tags:** `video`, `router`, `videohub`, `12g-sdi`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub" rel="noopener noreferrer">Blackmagic Videohub 20x20 12G Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-07" rel="noopener noreferrer">Blackmagic Videohub 20x20 12G Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-07" rel="noopener noreferrer">Blackmagic Videohub 20x20 12G Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-videohub-20x20-12g" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-videohub-20x20-12g">Hardware Revision</label>

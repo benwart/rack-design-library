@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-ultimatte-12-4k` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `compositor`, `ultimatte`, `12g-sdi`, `smpte-2110`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/ultimatte" rel="noopener noreferrer">Blackmagic Ultimatte Product Page</a> · <a href="https://www.blackmagicdesign.com/products/ultimatte/techspecs/W-ULTM-15" rel="noopener noreferrer">Ultimatte 12 4K Tech Specs (W-ULTM-15)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/ultimatte/techspecs/W-ULTM-15" rel="noopener noreferrer">Ultimatte 12 4K Tech Specs (W-ULTM-15)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-ultimatte-12-4k" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-ultimatte-12-4k">Hardware Revision</label>

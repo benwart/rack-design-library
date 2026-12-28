@@ -17,3 +17,4 @@ tags:
 sources:
 - label: Ubiquiti Rack Mount OCD Panels Product Page
   url: https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-rack-panel-ocd
+  shared_product_page: true

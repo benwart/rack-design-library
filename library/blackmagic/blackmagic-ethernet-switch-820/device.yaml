@@ -16,7 +16,5 @@ tags:
 - 1u
 - blackmagic
 sources:
-- label: Blackmagic Ethernet Switch 820 Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch
 - label: Blackmagic Ethernet Switch 820 Tech Specs
   url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch/techspecs/W-ESW-02

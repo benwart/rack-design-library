@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-atem-4-m-e-constellation-ip-plus` · **Default Revision:** `rev-a` · **Tags:** `atem`, `switcher`, `smpte-2110`, `qsfp28`, `3u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellationip" rel="noopener noreferrer">ATEM Constellation IP Product Page</a> · <a href="https://www.blackmagicdesign.com/products/atemconstellationip/techspecs/W-APS-51" rel="noopener noreferrer">ATEM 4 M/E Constellation IP Plus Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/atemconstellationip/techspecs/W-APS-51" rel="noopener noreferrer">ATEM 4 M/E Constellation IP Plus Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-atem-4-m-e-constellation-ip-plus" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-atem-4-m-e-constellation-ip-plus">Hardware Revision</label>

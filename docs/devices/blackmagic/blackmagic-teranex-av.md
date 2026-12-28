@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-teranex-av` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `converter`, `teranex`, `12g-sdi`, `hdmi`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/teranex" rel="noopener noreferrer">Blackmagic Teranex Product Page</a> · <a href="https://www.blackmagicdesign.com/products/teranex/techspecs/W-TER-05" rel="noopener noreferrer">Teranex AV Tech Specs (W-TER-05)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/teranex/techspecs/W-TER-05" rel="noopener noreferrer">Teranex AV Tech Specs (W-TER-05)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-teranex-av" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-teranex-av">Hardware Revision</label>

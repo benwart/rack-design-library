@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-ultimatte-12-8k` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `compositor`, `ultimatte`, `12g-sdi`, `8k`, `2u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/ultimatte" rel="noopener noreferrer">Blackmagic Ultimatte Product Page</a> · <a href="https://www.blackmagicdesign.com/products/ultimatte/techspecs/W-ULTM-16" rel="noopener noreferrer">Ultimatte 12 8K Tech Specs (W-ULTM-16)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/ultimatte/techspecs/W-ULTM-16" rel="noopener noreferrer">Ultimatte 12 8K Tech Specs (W-ULTM-16)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-ultimatte-12-8k" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-ultimatte-12-8k">Hardware Revision</label>

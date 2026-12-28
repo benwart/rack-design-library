@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-videohub-120x120-12g` · **Default Revision:** `rev-a` · **Tags:** `video`, `router`, `videohub`, `12g-sdi`, `6u`, `redundant-psu`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub" rel="noopener noreferrer">Blackmagic Videohub 120x120 12G Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-10" rel="noopener noreferrer">Blackmagic Videohub 120x120 12G Tech Specs</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-10" rel="noopener noreferrer">Blackmagic Videohub 120x120 12G Tech Specs</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-videohub-120x120-12g" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-videohub-120x120-12g">Hardware Revision</label>

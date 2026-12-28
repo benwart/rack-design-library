@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-cloud-store-max-48tb` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `storage`, `nas`, `100gbe`, `10gbe`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagiccloudstoremini" rel="noopener noreferrer">Blackmagic Cloud Store Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-10" rel="noopener noreferrer">Blackmagic Cloud Store Max 48TB Tech Specs (W-CLD-10)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-10" rel="noopener noreferrer">Blackmagic Cloud Store Max 48TB Tech Specs (W-CLD-10)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-cloud-store-max-48tb" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-cloud-store-max-48tb">Hardware Revision</label>

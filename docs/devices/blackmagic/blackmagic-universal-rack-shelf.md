@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-universal-rack-shelf` · **Default Revision:** `rev-a` · **Tags:** `rack-shelf`, `carrier-tray`, `modular`, `1u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio" rel="noopener noreferrer">Blackmagic HyperDeck Studio Accessories</a> · <a href="https://www.blackmagicdesign.com/products/teranexmini" rel="noopener noreferrer">Blackmagic Teranex Mini Accessories</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckstudio" rel="noopener noreferrer">Blackmagic HyperDeck Studio Accessories</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-universal-rack-shelf" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-universal-rack-shelf">Hardware Revision</label>

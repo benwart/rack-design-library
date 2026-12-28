@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-cloud-store-ultra-24tb` · **Default Revision:** `rev-a` · **Tags:** `blackmagic`, `storage`, `nas`, `100gbe`, `10gbe`, `1u`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagiccloudstoremini" rel="noopener noreferrer">Blackmagic Cloud Store Product Page</a> · <a href="https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-15" rel="noopener noreferrer">Blackmagic Cloud Store Ultra 24TB Tech Specs (W-CLD-15)</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-15" rel="noopener noreferrer">Blackmagic Cloud Store Ultra 24TB Tech Specs (W-CLD-15)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-cloud-store-ultra-24tb" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-cloud-store-ultra-24tb">Hardware Revision</label>
