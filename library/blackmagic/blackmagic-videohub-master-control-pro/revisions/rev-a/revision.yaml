@@ -6,7 +6,7 @@ part_numbers:
 - W-VHB-08
 u_height: 1
 is_full_depth: false
-depth_mm: 117.0
+depth_mm: 117.92
 weight_kg: 1.0
 airflow: side-to-rear
 crop_frame: panel

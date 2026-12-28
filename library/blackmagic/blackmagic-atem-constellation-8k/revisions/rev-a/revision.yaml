@@ -10,8 +10,8 @@ notes: 4 M/E Ultra HD / 8K switcher with 40x 12G-SDI inputs, 28x 12G-SDI outputs
   XLR-5 talkback, and dual 300W redundant AC power supplies.
 u_height: 2
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 5.7
+depth_mm: 336.0
+weight_kg: 8.4
 airflow: left-to-right
 crop_frame: panel
 variants:

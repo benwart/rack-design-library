@@ -8,8 +8,8 @@ notes: 1U rackmount broadcast audio monitor with dual speakers, LED VU meters, 2
   2110 IP video, USB-C config, and internal 55W AC PSU.
 u_height: 1
 is_full_depth: false
-depth_mm: 245.0
-weight_kg: 3.1
+depth_mm: 242.0
+weight_kg: 2.6
 airflow: side-to-rear
 crop_frame: panel
 variants:

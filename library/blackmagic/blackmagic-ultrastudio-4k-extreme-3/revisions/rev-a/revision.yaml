@@ -9,7 +9,7 @@ notes: 2U rackmount capture/playback unit with 4x SDI in, 4x SDI out, HDMI 2.0 i
 u_height: 2
 is_full_depth: false
 depth_mm: 242.0
-weight_kg: 3.3
+weight_kg: 3.9
 airflow: side-to-rear
 crop_frame: panel
 variants:

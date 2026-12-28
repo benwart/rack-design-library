@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Cloud Store Max 48TB
+slug: blackmagic-cloud-store-max-48tb
+default_revision: rev-a
+summary: 1U 48TB high-speed NVMe flash network storage with 100G QSFP28, quad 10GBASE-T
+  Ethernet, HDMI status monitor output, 12V DC and AC power.
+tags:
+- blackmagic
+- storage
+- nas
+- 100gbe
+- 10gbe
+- 1u
+sources:
+- label: Blackmagic Cloud Store Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini
+- label: Blackmagic Cloud Store Max 48TB Tech Specs (W-CLD-10)
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-10

@@ -9,8 +9,8 @@ notes: 2U 4 M/E SMPTE ST 2110 IP switcher supporting 32 IP video inputs and 32 I
   6.35mm headphone jack and speaker, and dual 250W AC power supplies.
 u_height: 2
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 5.8
+depth_mm: 220.0
+weight_kg: 5.67
 airflow: left-to-right
 crop_frame: panel
 variants:

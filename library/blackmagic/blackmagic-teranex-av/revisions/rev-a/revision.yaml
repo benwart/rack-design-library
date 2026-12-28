@@ -8,8 +8,8 @@ notes: 1U rackmount low-latency AV standards converter with 12G-SDI in/loop/quad
   in, Reference BNC, 1GbE, USB-C config, and internal 42W AC PSU.
 u_height: 1
 is_full_depth: false
-depth_mm: 242.0
-weight_kg: 2.3
+depth_mm: 125.0
+weight_kg: 2.0
 airflow: side-to-rear
 crop_frame: panel
 variants:

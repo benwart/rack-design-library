@@ -4,7 +4,7 @@ manufacturer_slug: blackmagic
 model: Cloud Backup 8
 slug: blackmagic-cloud-backup-8
 default_revision: rev-a
-summary: 1U 8-bay 3.5-inch SATA HDD rackmount backup appliance with dual 10GBASE-T
+summary: 3U 8-bay 3.5-inch SATA HDD rackmount backup appliance with dual 10GBASE-T
   Ethernet, HDMI status output, and redundant AC power.
 tags:
 - blackmagic
@@ -12,7 +12,7 @@ tags:
 - backup
 - sata
 - 10gbe
-- 1u
+- 3u
 sources:
 - label: Blackmagic Cloud Backup Product Page
   url: https://www.blackmagicdesign.com/products/blackmagiccloudbackup

@@ -6,8 +6,8 @@ part_numbers:
 - W-VHS-05
 u_height: 1
 is_full_depth: false
-depth_mm: 140.0
-weight_kg: 2.2
+depth_mm: 160.0
+weight_kg: 1.88
 airflow: side-to-rear
 crop_frame: panel
 variants:

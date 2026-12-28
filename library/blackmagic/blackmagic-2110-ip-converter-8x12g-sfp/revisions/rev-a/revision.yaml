@@ -6,8 +6,8 @@ part_numbers:
 - W-CONIP-07
 u_height: 1
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 2.6
+depth_mm: 234.0
+weight_kg: 3.4
 airflow: side-to-rear
 crop_frame: panel
 variants:

@@ -8,7 +8,7 @@ notes: 2U rackmount multi-channel SMPTE 2110 IP video ISO recorder with dual 100
   config, front 6.35mm headphone jack, and dual redundant AC PSUs.
 u_height: 2
 is_full_depth: false
-depth_mm: 420.0
+depth_mm: 240.0
 weight_kg: 6.0
 airflow: front-to-rear
 crop_frame: panel

@@ -6,8 +6,8 @@ part_numbers:
 - W-CONIP-31
 u_height: 2
 is_full_depth: false
-depth_mm: 250.0
-weight_kg: 4.8
+depth_mm: 220.0
+weight_kg: 6.22
 airflow: side-to-rear
 crop_frame: panel
 variants:

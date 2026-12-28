@@ -10,8 +10,8 @@ notes: 2U 4 M/E HD switcher with 40x 3G-SDI inputs, 24x 3G-SDI outputs, MADI dig
   and dual redundant AC power.
 u_height: 2
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 5.5
+depth_mm: 231.3
+weight_kg: 5.23
 airflow: left-to-right
 crop_frame: panel
 variants:

@@ -9,8 +9,8 @@ notes: 1U monitoring rack panel with 20 backlit buttons, front XLR-5 talkback, 6
   and redundant dual IEC C14 power supplies.
 u_height: 1
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 2.8
+depth_mm: 227.0
+weight_kg: 2.93
 airflow: left-to-right
 crop_frame: panel
 variants:

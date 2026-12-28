@@ -6,7 +6,7 @@ part_numbers:
 - W-CONIP-32
 u_height: 1
 is_full_depth: false
-depth_mm: 250.0
+depth_mm: 218.0
 weight_kg: 3.2
 airflow: side-to-rear
 crop_frame: panel

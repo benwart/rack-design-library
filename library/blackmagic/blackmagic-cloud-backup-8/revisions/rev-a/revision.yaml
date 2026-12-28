@@ -1,14 +1,14 @@
 schema_version: 1.1.0
 rev_id: rev-a
-label: Rev A — 1U 8-Bay 3.5-inch SATA + Dual 10GbE
+label: Rev A — 3U 8-Bay 3.5-inch SATA + Dual 10GbE
 part_numbers:
 - W-CLD-13
-notes: 1U rackmount 8-bay 3.5-inch SATA HDD backup appliance with dual 10GBASE-T Ethernet,
+notes: 3U rackmount 8-bay 3.5-inch SATA HDD backup appliance with dual 10GBASE-T Ethernet,
   HDMI monitor output, USB-C config, and dual redundant 180W AC PSUs.
-u_height: 1
-is_full_depth: true
-depth_mm: 510.0
-weight_kg: 7.5
+u_height: 3
+is_full_depth: false
+depth_mm: 207.0
+weight_kg: 4.54
 airflow: front-to-rear
 crop_frame: panel
 variants:
@@ -30,9 +30,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 72.0
-  dy_mm: 24.0
+  dy_mm: 68.0
   nx: 0.14919188
-  ny: 0.53993251
+  ny: 0.50993626
   exit_dir: out
   label: 10G Ethernet 1
   supported_cables:
@@ -45,9 +45,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 100.0
-  dy_mm: 24.0
+  dy_mm: 68.0
   nx: 0.20721094
-  ny: 0.53993251
+  ny: 0.50993626
   exit_dir: out
   label: 10G Ethernet 2
   supported_cables:
@@ -60,9 +60,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 148.0
-  dy_mm: 24.0
+  dy_mm: 68.0
   nx: 0.30667219
-  ny: 0.53993251
+  ny: 0.50993626
   exit_dir: out
   label: HDMI Monitor Out
   supported_cables:
@@ -74,9 +74,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 190.0
-  dy_mm: 24.0
+  dy_mm: 68.0
   nx: 0.39370079
-  ny: 0.53993251
+  ny: 0.50993626
   exit_dir: out
   label: USB-C Config
   supported_cables:
@@ -89,9 +89,9 @@ ports:
   role: power
   direction: input
   dx_mm: 376.0
-  dy_mm: 24.0
+  dy_mm: 68.0
   nx: 0.77911314
-  ny: 0.53993251
+  ny: 0.50993626
   exit_dir: out
   label: AC Power In 1
   supported_cables:
@@ -104,9 +104,9 @@ ports:
   role: power
   direction: input
   dx_mm: 428.0
-  dy_mm: 24.0
+  dy_mm: 68.0
   nx: 0.88686283
-  ny: 0.53993251
+  ny: 0.50993626
   exit_dir: out
   label: AC Power In 2
   supported_cables:
@@ -119,7 +119,7 @@ drive_bay_arrays:
   count: 8
   rows: 1
   cols: 8
-  orientation: horizontal
+  orientation: vertical
   hot_swap: true
   media: hdd
   supported_interfaces:
@@ -127,9 +127,9 @@ drive_bay_arrays:
   max_speed_gbps: 6.0
   bbox:
     x_mm: 28.0
-    y_mm: 12.0
+    y_mm: 16.0
     w_mm: 426.6
-    h_mm: 24.0
+    h_mm: 106.0
   slots:
   - bay: 1
     populated: false

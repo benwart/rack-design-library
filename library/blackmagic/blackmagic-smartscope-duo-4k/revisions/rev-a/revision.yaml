@@ -8,7 +8,7 @@ notes: 3U shallow rackmount dual 8-inch LCD monitor and real-time waveform/vecto
   DB9 tally, USB config, and 12V DC barrel input.
 u_height: 3
 is_full_depth: false
-depth_mm: 65.0
+depth_mm: 32.0
 weight_kg: 1.5
 airflow: passive
 crop_frame: panel

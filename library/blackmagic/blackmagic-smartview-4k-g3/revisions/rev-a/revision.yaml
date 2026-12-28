@@ -8,7 +8,7 @@ notes: 6U rackmount 15.6-inch Ultra HD 4K monitor with dual 12G-SDI inputs, 12G-
   config, and dual AC C14 + 12V DC barrel inputs.
 u_height: 6
 is_full_depth: false
-depth_mm: 65.0
+depth_mm: 70.0
 weight_kg: 3.6
 airflow: passive
 crop_frame: panel

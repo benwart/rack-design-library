@@ -6,7 +6,7 @@ part_numbers:
 - W-VHS-10
 u_height: 6
 is_full_depth: false
-depth_mm: 266.0
+depth_mm: 242.0
 weight_kg: 15.0
 airflow: side-to-rear
 crop_frame: panel

@@ -8,8 +8,8 @@ notes: 2U rackmount real-time 8K keyer/compositor with 32x 12G-SDI inputs, 20x 1
   PSUs.
 u_height: 2
 is_full_depth: false
-depth_mm: 242.0
-weight_kg: 4.5
+depth_mm: 338.0
+weight_kg: 8.68
 airflow: front-to-rear
 crop_frame: panel
 variants:

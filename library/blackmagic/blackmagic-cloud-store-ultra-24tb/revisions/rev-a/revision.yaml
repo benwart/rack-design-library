@@ -8,8 +8,8 @@ notes: 1U rackmount 24TB NVMe flash network storage appliance with dual 100G QSF
   AC PSUs.
 u_height: 1
 is_full_depth: false
-depth_mm: 420.0
-weight_kg: 5.5
+depth_mm: 230.0
+weight_kg: 3.75
 airflow: front-to-rear
 crop_frame: panel
 variants:

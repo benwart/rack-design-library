@@ -5,14 +5,14 @@ release_year: 2018
 part_numbers:
 - W-URSA-32
 - CONVNTRM/MB/SFC
-notes: 2U half-width (210.0 mm) studio-side SMPTE 311M fiber converter with 5-inch
+notes: 2U half-width (210.3 mm) studio-side SMPTE 311M fiber converter with 5-inch
   front LCD monitor, 2x 12G-SDI outputs, 3x 12G-SDI return inputs, 4x XLR-3 audio
   outputs, DB25 talkback/tally, SFP, Ethernet, USB-C, and 100-240V AC power.
 u_height: 2
 is_full_depth: false
-depth_mm: 240.0
-weight_kg: 3.8
-width_mm: 210.0
+depth_mm: 371.9
+weight_kg: 2.8
+width_mm: 210.3
 mount_kit:
   style: rack-ears
   spans_full_width: false

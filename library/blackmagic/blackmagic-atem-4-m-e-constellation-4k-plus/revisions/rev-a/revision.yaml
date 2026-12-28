@@ -10,8 +10,8 @@ notes: 4U flagship 4 M/E Ultra HD switcher with 80x 12G-SDI inputs, 52x 12G-SDI 
   RS-422 remote, XLR-5 talkback, and dual 400W AC PSUs.
 u_height: 4
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 11.2
+depth_mm: 227.2
+weight_kg: 12.24
 airflow: left-to-right
 crop_frame: panel
 variants:

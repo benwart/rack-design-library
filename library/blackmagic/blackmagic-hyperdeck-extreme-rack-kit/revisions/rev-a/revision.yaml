@@ -9,8 +9,8 @@ notes: 3U EIA-310 carrier kit with two 210.0 mm x 132.0 mm half-width bays for H
   panel.
 u_height: 3
 is_full_depth: false
-depth_mm: 252.0
-weight_kg: 2.2
+depth_mm: 352.0
+weight_kg: 1.22
 airflow: passive
 crop_frame: panel
 variants:

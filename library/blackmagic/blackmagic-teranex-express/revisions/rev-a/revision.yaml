@@ -8,8 +8,8 @@ notes: 1U rackmount 12G-SDI broadcast standards converter with 12G-SDI In A/B, L
   42W AC PSU.
 u_height: 1
 is_full_depth: false
-depth_mm: 242.0
-weight_kg: 2.3
+depth_mm: 125.0
+weight_kg: 1.45
 airflow: side-to-rear
 crop_frame: panel
 variants:

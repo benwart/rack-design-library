@@ -9,7 +9,7 @@ notes: 2U monitoring rack panel with 40 backlit buttons, dual LCD preview screen
   dual 10G SMPTE 2110 Ethernet, and redundant dual IEC C14 power.
 u_height: 2
 is_full_depth: false
-depth_mm: 236.0
+depth_mm: 227.0
 weight_kg: 4.1
 airflow: left-to-right
 crop_frame: panel

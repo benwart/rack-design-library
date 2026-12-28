@@ -6,8 +6,8 @@ part_numbers:
 - W-CONIP-20
 u_height: 1
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 2.7
+depth_mm: 218.0
+weight_kg: 3.01
 airflow: side-to-rear
 crop_frame: panel
 variants:

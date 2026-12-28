@@ -7,8 +7,8 @@ notes: 1U rackmount 4-bay 2.5-inch SATA SSD dock with 4x rear USB-C 10Gb/s ports
   modes) and internal AC PSU.
 u_height: 1
 is_full_depth: false
-depth_mm: 170.0
-weight_kg: 1.9
+depth_mm: 153.0
+weight_kg: 2.1
 airflow: passive
 crop_frame: panel
 variants:

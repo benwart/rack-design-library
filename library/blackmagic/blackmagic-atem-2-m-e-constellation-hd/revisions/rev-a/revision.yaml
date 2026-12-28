@@ -9,8 +9,8 @@ notes: 1U 2 M/E HD switcher with 20x 3G-SDI inputs, 12x 3G-SDI outputs, balanced
   audio inputs, GPI/Tally DB25, Ethernet, USB-C, XLR-5 talkback.
 u_height: 1
 is_full_depth: false
-depth_mm: 236.0
-weight_kg: 3.3
+depth_mm: 181.8
+weight_kg: 2.97
 airflow: left-to-right
 crop_frame: panel
 variants:

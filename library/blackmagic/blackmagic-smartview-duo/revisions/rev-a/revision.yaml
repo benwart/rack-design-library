@@ -8,8 +8,8 @@ notes: 3U shallow rackmount dual 8-inch LCD monitor with two independent 3G-SDI 
   and 12V DC barrel input.
 u_height: 3
 is_full_depth: false
-depth_mm: 65.0
-weight_kg: 1.5
+depth_mm: 35.0
+weight_kg: 1.43
 airflow: passive
 crop_frame: panel
 variants:

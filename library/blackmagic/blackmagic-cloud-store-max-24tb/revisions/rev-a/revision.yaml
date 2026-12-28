@@ -1,0 +1,174 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 24TB Flash + 100G QSFP28 + Quad 10GbE
+part_numbers:
+- W-CLD-09
+notes: 1U 19-inch rackmount 24TB NVMe flash network storage appliance with 100G QSFP28,
+  4x 10GBASE-T, HDMI monitor output, USB-C management, 4-pin XLR 12V DC input, and
+  internal 100-240V AC PSU.
+u_height: 1
+is_full_depth: false
+depth_mm: 235.0
+weight_kg: 2.86
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-100g
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 58.0
+  dy_mm: 24.0
+  nx: 0.12018235
+  ny: 0.53993251
+  exit_dir: out
+  label: 100G Ethernet
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: eth-10g-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 104.0
+  dy_mm: 24.0
+  nx: 0.21549938
+  ny: 0.53993251
+  exit_dir: out
+  label: 10GbE 1
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: eth-10g-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 128.0
+  dy_mm: 24.0
+  nx: 0.26523
+  ny: 0.53993251
+  exit_dir: out
+  label: 10GbE 2
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: eth-10g-3
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 152.0
+  dy_mm: 24.0
+  nx: 0.31496063
+  ny: 0.53993251
+  exit_dir: out
+  label: 10GbE 3
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: eth-10g-4
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 176.0
+  dy_mm: 24.0
+  nx: 0.36469126
+  ny: 0.53993251
+  exit_dir: out
+  label: 10GbE 4
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: hdmi-mon
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 224.0
+  dy_mm: 24.0
+  nx: 0.46415251
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI Monitor Out
+  supported_cables:
+  - hdmi
+  max_bandwidth_gbps: 10.2
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 262.0
+  dy_mm: 24.0
+  nx: 0.54289266
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C Management
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: dc-in
+  face: rear
+  physical_connector: xlr-4
+  category: power
+  role: power
+  direction: input
+  dx_mm: 356.0
+  dy_mm: 24.0
+  nx: 0.73767095
+  ny: 0.53993251
+  exit_dir: out
+  label: 12V DC (XLR-4)
+  supported_cables:
+  - power-dc
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 416.0
+  dy_mm: 24.0
+  nx: 0.86199751
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 150.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 150.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
