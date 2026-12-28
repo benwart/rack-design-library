@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 items:
 - slug: intel-x710-2x10g-sfp+
   name: Intel X710-DA2 Dual 10GbE SFP+
@@ -223,7 +223,7 @@ items:
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 30.0
+    dx_mm: 32.0
     dy_mm: 9.0
     label: 6G-SDI Out
     sdi_standard: 6g-sdi
@@ -237,7 +237,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 46.0
+    dx_mm: 52.0
     dy_mm: 9.0
     label: HDMI In
     max_bandwidth_gbps: 10.2
@@ -248,7 +248,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 62.0
+    dx_mm: 70.0
     dy_mm: 9.0
     label: HDMI Out
     max_bandwidth_gbps: 10.2
@@ -259,8 +259,8 @@ items:
     physical_connector: trs
     category: audio
     direction: input
-    dx_mm: 77.0
-    dy_mm: 9.0
+    dx_mm: 24.0
+    dy_mm: 27.0
     label: Analog Audio In 1-4
     signal_level: line
     balanced: true
@@ -271,8 +271,8 @@ items:
     physical_connector: trs
     category: audio
     direction: output
-    dx_mm: 90.0
-    dy_mm: 9.0
+    dx_mm: 44.0
+    dy_mm: 27.0
     label: Analog Audio Out 1-4
     signal_level: line
     balanced: true
@@ -283,7 +283,7 @@ items:
     physical_connector: db9
     category: data
     direction: bidirectional
-    dx_mm: 105.0
+    dx_mm: 98.0
     dy_mm: 9.0
     label: RS-422 Remote
     supported_cables:
@@ -303,7 +303,7 @@ items:
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 18.0
+    dx_mm: 15.0
     dy_mm: 9.0
     label: 12G-SDI In A
     sdi_standard: 12g-sdi
@@ -317,7 +317,7 @@ items:
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 32.0
+    dx_mm: 30.5
     dy_mm: 9.0
     label: 12G-SDI In B
     sdi_standard: 12g-sdi
@@ -345,7 +345,7 @@ items:
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 60.0
+    dx_mm: 61.5
     dy_mm: 9.0
     label: 12G-SDI Out B
     sdi_standard: 12g-sdi
@@ -359,7 +359,7 @@ items:
     physical_connector: sfp
     category: video
     direction: bidirectional
-    dx_mm: 78.0
+    dx_mm: 80.0
     dy_mm: 9.0
     label: Optical SDI SFP
     max_bandwidth_gbps: 12.0
@@ -370,7 +370,7 @@ items:
     physical_connector: db9
     category: data
     direction: bidirectional
-    dx_mm: 100.0
+    dx_mm: 103.5
     dy_mm: 9.0
     label: RS-422 Remote
     supported_cables:
@@ -380,7 +380,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 24.0
+    dx_mm: 20.0
     dy_mm: 27.0
     label: HDMI 2.0 In
     max_bandwidth_gbps: 18.0
@@ -391,56 +391,20 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 44.0
+    dx_mm: 40.0
     dy_mm: 27.0
     label: HDMI 2.0 Out
     max_bandwidth_gbps: 18.0
     supported_cables:
     - hdmi
-  - port_id: xlr-in-1
+  - port_id: audio-breakout
     face: rear
-    physical_connector: xlr-3
+    physical_connector: db25
     category: audio
-    direction: input
-    dx_mm: 64.0
+    direction: bidirectional
+    dx_mm: 84.0
     dy_mm: 27.0
-    label: Audio In L
-    signal_level: line
-    balanced: true
-    supported_cables:
-    - audio-xlr
-  - port_id: xlr-in-2
-    face: rear
-    physical_connector: xlr-3
-    category: audio
-    direction: input
-    dx_mm: 78.0
-    dy_mm: 27.0
-    label: Audio In R
-    signal_level: line
-    balanced: true
-    supported_cables:
-    - audio-xlr
-  - port_id: xlr-out-1
-    face: rear
-    physical_connector: xlr-3
-    category: audio
-    direction: output
-    dx_mm: 92.0
-    dy_mm: 27.0
-    label: Audio Out L
-    signal_level: line
-    balanced: true
-    supported_cables:
-    - audio-xlr
-  - port_id: xlr-out-2
-    face: rear
-    physical_connector: xlr-3
-    category: audio
-    direction: output
-    dx_mm: 106.0
-    dy_mm: 27.0
-    label: Audio Out R
+    label: Breakout (XLR Audio In/Out)
     signal_level: line
     balanced: true
     supported_cables:
@@ -457,7 +421,7 @@ items:
   ports:
   - port_id: sdi-1
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 16.0
@@ -470,7 +434,7 @@ items:
     - sdi-3g
   - port_id: sdi-2
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 28.0
@@ -483,7 +447,7 @@ items:
     - sdi-3g
   - port_id: sdi-3
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 40.0
@@ -496,7 +460,7 @@ items:
     - sdi-3g
   - port_id: sdi-4
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 52.0
@@ -509,7 +473,7 @@ items:
     - sdi-3g
   - port_id: sdi-5
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 64.0
@@ -522,7 +486,7 @@ items:
     - sdi-3g
   - port_id: sdi-6
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 76.0
@@ -535,7 +499,7 @@ items:
     - sdi-3g
   - port_id: sdi-7
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 88.0
@@ -548,7 +512,7 @@ items:
     - sdi-3g
   - port_id: sdi-8
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 100.0
@@ -561,7 +525,7 @@ items:
     - sdi-3g
   - port_id: ref-in
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: input
     dx_mm: 112.0
@@ -1151,7 +1115,7 @@ items:
     physical_connector: bnc
     category: video
     direction: bidirectional
-    dx_mm: 30.0
+    dx_mm: 33.0
     dy_mm: 9.0
     label: 12G-SDI 2
     sdi_standard: 12g-sdi
@@ -1165,7 +1129,7 @@ items:
     physical_connector: bnc
     category: video
     direction: bidirectional
-    dx_mm: 44.0
+    dx_mm: 50.0
     dy_mm: 9.0
     label: 12G-SDI 3
     sdi_standard: 12g-sdi
@@ -1179,7 +1143,7 @@ items:
     physical_connector: bnc
     category: video
     direction: bidirectional
-    dx_mm: 58.0
+    dx_mm: 67.0
     dy_mm: 9.0
     label: 12G-SDI 4
     sdi_standard: 12g-sdi
@@ -1193,8 +1157,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 74.0
-    dy_mm: 9.0
+    dx_mm: 30.0
+    dy_mm: 27.0
     label: HDMI 2.1 In
     max_bandwidth_gbps: 48.0
     supported_cables:
@@ -1204,8 +1168,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 90.0
-    dy_mm: 9.0
+    dx_mm: 52.0
+    dy_mm: 27.0
     label: HDMI 2.1 Out
     max_bandwidth_gbps: 48.0
     supported_cables:
@@ -1215,7 +1179,7 @@ items:
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 106.0
+    dx_mm: 86.0
     dy_mm: 9.0
     label: Ref In
     impedance_ohms: 75.0

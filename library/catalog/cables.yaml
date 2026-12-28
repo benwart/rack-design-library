@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 items:
 - slug: ubiquiti-uacc-ur-cable-rs232-rj45-1-8m
   name: UniFi Remote KVM RS232 RJ45 Cable (1.8m)
