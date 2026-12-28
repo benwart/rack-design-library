@@ -39,10 +39,10 @@ All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **pan
 
 ## Multi-Version SemVer `schema_version` Policy
 
-- Every `device.yaml`, `revision.yaml`, and `library/catalog/*.yaml` declares its own SemVer `schema_version` (`"1.0.0"` or `"1.1.0"`). Legacy integer `1` is normalized to `"1.0.0"` on read.
-- `"1.0.0"` covers base EIA-310 devices, ports, and drive bays; `"1.1.0"` (`CURRENT_SCHEMA_VERSION`) adds port capabilities, drive-bay interfaces, `pcie_slots`, `module_bays` (up to 48 bays with `front`/`rear`/`both` faces), `width_mm` + `mount_kit`, `shelf`, rack/cabinet enclosures (`racks.yaml`), and `library/catalog/*.yaml`.
-- Different devices and revisions in the same `library/` can coexist on `"1.0.0"` and `"1.1.0"` simultaneously; `validate` and `export` never mutate files on disk.
-- Use `uv run rack-lib library upgrade --to 1.1.0 --path <file-or-dir> [--dry-run]` to explicitly upgrade older YAML files when adopting `1.1.0` fields.
+- Every `device.yaml`, `revision.yaml`, and `library/catalog/*.yaml` declares its own SemVer `schema_version` (`"1.0.0"`, `"1.1.0"`, or `"2.0.0"`). Legacy integer `1` is normalized to `"1.0.0"` on read.
+- `"1.0.0"` covers base EIA-310 devices, ports, and drive bays; `"1.1.0"` adds port capabilities, drive-bay interfaces, `pcie_slots`, `module_bays` (up to 48 bays with `front`/`rear`/`both` faces), `width_mm` + `mount_kit`, `shelf`, rack/cabinet enclosures (`racks.yaml`), and `library/catalog/*.yaml`; `"2.0.0"` (`CURRENT_SCHEMA_VERSION`) integrates `rack-design` v2.0.0 standardized physical port dimensions (`PORT_STANDARDS`), all 50 mm-accurate standard port SVG vectors, per-port `rotation_deg` (`0`, `90`, `180`, `270`), and pairwise physical port overlap / container-bounds validation.
+- Different devices and revisions in the same `library/` can coexist on `"1.0.0"`, `"1.1.0"`, and `"2.0.0"` simultaneously; `validate` and `export` never mutate files on disk.
+- Use `uv run rack-lib library upgrade --to 2.0.0 --path <file-or-dir> [--dry-run]` to explicitly upgrade older YAML files when adopting `2.0.0` fields (such as `rotation_deg`).
 
 ## 7-Step Deterministic Ingestion Pipeline
 
@@ -87,6 +87,7 @@ Use `--crop-frame clear-opening` when the 4 corners trace the inner chassis excl
 ### Step 4: Author Exact Ports, Drive Bays, Expansion & Chassis Geometry
 Populate `ports`, `drive_bay_arrays`, and optional v1.3+ hardware fields in `library/<manufacturer-slug>/<device-slug>/revisions/<rev-id>/revision.yaml`:
 - Use `stamp_port_grid(...)` from `rack_design_library.logic.extraction` for evenly spaced port banks (switch ports, NIC rows, rear I/O) to guarantee exact `dx_mm`, `dy_mm`, `nx`, and `ny`.
+- **Standardized `PORT_STANDARDS` Sizing & `rotation_deg` (v2.0.0)**: All 50 standard connectors are sized and rendered at exact real-world millimeter footprints from `src/rack_design_library/data/ports.json` (`rack-design` v2.0.0 `PORT_STANDARDS`). When a connector is mounted sideways or inverted on the hardware (for example, vertical IEC C14/C13, rotated SFP/RJ45, or upside-down RJ45), set `rotation_deg` (`0`, `90`, `180`, or `270`; `90` and `270` swap effective `width_mm`/`height_mm` and `min_pitch_x_mm`/`min_pitch_y_mm`). `library validate` checks pairwise port overlap (coincident centers `< 1.0 mm` = error; bounding-box overlap `> 0.05 mm` or out-of-bounds `> 0.5 mm` = warning) using effective rotated dimensions.
 - Annotate port capabilities when known: `direction` (`input`, `output`, `bidirectional`), `category` (`data`, `power`, `video`, `audio`, `lighting`, `av`), `supported_cables` (including `power-dc`, `coax`, `serial-rs232`, `serial-rs422`, `gpi-tally-db25`, `sdi-3g`, `sdi-12g`, `displayport`, `smpte-fiber`, `sync-coax`, `audio-xlr`, `audio-aes-ebu`, `audio-trs`, `audio-unbalanced`, `audio-speaker`, `audio-snake-db25`, `audio-install`, `dmx`), `max_speed_gbps`, `poe_watts`, `max_power_watts`, `max_bandwidth_gbps`, and Pro-AV metadata (`impedance_ohms`, `sdi_standard`: `hd-sdi`|`3g-sdi`|`6g-sdi`|`12g-sdi`, `signal_level`: `mic`|`line`|`speaker`|`aes-ebu`|`dmx`, `balanced`, `phantom_power_48v`, `av_protocol`: `dante`|`aes67`|`aes50`|`ndi`|`sacn`|`artnet`|`sdi`|`dmx`|`smpte-2110`|`madi`, `dmx_universe`).
 - Populate `power` (`DevicePowerSpec`: `max_power_watts`, `poe_budget_watts`, `psu_count`, `psu_redundant`, `psu_hot_swap`, `heat_dissipation_btu_hr`, `ups_battery_backup`) when published in the datasheet.
 - Use `build_drive_bay_array(...)` for `2.5"` / `3.5"` horizontal or vertical drive-bay grids with exact `bbox`, `slots`, and optional `supported_interfaces`, `max_speed_gbps`, `pcie_gen`, and `pcie_lanes`. Cross-check bay dimensions and orientation against `u_height` and the front product photo (e.g. vertical 3.5" drives require `>= 2U`; horizontal 3.5" drives fit in `1U`).
@@ -142,6 +143,8 @@ uv run rack-lib faceplate rasterize \
   --u-height <U> --crop-frame clear-opening --px-per-mm 4.0
 ```
 Update `variants` in `revision.yaml` to reference `assets/front.svg`, `assets/rear.svg`, and any cover variants with `license: CC0-1.0` and `provenance: derived-svg`.
+- **Bezel / Cover Variants (`with-cover` / `without-cover`)**: Add `with-cover` (and `without-cover` matching the exposed `default` faceplate) **only** when the manufacturer actually ships or sells a front bezel/cover for that SKU (e.g., Dell PowerEdge bezels, Supermicro bezels, Ubiquiti ENVR/UNVR/UNAS bezels). Author an accurate `assets/front-with-cover.svg` matching the vendor photo rather than relying on a generic placeholder cover.
+- **Preserving Custom Front Artwork**: When updating port coordinates or v2.0.0 port vectors on an existing SVG that contains custom industrial front-panel artwork groups (e.g. `bmd-front-industrial`, `lcd-panel`, `menu-buttons`), use `rerender_ports_layer(svg_path, revision, face)` from `rack_design_library.logic.faceplate_svg` so only `<g id="front-ports">` / `<g id="rear-ports">` is replaced and custom artwork stays intact.
 
 ### Step 7: Validate, Export & Rebuild Docs
 Run the full validation and export pipeline before committing:

@@ -35,14 +35,15 @@ from rack_design_library.models import (
 def test_semver_constants_and_parser() -> None:
     assert SEMVER_PATTERN == r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"
     assert MAX_SCHEMA_VERSION_LEN == 32
-    assert CURRENT_SCHEMA_VERSION == "1.1.0"
-    assert RACK_DESIGN_SCHEMA_VERSION == "1.1.0"
-    assert SUPPORTED_SCHEMA_VERSIONS == ("1.0.0", "1.1.0")
-    assert set(SCHEMA_REGISTRY) == {"1.0.0", "1.1.0"}
+    assert CURRENT_SCHEMA_VERSION == "2.0.0"
+    assert RACK_DESIGN_SCHEMA_VERSION == "2.0.0"
+    assert SUPPORTED_SCHEMA_VERSIONS == ("1.0.0", "1.1.0", "2.0.0")
+    assert set(SCHEMA_REGISTRY) == {"1.0.0", "1.1.0", "2.0.0"}
 
     assert parse_semver("0.0.0") == (0, 0, 0)
     assert parse_semver("1.0.0") == (1, 0, 0)
     assert parse_semver("1.1.0") == (1, 1, 0)
+    assert parse_semver("2.0.0") == (2, 0, 0)
     assert parse_semver("12.34.56") == (12, 34, 56)
 
     for bad in (
@@ -64,8 +65,9 @@ def test_normalize_schema_version_legacy_and_unsupported() -> None:
     assert normalize_schema_version(1) == "1.0.0"
     assert normalize_schema_version("1.0.0") == "1.0.0"
     assert normalize_schema_version("1.1.0") == "1.1.0"
+    assert normalize_schema_version("2.0.0") == "2.0.0"
 
-    for bad in (0, 2, True, "1.2.0", "2.0.0", "bad"):
+    for bad in (0, 2, True, "1.2.0", "3.0.0", "bad"):
         with pytest.raises(ValueError, match="1.0.0|SemVer|schema_version"):
             normalize_schema_version(bad)
 
@@ -202,7 +204,7 @@ def test_mixed_version_library_validate_export_and_docs(tmp_path: Path) -> None:
 
     export_dir = tmp_path / "export"
     index = export_rack_design(library_dir=lib_dir, out_dir=export_dir)
-    assert index["schemaVersion"] == "1.1.0"
+    assert index["schemaVersion"] == "2.0.0"
     by_rev = {d["revId"]: d for d in index["devices"]}
     assert by_rev["rev-a"]["sourceSchemaVersion"] == "1.0.0"
     assert by_rev["rev-b"]["sourceSchemaVersion"] == "1.1.0"
@@ -233,7 +235,7 @@ def test_unsupported_schema_version_flagged_in_validate_and_upgrade(tmp_path: Pa
         u_height=1,
     )
     data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
-    data["schema_version"] = "2.0.0"
+    data["schema_version"] = "3.0.0"
     rev_yaml.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
 
     report = validate_library(lib_dir)
@@ -241,7 +243,7 @@ def test_unsupported_schema_version_flagged_in_validate_and_upgrade(tmp_path: Pa
     assert any(i.code == "unsupported_schema_version" for i in report.issues)
 
     with pytest.raises(SchemaVersionError, match="Unsupported schema_version"):
-        upgrade_library_files(rev_yaml, to_version="1.1.0")
+        upgrade_library_files(rev_yaml, to_version="2.0.0")
 
 
 def test_upgrade_library_files_dry_run_and_apply(tmp_path: Path) -> None:
@@ -286,9 +288,42 @@ def test_upgrade_library_files_dry_run_and_apply(tmp_path: Path) -> None:
     rerun = upgrade_library_files(lib_dir, to_version="1.1.0", dry_run=False)
     assert all(not r.changed for r in rerun)
 
+    # Real upgrade updates both files to "2.0.0" via 1.0.0 -> 1.1.0 -> 2.0.0
+    applied_v2 = upgrade_library_files(lib_dir, to_version="2.0.0", dry_run=False)
+    assert len(applied_v2) == 2
+    assert all(
+        r.changed and r.from_version == "1.1.0" and r.to_version == "2.0.0" for r in applied_v2
+    )
+    assert yaml.safe_load(dev_yaml.read_text(encoding="utf-8"))["schema_version"] == "2.0.0"
+    assert yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))["schema_version"] == "2.0.0"
+
     # Downgrade is rejected
     with pytest.raises(SchemaVersionError, match="downgrade"):
+        upgrade_mapping({"schema_version": "2.0.0"}, target_version="1.1.0")
+    with pytest.raises(SchemaVersionError, match="downgrade"):
         upgrade_mapping({"schema_version": "1.1.0"}, target_version="1.0.0")
+
+    # rotation_deg requires schema_version 2.0.0
+    rotated_payload = {
+        "schema_version": "1.1.0",
+        "rev_id": "rev-a",
+        "label": "Rev A",
+        "u_height": 1,
+        "ports": [
+            {
+                "port_id": "psu-1",
+                "face": "rear",
+                "physical_connector": "c14",
+                "dx_mm": 60.0,
+                "dy_mm": 22.0,
+                "rotation_deg": 90,
+            }
+        ],
+    }
+    with pytest.raises(ValidationError, match="2.0.0"):
+        DeviceRevision.model_validate(rotated_payload)
+    rev_v2 = DeviceRevision.model_validate({**rotated_payload, "schema_version": "2.0.0"})
+    assert rev_v2.ports[0].rotation_deg == 90
 
     # DeviceDefinition accepts legacy int 1
     dev_model = DeviceDefinition.model_validate(

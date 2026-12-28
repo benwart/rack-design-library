@@ -532,3 +532,121 @@ def test_validate_library_allows_shared_product_page_opt_in_when_all_devices_dec
     full_report = validate_library(library_dir, strict=True)
     assert full_report.ok
     assert not full_report.issues
+
+
+def test_validate_library_port_overlap_bounds_rotation_and_port_count(tmp_path: Path) -> None:
+    lib_dir = tmp_path / "library"
+    rev_yaml = init_revision(
+        library_dir=lib_dir,
+        manufacturer="Acme",
+        model="Overlap Switch",
+        slug="acme-overlap-switch",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+    )
+    (rev_yaml.parent / "assets" / "front.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45"></svg>\n',
+        encoding="utf-8",
+    )
+
+    # 1. Coincident centers (< 1.0 mm) -> error
+    data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
+    data["variants"] = {"front": {"default": {"svg": "assets/front.svg"}}}
+    data["ports"] = [
+        {
+            "port_id": "p1",
+            "face": "front",
+            "physical_connector": "rj45",
+            "dx_mm": 100.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "p2",
+            "face": "front",
+            "physical_connector": "rj45",
+            "dx_mm": 100.4,
+            "dy_mm": 22.0,
+        },
+    ]
+    rev_yaml.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    report = validate_library(lib_dir, strict=True)
+    assert not report.ok
+    assert any(i.severity == "error" and i.code == "port_overlap" for i in report.issues)
+
+    # 2. Bounding-box overlap (> 0.05 mm) & out-of-bounds (> 0.5 mm) -> warning (non-fatal)
+    # Two C14 inlets (27.0 x 19.8 mm) at dx=22 mm overlap horizontally at rotation_deg=0
+    data["ports"] = [
+        {
+            "port_id": "psu-1",
+            "face": "rear",
+            "physical_connector": "c14",
+            "dx_mm": 100.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "psu-2",
+            "face": "rear",
+            "physical_connector": "c14",
+            "dx_mm": 122.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "edge",
+            "face": "rear",
+            "physical_connector": "rj45",
+            "dx_mm": 16.0,
+            "dy_mm": 22.0,
+        },
+    ]
+    rev_yaml.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    report_warn = validate_library(lib_dir, strict=True)
+    assert report_warn.ok
+    assert any(i.severity == "warning" and i.code == "port_overlap" for i in report_warn.issues)
+    assert any(
+        i.severity == "warning" and i.code == "port_out_of_bounds" for i in report_warn.issues
+    )
+
+    # 3. Rotating both C14 inlets to 90 deg (19.8 x 27.0 mm) clears the 22 mm horizontal spacing!
+    data["ports"] = [
+        {
+            "port_id": "psu-1",
+            "face": "rear",
+            "physical_connector": "c14",
+            "dx_mm": 100.0,
+            "dy_mm": 22.0,
+            "rotation_deg": 90,
+        },
+        {
+            "port_id": "psu-2",
+            "face": "rear",
+            "physical_connector": "c14",
+            "dx_mm": 122.0,
+            "dy_mm": 22.0,
+            "rotation_deg": 90,
+        },
+    ]
+    rev_yaml.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    report_clean = validate_library(lib_dir, strict=True)
+    assert report_clean.ok
+    assert not report_clean.issues
+
+    # 4. >128 ports emits non-blocking warning (up to 512 allowed)
+    data["u_height"] = 4
+    data["ports"] = [
+        {
+            "port_id": f"sdi-{i + 1}",
+            "face": "rear",
+            "physical_connector": "micro-bnc",
+            "dx_mm": 30.0 + (i % 34) * 12.0,
+            "dy_mm": 20.0 + (i // 34) * 20.0,
+        }
+        for i in range(130)
+    ]
+    rev_yaml.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    report_many = validate_library(lib_dir, strict=True)
+    assert report_many.ok
+    assert any(
+        i.severity == "warning" and i.code == "port_count_exceeds_rack_design_limit"
+        for i in report_many.issues
+    )

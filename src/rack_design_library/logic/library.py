@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Iterator
 from pathlib import Path
@@ -11,6 +12,11 @@ from urllib.parse import urlsplit, urlunsplit
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from rack_design_library.logic.faceplate_svg import (
+    card_bracket_dimensions_mm,
+    module_dimensions_mm,
+)
+from rack_design_library.logic.port_standards import get_port_effective_dimensions
 from rack_design_library.logic.schema_versions import (
     SchemaVersionError,
     parse_and_upcast_catalog_file,
@@ -19,6 +25,10 @@ from rack_design_library.logic.schema_versions import (
     resolve_declared_schema_version,
 )
 from rack_design_library.models import (
+    EAR_WIDTH_MM,
+    PANEL_WIDTH_MM,
+    RACK_DESIGN_MAX_DEVICE_PORTS,
+    U_HEIGHT_MM,
     AddInCardSpec,
     AssetRef,
     CableAdapterCatalogSpec,
@@ -29,6 +39,7 @@ from rack_design_library.models import (
     FaceVariants,
     LoadedDevice,
     ModuleSpec,
+    PortSpec,
     RackModelSpec,
     ShelfItemCatalogSpec,
     StorageDriveSpec,
@@ -50,6 +61,112 @@ _CATALOG_SPECS: tuple[tuple[str, str, type[BaseModel]], ...] = (
 
 _NON_SLUG_CHARS = re.compile(r"[^a-z0-9_-]+")
 _MULTI_DASH = re.compile(r"-{2,}")
+
+_COINCIDENT_CENTER_MM: float = 1.0
+_OVERLAP_EPSILON_MM: float = 0.05
+_BOUNDS_TOLERANCE_MM: float = 0.5
+_MAX_PORT_OVERLAP_DIAGNOSTICS: int = 64
+
+
+def _validate_port_geometry(
+    ports: list[PortSpec],
+    *,
+    path: str,
+    owner_label: str,
+    canvas_w_mm: float,
+    canvas_h_mm: float,
+    bound_min_x: float,
+    bound_max_x: float,
+    bound_min_y: float,
+    bound_max_y: float,
+    issues: list[ValidationIssue],
+) -> None:
+    """Validate pairwise PORT_STANDARDS port overlaps and container bounds."""
+    by_face: dict[str, list[tuple[PortSpec, float, float, float, float]]] = {}
+    for port in ports:
+        x = (
+            port.dx_mm
+            if port.dx_mm is not None
+            else (port.nx * canvas_w_mm if port.nx is not None else None)
+        )
+        y = (
+            port.dy_mm
+            if port.dy_mm is not None
+            else (port.ny * canvas_h_mm if port.ny is not None else None)
+        )
+        if x is None or y is None:
+            continue
+        dims = get_port_effective_dimensions(port.physical_connector, port.rotation_deg)
+        by_face.setdefault(port.face, []).append((port, x, y, dims.width_mm, dims.height_mm))
+
+        half_w = dims.width_mm / 2.0
+        half_h = dims.height_mm / 2.0
+        max_overhang = max(
+            bound_min_x - (x - half_w),
+            (x + half_w) - bound_max_x,
+            bound_min_y - (y - half_h),
+            (y + half_h) - bound_max_y,
+        )
+        if max_overhang > _BOUNDS_TOLERANCE_MM:
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    path=path,
+                    code="port_out_of_bounds",
+                    message=(
+                        f"Port {port.port_id!r} ({dims.width_mm:g}x{dims.height_mm:g} mm) "
+                        f"extends {max_overhang:.2f} mm outside {owner_label} ({port.face})"
+                    ),
+                )
+            )
+
+    overlap_diag_count = 0
+    for face, entries in by_face.items():
+        entries.sort(key=lambda item: item[1] - item[3] / 2.0)
+        for i, (port_a, ax, ay, aw, ah) in enumerate(entries):
+            max_xa = ax + aw / 2.0
+            x_break = max(max_xa - _OVERLAP_EPSILON_MM, ax + _COINCIDENT_CENTER_MM)
+            for j in range(i + 1, len(entries)):
+                if overlap_diag_count >= _MAX_PORT_OVERLAP_DIAGNOSTICS:
+                    return
+                port_b, bx, by, bw, bh = entries[j]
+                if bx - bw / 2.0 >= x_break:
+                    break
+                dx = abs(ax - bx)
+                dy = abs(ay - by)
+                dist = math.hypot(dx, dy)
+                if dist < _COINCIDENT_CENTER_MM:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            path=path,
+                            code="port_overlap",
+                            message=(
+                                f"Ports {port_a.port_id!r} and {port_b.port_id!r} on "
+                                f"{owner_label} ({face}) have coincident centers "
+                                f"({dist:.2f} mm apart)"
+                            ),
+                        )
+                    )
+                    overlap_diag_count += 1
+                    continue
+
+                overlap_x = (aw + bw) / 2.0 - dx
+                overlap_y = (ah + bh) / 2.0 - dy
+                if overlap_x > _OVERLAP_EPSILON_MM and overlap_y > _OVERLAP_EPSILON_MM:
+                    issues.append(
+                        ValidationIssue(
+                            severity="warning",
+                            path=path,
+                            code="port_overlap",
+                            message=(
+                                f"Ports {port_a.port_id!r} ({aw:g}x{ah:g} mm) and "
+                                f"{port_b.port_id!r} ({bw:g}x{bh:g} mm) on {owner_label} "
+                                f"({face}) overlap by {overlap_x:.2f}x{overlap_y:.2f} mm"
+                            ),
+                        )
+                    )
+                    overlap_diag_count += 1
 
 
 def _normalize_source_url(url: str) -> str:
@@ -403,6 +520,30 @@ def _validate_catalog_dir(library_dir: Path, report: ValidationReport) -> None:
                         )
                     )
 
+            item_ports = getattr(item, "ports", None)
+            if isinstance(item_ports, list) and item_ports:
+                if isinstance(item, AddInCardSpec):
+                    cw, ch = card_bracket_dimensions_mm(item)
+                elif isinstance(item, ModuleSpec):
+                    cw, ch = module_dimensions_mm(item)
+                elif isinstance(item, ShelfItemCatalogSpec):
+                    cw, ch = item.width_mm, item.height_mm
+                else:
+                    cw, ch = 0.0, 0.0
+                if cw > 0.0 and ch > 0.0:
+                    _validate_port_geometry(
+                        item_ports,
+                        path=f"{catalog_path}[{idx}]",
+                        owner_label=f"catalog {field_name} {item.slug!r}",
+                        canvas_w_mm=cw,
+                        canvas_h_mm=ch,
+                        bound_min_x=0.0,
+                        bound_max_x=cw,
+                        bound_min_y=0.0,
+                        bound_max_y=ch,
+                        issues=report.issues,
+                    )
+
 
 def list_devices(
     library_dir: Path,
@@ -532,6 +673,44 @@ def _validate_revision_dir(
                     message=f"Port {port.port_id!r} in {revision.rev_id!r} has no coordinates",
                 )
             )
+
+    if len(revision.ports) > RACK_DESIGN_MAX_DEVICE_PORTS:
+        issues.append(
+            ValidationIssue(
+                severity="warning",
+                path=str(rev_yaml),
+                code="port_count_exceeds_rack_design_limit",
+                message=(
+                    f"Revision {revision.rev_id!r} defines {len(revision.ports)} ports, "
+                    f"exceeding rack-design v2.0.0 MAX_DEVICE_PORTS "
+                    f"({RACK_DESIGN_MAX_DEVICE_PORTS})"
+                ),
+            )
+        )
+
+    if revision.ports:
+        if revision.u_height == 0:
+            cw = revision.width_mm or 55.0
+            ch = revision.height_mm or 1485.0
+            b_min_x, b_max_x = 0.0, cw
+            b_min_y, b_max_y = 0.0, ch
+        else:
+            cw = PANEL_WIDTH_MM
+            ch = revision.u_height * U_HEIGHT_MM
+            b_min_x, b_max_x = EAR_WIDTH_MM, PANEL_WIDTH_MM - EAR_WIDTH_MM
+            b_min_y, b_max_y = 0.0, ch
+        _validate_port_geometry(
+            revision.ports,
+            path=str(rev_yaml),
+            owner_label=f"device {device_slug!r} ({revision.rev_id})",
+            canvas_w_mm=cw,
+            canvas_h_mm=ch,
+            bound_min_x=b_min_x,
+            bound_max_x=b_max_x,
+            bound_min_y=b_min_y,
+            bound_max_y=b_max_y,
+            issues=issues,
+        )
 
     return revision
 

@@ -99,6 +99,7 @@ def _build_rich_library(tmp_path: Path) -> Path:
             "role": "power",
             "dx_mm": 420.0,
             "dy_mm": 44.0,
+            "rotation_deg": 90,
             "exit_dir": "out",
         },
         {
@@ -152,10 +153,10 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
         rasterize_svg_fn=fake_rasterize,
     )
 
-    assert index["schemaVersion"] == "1.1.0"
+    assert index["schemaVersion"] == "2.0.0"
     assert index["generatedBy"] == "rack-design-library"
     assert len(index["devices"]) == 1
-    assert index["devices"][0]["sourceSchemaVersion"] == "1.1.0"
+    assert index["devices"][0]["sourceSchemaVersion"] == "2.0.0"
     assert index["defaultAliases"] == {
         "dell-poweredge-r740xd": "dell-poweredge-r740xd--rev-a-12lff"
     }
@@ -185,6 +186,8 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
     assert ifaces["sfp28-1"]["connector"] == "sfp28"
     assert metadata["powerPorts"][0]["connector"] == "c14"
     assert metadata["powerPorts"][0]["category"] == "power"
+    assert metadata["powerPorts"][0]["rotationDeg"] == 90
+    assert "rotationDeg" not in ifaces["idrac"]
     assert metadata["consolePorts"][0]["connector"] == "db9"
     assert metadata["rearPorts"][0]["connector"] == "displayport"
     assert metadata["rearPorts"][0]["category"] == "video"
@@ -198,6 +201,9 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
     assert len(overlay_ports) == 4
     assert all(p["portId"] != "unplaced-dp" for p in overlay_ports)
     assert all(p["connector"] in _VALID_CONNECTORS for p in overlay_ports)
+    overlay_by_id = {p["portId"]: p for p in overlay_ports}
+    assert overlay_by_id["psu1"]["rotationDeg"] == 90
+    assert "rotationDeg" not in overlay_by_id["idrac"]
 
     # Placement defaults have valid rack-design PNG hrefs (never SVG)
     placement = payload["placementDefaults"]
@@ -412,7 +418,7 @@ def test_export_v1_4_fields_1based_bays_and_catalog_json(tmp_path: Path) -> None
     out_dir = tmp_path / "export-v14"
     index = export_rack_design(library_dir=library_dir, out_dir=out_dir)
 
-    assert index["schemaVersion"] == "1.1.0"
+    assert index["schemaVersion"] == "2.0.0"
     assert index["catalog"]["drives"] == {"count": 1, "path": "catalog/drives.json"}
     assert index["catalog"]["cards"] == {"count": 1, "path": "catalog/cards.json"}
     assert index["catalog"]["modules"] == {"count": 0, "path": "catalog/modules.json"}

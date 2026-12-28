@@ -156,6 +156,8 @@ def _serialize_drive_bays(array: DriveBayArray) -> dict[str, Any]:
 
 
 def _attach_port_capabilities(entry: dict[str, Any], port: PortSpec) -> None:
+    if port.rotation_deg is not None:
+        entry["rotationDeg"] = port.rotation_deg
     if port.direction is not None:
         entry["direction"] = port.direction
     if port.supported_cables:

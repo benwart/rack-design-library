@@ -689,3 +689,139 @@ def test_render_pro_av_connectors_faceplate_and_component_sanitized() -> None:
     assert sanitized_comp.startswith("<svg ")
     for port in shelf_item.ports:
         assert f'id="port-{port.port_id}"' in sanitized_comp
+
+
+def test_port_standards_all_50_connectors_and_effective_dimensions() -> None:
+    from typing import get_args
+
+    from rack_design_library.logic.port_standards import (
+        PORT_STANDARDS_SCHEMA_VERSION,
+        get_port_effective_dimensions,
+        get_port_standard,
+        load_port_standards,
+    )
+    from rack_design_library.models import RackDesignPortConnector
+
+    assert PORT_STANDARDS_SCHEMA_VERSION == "2.0.0"
+    standards = load_port_standards()
+    expected_connectors = set(get_args(RackDesignPortConnector))
+    assert len(expected_connectors) == 50
+    assert set(standards.keys()) == expected_connectors
+
+    # Rotation by 90 / 270 swaps width/height and min_pitch_x/min_pitch_y
+    c14 = get_port_standard("c14")
+    assert c14.width_mm == 27.0
+    assert c14.height_mm == 19.8
+    d0 = get_port_effective_dimensions("c14", 0)
+    d90 = get_port_effective_dimensions("c14", 90)
+    d180 = get_port_effective_dimensions("c14", 180)
+    d270 = get_port_effective_dimensions("c14", 270)
+    assert (d0.width_mm, d0.height_mm) == (27.0, 19.8)
+    assert (d180.width_mm, d180.height_mm) == (27.0, 19.8)
+    assert (d90.width_mm, d90.height_mm) == (19.8, 27.0)
+    assert (d270.width_mm, d270.height_mm) == (19.8, 27.0)
+    assert (d90.min_pitch_x_mm, d90.min_pitch_y_mm) == (c14.min_pitch_y_mm, c14.min_pitch_x_mm)
+
+    # Alias downcasting works (e.g. iec-60320-c14 -> c14)
+    assert get_port_standard("iec-60320-c14").connector == "c14"
+
+
+def test_draw_standard_port_all_50_connectors_sanitized_and_rotated() -> None:
+    import xml.etree.ElementTree as ET
+    from typing import get_args
+
+    from rack_design_library.logic.faceplate_svg import SVG_NS, draw_standard_port
+    from rack_design_library.models import RackDesignPortConnector
+
+    root = ET.Element(
+        f"{{{SVG_NS}}}svg",
+        {"viewBox": "0 0 1000 500", "width": "1000mm", "height": "500mm"},
+    )
+    all_connectors = sorted(get_args(RackDesignPortConnector))
+    for idx, conn in enumerate(all_connectors):
+        col = idx % 10
+        row = idx // 10
+        cx = 50.0 + col * 90.0
+        cy = 50.0 + row * 90.0
+        rot = (idx % 4) * 90
+        draw_standard_port(
+            root,
+            conn,
+            cx,
+            cy,
+            rotation_deg=rot,
+            port_id=f"port-{conn}",
+        )
+
+    ET.register_namespace("", SVG_NS)
+    raw = ET.tostring(root, encoding="unicode")
+    sanitized = sanitize_svg(raw)
+    assert sanitized.startswith("<svg ")
+    assert "data-" not in sanitized
+    assert "var(--" not in sanitized
+    for idx, conn in enumerate(all_connectors):
+        assert f'id="port-{conn}"' in sanitized
+        rot = (idx % 4) * 90
+        if rot != 0:
+            col = idx % 10
+            row = idx // 10
+            cx = 50 + col * 90
+            cy = 50 + row * 90
+            assert f'transform="rotate({rot} {cx} {cy})"' in sanitized
+
+
+def test_rerender_ports_layer_preserves_custom_artwork(tmp_path: Path) -> None:
+    from rack_design_library.logic.faceplate_svg import rerender_ports_layer
+
+    svg_path = tmp_path / "front.svg"
+    svg_path.write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" '
+        'viewBox="0 0 482.6 44.45" width="482.6mm" height="44.45mm">'
+        '<g id="chassis-frame">'
+        '<rect x="0" y="0" width="15.875" height="44.45" fill="#334155"/>'
+        "</g>"
+        '<g id="front-details">'
+        '<g id="bmd-front-industrial">'
+        '<rect id="lcd-panel" x="40" y="5" width="60" height="34" fill="#000000"/>'
+        "</g>"
+        '<g id="front-ports">'
+        '<g id="port-stale"><rect x="100" y="10" width="5" height="5" fill="#ff0000"/></g>'
+        "</g>"
+        "</g></svg>",
+        encoding="utf-8",
+    )
+    revision = DeviceRevision(
+        schema_version="2.0.0",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+        ports=[
+            PortSpec(
+                port_id="sdi-1",
+                face="front",
+                physical_connector="bnc",
+                dx_mm=200.0,
+                dy_mm=22.0,
+            ),
+            PortSpec(
+                port_id="psu-1",
+                face="rear",
+                physical_connector="c14",
+                dx_mm=400.0,
+                dy_mm=22.0,
+                rotation_deg=90,
+            ),
+        ],
+    )
+
+    updated = rerender_ports_layer(svg_path, revision, "front")
+    assert sanitize_svg(updated).startswith("<svg ")
+    # Custom industrial artwork preserved
+    assert 'id="bmd-front-industrial"' in updated
+    assert 'id="lcd-panel"' in updated
+    # Stale port removed and new front port rendered (rear port excluded)
+    assert 'id="port-stale"' not in updated
+    assert 'id="port-sdi-1"' in updated
+    assert 'id="port-psu-1"' not in updated
+    # File updated on disk
+    assert svg_path.read_text(encoding="utf-8").strip() == updated.strip()

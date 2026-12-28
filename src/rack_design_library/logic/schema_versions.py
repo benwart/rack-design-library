@@ -59,7 +59,7 @@ SCHEMA_REGISTRY: dict[SupportedSchemaVersion, SchemaVersionDescriptor] = {
     ),
     "1.1.0": SchemaVersionDescriptor(
         version="1.1.0",
-        label="v1.1.0 (current)",
+        label="v1.1.0 (Pro-AV & catalogs)",
         description=(
             "Adds port capabilities and outlet metadata, Pro-AV audio/video/lighting connectors "
             "(displayport, smpte-311m, opticalcon, xlr-3/5, trs/ts, rca, speakon, db25, phoenix, "
@@ -68,6 +68,15 @@ SCHEMA_REGISTRY: dict[SupportedSchemaVersion, SchemaVersionDescriptor] = {
             "cable adapters, M.2/combo/multi-array drive bays, PCIe slots/cards, sub-width mount "
             "kits, module bays/modules, rack shelves/items with drive bays and power, "
             "rack/cabinet enclosures, and component catalogs (synced with rack-design v1.16.0)."
+        ),
+    ),
+    "2.0.0": SchemaVersionDescriptor(
+        version="2.0.0",
+        label="v2.0.0 (current)",
+        description=(
+            "Integrates rack-design v2.0.0 standardized physical port dimensions (PORT_STANDARDS), "
+            "unified 50-connector mm-accurate SVG port vectors, per-port rotation_deg "
+            "(0/90/180/270), and physical port overlap/bounds validation."
         ),
     ),
 }
@@ -81,9 +90,16 @@ def _migrate_1_0_0_to_1_1_0(raw: dict[str, Any]) -> dict[str, Any]:
     return upgraded
 
 
+def _migrate_1_1_0_to_2_0_0(raw: dict[str, Any]) -> dict[str, Any]:
+    upgraded = deepcopy(raw)
+    upgraded["schema_version"] = "2.0.0"
+    return upgraded
+
+
 # Ordered step-by-step migration registry
 MIGRATIONS: dict[tuple[SupportedSchemaVersion, SupportedSchemaVersion], MigrationFn] = {
     ("1.0.0", "1.1.0"): _migrate_1_0_0_to_1_1_0,
+    ("1.1.0", "2.0.0"): _migrate_1_1_0_to_2_0_0,
 }
 
 

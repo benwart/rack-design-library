@@ -15,6 +15,8 @@ MOUNTING_PITCH_MM: float = 465.1
 CLEAR_OPENING_MM: float = 450.85
 EAR_WIDTH_MM: float = 15.875
 IMAGE_VERTICAL_INSET_MM: float = 2.0
+MAX_DEVICE_PORTS: int = 512
+RACK_DESIGN_MAX_DEVICE_PORTS: int = 128
 MAX_DRIVE_BAYS: int = 64
 MAX_DRIVE_BAY_TEXT_LEN: int = 64
 MAX_PCIE_SLOTS: int = 32
@@ -65,11 +67,11 @@ SLUG_REGEX: str = r"^[a-z0-9_-]{1,64}$"
 CATALOG_SLUG_REGEX: str = r"^[a-z0-9._+-]{1,64}$"
 SEMVER_PATTERN: str = r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"
 MAX_SCHEMA_VERSION_LEN: int = 32
-SupportedSchemaVersion = Literal["1.0.0", "1.1.0"]
+SupportedSchemaVersion = Literal["1.0.0", "1.1.0", "2.0.0"]
 LEGACY_SCHEMA_VERSION: SupportedSchemaVersion = "1.0.0"
-CURRENT_SCHEMA_VERSION: SupportedSchemaVersion = "1.1.0"
-RACK_DESIGN_SCHEMA_VERSION: str = "1.1.0"
-SUPPORTED_SCHEMA_VERSIONS: tuple[SupportedSchemaVersion, ...] = ("1.0.0", "1.1.0")
+CURRENT_SCHEMA_VERSION: SupportedSchemaVersion = "2.0.0"
+RACK_DESIGN_SCHEMA_VERSION: str = "2.0.0"
+SUPPORTED_SCHEMA_VERSIONS: tuple[SupportedSchemaVersion, ...] = ("1.0.0", "1.1.0", "2.0.0")
 
 _SLUG_PATTERN = re.compile(r"\A[a-z0-9_-]{1,64}\Z")
 _CATALOG_SLUG_PATTERN = re.compile(r"\A[a-z0-9._+-]{1,64}\Z")
@@ -220,6 +222,7 @@ CableLengthUnit = Literal["metric", "imperial"]
 CableTermination = Literal["factory", "field"]
 ExternalExitEdge = Literal["top", "bottom", "left", "right", "rear"]
 PortDirection = Literal["input", "output", "bidirectional"]
+PortRotationDeg = Literal[0, 90, 180, 270]
 ModuleBayKind = Literal["interface", "psu", "fan", "storage"]
 PortRole = Literal["interface", "power", "console", "front-port", "rear-port"]
 DriveBayFormFactor = Literal["2.5", "3.5", "m.2"]
@@ -891,6 +894,7 @@ class PortSpec(BaseModel):
     dy_mm: float | None = Field(default=None, ge=0.0)
     nx: float | None = Field(default=None, ge=0.0, le=1.0)
     ny: float | None = Field(default=None, ge=0.0, le=1.0)
+    rotation_deg: PortRotationDeg | None = None
     exit_dir: ExitDirection = "out"
     label: str | None = None
     supported_cables: list[CableType] | None = Field(default=None, max_length=30)
@@ -1664,7 +1668,7 @@ class DeviceRevision(BaseModel):
     airflow: AirflowDirection | None = None
     crop_frame: CropFrame = "panel"
     variants: VariantMap = Field(default_factory=VariantMap)
-    ports: list[PortSpec] = Field(default_factory=list)
+    ports: list[PortSpec] = Field(default_factory=list, max_length=MAX_DEVICE_PORTS)
     drive_bay_arrays: list[DriveBayArray] = Field(default_factory=list)
     pcie_slots: list[PcieSlotSpec] = Field(default_factory=list, max_length=MAX_PCIE_SLOTS)
     module_bays: list[ModuleBaySpec] = Field(default_factory=list, max_length=MAX_MODULE_BAYS)
@@ -1722,6 +1726,7 @@ class DeviceRevision(BaseModel):
                         port.phantom_power_48v,
                         port.av_protocol,
                         port.dmx_universe,
+                        port.rotation_deg,
                     )
                 ):
                     v1_1_violations.append(f"ports[{port.port_id}] capability fields")
@@ -1751,6 +1756,16 @@ class DeviceRevision(BaseModel):
                 msg = (
                     f"schema_version '1.0.0' does not support 1.1.0+ fields ({fields_str}); "
                     f"upgrade schema_version to '{CURRENT_SCHEMA_VERSION}'"
+                )
+                raise ValueError(msg)
+
+        if self.schema_version == "1.1.0":
+            rotated = [p.port_id for p in self.ports if p.rotation_deg is not None]
+            if rotated:
+                msg = (
+                    f"schema_version '1.1.0' does not support 2.0.0+ port rotation_deg "
+                    f"({', '.join(rotated[:5])}); upgrade schema_version to "
+                    f"'{CURRENT_SCHEMA_VERSION}'"
                 )
                 raise ValueError(msg)
 
