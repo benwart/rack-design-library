@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 8x 2.5GbE PoE+++ + 16x 10GbE PoE+++ + 2x 25G SFP28
 release_year: 2024
@@ -458,6 +458,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 1200.0
+  rotation_deg: 270
 - port_id: ac-in-2
   face: rear
   physical_connector: c14
@@ -472,6 +473,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 1200.0
+  rotation_deg: 270
 drive_bay_arrays: []
 module_bays:
 - id: psu-1

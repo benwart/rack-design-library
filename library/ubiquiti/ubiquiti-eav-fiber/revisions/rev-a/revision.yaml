@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 20x10G SFP+ + 2x100G QSFP28 (Enterprise AV Fiber)
 release_year: 2025
@@ -424,6 +424,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: psu-1
   face: rear
   physical_connector: c14
@@ -438,6 +439,7 @@ ports:
   max_power_watts: 150.0
   supported_cables:
   - power-ac
+  rotation_deg: 270
 - port_id: psu-2
   face: rear
   physical_connector: c14
@@ -452,6 +454,7 @@ ports:
   max_power_watts: 150.0
   supported_cables:
   - power-ac
+  rotation_deg: 270
 drive_bay_arrays: []
 module_bays:
 - id: psu-1

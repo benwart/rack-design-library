@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 16x2.5GbE + 32x10GbE PoE+++ + 4x25G SFP28
 release_year: 2025
@@ -60,6 +60,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: rj45
@@ -92,6 +93,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: rj45
@@ -124,6 +126,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: rj45
@@ -156,6 +159,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-9
   face: front
   physical_connector: rj45
@@ -188,6 +192,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-11
   face: front
   physical_connector: rj45
@@ -220,6 +225,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-13
   face: front
   physical_connector: rj45
@@ -252,6 +258,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-15
   face: front
   physical_connector: rj45
@@ -284,6 +291,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 2.5
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-17
   face: front
   physical_connector: 10gbase-t
@@ -316,6 +324,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-19
   face: front
   physical_connector: 10gbase-t
@@ -348,6 +357,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-21
   face: front
   physical_connector: 10gbase-t
@@ -380,6 +390,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-23
   face: front
   physical_connector: 10gbase-t
@@ -412,6 +423,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-25
   face: front
   physical_connector: 10gbase-t
@@ -444,6 +456,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-27
   face: front
   physical_connector: 10gbase-t
@@ -476,6 +489,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-29
   face: front
   physical_connector: 10gbase-t
@@ -508,6 +522,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-31
   face: front
   physical_connector: 10gbase-t
@@ -540,6 +555,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-33
   face: front
   physical_connector: 10gbase-t
@@ -572,6 +588,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-35
   face: front
   physical_connector: 10gbase-t
@@ -604,6 +621,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-37
   face: front
   physical_connector: 10gbase-t
@@ -636,6 +654,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-39
   face: front
   physical_connector: 10gbase-t
@@ -668,6 +687,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-41
   face: front
   physical_connector: 10gbase-t
@@ -700,6 +720,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-43
   face: front
   physical_connector: 10gbase-t
@@ -732,6 +753,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-45
   face: front
   physical_connector: 10gbase-t
@@ -764,6 +786,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: eth-47
   face: front
   physical_connector: 10gbase-t
@@ -796,6 +819,7 @@ ports:
   - cat6
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  rotation_deg: 180
 - port_id: sfp28-49
   face: front
   physical_connector: sfp28
@@ -826,6 +850,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-51
   face: front
   physical_connector: sfp28
@@ -856,6 +881,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: psu-1-ac
   face: rear
   physical_connector: c14
@@ -870,6 +896,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 1200.0
+  rotation_deg: 270
 - port_id: psu-2-ac
   face: rear
   physical_connector: c14
@@ -884,6 +911,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 1200.0
+  rotation_deg: 270
 drive_bay_arrays: []
 pcie_slots: []
 module_bays:

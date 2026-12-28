@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 48x 25G SFP28 + 6x 100G QSFP28
 release_year: 2024
@@ -57,6 +57,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-3
   face: front
   physical_connector: sfp28
@@ -87,6 +88,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-5
   face: front
   physical_connector: sfp28
@@ -117,6 +119,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-7
   face: front
   physical_connector: sfp28
@@ -147,6 +150,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-9
   face: front
   physical_connector: sfp28
@@ -177,6 +181,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-11
   face: front
   physical_connector: sfp28
@@ -207,6 +212,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-13
   face: front
   physical_connector: sfp28
@@ -237,6 +243,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-15
   face: front
   physical_connector: sfp28
@@ -267,6 +274,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-17
   face: front
   physical_connector: sfp28
@@ -297,6 +305,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-19
   face: front
   physical_connector: sfp28
@@ -327,6 +336,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-21
   face: front
   physical_connector: sfp28
@@ -357,6 +367,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-23
   face: front
   physical_connector: sfp28
@@ -387,6 +398,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-25
   face: front
   physical_connector: sfp28
@@ -417,6 +429,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-27
   face: front
   physical_connector: sfp28
@@ -447,6 +460,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-29
   face: front
   physical_connector: sfp28
@@ -477,6 +491,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-31
   face: front
   physical_connector: sfp28
@@ -507,6 +522,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-33
   face: front
   physical_connector: sfp28
@@ -537,6 +553,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-35
   face: front
   physical_connector: sfp28
@@ -567,6 +584,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-37
   face: front
   physical_connector: sfp28
@@ -597,6 +615,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-39
   face: front
   physical_connector: sfp28
@@ -627,6 +646,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-41
   face: front
   physical_connector: sfp28
@@ -657,6 +677,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-43
   face: front
   physical_connector: sfp28
@@ -687,6 +708,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-45
   face: front
   physical_connector: sfp28
@@ -717,6 +739,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-47
   face: front
   physical_connector: sfp28
@@ -747,6 +770,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: qsfp28-1
   face: front
   physical_connector: qsfp28
@@ -777,6 +801,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 100.0
+  rotation_deg: 180
 - port_id: qsfp28-3
   face: front
   physical_connector: qsfp28
@@ -807,6 +832,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 100.0
+  rotation_deg: 180
 - port_id: qsfp28-5
   face: front
   physical_connector: qsfp28
@@ -837,6 +863,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 100.0
+  rotation_deg: 180
 - port_id: psu-1-ac
   face: rear
   physical_connector: c14
@@ -851,6 +878,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 550.0
+  rotation_deg: 270
 - port_id: psu-2-ac
   face: rear
   physical_connector: c14
@@ -865,6 +893,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 550.0
+  rotation_deg: 270
 drive_bay_arrays: []
 module_bays:
 - id: psu-bay-1

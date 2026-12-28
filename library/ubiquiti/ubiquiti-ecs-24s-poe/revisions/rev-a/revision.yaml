@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 16x10GbE + 8x2.5GbE PoE+++, 4x25G SFP28, 2x100G QSFP28 Stack
 release_year: 2025
@@ -450,6 +450,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: sfp28-27
   face: front
   physical_connector: sfp28
@@ -480,6 +481,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 25.0
+  rotation_deg: 180
 - port_id: mgmt
   face: rear
   physical_connector: rj45-mgmt
@@ -505,6 +507,7 @@ ports:
   ny: 0.66501687
   exit_dir: out
   label: CONSOLE
+  rotation_deg: 180
 - port_id: stack-1
   face: rear
   physical_connector: qsfp28
@@ -535,6 +538,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 100.0
+  rotation_deg: 180
 - port_id: psu-1
   face: rear
   physical_connector: c14
@@ -549,6 +553,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 1200.0
+  rotation_deg: 270
 - port_id: psu-2
   face: rear
   physical_connector: c14
@@ -563,6 +568,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 1200.0
+  rotation_deg: 270
 drive_bay_arrays: []
 module_bays:
 - id: psu-bay-1

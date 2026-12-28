@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 4x 100G QSFP28 + 4x 25G SFP28 + 8x 10GbE + Dual 550W PSU
 release_year: 2025
@@ -55,6 +55,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth10g-3
   face: front
   physical_connector: 10gbase-t
@@ -83,6 +84,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth10g-5
   face: front
   physical_connector: 10gbase-t
@@ -111,6 +113,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth10g-7
   face: front
   physical_connector: 10gbase-t
@@ -139,6 +142,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth10g-9
   face: front
   physical_connector: 10gbase-t
@@ -167,6 +171,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: sfp28-11
   face: front
   physical_connector: sfp28
@@ -197,6 +202,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-13
   face: front
   physical_connector: sfp28
@@ -227,6 +233,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: qsfp28-15
   face: front
   physical_connector: qsfp28
@@ -257,6 +264,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: qsfp28-17
   face: front
   physical_connector: qsfp28
@@ -287,6 +295,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: mgmt-1
   face: rear
   physical_connector: rj45-mgmt
@@ -314,13 +323,14 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: psu-1
   face: rear
   physical_connector: c14
   role: power
-  dx_mm: 344.0
+  dx_mm: 356.0
   dy_mm: 22.0
-  nx: 0.71280564
+  nx: 0.7377
   ny: 0.49493813
   exit_dir: out
   label: PSU 1 AC In
@@ -329,13 +339,14 @@ ports:
   max_power_watts: 550.0
   supported_cables:
   - power-ac
+  rotation_deg: 270
 - port_id: psu-2
   face: rear
   physical_connector: c14
   role: power
-  dx_mm: 422.0
+  dx_mm: 436.0
   dy_mm: 22.0
-  nx: 0.87443017
+  nx: 0.9034
   ny: 0.49493813
   exit_dir: out
   label: PSU 2 AC In
@@ -344,6 +355,7 @@ ports:
   max_power_watts: 550.0
   supported_cables:
   - power-ac
+  rotation_deg: 270
 drive_bay_arrays: []
 module_bays:
 - id: fan-bay-1
