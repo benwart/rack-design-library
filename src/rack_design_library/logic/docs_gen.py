@@ -6,7 +6,9 @@ import html
 import json
 import re
 import shutil
+import tomllib
 import xml.etree.ElementTree as ET
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -2194,10 +2196,103 @@ def _render_home_index_markdown(
     return "\n".join(lines)
 
 
+def _replace_zensical_nav_section(
+    toml_text: str,
+    *,
+    section_title: str,
+    entries: Sequence[tuple[str, str]],
+) -> str:
+    pattern = re.compile(
+        rf'^(?P<indent>[ \t]*)\{{\s*"{re.escape(section_title)}"\s*=\s*\[\r?\n'
+        rf"(?P<body>.*?)"
+        rf"^(?P=indent)\]\s*\}},?",
+        re.MULTILINE | re.DOTALL,
+    )
+    match = pattern.search(toml_text)
+    if match is None:
+        raise ValueError(f"Could not find {section_title!r} nav section in zensical.toml")
+
+    indent = match.group("indent")
+    body = match.group("body")
+    item_indent_match = re.search(r"^([ \t]+)\S", body, re.MULTILINE)
+    item_indent = item_indent_match.group(1) if item_indent_match else f"{indent}  "
+
+    formatted_lines = [
+        f"{item_indent}{{ {json.dumps(label, ensure_ascii=False)} = "
+        f"{json.dumps(rel_path, ensure_ascii=False)} }},\n"
+        for label, rel_path in entries
+    ]
+    open_line = match.group(0).splitlines(keepends=True)[0]
+    close_line = match.group(0).splitlines()[-1]
+    replacement = f"{open_line}{''.join(formatted_lines)}{close_line}"
+    return f"{toml_text[: match.start()]}{replacement}{toml_text[match.end() :]}"
+
+
+def render_synced_zensical_nav(
+    toml_text: str,
+    *,
+    manufacturers: Sequence[tuple[str, str]],
+    device_types: Sequence[tuple[str, str]],
+) -> str:
+    """Return ``zensical.toml`` content with synced Manufacturer and Device Type nav lists."""
+    mfr_entries = [
+        ("All Manufacturers", "devices/manufacturers/index.md"),
+        *(
+            (name, f"devices/manufacturers/{slug}.md")
+            for slug, name in sorted(
+                manufacturers,
+                key=lambda item: (item[1].casefold(), item[1], item[0]),
+            )
+        ),
+    ]
+    type_entries = [
+        ("All Device Types", "devices/types/index.md"),
+        *(
+            (title, f"devices/types/{slug}.md")
+            for slug, title in sorted(
+                device_types,
+                key=lambda item: (item[1].casefold(), item[1], item[0]),
+            )
+        ),
+    ]
+    updated = _replace_zensical_nav_section(
+        toml_text,
+        section_title="By Manufacturer",
+        entries=mfr_entries,
+    )
+    updated = _replace_zensical_nav_section(
+        updated,
+        section_title="By Device Type",
+        entries=type_entries,
+    )
+    tomllib.loads(updated)
+    return updated
+
+
+def sync_zensical_nav(
+    zensical_config_path: Path,
+    *,
+    manufacturers: Sequence[tuple[str, str]],
+    device_types: Sequence[tuple[str, str]],
+) -> bool:
+    """Sync By Manufacturer and By Device Type nav sections in ``zensical_config_path``."""
+    original = zensical_config_path.read_text(encoding="utf-8")
+    updated = render_synced_zensical_nav(
+        original,
+        manufacturers=manufacturers,
+        device_types=device_types,
+    )
+    if updated != original:
+        zensical_config_path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def build_docs_pages(
     *,
     library_dir: Path,
     docs_dir: Path,
+    zensical_config_path: Path | None = None,
 ) -> dict[str, Any]:
     """Generate deterministic searchable Zensical Markdown pages and device-index.json."""
     devices = list_devices(library_dir)
@@ -2272,9 +2367,8 @@ def build_docs_pages(
         encoding="utf-8",
     )
     generated_files.append(str(mfr_index_path))
-    for mfr_slug, mfr_name, mfr_devices, mfr_components in _group_all_by_manufacturer(
-        devices, catalog_entries
-    ):
+    grouped_manufacturers = _group_all_by_manufacturer(devices, catalog_entries)
+    for mfr_slug, mfr_name, mfr_devices, mfr_components in grouped_manufacturers:
         mfr_page = manufacturers_dir / f"{mfr_slug}.md"
         mfr_page.write_text(
             _render_manufacturer_page_markdown(mfr_name, mfr_devices, mfr_components),
@@ -2290,9 +2384,8 @@ def build_docs_pages(
         encoding="utf-8",
     )
     generated_files.append(str(types_index_path))
-    for type_slug, type_title, type_devices, type_components in _group_all_by_type(
-        devices, catalog_entries
-    ):
+    grouped_types = _group_all_by_type(devices, catalog_entries)
+    for type_slug, type_title, type_devices, type_components in grouped_types:
         type_page = types_dir / f"{type_slug}.md"
         if type_devices:
             type_page.write_text(
@@ -2412,6 +2505,19 @@ def build_docs_pages(
         encoding="utf-8",
     )
     generated_files.append(str(meta_path))
+
+    resolved_zensical_path = (
+        zensical_config_path
+        if zensical_config_path is not None
+        else docs_dir.resolve().parent / "zensical.toml"
+    )
+    if zensical_config_path is not None or resolved_zensical_path.is_file():
+        sync_zensical_nav(
+            resolved_zensical_path,
+            manufacturers=[(slug, name) for slug, name, _, _ in grouped_manufacturers],
+            device_types=[(slug, title) for slug, title, _, _ in grouped_types],
+        )
+        generated_files.append(str(resolved_zensical_path))
 
     return {
         "devices": len(devices),

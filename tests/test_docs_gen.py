@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 
 from rack_design_library.logic.docs_gen import build_docs_pages
@@ -873,3 +874,118 @@ def test_docs_gen_pro_av_device_types_ports_and_cables(tmp_path: Path) -> None:
     assert "12G-SDI" in cable_md
     assert "75Ω" in cable_md
     assert "max 70 m" in cable_md
+
+
+def _extract_catalog_nav_pairs(config: dict[str, object], section: str) -> list[tuple[str, str]]:
+    project = config["project"]
+    assert isinstance(project, dict)
+    nav = project["nav"]
+    assert isinstance(nav, list)
+    for item in nav:
+        if isinstance(item, dict) and "Device Catalog" in item:
+            catalog_nav = item["Device Catalog"]
+            assert isinstance(catalog_nav, list)
+            for sub in catalog_nav:
+                if isinstance(sub, dict) and section in sub:
+                    entries = sub[section]
+                    assert isinstance(entries, list)
+                    return [next(iter(entry.items())) for entry in entries]
+    raise AssertionError(f"Nav section {section!r} not found under Device Catalog")
+
+
+def test_zensical_toml_nav_matches_generated_manufacturer_and_type_pages() -> None:
+    config = tomllib.loads((REPO_ROOT / "zensical.toml").read_text(encoding="utf-8"))
+
+    mfr_entries = _extract_catalog_nav_pairs(config, "By Manufacturer")
+    assert mfr_entries[0] == ("All Manufacturers", "devices/manufacturers/index.md")
+    mfr_rest = mfr_entries[1:]
+    expected_mfr_paths = {
+        f"devices/manufacturers/{p.name}"
+        for p in (REPO_ROOT / "docs" / "devices" / "manufacturers").glob("*.md")
+        if p.name != "index.md"
+    }
+    assert {path for _, path in mfr_rest} == expected_mfr_paths
+    assert [label for label, _ in mfr_rest] == sorted(
+        (label for label, _ in mfr_rest), key=str.casefold
+    )
+    assert ("Blackmagic Design", "devices/manufacturers/blackmagic.md") in mfr_rest
+
+    type_entries = _extract_catalog_nav_pairs(config, "By Device Type")
+    assert type_entries[0] == ("All Device Types", "devices/types/index.md")
+    type_rest = type_entries[1:]
+    expected_type_paths = {
+        f"devices/types/{p.name}"
+        for p in (REPO_ROOT / "docs" / "devices" / "types").glob("*.md")
+        if p.name != "index.md"
+    }
+    assert {path for _, path in type_rest} == expected_type_paths
+    assert [label for label, _ in type_rest] == sorted(
+        (label for label, _ in type_rest), key=str.casefold
+    )
+    for label, slug in (
+        ("Audio", "audio"),
+        ("Other", "other"),
+        ("Routers", "routers"),
+        ("Storage", "storage"),
+        ("Video", "video"),
+    ):
+        assert (label, f"devices/types/{slug}.md") in type_rest
+
+
+def test_build_docs_pages_syncs_zensical_toml_nav_deterministically(tmp_path: Path) -> None:
+    original_toml = (REPO_ROOT / "zensical.toml").read_text(encoding="utf-8")
+    # Simulate drifted zensical.toml missing entries
+    drifted_toml = re.sub(
+        r'      \{ "Dell" = "devices/manufacturers/dell\.md" \},\n',
+        "",
+        original_toml,
+    )
+    drifted_toml = re.sub(
+        r'      \{ "Switches" = "devices/types/switches\.md" \},\n',
+        "",
+        drifted_toml,
+    )
+    zensical_path = tmp_path / "zensical.toml"
+    zensical_path.write_text(drifted_toml, encoding="utf-8")
+
+    docs_dir = tmp_path / "docs"
+    build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
+    first_pass = zensical_path.read_text(encoding="utf-8")
+
+    parsed = tomllib.loads(first_pass)
+    mfr_entries = _extract_catalog_nav_pairs(parsed, "By Manufacturer")
+    type_entries = _extract_catalog_nav_pairs(parsed, "By Device Type")
+
+    assert mfr_entries[0] == ("All Manufacturers", "devices/manufacturers/index.md")
+    assert ("Blackmagic Design", "devices/manufacturers/blackmagic.md") in mfr_entries
+    assert ("Dell", "devices/manufacturers/dell.md") in mfr_entries
+    assert {path for _, path in mfr_entries[1:]} == {
+        f"devices/manufacturers/{p.name}"
+        for p in (docs_dir / "devices" / "manufacturers").glob("*.md")
+        if p.name != "index.md"
+    }
+
+    assert type_entries[0] == ("All Device Types", "devices/types/index.md")
+    for label, slug in (
+        ("Audio", "audio"),
+        ("Other", "other"),
+        ("Routers", "routers"),
+        ("Storage", "storage"),
+        ("Switches", "switches"),
+        ("Video", "video"),
+    ):
+        assert (label, f"devices/types/{slug}.md") in type_entries
+    assert {path for _, path in type_entries[1:]} == {
+        f"devices/types/{p.name}"
+        for p in (docs_dir / "devices" / "types").glob("*.md")
+        if p.name != "index.md"
+    }
+
+    # Unrelated sections remain intact
+    assert "[project.theme]" in first_pass
+    assert '{ "Branding" = "branding.md" },' in first_pass
+    assert "anchor_linenums = true" in first_pass
+
+    # Second run is byte-for-byte deterministic
+    build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
+    assert zensical_path.read_text(encoding="utf-8") == first_pass
