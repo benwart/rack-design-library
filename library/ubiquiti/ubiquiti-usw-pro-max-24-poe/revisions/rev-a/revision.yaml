@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 16x1GbE + 8x2.5GbE PoE++ + 2x10G SFP+
 release_year: 2024
@@ -32,10 +32,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 132.0
-  dy_mm: 15.0
-  nx: 0.27351844
-  ny: 0.33745782
+  dx_mm: 64.5
+  dy_mm: 27.5
+  nx: 0.13365106
+  ny: 0.61867267
   exit_dir: out
   label: 1G 1
   max_speed_gbps: 1.0
@@ -47,10 +47,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 132.0
-  dy_mm: 29.0
-  nx: 0.27351844
-  ny: 0.65241845
+  dx_mm: 78.7
+  dy_mm: 27.5
+  nx: 0.16307501
+  ny: 0.61867267
   exit_dir: out
   label: 1G 2
   max_speed_gbps: 1.0
@@ -62,10 +62,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 150.0
-  dy_mm: 15.0
-  nx: 0.31081641
-  ny: 0.33745782
+  dx_mm: 92.9
+  dy_mm: 27.5
+  nx: 0.19249896
+  ny: 0.61867267
   exit_dir: out
   label: 1G 3
   max_speed_gbps: 1.0
@@ -77,10 +77,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 150.0
-  dy_mm: 29.0
-  nx: 0.31081641
-  ny: 0.65241845
+  dx_mm: 107.1
+  dy_mm: 27.5
+  nx: 0.22192292
+  ny: 0.61867267
   exit_dir: out
   label: 1G 4
   max_speed_gbps: 1.0
@@ -92,10 +92,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 168.0
-  dy_mm: 15.0
-  nx: 0.34811438
-  ny: 0.33745782
+  dx_mm: 121.3
+  dy_mm: 27.5
+  nx: 0.25134687
+  ny: 0.61867267
   exit_dir: out
   label: 1G 5
   max_speed_gbps: 1.0
@@ -107,10 +107,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 168.0
-  dy_mm: 29.0
-  nx: 0.34811438
-  ny: 0.65241845
+  dx_mm: 135.5
+  dy_mm: 27.5
+  nx: 0.28077082
+  ny: 0.61867267
   exit_dir: out
   label: 1G 6
   max_speed_gbps: 1.0
@@ -122,10 +122,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 186.0
-  dy_mm: 15.0
-  nx: 0.38541235
-  ny: 0.33745782
+  dx_mm: 149.7
+  dy_mm: 27.5
+  nx: 0.31019478
+  ny: 0.61867267
   exit_dir: out
   label: 1G 7
   max_speed_gbps: 1.0
@@ -137,10 +137,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 186.0
-  dy_mm: 29.0
-  nx: 0.38541235
-  ny: 0.65241845
+  dx_mm: 163.9
+  dy_mm: 27.5
+  nx: 0.33961873
+  ny: 0.61867267
   exit_dir: out
   label: 1G 8
   max_speed_gbps: 1.0
@@ -152,10 +152,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 204.0
-  dy_mm: 15.0
-  nx: 0.42271032
-  ny: 0.33745782
+  dx_mm: 181.5
+  dy_mm: 27.5
+  nx: 0.37608786
+  ny: 0.61867267
   exit_dir: out
   label: 1G 9
   max_speed_gbps: 1.0
@@ -167,10 +167,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 204.0
-  dy_mm: 29.0
-  nx: 0.42271032
-  ny: 0.65241845
+  dx_mm: 195.7
+  dy_mm: 27.5
+  nx: 0.40551181
+  ny: 0.61867267
   exit_dir: out
   label: 1G 10
   max_speed_gbps: 1.0
@@ -182,10 +182,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 222.0
-  dy_mm: 15.0
-  nx: 0.46000829
-  ny: 0.33745782
+  dx_mm: 209.9
+  dy_mm: 27.5
+  nx: 0.43493576
+  ny: 0.61867267
   exit_dir: out
   label: 1G 11
   max_speed_gbps: 1.0
@@ -197,10 +197,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 222.0
-  dy_mm: 29.0
-  nx: 0.46000829
-  ny: 0.65241845
+  dx_mm: 224.1
+  dy_mm: 27.5
+  nx: 0.46435972
+  ny: 0.61867267
   exit_dir: out
   label: 1G 12
   max_speed_gbps: 1.0
@@ -212,10 +212,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 240.0
-  dy_mm: 15.0
-  nx: 0.49730626
-  ny: 0.33745782
+  dx_mm: 238.3
+  dy_mm: 27.5
+  nx: 0.49378367
+  ny: 0.61867267
   exit_dir: out
   label: 1G 13
   max_speed_gbps: 1.0
@@ -227,10 +227,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 240.0
-  dy_mm: 29.0
-  nx: 0.49730626
-  ny: 0.65241845
+  dx_mm: 252.5
+  dy_mm: 27.5
+  nx: 0.52320763
+  ny: 0.61867267
   exit_dir: out
   label: 1G 14
   max_speed_gbps: 1.0
@@ -242,10 +242,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 258.0
-  dy_mm: 15.0
-  nx: 0.53460423
-  ny: 0.33745782
+  dx_mm: 266.7
+  dy_mm: 27.5
+  nx: 0.55263158
+  ny: 0.61867267
   exit_dir: out
   label: 1G 15
   max_speed_gbps: 1.0
@@ -257,10 +257,10 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 258.0
-  dy_mm: 29.0
-  nx: 0.53460423
-  ny: 0.65241845
+  dx_mm: 280.9
+  dy_mm: 27.5
+  nx: 0.58205553
+  ny: 0.61867267
   exit_dir: out
   label: 1G 16
   max_speed_gbps: 1.0
@@ -272,10 +272,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 290.0
-  dy_mm: 15.0
-  nx: 0.60091173
-  ny: 0.33745782
+  dx_mm: 298.5
+  dy_mm: 27.5
+  nx: 0.61852466
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 17
   max_speed_gbps: 2.5
@@ -287,10 +287,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 290.0
-  dy_mm: 29.0
-  nx: 0.60091173
-  ny: 0.65241845
+  dx_mm: 312.7
+  dy_mm: 27.5
+  nx: 0.64794861
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 18
   max_speed_gbps: 2.5
@@ -302,10 +302,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 308.5
-  dy_mm: 15.0
-  nx: 0.63924575
-  ny: 0.33745782
+  dx_mm: 326.9
+  dy_mm: 27.5
+  nx: 0.67737257
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 19
   max_speed_gbps: 2.5
@@ -317,10 +317,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 308.5
-  dy_mm: 29.0
-  nx: 0.63924575
-  ny: 0.65241845
+  dx_mm: 341.1
+  dy_mm: 27.5
+  nx: 0.70679652
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 20
   max_speed_gbps: 2.5
@@ -332,10 +332,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 327.0
-  dy_mm: 15.0
-  nx: 0.67757978
-  ny: 0.33745782
+  dx_mm: 355.3
+  dy_mm: 27.5
+  nx: 0.73622047
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 21
   max_speed_gbps: 2.5
@@ -347,10 +347,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 327.0
-  dy_mm: 29.0
-  nx: 0.67757978
-  ny: 0.65241845
+  dx_mm: 369.5
+  dy_mm: 27.5
+  nx: 0.76564443
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 22
   max_speed_gbps: 2.5
@@ -362,10 +362,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 345.5
-  dy_mm: 15.0
-  nx: 0.7159138
-  ny: 0.33745782
+  dx_mm: 383.7
+  dy_mm: 27.5
+  nx: 0.79506838
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 23
   max_speed_gbps: 2.5
@@ -377,10 +377,10 @@ ports:
   face: front
   physical_connector: rj45
   role: interface
-  dx_mm: 345.5
-  dy_mm: 29.0
-  nx: 0.7159138
-  ny: 0.65241845
+  dx_mm: 397.9
+  dy_mm: 27.5
+  nx: 0.82449233
+  ny: 0.61867267
   exit_dir: out
   label: 2.5G 24
   max_speed_gbps: 2.5
@@ -392,10 +392,10 @@ ports:
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 384.0
-  dy_mm: 22.0
-  nx: 0.79569001
-  ny: 0.49493813
+  dx_mm: 417.5
+  dy_mm: 28.5
+  nx: 0.86510568
+  ny: 0.64116985
   exit_dir: out
   label: SFP+ 1
   max_speed_gbps: 10.0
@@ -406,10 +406,10 @@ ports:
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 406.0
-  dy_mm: 22.0
-  nx: 0.84127642
-  ny: 0.49493813
+  dx_mm: 433.5
+  dy_mm: 28.5
+  nx: 0.89825943
+  ny: 0.64116985
   exit_dir: out
   label: SFP+ 2
   max_speed_gbps: 10.0
@@ -421,10 +421,10 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 68.0
-  dy_mm: 22.0
-  nx: 0.14090344
-  ny: 0.49493813
+  dx_mm: 414.5
+  dy_mm: 24.5
+  nx: 0.85888935
+  ny: 0.5511811
   exit_dir: out
   label: AC In
   max_power_watts: 450.0
@@ -435,10 +435,10 @@ ports:
   physical_connector: usp-rps
   category: power
   role: power
-  dx_mm: 128.0
-  dy_mm: 22.0
-  nx: 0.26523
-  ny: 0.49493813
+  dx_mm: 70.0
+  dy_mm: 26.0
+  nx: 0.14504766
+  ny: 0.58492688
   exit_dir: out
   label: USP-RPS
   supported_cables:

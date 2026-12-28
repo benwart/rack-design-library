@@ -1,4 +1,4 @@
-schema_version: 1.0.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Gen2 24xGbE PoE + 2xSFP+
 release_year: 2020
@@ -28,9 +28,9 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 142.0
+  dx_mm: 240.0
   dy_mm: 15.0
-  nx: 0.29423954
+  nx: 0.49730626
   ny: 0.33745782
   exit_dir: out
   label: Port 1
@@ -38,19 +38,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 142.0
+  dx_mm: 240.0
   dy_mm: 29.0
-  nx: 0.29423954
+  nx: 0.49730626
   ny: 0.65241845
   exit_dir: out
   label: Port 2
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 160.5
+  dx_mm: 254.0
   dy_mm: 15.0
-  nx: 0.33257356
+  nx: 0.52631579
   ny: 0.33745782
   exit_dir: out
   label: Port 3
@@ -58,19 +59,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 160.5
+  dx_mm: 254.0
   dy_mm: 29.0
-  nx: 0.33257356
+  nx: 0.52631579
   ny: 0.65241845
   exit_dir: out
   label: Port 4
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 179.0
+  dx_mm: 268.0
   dy_mm: 15.0
-  nx: 0.37090758
+  nx: 0.55532532
   ny: 0.33745782
   exit_dir: out
   label: Port 5
@@ -78,19 +80,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 179.0
+  dx_mm: 268.0
   dy_mm: 29.0
-  nx: 0.37090758
+  nx: 0.55532532
   ny: 0.65241845
   exit_dir: out
   label: Port 6
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 197.5
+  dx_mm: 282.0
   dy_mm: 15.0
-  nx: 0.40924161
+  nx: 0.58433485
   ny: 0.33745782
   exit_dir: out
   label: Port 7
@@ -98,19 +101,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 197.5
+  dx_mm: 282.0
   dy_mm: 29.0
-  nx: 0.40924161
+  nx: 0.58433485
   ny: 0.65241845
   exit_dir: out
   label: Port 8
+  rotation_deg: 180
 - port_id: eth-9
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 216.0
+  dx_mm: 296.0
   dy_mm: 15.0
-  nx: 0.44757563
+  nx: 0.61334438
   ny: 0.33745782
   exit_dir: out
   label: Port 9
@@ -118,19 +122,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 216.0
+  dx_mm: 296.0
   dy_mm: 29.0
-  nx: 0.44757563
+  nx: 0.61334438
   ny: 0.65241845
   exit_dir: out
   label: Port 10
+  rotation_deg: 180
 - port_id: eth-11
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 234.5
+  dx_mm: 310.0
   dy_mm: 15.0
-  nx: 0.48590966
+  nx: 0.64235392
   ny: 0.33745782
   exit_dir: out
   label: Port 11
@@ -138,19 +143,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 234.5
+  dx_mm: 310.0
   dy_mm: 29.0
-  nx: 0.48590966
+  nx: 0.64235392
   ny: 0.65241845
   exit_dir: out
   label: Port 12
+  rotation_deg: 180
 - port_id: eth-13
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 253.0
+  dx_mm: 327.0
   dy_mm: 15.0
-  nx: 0.52424368
+  nx: 0.67757978
   ny: 0.33745782
   exit_dir: out
   label: Port 13
@@ -158,19 +164,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 253.0
+  dx_mm: 327.0
   dy_mm: 29.0
-  nx: 0.52424368
+  nx: 0.67757978
   ny: 0.65241845
   exit_dir: out
   label: Port 14
+  rotation_deg: 180
 - port_id: eth-15
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 271.5
+  dx_mm: 341.0
   dy_mm: 15.0
-  nx: 0.5625777
+  nx: 0.70658931
   ny: 0.33745782
   exit_dir: out
   label: Port 15
@@ -178,19 +185,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 271.5
+  dx_mm: 341.0
   dy_mm: 29.0
-  nx: 0.5625777
+  nx: 0.70658931
   ny: 0.65241845
   exit_dir: out
   label: Port 16
+  rotation_deg: 180
 - port_id: eth-17
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 290.0
+  dx_mm: 355.0
   dy_mm: 15.0
-  nx: 0.60091173
+  nx: 0.73559884
   ny: 0.33745782
   exit_dir: out
   label: Port 17
@@ -198,19 +206,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 290.0
+  dx_mm: 355.0
   dy_mm: 29.0
-  nx: 0.60091173
+  nx: 0.73559884
   ny: 0.65241845
   exit_dir: out
   label: Port 18
+  rotation_deg: 180
 - port_id: eth-19
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 308.5
+  dx_mm: 369.0
   dy_mm: 15.0
-  nx: 0.63924575
+  nx: 0.76460837
   ny: 0.33745782
   exit_dir: out
   label: Port 19
@@ -218,19 +227,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 308.5
+  dx_mm: 369.0
   dy_mm: 29.0
-  nx: 0.63924575
+  nx: 0.76460837
   ny: 0.65241845
   exit_dir: out
   label: Port 20
+  rotation_deg: 180
 - port_id: eth-21
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 327.0
+  dx_mm: 383.0
   dy_mm: 15.0
-  nx: 0.67757978
+  nx: 0.7936179
   ny: 0.33745782
   exit_dir: out
   label: Port 21
@@ -238,19 +248,20 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 327.0
+  dx_mm: 383.0
   dy_mm: 29.0
-  nx: 0.67757978
+  nx: 0.7936179
   ny: 0.65241845
   exit_dir: out
   label: Port 22
+  rotation_deg: 180
 - port_id: eth-23
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 345.5
+  dx_mm: 397.0
   dy_mm: 15.0
-  nx: 0.7159138
+  nx: 0.82262743
   ny: 0.33745782
   exit_dir: out
   label: Port 23
@@ -258,30 +269,31 @@ ports:
   face: front
   physical_connector: 1000base-t
   role: interface
-  dx_mm: 345.5
+  dx_mm: 397.0
   dy_mm: 29.0
-  nx: 0.7159138
+  nx: 0.82262743
   ny: 0.65241845
   exit_dir: out
   label: Port 24
+  rotation_deg: 180
 - port_id: sfpp-1
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 390.0
-  dy_mm: 22.0
-  nx: 0.80812267
-  ny: 0.49493813
+  dx_mm: 433.0
+  dy_mm: 15.0
+  nx: 0.89722337
+  ny: 0.33745782
   exit_dir: out
   label: SFP+ 1
 - port_id: sfpp-2
   face: front
   physical_connector: sfp+
   role: interface
-  dx_mm: 412.0
-  dy_mm: 22.0
-  nx: 0.85370908
-  ny: 0.49493813
+  dx_mm: 433.0
+  dy_mm: 29.0
+  nx: 0.89722337
+  ny: 0.65241845
   exit_dir: out
   label: SFP+ 2
 - port_id: ac-in
@@ -289,8 +301,20 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 68.0
-  dy_mm: 22.0
+  dx_mm: 414.5
+  dy_mm: 24.0
   exit_dir: out
   label: AC In
+  nx: 0.85888935
+  ny: 0.53993251
+- port_id: rps-dc-1
+  face: rear
+  physical_connector: usp-rps
+  role: power
+  dx_mm: 70.0
+  dy_mm: 25.0
+  nx: 0.14504766
+  ny: 0.5624297
+  exit_dir: out
+  label: USP-RPS DC
 drive_bay_arrays: []

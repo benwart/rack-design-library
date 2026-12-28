@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Gen2 48xGbE PoE+/PoE++ + 4x10G SFP+ (USP-RPS)
 release_year: 2020
@@ -56,6 +56,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
@@ -86,6 +87,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
@@ -116,6 +118,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
@@ -146,6 +149,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-9
   face: front
   physical_connector: 1000base-t
@@ -176,6 +180,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-11
   face: front
   physical_connector: 1000base-t
@@ -206,6 +211,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-13
   face: front
   physical_connector: 1000base-t
@@ -236,6 +242,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-15
   face: front
   physical_connector: 1000base-t
@@ -266,6 +273,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-17
   face: front
   physical_connector: 1000base-t
@@ -296,6 +304,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-19
   face: front
   physical_connector: 1000base-t
@@ -326,6 +335,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-21
   face: front
   physical_connector: 1000base-t
@@ -356,6 +366,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-23
   face: front
   physical_connector: 1000base-t
@@ -386,6 +397,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-25
   face: front
   physical_connector: 1000base-t
@@ -416,6 +428,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-27
   face: front
   physical_connector: 1000base-t
@@ -446,6 +459,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-29
   face: front
   physical_connector: 1000base-t
@@ -476,6 +490,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-31
   face: front
   physical_connector: 1000base-t
@@ -506,6 +521,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-33
   face: front
   physical_connector: 1000base-t
@@ -536,6 +552,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-35
   face: front
   physical_connector: 1000base-t
@@ -566,6 +583,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-37
   face: front
   physical_connector: 1000base-t
@@ -596,6 +614,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-39
   face: front
   physical_connector: 1000base-t
@@ -626,6 +645,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 32.0
+  rotation_deg: 180
 - port_id: eth-41
   face: front
   physical_connector: 1000base-t
@@ -656,6 +676,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 60.0
+  rotation_deg: 180
 - port_id: eth-43
   face: front
   physical_connector: 1000base-t
@@ -686,6 +707,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 60.0
+  rotation_deg: 180
 - port_id: eth-45
   face: front
   physical_connector: 1000base-t
@@ -716,6 +738,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 60.0
+  rotation_deg: 180
 - port_id: eth-47
   face: front
   physical_connector: 1000base-t
@@ -746,6 +769,7 @@ ports:
   - cat6a-utp
   max_speed_gbps: 1.0
   poe_watts: 60.0
+  rotation_deg: 180
 - port_id: sfpp-1
   face: front
   physical_connector: sfp+
