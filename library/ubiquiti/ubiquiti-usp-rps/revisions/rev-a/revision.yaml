@@ -1,15 +1,13 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 1U 6-Port 950W Redundant DC Power Supply
 release_year: 2020
 part_numbers:
-  - USP-RPS
-notes: >-
-  1U full-depth (325.6 mm, 5.6 kg with brackets) proprietary redundant DC power
-  supply delivering up to 950W total DC output (52V DC 600W + 11.5V DC 350W;
-  995W max AC input). Front panel features a 1.3-inch touchscreen and 1x 1GbE
-  RJ45 management port; rear panel provides 6x USP-RPS DC output ports and 1x
-  IEC C14 AC inlet.
+- USP-RPS
+notes: 1U full-depth (325.6 mm, 5.6 kg with brackets) proprietary redundant DC power supply delivering
+  up to 950W total DC output (52V DC 600W + 11.5V DC 350W; 995W max AC input). Front panel features a
+  1.3-inch touchscreen and 1x 1GbE RJ45 management port; rear panel provides 6x USP-RPS DC output ports
+  and 1x IEC C14 AC inlet.
 u_height: 1
 is_full_depth: true
 depth_mm: 325.6
@@ -28,109 +26,117 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-  - port_id: eth-1
-    face: front
-    physical_connector: 1000base-t
-    role: interface
-    dx_mm: 432.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: MGMT
-    max_speed_gbps: 1.0
-    supported_cables:
-      - cat6
-      - cat6a-utp
-  - port_id: rps-out-1
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: output
-    dx_mm: 64.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: RPS Out 1
-    max_power_watts: 950.0
-    supported_cables:
-      - power-dc
-  - port_id: rps-out-2
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: output
-    dx_mm: 110.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: RPS Out 2
-    max_power_watts: 950.0
-    supported_cables:
-      - power-dc
-  - port_id: rps-out-3
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: output
-    dx_mm: 156.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: RPS Out 3
-    max_power_watts: 950.0
-    supported_cables:
-      - power-dc
-  - port_id: rps-out-4
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: output
-    dx_mm: 202.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: RPS Out 4
-    max_power_watts: 950.0
-    supported_cables:
-      - power-dc
-  - port_id: rps-out-5
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: output
-    dx_mm: 248.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: RPS Out 5
-    max_power_watts: 950.0
-    supported_cables:
-      - power-dc
-  - port_id: rps-out-6
-    face: rear
-    physical_connector: usp-rps
-    category: power
-    role: power
-    direction: output
-    dx_mm: 294.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: RPS Out 6
-    max_power_watts: 950.0
-    supported_cables:
-      - power-dc
-  - port_id: ac-in
-    face: rear
-    physical_connector: c14
-    category: power
-    role: power
-    direction: input
-    dx_mm: 422.0
-    dy_mm: 22.2
-    exit_dir: out
-    label: AC In
-    max_power_watts: 995.0
-    supported_cables:
-      - power-ac
+- port_id: eth-1
+  face: front
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 424.0
+  dy_mm: 22.2
+  exit_dir: out
+  label: MGMT
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  rotation_deg: 0
+- port_id: rps-out-1
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: output
+  dx_mm: 72.0
+  dy_mm: 14.0
+  exit_dir: out
+  label: RPS Out 1
+  max_power_watts: 950.0
+  supported_cables:
+  - power-dc
+  rotation_deg: 0
+- port_id: rps-out-2
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: output
+  dx_mm: 72.0
+  dy_mm: 30.5
+  exit_dir: out
+  label: RPS Out 2
+  max_power_watts: 950.0
+  supported_cables:
+  - power-dc
+  rotation_deg: 0
+- port_id: rps-out-3
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: output
+  dx_mm: 148.0
+  dy_mm: 14.0
+  exit_dir: out
+  label: RPS Out 3
+  max_power_watts: 950.0
+  supported_cables:
+  - power-dc
+  rotation_deg: 0
+- port_id: rps-out-4
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: output
+  dx_mm: 148.0
+  dy_mm: 30.5
+  exit_dir: out
+  label: RPS Out 4
+  max_power_watts: 950.0
+  supported_cables:
+  - power-dc
+  rotation_deg: 0
+- port_id: rps-out-5
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: output
+  dx_mm: 224.0
+  dy_mm: 14.0
+  exit_dir: out
+  label: RPS Out 5
+  max_power_watts: 950.0
+  supported_cables:
+  - power-dc
+  rotation_deg: 0
+- port_id: rps-out-6
+  face: rear
+  physical_connector: usp-rps
+  category: power
+  role: power
+  direction: output
+  dx_mm: 224.0
+  dy_mm: 30.5
+  exit_dir: out
+  label: RPS Out 6
+  max_power_watts: 950.0
+  supported_cables:
+  - power-dc
+  rotation_deg: 0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 414.0
+  dy_mm: 24.0
+  exit_dir: out
+  label: AC In
+  max_power_watts: 995.0
+  supported_cables:
+  - power-ac
+  rotation_deg: 0
 drive_bay_arrays: []
 power:
   max_power_watts: 995.0

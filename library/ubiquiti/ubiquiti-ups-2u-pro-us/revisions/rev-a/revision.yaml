@@ -1,16 +1,14 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 2U 1920VA Pure Sine Wave UPS (US, NEMA 5-20)
 release_year: 2025
 part_numbers:
-  - UPS-2U-Pro-US
-notes: >-
-  2U full-depth (630.0 mm, 32.0 kg) line-interactive pure sine wave UPS
-  (1920VA / 1920W, 120V AC, 16A max / 20A breaker) with 3.7-inch front
-  touchscreen and hot-swappable 72V 10Ah (720Wh) lead-acid battery pack
-  (9 min full load, 22 min half load). Rear panel provides attached NEMA 5-20P
-  cord, 8x individually switched NEMA 5-20R battery+surge outlets, EPO terminal,
-  10/100 RJ45 management, and 1GbE RJ45 surge in/out.
+- UPS-2U-Pro-US
+notes: 2U full-depth (630.0 mm, 32.0 kg) line-interactive pure sine wave UPS (1920VA / 1920W, 120V AC,
+  16A max / 20A breaker) with 3.7-inch front touchscreen and hot-swappable 72V 10Ah (720Wh) lead-acid
+  battery pack (9 min full load, 22 min half load). Rear panel provides attached NEMA 5-20P cord, 8x individually
+  switched NEMA 5-20R battery+surge outlets, EPO terminal, 10/100 RJ45 management, and 1GbE RJ45 surge
+  in/out.
 u_height: 2
 is_full_depth: true
 depth_mm: 630.0
@@ -23,208 +21,229 @@ variants:
       svg: assets/front.svg
       license: CC0-1.0
       provenance: derived-svg
+    with-cover:
+      svg: assets/front-with-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
+    without-cover:
+      svg: assets/front-without-cover.svg
+      license: CC0-1.0
+      provenance: derived-svg
   rear:
     default:
       svg: assets/rear.svg
       license: CC0-1.0
       provenance: derived-svg
 ports:
-  - port_id: ac-in
-    face: rear
-    physical_connector: nema-5-20p
-    category: power
-    role: power
-    direction: input
-    dx_mm: 46.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: AC In (5-20P)
-    max_power_watts: 1920.0
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-1
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 110.0
-    dy_mm: 28.0
-    exit_dir: out
-    label: Outlet 1
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-2
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 146.0
-    dy_mm: 28.0
-    exit_dir: out
-    label: Outlet 2
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-3
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 182.0
-    dy_mm: 28.0
-    exit_dir: out
-    label: Outlet 3
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-4
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 218.0
-    dy_mm: 28.0
-    exit_dir: out
-    label: Outlet 4
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-5
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 110.0
-    dy_mm: 62.0
-    exit_dir: out
-    label: Outlet 5
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-6
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 146.0
-    dy_mm: 62.0
-    exit_dir: out
-    label: Outlet 6
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-7
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 182.0
-    dy_mm: 62.0
-    exit_dir: out
-    label: Outlet 7
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: ac-out-8
-    face: rear
-    physical_connector: nema-5-20r
-    category: power
-    role: power
-    direction: output
-    dx_mm: 218.0
-    dy_mm: 62.0
-    exit_dir: out
-    label: Outlet 8
-    max_power_watts: 1920.0
-    outlet_bank: battery-surge
-    switched: true
-    battery_backed: true
-    surge_protected: true
-    supported_cables:
-      - power-ac
-  - port_id: epo
-    face: rear
-    physical_connector: dc-terminal
-    category: power
-    role: console
-    dx_mm: 344.0
-    dy_mm: 44.0
-    exit_dir: out
-    label: EPO
-    supported_cables:
-      - power-dc
-  - port_id: mgmt
-    face: rear
-    physical_connector: rj45-mgmt
-    role: interface
-    dx_mm: 392.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: MGMT
-    max_speed_gbps: 0.1
-    supported_cables:
-      - cat6
-      - cat6a-utp
-  - port_id: surge-in
-    face: rear
-    physical_connector: 1000base-t
-    role: interface
-    dx_mm: 416.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: Surge In
-    max_speed_gbps: 1.0
-    supported_cables:
-      - cat6
-      - cat6a-utp
-  - port_id: surge-out
-    face: rear
-    physical_connector: 1000base-t
-    role: interface
-    dx_mm: 438.0
-    dy_mm: 64.0
-    exit_dir: out
-    label: Surge Out
-    max_speed_gbps: 1.0
-    supported_cables:
-      - cat6
-      - cat6a-utp
+- port_id: ac-in
+  face: rear
+  physical_connector: nema-5-20p
+  category: power
+  role: power
+  direction: input
+  dx_mm: 52.0
+  dy_mm: 65.0
+  exit_dir: out
+  label: AC In (5-20P)
+  max_power_watts: 1920.0
+  supported_cables:
+  - power-ac
+  rotation_deg: 0
+- port_id: ac-out-1
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 108.0
+  dy_mm: 24.0
+  exit_dir: out
+  label: Outlet 1
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 180
+- port_id: ac-out-2
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 140.0
+  dy_mm: 24.0
+  exit_dir: out
+  label: Outlet 2
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 180
+- port_id: ac-out-3
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 172.0
+  dy_mm: 24.0
+  exit_dir: out
+  label: Outlet 3
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 180
+- port_id: ac-out-4
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 228.0
+  dy_mm: 24.0
+  exit_dir: out
+  label: Outlet 4
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 180
+- port_id: ac-out-5
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 108.0
+  dy_mm: 64.0
+  exit_dir: out
+  label: Outlet 5
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 0
+- port_id: ac-out-6
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 140.0
+  dy_mm: 64.0
+  exit_dir: out
+  label: Outlet 6
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 0
+- port_id: ac-out-7
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 172.0
+  dy_mm: 64.0
+  exit_dir: out
+  label: Outlet 7
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 0
+- port_id: ac-out-8
+  face: rear
+  physical_connector: nema-5-20r
+  category: power
+  role: power
+  direction: output
+  dx_mm: 228.0
+  dy_mm: 64.0
+  exit_dir: out
+  label: Outlet 8
+  max_power_watts: 1920.0
+  outlet_bank: battery-surge
+  switched: true
+  battery_backed: true
+  surge_protected: true
+  supported_cables:
+  - power-ac
+  rotation_deg: 0
+- port_id: epo
+  face: rear
+  physical_connector: dc-terminal
+  category: power
+  role: console
+  dx_mm: 382.0
+  dy_mm: 44.0
+  exit_dir: out
+  label: EPO
+  supported_cables:
+  - power-dc
+  rotation_deg: 90
+- port_id: mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  role: interface
+  dx_mm: 412.0
+  dy_mm: 68.0
+  exit_dir: out
+  label: MGMT
+  max_speed_gbps: 0.1
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  rotation_deg: 0
+- port_id: surge-in
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 412.0
+  dy_mm: 45.0
+  exit_dir: out
+  label: Surge In
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  rotation_deg: 180
+- port_id: surge-out
+  face: rear
+  physical_connector: 1000base-t
+  role: interface
+  dx_mm: 436.0
+  dy_mm: 45.0
+  exit_dir: out
+  label: Surge Out
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  rotation_deg: 180
 drive_bay_arrays: []
 power:
   max_power_watts: 1920.0

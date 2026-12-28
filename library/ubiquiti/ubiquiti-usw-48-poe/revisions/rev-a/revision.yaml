@@ -1,12 +1,12 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Gen2 48xGbE (32 PoE+ / 16 non-PoE) + 4x1G SFP
 release_year: 2020
 part_numbers:
 - USW-48-POE
-notes: 1U Layer 2 48-port 1GbE switch (ports 1-32 PoE+ up to 32W/port, 195W total
-  PoE budget; ports 33-48 non-PoE) with 4x 1G SFP uplinks, 1.3-inch LCM touchscreen,
-  silent passive cooling, and single rear IEC C14 AC power input (240W internal PSU).
+notes: 1U Layer 2 48-port 1GbE switch (ports 1-32 PoE+ up to 32W/port, 195W total PoE budget; ports 33-48
+  non-PoE) with 4x 1G SFP uplinks, 1.3-inch LCM touchscreen, silent passive cooling, and single rear IEC
+  C14 AC power input (240W internal PSU).
 u_height: 1
 is_full_depth: false
 depth_mm: 285.0
@@ -40,6 +40,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-2
   face: front
   physical_connector: 1000base-t
@@ -55,6 +56,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
@@ -70,6 +72,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-4
   face: front
   physical_connector: 1000base-t
@@ -85,6 +88,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
@@ -100,6 +104,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-6
   face: front
   physical_connector: 1000base-t
@@ -115,6 +120,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
@@ -130,6 +136,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-8
   face: front
   physical_connector: 1000base-t
@@ -145,6 +152,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-9
   face: front
   physical_connector: 1000base-t
@@ -160,6 +168,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-10
   face: front
   physical_connector: 1000base-t
@@ -175,6 +184,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-11
   face: front
   physical_connector: 1000base-t
@@ -190,6 +200,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-12
   face: front
   physical_connector: 1000base-t
@@ -205,6 +216,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-13
   face: front
   physical_connector: 1000base-t
@@ -220,6 +232,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-14
   face: front
   physical_connector: 1000base-t
@@ -235,6 +248,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-15
   face: front
   physical_connector: 1000base-t
@@ -250,6 +264,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-16
   face: front
   physical_connector: 1000base-t
@@ -265,6 +280,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-17
   face: front
   physical_connector: 1000base-t
@@ -280,6 +296,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-18
   face: front
   physical_connector: 1000base-t
@@ -295,6 +312,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-19
   face: front
   physical_connector: 1000base-t
@@ -310,6 +328,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-20
   face: front
   physical_connector: 1000base-t
@@ -325,6 +344,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-21
   face: front
   physical_connector: 1000base-t
@@ -340,6 +360,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-22
   face: front
   physical_connector: 1000base-t
@@ -355,6 +376,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-23
   face: front
   physical_connector: 1000base-t
@@ -370,6 +392,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-24
   face: front
   physical_connector: 1000base-t
@@ -385,6 +408,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-25
   face: front
   physical_connector: 1000base-t
@@ -400,6 +424,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-26
   face: front
   physical_connector: 1000base-t
@@ -415,6 +440,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-27
   face: front
   physical_connector: 1000base-t
@@ -430,6 +456,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-28
   face: front
   physical_connector: 1000base-t
@@ -445,6 +472,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-29
   face: front
   physical_connector: 1000base-t
@@ -460,6 +488,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-30
   face: front
   physical_connector: 1000base-t
@@ -475,6 +504,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-31
   face: front
   physical_connector: 1000base-t
@@ -490,6 +520,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-32
   face: front
   physical_connector: 1000base-t
@@ -505,6 +536,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-33
   face: front
   physical_connector: 1000base-t
@@ -519,6 +551,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-34
   face: front
   physical_connector: 1000base-t
@@ -533,6 +566,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-35
   face: front
   physical_connector: 1000base-t
@@ -547,6 +581,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-36
   face: front
   physical_connector: 1000base-t
@@ -561,6 +596,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-37
   face: front
   physical_connector: 1000base-t
@@ -575,6 +611,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-38
   face: front
   physical_connector: 1000base-t
@@ -589,6 +626,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-39
   face: front
   physical_connector: 1000base-t
@@ -603,6 +641,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-40
   face: front
   physical_connector: 1000base-t
@@ -617,6 +656,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-41
   face: front
   physical_connector: 1000base-t
@@ -631,6 +671,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-42
   face: front
   physical_connector: 1000base-t
@@ -645,6 +686,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-43
   face: front
   physical_connector: 1000base-t
@@ -659,6 +701,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-44
   face: front
   physical_connector: 1000base-t
@@ -673,6 +716,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-45
   face: front
   physical_connector: 1000base-t
@@ -687,6 +731,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-46
   face: front
   physical_connector: 1000base-t
@@ -701,6 +746,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: eth-47
   face: front
   physical_connector: 1000base-t
@@ -715,6 +761,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 0
 - port_id: eth-48
   face: front
   physical_connector: 1000base-t
@@ -729,6 +776,7 @@ ports:
   supported_cables:
   - cat6
   - cat6a-utp
+  rotation_deg: 180
 - port_id: sfp-1
   face: front
   physical_connector: sfp
@@ -744,6 +792,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 0
 - port_id: sfp-2
   face: front
   physical_connector: sfp
@@ -759,6 +808,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp-3
   face: front
   physical_connector: sfp
@@ -774,6 +824,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 0
 - port_id: sfp-4
   face: front
   physical_connector: sfp
@@ -789,6 +840,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -803,6 +855,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 240.0
+  rotation_deg: 0
 drive_bay_arrays: []
 power:
   max_power_watts: 240.0

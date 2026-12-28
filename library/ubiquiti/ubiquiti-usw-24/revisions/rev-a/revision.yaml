@@ -1,12 +1,11 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Gen2 24xGbE + 2x1G SFP
 release_year: 2020
 part_numbers:
 - USW-24
-notes: 1U Layer 2 fanless 24-port 1GbE RJ45 switch with 2x 1G SFP uplinks, 1.3-inch
-  LCM touchscreen, and single rear IEC C14 AC power input (internal 36W AC/DC PSU,
-  25W max power consumption).
+notes: 1U Layer 2 fanless 24-port 1GbE RJ45 switch with 2x 1G SFP uplinks, 1.3-inch LCM touchscreen, and
+  single rear IEC C14 AC power input (internal 36W AC/DC PSU, 25W max power consumption).
 u_height: 1
 is_full_depth: false
 depth_mm: 200.0
@@ -41,6 +40,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-2
   face: front
   physical_connector: 1000base-t
@@ -57,6 +57,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
@@ -73,6 +74,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-4
   face: front
   physical_connector: 1000base-t
@@ -89,6 +91,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
@@ -105,6 +108,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-6
   face: front
   physical_connector: 1000base-t
@@ -121,6 +125,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
@@ -137,6 +142,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-8
   face: front
   physical_connector: 1000base-t
@@ -153,6 +159,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-9
   face: front
   physical_connector: 1000base-t
@@ -169,6 +176,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-10
   face: front
   physical_connector: 1000base-t
@@ -185,6 +193,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-11
   face: front
   physical_connector: 1000base-t
@@ -201,6 +210,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-12
   face: front
   physical_connector: 1000base-t
@@ -217,6 +227,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-13
   face: front
   physical_connector: 1000base-t
@@ -233,6 +244,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-14
   face: front
   physical_connector: 1000base-t
@@ -249,6 +261,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-15
   face: front
   physical_connector: 1000base-t
@@ -265,6 +278,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-16
   face: front
   physical_connector: 1000base-t
@@ -281,6 +295,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-17
   face: front
   physical_connector: 1000base-t
@@ -297,6 +312,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-18
   face: front
   physical_connector: 1000base-t
@@ -313,6 +329,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-19
   face: front
   physical_connector: 1000base-t
@@ -329,6 +346,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-20
   face: front
   physical_connector: 1000base-t
@@ -345,6 +363,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-21
   face: front
   physical_connector: 1000base-t
@@ -361,6 +380,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-22
   face: front
   physical_connector: 1000base-t
@@ -377,6 +397,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-23
   face: front
   physical_connector: 1000base-t
@@ -393,6 +414,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: eth-24
   face: front
   physical_connector: 1000base-t
@@ -409,6 +431,7 @@ ports:
   - cat6a-shielded
   - cat6-slim
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: sfp-1
   face: front
   physical_connector: sfp
@@ -424,6 +447,7 @@ ports:
   - fiber-os2
   - dac-twinax
   max_speed_gbps: 1.0
+  rotation_deg: 0
 - port_id: sfp-2
   face: front
   physical_connector: sfp
@@ -439,6 +463,7 @@ ports:
   - fiber-os2
   - dac-twinax
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -453,6 +478,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 25.0
+  rotation_deg: 0
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

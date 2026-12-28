@@ -1,13 +1,12 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Gen2 24xGbE (16 PoE+) + 2x1G SFP
 release_year: 2020
 part_numbers:
 - USW-24-POE
-notes: 1U fanless Layer 2 managed rack switch (442 x 200 x 44 mm, 3.1 kg) with 1.3-inch
-  LCM touchscreen, 24x 1GbE RJ45 ports (ports 1-16 802.3at PoE+ up to 32W/port, 95W
-  total PoE budget; ports 17-24 non-PoE), 2x vertically stacked 1G SFP uplinks, and
-  a single rear IEC C14 AC power input (120W internal PSU).
+notes: 1U fanless Layer 2 managed rack switch (442 x 200 x 44 mm, 3.1 kg) with 1.3-inch LCM touchscreen,
+  24x 1GbE RJ45 ports (ports 1-16 802.3at PoE+ up to 32W/port, 95W total PoE budget; ports 17-24 non-PoE),
+  2x vertically stacked 1G SFP uplinks, and a single rear IEC C14 AC power input (120W internal PSU).
 u_height: 1
 is_full_depth: false
 depth_mm: 200.0
@@ -43,6 +42,7 @@ ports:
   - cat6a-utp
   - cat6a-shielded
   - cat6-slim
+  rotation_deg: 0
 - port_id: eth-2
   face: front
   physical_connector: 1000base-t
@@ -56,6 +56,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-3
   face: front
   physical_connector: 1000base-t
@@ -69,6 +70,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-4
   face: front
   physical_connector: 1000base-t
@@ -82,6 +84,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-5
   face: front
   physical_connector: 1000base-t
@@ -95,6 +98,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-6
   face: front
   physical_connector: 1000base-t
@@ -108,6 +112,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-7
   face: front
   physical_connector: 1000base-t
@@ -121,6 +126,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-8
   face: front
   physical_connector: 1000base-t
@@ -134,6 +140,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-9
   face: front
   physical_connector: 1000base-t
@@ -147,6 +154,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-10
   face: front
   physical_connector: 1000base-t
@@ -160,6 +168,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-11
   face: front
   physical_connector: 1000base-t
@@ -173,6 +182,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-12
   face: front
   physical_connector: 1000base-t
@@ -186,6 +196,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-13
   face: front
   physical_connector: 1000base-t
@@ -199,6 +210,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-14
   face: front
   physical_connector: 1000base-t
@@ -212,6 +224,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-15
   face: front
   physical_connector: 1000base-t
@@ -225,6 +238,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-16
   face: front
   physical_connector: 1000base-t
@@ -238,6 +252,7 @@ ports:
   max_speed_gbps: 1.0
   poe_watts: 32.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-17
   face: front
   physical_connector: 1000base-t
@@ -250,6 +265,7 @@ ports:
   label: Port 17
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-18
   face: front
   physical_connector: 1000base-t
@@ -262,6 +278,7 @@ ports:
   label: Port 18
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-19
   face: front
   physical_connector: 1000base-t
@@ -274,6 +291,7 @@ ports:
   label: Port 19
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-20
   face: front
   physical_connector: 1000base-t
@@ -286,6 +304,7 @@ ports:
   label: Port 20
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-21
   face: front
   physical_connector: 1000base-t
@@ -298,6 +317,7 @@ ports:
   label: Port 21
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-22
   face: front
   physical_connector: 1000base-t
@@ -310,6 +330,7 @@ ports:
   label: Port 22
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: eth-23
   face: front
   physical_connector: 1000base-t
@@ -322,6 +343,7 @@ ports:
   label: Port 23
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 0
 - port_id: eth-24
   face: front
   physical_connector: 1000base-t
@@ -334,6 +356,7 @@ ports:
   label: Port 24
   max_speed_gbps: 1.0
   supported_cables: *id001
+  rotation_deg: 180
 - port_id: sfp-1
   face: front
   physical_connector: sfp
@@ -349,6 +372,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   - dac-twinax
+  rotation_deg: 0
 - port_id: sfp-2
   face: front
   physical_connector: sfp
@@ -361,6 +385,7 @@ ports:
   label: SFP 2
   max_speed_gbps: 1.0
   supported_cables: *id002
+  rotation_deg: 180
 - port_id: ac-in
   face: rear
   physical_connector: c14
@@ -375,6 +400,7 @@ ports:
   supported_cables:
   - power-ac
   max_power_watts: 120.0
+  rotation_deg: 0
 drive_bay_arrays: []
 power:
   max_power_watts: 120.0
