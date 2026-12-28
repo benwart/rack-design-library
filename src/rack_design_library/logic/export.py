@@ -176,6 +176,20 @@ def _attach_port_capabilities(entry: dict[str, Any], port: PortSpec) -> None:
         entry["batteryBacked"] = port.battery_backed
     if port.surge_protected is not None:
         entry["surgeProtected"] = port.surge_protected
+    if port.impedance_ohms is not None:
+        entry["impedanceOhms"] = port.impedance_ohms
+    if port.sdi_standard is not None:
+        entry["sdiStandard"] = port.sdi_standard
+    if port.signal_level is not None:
+        entry["signalLevel"] = port.signal_level
+    if port.balanced is not None:
+        entry["balanced"] = port.balanced
+    if port.phantom_power_48v is not None:
+        entry["phantomPower48v"] = port.phantom_power_48v
+    if port.av_protocol is not None:
+        entry["avProtocol"] = port.av_protocol
+    if port.dmx_universe is not None:
+        entry["dmxUniverse"] = port.dmx_universe
 
 
 def _serialize_port_spec(port: PortSpec) -> dict[str, Any]:
@@ -534,6 +548,12 @@ def _serialize_cable_catalog(cable: CableCatalogSpec) -> dict[str, Any]:
         out["maxSpeedGbps"] = cable.max_speed_gbps
     if cable.max_bandwidth_gbps is not None:
         out["maxBandwidthGbps"] = cable.max_bandwidth_gbps
+    if cable.impedance_ohms is not None:
+        out["impedanceOhms"] = cable.impedance_ohms
+    if cable.sdi_standard is not None:
+        out["sdiStandard"] = cable.sdi_standard
+    if cable.max_distance_m is not None:
+        out["maxDistanceM"] = cable.max_distance_m
     return out
 
 

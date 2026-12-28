@@ -65,6 +65,11 @@ _DEVICE_TYPE_TAGS: tuple[tuple[str, str, str], ...] = (
     ("ocd-panel", "rack-panels", "Rack Panels"),
     ("patch-panel", "patch-panels", "Patch Panels"),
     ("kvm", "kvms", "KVMs"),
+    ("video", "video", "Video"),
+    ("audio", "audio", "Audio"),
+    ("lighting", "lighting", "Lighting"),
+    ("pro-av", "pro-av", "Pro-AV"),
+    ("av", "pro-av", "Pro-AV"),
 )
 
 
@@ -729,6 +734,22 @@ def _format_port_capabilities(port: PortSpec) -> str:
         bits.append("battery-backed")
     if port.surge_protected:
         bits.append("surge-protected")
+    if port.sdi_standard is not None:
+        bits.append(port.sdi_standard.upper())
+    if port.impedance_ohms is not None:
+        bits.append(f"{port.impedance_ohms:g}Ω")
+    if port.signal_level is not None:
+        bits.append(port.signal_level)
+    if port.balanced is True:
+        bits.append("balanced")
+    elif port.balanced is False:
+        bits.append("unbalanced")
+    if port.phantom_power_48v:
+        bits.append("+48V")
+    if port.av_protocol is not None:
+        bits.append(port.av_protocol)
+    if port.dmx_universe is not None:
+        bits.append(f"DMX U{port.dmx_universe}")
     if port.supported_cables:
         bits.append(", ".join(port.supported_cables))
     return " · ".join(bits) if bits else "—"
@@ -1851,6 +1872,12 @@ def _render_cable_detail_markdown(cable: CableCatalogSpec) -> str:
         cap_bits.append(f"{cable.max_speed_gbps:g} Gbps")
     if cable.max_bandwidth_gbps is not None:
         cap_bits.append(f"{cable.max_bandwidth_gbps:g} Gbps BW")
+    if cable.sdi_standard is not None:
+        cap_bits.append(cable.sdi_standard.upper())
+    if cable.impedance_ohms is not None:
+        cap_bits.append(f"{cable.impedance_ohms:g}Ω")
+    if cable.max_distance_m is not None:
+        cap_bits.append(f"max {cable.max_distance_m:g} m")
     specs: list[tuple[str, str]] = [
         ("Catalog Kind", "Specialty Cable"),
         ("Slug", f"<code>{_esc(cable.slug)}</code>"),

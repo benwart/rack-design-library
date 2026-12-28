@@ -42,6 +42,9 @@ _CATEGORY_COLORS: dict[CableCategory, tuple[int, int, int]] = {
     "data": (56, 189, 248),
     "power": (248, 113, 113),
     "av": (192, 132, 252),
+    "video": (245, 158, 11),
+    "audio": (168, 85, 247),
+    "lighting": (236, 72, 153),
 }
 
 

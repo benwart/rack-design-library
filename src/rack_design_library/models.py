@@ -40,8 +40,11 @@ MAX_POWER_WATTS: float = 100_000.0
 MAX_PSU_COUNT: int = 16
 MAX_HEAT_DISSIPATION_BTU_HR: float = 500_000.0
 MAX_CABLE_LENGTH_M: float = 1000.0
+MAX_CABLE_DISTANCE_M: float = 2000.0
 MAX_CABLE_OD_MM: float = 100.0
 MAX_CABLE_BEND_RADIUS_MM: float = 1000.0
+MAX_IMPEDANCE_OHMS: float = 1000.0
+MAX_DMX_UNIVERSE: int = 63_999
 MAX_ADAPTER_LABEL_LEN: int = 64
 MAX_RACK_DEPTH_MM: float = 2500.0
 MAX_DEVICE_DEPTH_MM: float = 2500.0
@@ -153,7 +156,7 @@ SAFE_CSS_COLORS: frozenset[str] = frozenset(
 ViewFace = Literal["front", "rear"]
 SideFace = Literal["left", "right"]
 ElevationFace = Literal["front", "rear", "left", "right"]
-ViewMode = Literal["front", "rear", "left", "right", "side-by-side", "4-wide", "2x2"]
+ViewMode = Literal["front", "rear", "left", "right", "side-by-side", "4-wide", "2x2", "1x2", "1x4"]
 RackWidthMm = Literal[600, 800]
 RackFinish = Literal[
     "matte-black",
@@ -171,7 +174,7 @@ ModuleBayFace = Literal["front", "rear", "both"]
 VariantState = Literal["default", "with-cover", "without-cover"]
 CropFrame = Literal["panel", "clear-opening"]
 ExitDirection = Literal["up", "down", "left", "right", "out"]
-CableCategory = Literal["data", "power", "av"]
+CableCategory = Literal["data", "power", "av", "video", "audio", "lighting"]
 CableType = Literal[
     "cat6",
     "cat6a-utp",
@@ -188,7 +191,27 @@ CableType = Literal[
     "power-dc",
     "coax",
     "serial-rs232",
+    "sdi-3g",
+    "sdi-12g",
+    "displayport",
+    "smpte-fiber",
+    "sync-coax",
+    "audio-xlr",
+    "audio-aes-ebu",
+    "audio-trs",
+    "audio-unbalanced",
+    "audio-speaker",
+    "audio-snake-db25",
+    "audio-install",
+    "dmx",
 ]
+SdiStandard = Literal["hd-sdi", "3g-sdi", "6g-sdi", "12g-sdi"]
+AudioSignalLevel = Literal["mic", "line", "speaker", "aes-ebu", "dmx"]
+AvProtocol = Literal["dante", "aes67", "aes50", "ndi", "sacn", "artnet", "sdi", "dmx"]
+CableLengthMode = Literal["standard", "custom"]
+CableLengthUnit = Literal["metric", "imperial"]
+CableTermination = Literal["factory", "field"]
+ExternalExitEdge = Literal["top", "bottom", "left", "right", "rear"]
 PortDirection = Literal["input", "output", "bidirectional"]
 ModuleBayKind = Literal["interface", "psu", "fan", "storage"]
 PortRole = Literal["interface", "power", "console", "front-port", "rear-port"]
@@ -219,7 +242,7 @@ AirflowDirection = Literal[
     "mixed",
 ]
 
-# Closed 32-value union matching rack-design/packages/core/src/types.ts PortConnector
+# Closed 46-value union matching rack-design/packages/core/src/types.ts PortConnector (v1.16.0)
 RackDesignPortConnector = Literal[
     "rj45",
     "sfp",
@@ -252,6 +275,20 @@ RackDesignPortConnector = Literal[
     "bnc",
     "db9",
     "console",
+    "displayport",
+    "smpte-311m",
+    "opticalcon",
+    "xlr-3",
+    "xlr-5",
+    "trs",
+    "ts",
+    "rca",
+    "speakon",
+    "db25",
+    "phoenix",
+    "ethercon",
+    "powercon-20a",
+    "powercon-true1",
     "other",
 ]
 
@@ -337,12 +374,62 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "dc-terminal": "dc-terminal",
     "sma": "sma",
     "bnc": "bnc",
+    "sdi": "bnc",
+    "hd-sdi": "bnc",
+    "3g-sdi": "bnc",
+    "6g-sdi": "bnc",
+    "12g-sdi": "bnc",
     "db9": "db9",
     "de-9": "db9",
     "console": "console",
     "rs232": "console",
     "rj45-console": "console",
     "usb-mini-b": "console",
+    "displayport": "displayport",
+    "dp": "displayport",
+    "mini-dp": "displayport",
+    "mini-displayport": "displayport",
+    "smpte-311m": "smpte-311m",
+    "smpte-304m": "smpte-311m",
+    "lemo-3k93c": "smpte-311m",
+    "opticalcon": "opticalcon",
+    "opticalcon-duo": "opticalcon",
+    "opticalcon-quad": "opticalcon",
+    "xlr-3": "xlr-3",
+    "xlr": "xlr-3",
+    "xlr3": "xlr-3",
+    "xlr-combo": "xlr-3",
+    "xlr-5": "xlr-5",
+    "xlr5": "xlr-5",
+    "dmx-5": "xlr-5",
+    "trs": "trs",
+    "trs-1-4": "trs",
+    "trs-3-5": "trs",
+    "jack-trs": "trs",
+    "ts": "ts",
+    "ts-1-4": "ts",
+    "jack-ts": "ts",
+    "rca": "rca",
+    "phono": "rca",
+    "cinch": "rca",
+    "speakon": "speakon",
+    "nl2": "speakon",
+    "nl4": "speakon",
+    "nl8": "speakon",
+    "db25": "db25",
+    "d-sub-25": "db25",
+    "tascam-db25": "db25",
+    "phoenix": "phoenix",
+    "euroblock": "phoenix",
+    "ethercon": "ethercon",
+    "neutrik-ethercon": "ethercon",
+    "powercon-20a": "powercon-20a",
+    "powercon": "powercon-20a",
+    "nac3mpa": "powercon-20a",
+    "nac3mpb": "powercon-20a",
+    "powercon-true1": "powercon-true1",
+    "true1": "powercon-true1",
+    "nac3px": "powercon-true1",
 }
 
 _POWER_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
@@ -358,10 +445,21 @@ _POWER_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
         "usp-rps",
         "dc-barrel",
         "dc-terminal",
+        "powercon-20a",
+        "powercon-true1",
     }
 )
-_AV_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset({"hdmi", "vga", "usb-a", "usb-c"})
-_AV_OTHER_PHYSICAL: frozenset[str] = frozenset({"displayport", "mini-dp", "dvi", "audio"})
+_VIDEO_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
+    {"hdmi", "vga", "displayport", "smpte-311m", "opticalcon"}
+)
+_VIDEO_OTHER_PHYSICAL: frozenset[str] = frozenset(
+    {"dvi", "sdi", "hd-sdi", "3g-sdi", "6g-sdi", "12g-sdi"}
+)
+_AUDIO_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
+    {"xlr-3", "trs", "ts", "rca", "speakon", "db25", "phoenix"}
+)
+_AUDIO_OTHER_PHYSICAL: frozenset[str] = frozenset({"audio"})
+_LIGHTING_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset({"xlr-5"})
 
 
 def _has_control_or_whitespace(value: str) -> bool:
@@ -553,7 +651,7 @@ def catalog_asset_slug(slug: str) -> str:
 
 
 def downcast_connector(physical_connector: str) -> RackDesignPortConnector:
-    """Map a library physical_connector string to rack-design's closed 32-value PortConnector."""
+    """Map a library physical_connector string to rack-design's closed 46-value PortConnector."""
     return _CONNECTOR_DOWNCAST_MAP.get(physical_connector.lower(), "other")
 
 
@@ -563,8 +661,12 @@ def default_cable_category(physical_connector: str) -> CableCategory:
     downcast = downcast_connector(normalized)
     if downcast in _POWER_CONNECTORS:
         return "power"
-    if downcast in _AV_CONNECTORS or normalized in _AV_OTHER_PHYSICAL:
-        return "av"
+    if downcast in _VIDEO_CONNECTORS or normalized in _VIDEO_OTHER_PHYSICAL:
+        return "video"
+    if downcast in _AUDIO_CONNECTORS or normalized in _AUDIO_OTHER_PHYSICAL:
+        return "audio"
+    if downcast in _LIGHTING_CONNECTORS:
+        return "lighting"
     return "data"
 
 
@@ -768,7 +870,7 @@ class PortSpec(BaseModel):
     ny: float | None = Field(default=None, ge=0.0, le=1.0)
     exit_dir: ExitDirection = "out"
     label: str | None = None
-    supported_cables: list[CableType] | None = Field(default=None, max_length=15)
+    supported_cables: list[CableType] | None = Field(default=None, max_length=28)
     max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
     max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
     poe_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
@@ -777,6 +879,13 @@ class PortSpec(BaseModel):
     switched: bool | None = None
     battery_backed: bool | None = None
     surge_protected: bool | None = None
+    impedance_ohms: float | None = Field(default=None, gt=0.0, le=MAX_IMPEDANCE_OHMS)
+    sdi_standard: SdiStandard | None = None
+    signal_level: AudioSignalLevel | None = None
+    balanced: bool | None = None
+    phantom_power_48v: bool | None = None
+    av_protocol: AvProtocol | None = None
+    dmx_universe: int | None = Field(default=None, ge=1, le=MAX_DMX_UNIVERSE)
 
     @field_validator("outlet_bank")
     @classmethod
@@ -867,6 +976,9 @@ class CableCatalogSpec(BaseModel):
     unidirectional: bool | None = None
     max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
     max_bandwidth_gbps: float | None = Field(default=None, gt=0.0, le=MAX_BANDWIDTH_GBPS)
+    impedance_ohms: float | None = Field(default=None, gt=0.0, le=MAX_IMPEDANCE_OHMS)
+    sdi_standard: SdiStandard | None = None
+    max_distance_m: float | None = Field(default=None, gt=0.0, le=MAX_CABLE_DISTANCE_M)
     notes: str | None = None
 
     @field_validator("slug")
@@ -1563,6 +1675,13 @@ class DeviceRevision(BaseModel):
                         port.switched,
                         port.battery_backed,
                         port.surge_protected,
+                        port.impedance_ohms,
+                        port.sdi_standard,
+                        port.signal_level,
+                        port.balanced,
+                        port.phantom_power_48v,
+                        port.av_protocol,
+                        port.dmx_universe,
                     )
                 ):
                     v1_1_violations.append(f"ports[{port.port_id}] capability fields")

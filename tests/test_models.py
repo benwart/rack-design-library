@@ -211,18 +211,18 @@ def test_eia310_constants_match_contract() -> None:
         ("sc-duplex", "sc", "data"),
         ("sc-apc", "sc", "data"),
         ("sc-upc", "sc", "data"),
-        ("hdmi", "hdmi", "av"),
-        ("mini-hdmi", "hdmi", "av"),
-        ("micro-hdmi", "hdmi", "av"),
-        ("vga", "vga", "av"),
-        ("de-15", "vga", "av"),
-        ("d-sub-15", "vga", "av"),
-        ("usb-a", "usb-a", "av"),
-        ("usb2-a", "usb-a", "av"),
-        ("usb3-a", "usb-a", "av"),
-        ("usb-c", "usb-c", "av"),
-        ("thunderbolt", "usb-c", "av"),
-        ("usb4", "usb-c", "av"),
+        ("hdmi", "hdmi", "video"),
+        ("mini-hdmi", "hdmi", "video"),
+        ("micro-hdmi", "hdmi", "video"),
+        ("vga", "vga", "video"),
+        ("de-15", "vga", "video"),
+        ("d-sub-15", "vga", "video"),
+        ("usb-a", "usb-a", "data"),
+        ("usb2-a", "usb-a", "data"),
+        ("usb3-a", "usb-a", "data"),
+        ("usb-c", "usb-c", "data"),
+        ("thunderbolt", "usb-c", "data"),
+        ("usb4", "usb-c", "data"),
         ("sata", "sata", "data"),
         ("esata", "sata", "data"),
         ("mini-sas", "mini-sas", "data"),
@@ -260,16 +260,37 @@ def test_eia310_constants_match_contract() -> None:
         ("dc-terminal", "dc-terminal", "power"),
         ("sma", "sma", "data"),
         ("bnc", "bnc", "data"),
+        ("sdi", "bnc", "video"),
+        ("12g-sdi", "bnc", "video"),
         ("console", "console", "data"),
         ("db9", "db9", "data"),
         ("de-9", "db9", "data"),
         ("rs232", "console", "data"),
         ("rj45-console", "console", "data"),
         ("usb-mini-b", "console", "data"),
-        ("displayport", "other", "av"),
-        ("mini-dp", "other", "av"),
-        ("dvi", "other", "av"),
-        ("audio", "other", "av"),
+        ("displayport", "displayport", "video"),
+        ("dp", "displayport", "video"),
+        ("mini-dp", "displayport", "video"),
+        ("smpte-311m", "smpte-311m", "video"),
+        ("opticalcon", "opticalcon", "video"),
+        ("opticalcon-duo", "opticalcon", "video"),
+        ("xlr-3", "xlr-3", "audio"),
+        ("xlr", "xlr-3", "audio"),
+        ("xlr-5", "xlr-5", "lighting"),
+        ("dmx-5", "xlr-5", "lighting"),
+        ("trs", "trs", "audio"),
+        ("ts", "ts", "audio"),
+        ("rca", "rca", "audio"),
+        ("speakon", "speakon", "audio"),
+        ("nl4", "speakon", "audio"),
+        ("db25", "db25", "audio"),
+        ("phoenix", "phoenix", "audio"),
+        ("euroblock", "phoenix", "audio"),
+        ("ethercon", "ethercon", "data"),
+        ("powercon-20a", "powercon-20a", "power"),
+        ("powercon-true1", "powercon-true1", "power"),
+        ("dvi", "other", "video"),
+        ("audio", "other", "audio"),
         ("proprietary-bus", "other", "data"),
     ],
 )
@@ -1210,3 +1231,129 @@ def test_v1_12_zero_u_pdu_ups_power_m2_combo_and_shelf_item_models() -> None:
     )
     assert len(shelf_item.drive_bays) == 2
     assert shelf_item.power is not None and shelf_item.power.max_power_watts == 90.0
+
+
+def test_v1_16_pro_av_schema_models() -> None:
+    from typing import get_args
+
+    from rack_design_library.models import (
+        CableCatalogSpec,
+        CableCategory,
+        CableType,
+        RackDesignPortConnector,
+        ViewMode,
+    )
+
+    assert len(get_args(RackDesignPortConnector)) == 46
+    assert len(get_args(CableType)) == 28
+    assert set(get_args(CableCategory)) == {"data", "power", "av", "video", "audio", "lighting"}
+    assert {"1x2", "1x4"}.issubset(set(get_args(ViewMode)))
+
+    sdi_port = PortSpec(
+        port_id="sdi-in-1",
+        face="rear",
+        physical_connector="bnc",
+        category="video",
+        direction="input",
+        supported_cables=["sdi-12g", "sdi-3g", "sync-coax"],
+        impedance_ohms=75.0,
+        sdi_standard="12g-sdi",
+        av_protocol="sdi",
+        dx_mm=40.0,
+        dy_mm=22.0,
+    )
+    assert sdi_port.impedance_ohms == 75.0
+    assert sdi_port.sdi_standard == "12g-sdi"
+
+    mic_port = PortSpec(
+        port_id="mic-1",
+        face="rear",
+        physical_connector="xlr-3",
+        direction="input",
+        supported_cables=["audio-xlr", "audio-aes-ebu"],
+        signal_level="mic",
+        balanced=True,
+        phantom_power_48v=True,
+        dx_mm=80.0,
+        dy_mm=22.0,
+    )
+    assert mic_port.phantom_power_48v is True
+    assert mic_port.balanced is True
+
+    dmx_port = PortSpec(
+        port_id="dmx-out-1",
+        face="rear",
+        physical_connector="xlr-5",
+        direction="output",
+        supported_cables=["dmx"],
+        signal_level="dmx",
+        av_protocol="dmx",
+        dmx_universe=1,
+        dx_mm=120.0,
+        dy_mm=22.0,
+    )
+    assert dmx_port.dmx_universe == 1
+
+    with pytest.raises(ValidationError):
+        PortSpec(
+            port_id="bad-z",
+            face="rear",
+            physical_connector="bnc",
+            impedance_ohms=1500.0,
+        )
+
+    with pytest.raises(ValidationError):
+        PortSpec(
+            port_id="bad-dmx",
+            face="rear",
+            physical_connector="xlr-5",
+            dmx_universe=0,
+        )
+
+    with pytest.raises(ValidationError):
+        PortSpec(
+            port_id="bad-dmx-high",
+            face="rear",
+            physical_connector="xlr-5",
+            dmx_universe=64_000,
+        )
+
+    # Legacy 1.0.0 rejects Pro-AV port fields
+    with pytest.raises(ValidationError, match="1.0.0"):
+        DeviceRevision(
+            schema_version="1.0.0",
+            rev_id="rev-a",
+            label="Legacy Pro-AV",
+            u_height=1,
+            ports=[sdi_port],
+        )
+
+    # CableCatalogSpec Pro-AV fields
+    sdi_cable = CableCatalogSpec(
+        slug="belden-4794r-12g-sdi-10m",
+        name="Belden 4794R 12G-SDI 10m",
+        manufacturer="Belden",
+        type="sdi-12g",
+        length_m=10.0,
+        from_connector="bnc",
+        to_connector="bnc",
+        od_mm=7.0,
+        impedance_ohms=75.0,
+        sdi_standard="12g-sdi",
+        max_distance_m=70.0,
+    )
+    assert sdi_cable.impedance_ohms == 75.0
+    assert sdi_cable.sdi_standard == "12g-sdi"
+    assert sdi_cable.max_distance_m == 70.0
+
+    with pytest.raises(ValidationError):
+        CableCatalogSpec(
+            slug="bad-dist",
+            name="Bad Distance",
+            manufacturer="Belden",
+            type="sdi-12g",
+            length_m=10.0,
+            from_connector="bnc",
+            to_connector="bnc",
+            max_distance_m=5000.0,
+        )

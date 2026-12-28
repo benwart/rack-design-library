@@ -582,3 +582,102 @@ def test_v1_12_zero_u_pdu_and_ac_connector_icons() -> None:
     depth_svg = render_device_depth_svg(device, revision)
     assert sanitize_svg(depth_svg).startswith("<svg ")
     assert "0U" in depth_svg
+
+
+def test_render_pro_av_connectors_faceplate_and_component_sanitized() -> None:
+    from rack_design_library.logic.faceplate_svg import render_shelf_item_svg
+    from rack_design_library.models import ShelfItemCatalogSpec
+
+    pro_av_connectors = [
+        "hdmi",
+        "vga",
+        "displayport",
+        "smpte-311m",
+        "opticalcon",
+        "xlr-3",
+        "xlr-5",
+        "trs",
+        "ts",
+        "rca",
+        "speakon",
+        "db25",
+        "phoenix",
+        "ethercon",
+        "powercon-20a",
+        "powercon-true1",
+        "12g-sdi",
+    ]
+    ports = [
+        PortSpec(
+            port_id=f"p-{idx}-{conn}",
+            face="rear",
+            physical_connector=conn,
+            dx_mm=30.0 + (idx % 9) * 48.0,
+            dy_mm=22.0 + (idx // 9) * 42.0,
+        )
+        for idx, conn in enumerate(pro_av_connectors)
+    ]
+    device = DeviceDefinition(
+        manufacturer="Blackmagic",
+        manufacturer_slug="blackmagic",
+        model="ATEM Pro-AV Matrix",
+        slug="blackmagic-atem-pro-av-matrix",
+        default_revision="rev-a",
+        tags=["video", "audio"],
+    )
+    revision = DeviceRevision(
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=2,
+        ports=ports,
+    )
+    rear_svg = render_faceplate_svg(device, revision, face="rear", variant="default")
+    sanitized = sanitize_svg(rear_svg)
+    assert sanitized.startswith("<svg ")
+    for port in ports:
+        assert f'id="port-{port.port_id}"' in sanitized
+
+    shelf_item = ShelfItemCatalogSpec(
+        slug="test-pro-av-stagebox",
+        manufacturer="Neutrik",
+        name="Test Pro-AV Stagebox",
+        width_mm=200.0,
+        height_mm=44.0,
+        ports=[
+            PortSpec(
+                port_id="xlr-1", face="front", physical_connector="xlr-3", dx_mm=25.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="dmx-1", face="front", physical_connector="xlr-5", dx_mm=55.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="spk-1", face="front", physical_connector="speakon", dx_mm=85.0, dy_mm=22.0
+            ),
+            PortSpec(
+                port_id="opt-1",
+                face="front",
+                physical_connector="opticalcon",
+                dx_mm=115.0,
+                dy_mm=22.0,
+            ),
+            PortSpec(
+                port_id="eth-1",
+                face="front",
+                physical_connector="ethercon",
+                dx_mm=145.0,
+                dy_mm=22.0,
+            ),
+            PortSpec(
+                port_id="pwr-1",
+                face="front",
+                physical_connector="powercon-true1",
+                dx_mm=175.0,
+                dy_mm=22.0,
+            ),
+        ],
+    )
+    comp_svg = render_shelf_item_svg(shelf_item, face="front")
+    sanitized_comp = sanitize_svg(comp_svg)
+    assert sanitized_comp.startswith("<svg ")
+    for port in shelf_item.ports:
+        assert f'id="port-{port.port_id}"' in sanitized_comp

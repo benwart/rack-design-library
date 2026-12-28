@@ -186,8 +186,8 @@ def test_export_rack_design_with_svg_rasterizer_and_default_alias(tmp_path: Path
     assert metadata["powerPorts"][0]["connector"] == "c14"
     assert metadata["powerPorts"][0]["category"] == "power"
     assert metadata["consolePorts"][0]["connector"] == "db9"
-    assert metadata["rearPorts"][0]["connector"] == "other"
-    assert metadata["rearPorts"][0]["category"] == "av"
+    assert metadata["rearPorts"][0]["connector"] == "displayport"
+    assert metadata["rearPorts"][0]["category"] == "video"
 
     for group_key in ("interfaces", "powerPorts", "consolePorts", "frontPorts", "rearPorts"):
         for port in metadata[group_key]:
@@ -651,3 +651,144 @@ def test_export_v1_12_zero_u_pdu_ac_connectors_multi_array_and_shelf_items(
     udr7_ac = next(p for p in udr7["ports"] if p["portId"] == "ac-in")
     assert udr7_ac["connector"] == "c8"
     assert udr7["power"]["maxPowerWatts"] == 26.0
+
+
+def test_export_pro_av_ports_and_cables(tmp_path: Path) -> None:
+    library_dir = tmp_path / "library"
+    rev_yaml = init_revision(
+        library_dir=library_dir,
+        manufacturer="Blackmagic",
+        model="Pro-AV Switcher",
+        slug="blackmagic-pro-av-switcher",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+        tags=["video"],
+    )
+    rev_data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
+    rev_data["ports"] = [
+        {
+            "port_id": "sdi-1",
+            "face": "rear",
+            "physical_connector": "bnc",
+            "category": "video",
+            "role": "rear-port",
+            "direction": "input",
+            "supported_cables": ["sdi-12g", "sdi-3g"],
+            "impedance_ohms": 75.0,
+            "sdi_standard": "12g-sdi",
+            "av_protocol": "sdi",
+            "dx_mm": 40.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "mic-1",
+            "face": "rear",
+            "physical_connector": "xlr-3",
+            "role": "rear-port",
+            "direction": "input",
+            "supported_cables": ["audio-xlr"],
+            "signal_level": "mic",
+            "balanced": True,
+            "phantom_power_48v": True,
+            "dx_mm": 80.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "dmx-1",
+            "face": "rear",
+            "physical_connector": "xlr-5",
+            "role": "rear-port",
+            "direction": "output",
+            "supported_cables": ["dmx"],
+            "signal_level": "dmx",
+            "av_protocol": "dmx",
+            "dmx_universe": 2,
+            "dx_mm": 120.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "dante-pri",
+            "face": "rear",
+            "physical_connector": "ethercon",
+            "role": "interface",
+            "av_protocol": "dante",
+            "dx_mm": 160.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "ac-in",
+            "face": "rear",
+            "physical_connector": "powercon-true1",
+            "role": "power",
+            "direction": "input",
+            "dx_mm": 200.0,
+            "dy_mm": 22.0,
+        },
+    ]
+    rev_yaml.write_text(yaml.safe_dump(rev_data, sort_keys=False), encoding="utf-8")
+
+    catalog_dir = library_dir / "catalog"
+    catalog_dir.mkdir(parents=True, exist_ok=True)
+    (catalog_dir / "cables.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.1.0",
+                "items": [
+                    {
+                        "slug": "belden-4794r-12g-sdi-10m",
+                        "name": "Belden 4794R 12G-SDI 10m",
+                        "manufacturer": "Belden",
+                        "type": "sdi-12g",
+                        "length_m": 10.0,
+                        "from_connector": "bnc",
+                        "to_connector": "bnc",
+                        "impedance_ohms": 75.0,
+                        "sdi_standard": "12g-sdi",
+                        "max_distance_m": 70.0,
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "export-pro-av"
+    export_rack_design(library_dir=library_dir, out_dir=out_dir, include_default_aliases=False)
+
+    payload = json.loads(
+        (out_dir / "devices" / "blackmagic-pro-av-switcher--rev-a.json").read_text(encoding="utf-8")
+    )
+    rear_ports = {p["name"]: p for p in payload["metadata"]["rearPorts"]}
+    assert rear_ports["sdi-1"]["connector"] == "bnc"
+    assert rear_ports["sdi-1"]["category"] == "video"
+    assert rear_ports["sdi-1"]["impedanceOhms"] == 75.0
+    assert rear_ports["sdi-1"]["sdiStandard"] == "12g-sdi"
+    assert rear_ports["sdi-1"]["avProtocol"] == "sdi"
+
+    assert rear_ports["mic-1"]["connector"] == "xlr-3"
+    assert rear_ports["mic-1"]["category"] == "audio"
+    assert rear_ports["mic-1"]["signalLevel"] == "mic"
+    assert rear_ports["mic-1"]["balanced"] is True
+    assert rear_ports["mic-1"]["phantomPower48v"] is True
+
+    assert rear_ports["dmx-1"]["connector"] == "xlr-5"
+    assert rear_ports["dmx-1"]["category"] == "lighting"
+    assert rear_ports["dmx-1"]["dmxUniverse"] == 2
+
+    assert payload["metadata"]["interfaces"][0]["connector"] == "ethercon"
+    assert payload["metadata"]["interfaces"][0]["category"] == "data"
+    assert payload["metadata"]["interfaces"][0]["avProtocol"] == "dante"
+
+    assert payload["metadata"]["powerPorts"][0]["connector"] == "powercon-true1"
+    assert payload["metadata"]["powerPorts"][0]["category"] == "power"
+
+    overlay_sdi = next(p for p in payload["overlay"]["ports"] if p["portId"] == "sdi-1")
+    assert overlay_sdi["sdiStandard"] == "12g-sdi"
+    assert overlay_sdi["impedanceOhms"] == 75.0
+
+    cables = json.loads((out_dir / "catalog" / "cables.json").read_text(encoding="utf-8"))
+    assert cables[0]["impedanceOhms"] == 75.0
+    assert cables[0]["sdiStandard"] == "12g-sdi"
+    assert cables[0]["maxDistanceM"] == 70.0

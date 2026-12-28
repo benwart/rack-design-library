@@ -774,3 +774,102 @@ def test_docs_gen_v1_12_zero_u_pdu_multi_array_and_shelf_item_metadata(
     assert "<td>M.2</td>" in unas_4_md
     assert "<dt>Power</dt>" in unas_4_md
     assert "90W max" in unas_4_md
+
+
+def test_docs_gen_pro_av_device_types_ports_and_cables(tmp_path: Path) -> None:
+    import yaml
+
+    from rack_design_library.logic.library import init_revision
+
+    library_dir = tmp_path / "library"
+    rev_yaml = init_revision(
+        library_dir=library_dir,
+        manufacturer="Blackmagic",
+        model="ATEM 12G Matrix",
+        slug="blackmagic-atem-12g-matrix",
+        rev_id="rev-a",
+        label="Rev A",
+        u_height=1,
+        tags=["video"],
+    )
+    rev_data = yaml.safe_load(rev_yaml.read_text(encoding="utf-8"))
+    rev_data["ports"] = [
+        {
+            "port_id": "sdi-1",
+            "face": "rear",
+            "physical_connector": "bnc",
+            "category": "video",
+            "sdi_standard": "12g-sdi",
+            "impedance_ohms": 75.0,
+            "dx_mm": 40.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "mic-1",
+            "face": "rear",
+            "physical_connector": "xlr-3",
+            "signal_level": "mic",
+            "balanced": True,
+            "phantom_power_48v": True,
+            "dx_mm": 80.0,
+            "dy_mm": 22.0,
+        },
+        {
+            "port_id": "dmx-1",
+            "face": "rear",
+            "physical_connector": "xlr-5",
+            "av_protocol": "dmx",
+            "dmx_universe": 1,
+            "dx_mm": 120.0,
+            "dy_mm": 22.0,
+        },
+    ]
+    rev_yaml.write_text(yaml.safe_dump(rev_data, sort_keys=False), encoding="utf-8")
+
+    catalog_dir = library_dir / "catalog"
+    catalog_dir.mkdir(parents=True, exist_ok=True)
+    (catalog_dir / "cables.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.1.0",
+                "items": [
+                    {
+                        "slug": "belden-4794r-12g-sdi-10m",
+                        "name": "Belden 4794R 12G-SDI 10m",
+                        "manufacturer": "Belden",
+                        "type": "sdi-12g",
+                        "length_m": 10.0,
+                        "from_connector": "bnc",
+                        "to_connector": "bnc",
+                        "impedance_ohms": 75.0,
+                        "sdi_standard": "12g-sdi",
+                        "max_distance_m": 70.0,
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    docs_dir = tmp_path / "docs"
+    build_docs_pages(library_dir=library_dir, docs_dir=docs_dir)
+
+    video_type_md = (docs_dir / "devices" / "types" / "video.md").read_text(encoding="utf-8")
+    assert "ATEM 12G Matrix" in video_type_md
+
+    dev_md = (docs_dir / "devices" / "blackmagic" / "blackmagic-atem-12g-matrix.md").read_text(
+        encoding="utf-8"
+    )
+    assert "12G-SDI" in dev_md
+    assert "75Ω" in dev_md
+    assert "balanced" in dev_md
+    assert "+48V" in dev_md
+    assert "DMX U1" in dev_md
+
+    cable_md = (
+        docs_dir / "devices" / "components" / "cables" / "belden-4794r-12g-sdi-10m.md"
+    ).read_text(encoding="utf-8")
+    assert "12G-SDI" in cable_md
+    assert "75Ω" in cable_md
+    assert "max 70 m" in cable_md

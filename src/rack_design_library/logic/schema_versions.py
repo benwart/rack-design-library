@@ -61,11 +61,13 @@ SCHEMA_REGISTRY: dict[SupportedSchemaVersion, SchemaVersionDescriptor] = {
         version="1.1.0",
         label="v1.1.0 (current)",
         description=(
-            "Adds port capabilities and outlet metadata, 0U vertical port-bearing PDUs, "
-            "AC connectors (c8, nema-5-20, nema-l5-30), UPS/PDU power metadata, cable adapters, "
-            "M.2/combo/multi-array drive bays, PCIe slots/cards, sub-width mount kits, "
-            "module bays/modules, rack shelves/items with drive bays and power, "
-            "rack/cabinet enclosures, and component catalogs."
+            "Adds port capabilities and outlet metadata, Pro-AV audio/video/lighting connectors "
+            "(displayport, smpte-311m, opticalcon, xlr-3/5, trs/ts, rca, speakon, db25, phoenix, "
+            "ethercon, powercon-20a/true1), Pro-AV cable types and signal metadata, 0U vertical "
+            "port-bearing PDUs, AC connectors (c8, nema-5-20, nema-l5-30), UPS/PDU power metadata, "
+            "cable adapters, M.2/combo/multi-array drive bays, PCIe slots/cards, sub-width mount "
+            "kits, module bays/modules, rack shelves/items with drive bays and power, "
+            "rack/cabinet enclosures, and component catalogs (synced with rack-design v1.16.0)."
         ),
     ),
 }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -953,6 +954,659 @@ def _draw_ac_connector_icon(
             )
         return True
 
+    if connector == "powercon-20a":
+        r = 5.4 if compact else 6.4
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#38bdf8",
+                "stroke-width": "0.85",
+            },
+        )
+        r_in = r * 0.56
+        for deg in (-120, 0, 120):
+            rad = math.radians(deg)
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + r_in * math.cos(rad):.2f}",
+                    "cy": f"{y + r_in * math.sin(rad):.2f}",
+                    "r": "1.0",
+                    "fill": "#cbd5e1",
+                },
+            )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 1.1:.2f}",
+                "y": f"{y - 1.1:.2f}",
+                "width": "2.2",
+                "height": "2.2",
+                "rx": "0.4",
+                "fill": "#38bdf8",
+            },
+        )
+        return True
+
+    if connector == "powercon-true1":
+        w, h = (11.6, 10.0) if compact else (13.6, 11.4)
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "3.0",
+                "fill": "#090d16",
+                "stroke": "#eab308",
+                "stroke-width": "0.85",
+            },
+        )
+        _el(
+            port_g,
+            "line",
+            {
+                "x1": f"{x:.2f}",
+                "y1": f"{y - h * 0.30:.2f}",
+                "x2": f"{x:.2f}",
+                "y2": f"{y - h * 0.06:.2f}",
+                "stroke": "#fde047",
+                "stroke-width": "1.2",
+                "stroke-linecap": "round",
+            },
+        )
+        for dx_start, dx_end in ((-0.28, -0.08), (0.08, 0.28)):
+            _el(
+                port_g,
+                "line",
+                {
+                    "x1": f"{x + w * dx_start:.2f}",
+                    "y1": f"{y + h * 0.18:.2f}",
+                    "x2": f"{x + w * dx_end:.2f}",
+                    "y2": f"{y + h * 0.18:.2f}",
+                    "stroke": "#fde047",
+                    "stroke-width": "1.2",
+                    "stroke-linecap": "round",
+                },
+            )
+        return True
+
+    return False
+
+
+def _draw_pro_av_connector_icon(
+    port_g: ET.Element,
+    connector: str,
+    x: float,
+    y: float,
+    *,
+    compact: bool = False,
+) -> bool:
+    """Draw clean-room Pro-AV video, audio, lighting, and ruggedized connector icons."""
+    scale = 0.85 if compact else 1.0
+
+    if connector == "hdmi":
+        w, h = 13.0 * scale, 5.2 * scale
+        hw, hh = w / 2.0, h / 2.0
+        pts = (
+            f"{x - hw:.2f},{y - hh:.2f} "
+            f"{x + hw:.2f},{y - hh:.2f} "
+            f"{x + hw:.2f},{y + hh * 0.2:.2f} "
+            f"{x + hw * 0.72:.2f},{y + hh:.2f} "
+            f"{x - hw * 0.72:.2f},{y + hh:.2f} "
+            f"{x - hw:.2f},{y + hh * 0.2:.2f}"
+        )
+        _el(
+            port_g,
+            "polygon",
+            {
+                "points": pts,
+                "fill": "#020617",
+                "stroke": "#f59e0b",
+                "stroke-width": "0.7",
+            },
+        )
+        _el(
+            port_g,
+            "line",
+            {
+                "x1": f"{x - hw * 0.65:.2f}",
+                "y1": f"{y:.2f}",
+                "x2": f"{x + hw * 0.65:.2f}",
+                "y2": f"{y:.2f}",
+                "stroke": "#fbbf24",
+                "stroke-width": "0.7",
+            },
+        )
+        return True
+
+    if connector == "displayport":
+        w, h = 13.0 * scale, 5.6 * scale
+        hw, hh = w / 2.0, h / 2.0
+        pts = (
+            f"{x - hw:.2f},{y - hh:.2f} "
+            f"{x + hw:.2f},{y - hh:.2f} "
+            f"{x + hw:.2f},{y + hh * 0.18:.2f} "
+            f"{x + hw * 0.62:.2f},{y + hh:.2f} "
+            f"{x - hw:.2f},{y + hh:.2f}"
+        )
+        _el(
+            port_g,
+            "polygon",
+            {
+                "points": pts,
+                "fill": "#020617",
+                "stroke": "#f59e0b",
+                "stroke-width": "0.7",
+            },
+        )
+        _el(
+            port_g,
+            "line",
+            {
+                "x1": f"{x - hw * 0.70:.2f}",
+                "y1": f"{y:.2f}",
+                "x2": f"{x + hw * 0.60:.2f}",
+                "y2": f"{y:.2f}",
+                "stroke": "#fbbf24",
+                "stroke-width": "0.7",
+            },
+        )
+        return True
+
+    if connector == "vga":
+        hw, hh = 7.4 * scale, 3.8 * scale
+        pts = (
+            f"{x - hw:.2f},{y - hh:.2f} "
+            f"{x + hw:.2f},{y - hh:.2f} "
+            f"{x + hw * 0.82:.2f},{y + hh:.2f} "
+            f"{x - hw * 0.82:.2f},{y + hh:.2f}"
+        )
+        for sx in (-hw - 2.0 * scale, hw + 2.0 * scale):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + sx:.2f}",
+                    "cy": f"{y:.2f}",
+                    "r": f"{1.1 * scale:.2f}",
+                    "fill": "#475569",
+                },
+            )
+        _el(
+            port_g,
+            "polygon",
+            {
+                "points": pts,
+                "fill": "#020617",
+                "stroke": "#f59e0b",
+                "stroke-width": "0.7",
+            },
+        )
+        return True
+
+    if connector == "smpte-311m":
+        s = 11.6 * scale
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - s / 2:.2f}",
+                "y": f"{y - s / 2:.2f}",
+                "width": f"{s:.2f}",
+                "height": f"{s:.2f}",
+                "rx": "2.0",
+                "fill": "#090d16",
+                "stroke": "#f59e0b",
+                "stroke-width": "0.7",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{4.2 * scale:.2f}",
+                "fill": "#020617",
+                "stroke": "#fbbf24",
+                "stroke-width": "0.75",
+            },
+        )
+        for dx_off in (-1.6 * scale, 1.6 * scale):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + dx_off:.2f}",
+                    "cy": f"{y - 1.2 * scale:.2f}",
+                    "r": f"{0.9 * scale:.2f}",
+                    "fill": "#fde68a",
+                },
+            )
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + dx_off:.2f}",
+                    "cy": f"{y + 1.6 * scale:.2f}",
+                    "r": f"{0.7 * scale:.2f}",
+                    "fill": "none",
+                    "stroke": "#fbbf24",
+                    "stroke-width": "0.65",
+                },
+            )
+        return True
+
+    if connector == "opticalcon":
+        s = 11.2 * scale
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - s / 2:.2f}",
+                "y": f"{y - s / 2:.2f}",
+                "width": f"{s:.2f}",
+                "height": f"{s:.2f}",
+                "rx": "2.2",
+                "fill": "#090d16",
+                "stroke": "#f59e0b",
+                "stroke-width": "0.7",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{4.1 * scale:.2f}",
+                "fill": "none",
+                "stroke": "#fbbf24",
+                "stroke-width": "0.75",
+            },
+        )
+        bw, bh = 2.4 * scale, 3.0 * scale
+        for dx_off in (-2.9 * scale, 0.5 * scale):
+            _el(
+                port_g,
+                "rect",
+                {
+                    "x": f"{x + dx_off:.2f}",
+                    "y": f"{y - bh / 2:.2f}",
+                    "width": f"{bw:.2f}",
+                    "height": f"{bh:.2f}",
+                    "rx": "0.3",
+                    "fill": "none",
+                    "stroke": "#fde68a",
+                    "stroke-width": "0.65",
+                },
+            )
+        return True
+
+    if connector == "xlr-3":
+        r = 5.4 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#a855f7",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 1.2 * scale:.2f}",
+                "y": f"{y - r - 0.3:.2f}",
+                "width": f"{2.4 * scale:.2f}",
+                "height": f"{1.4 * scale:.2f}",
+                "fill": "#c084fc",
+            },
+        )
+        for px_off, py_off in (
+            (-2.1 * scale, -0.8 * scale),
+            (2.1 * scale, -0.8 * scale),
+            (0.0, 2.2 * scale),
+        ):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + px_off:.2f}",
+                    "cy": f"{y + py_off:.2f}",
+                    "r": f"{0.95 * scale:.2f}",
+                    "fill": "#d8b4fe",
+                },
+            )
+        return True
+
+    if connector == "xlr-5":
+        r = 5.6 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#ec4899",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 1.2 * scale:.2f}",
+                "y": f"{y - r - 0.3:.2f}",
+                "width": f"{2.4 * scale:.2f}",
+                "height": f"{1.4 * scale:.2f}",
+                "fill": "#f472b6",
+            },
+        )
+        pin_r = 2.8 * scale
+        for deg in (165, 130, 90, 50, 15):
+            rad = math.radians(deg)
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + pin_r * math.cos(rad):.2f}",
+                    "cy": f"{y + pin_r * math.sin(rad) - 0.2 * scale:.2f}",
+                    "r": f"{0.72 * scale:.2f}",
+                    "fill": "#f9a8d4",
+                },
+            )
+        return True
+
+    if connector == "trs":
+        r = 4.6 * scale
+        hex_pts = " ".join(
+            f"{x + r * math.cos(math.pi / 3 * i + math.pi / 6):.2f},"
+            f"{y + r * math.sin(math.pi / 3 * i + math.pi / 6):.2f}"
+            for i in range(6)
+        )
+        _el(
+            port_g,
+            "polygon",
+            {
+                "points": hex_pts,
+                "fill": "#090d16",
+                "stroke": "#a855f7",
+                "stroke-width": "0.75",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{2.7 * scale:.2f}",
+                "fill": "none",
+                "stroke": "#c084fc",
+                "stroke-width": "0.7",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{1.3 * scale:.2f}",
+                "fill": "#d8b4fe",
+            },
+        )
+        return True
+
+    if connector == "ts":
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{4.4 * scale:.2f}",
+                "fill": "#090d16",
+                "stroke": "#a855f7",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{1.9 * scale:.2f}",
+                "fill": "#d8b4fe",
+            },
+        )
+        return True
+
+    if connector == "rca":
+        r = 4.3 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#a855f7",
+                "stroke-width": "0.8",
+            },
+        )
+        for dx1, dy1, dx2, dy2 in (
+            (0.0, -r, 0.0, -r * 0.6),
+            (0.0, r * 0.6, 0.0, r),
+            (-r, 0.0, -r * 0.6, 0.0),
+            (r * 0.6, 0.0, r, 0.0),
+        ):
+            _el(
+                port_g,
+                "line",
+                {
+                    "x1": f"{x + dx1:.2f}",
+                    "y1": f"{y + dy1:.2f}",
+                    "x2": f"{x + dx2:.2f}",
+                    "y2": f"{y + dy2:.2f}",
+                    "stroke": "#c084fc",
+                    "stroke-width": "0.7",
+                },
+            )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{1.5 * scale:.2f}",
+                "fill": "#d8b4fe",
+            },
+        )
+        return True
+
+    if connector == "speakon":
+        r = 5.6 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#a855f7",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 1.4 * scale:.2f}",
+                "y": f"{y - r - 0.5:.2f}",
+                "width": f"{2.8 * scale:.2f}",
+                "height": f"{1.6 * scale:.2f}",
+                "rx": "0.4",
+                "fill": "#c084fc",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{1.8 * scale:.2f}",
+                "fill": "none",
+                "stroke": "#c084fc",
+                "stroke-width": "0.7",
+            },
+        )
+        for deg in (-45, 45, 135, 225):
+            rad = math.radians(deg)
+            _el(
+                port_g,
+                "line",
+                {
+                    "x1": f"{x + 2.2 * scale * math.cos(rad):.2f}",
+                    "y1": f"{y + 2.2 * scale * math.sin(rad):.2f}",
+                    "x2": f"{x + 4.2 * scale * math.cos(rad):.2f}",
+                    "y2": f"{y + 4.2 * scale * math.sin(rad):.2f}",
+                    "stroke": "#d8b4fe",
+                    "stroke-width": "0.95",
+                    "stroke-linecap": "round",
+                },
+            )
+        return True
+
+    if connector == "db25":
+        hw, hh = 9.0 * scale, 3.6 * scale
+        pts = (
+            f"{x - hw:.2f},{y - hh:.2f} "
+            f"{x + hw:.2f},{y - hh:.2f} "
+            f"{x + hw * 0.86:.2f},{y + hh:.2f} "
+            f"{x - hw * 0.86:.2f},{y + hh:.2f}"
+        )
+        for sx in (-hw - 1.8 * scale, hw + 1.8 * scale):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + sx:.2f}",
+                    "cy": f"{y:.2f}",
+                    "r": f"{1.1 * scale:.2f}",
+                    "fill": "#475569",
+                },
+            )
+        _el(
+            port_g,
+            "polygon",
+            {
+                "points": pts,
+                "fill": "#020617",
+                "stroke": "#a855f7",
+                "stroke-width": "0.7",
+            },
+        )
+        for dy_off in (-1.1 * scale, 1.1 * scale):
+            _el(
+                port_g,
+                "line",
+                {
+                    "x1": f"{x - hw * 0.72:.2f}",
+                    "y1": f"{y + dy_off:.2f}",
+                    "x2": f"{x + hw * 0.72:.2f}",
+                    "y2": f"{y + dy_off:.2f}",
+                    "stroke": "#d8b4fe",
+                    "stroke-width": "0.75",
+                    "stroke-dasharray": "0.8 0.9",
+                },
+            )
+        return True
+
+    if connector == "phoenix":
+        w, h = 14.4 * scale, 8.0 * scale
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - w / 2:.2f}",
+                "y": f"{y - h / 2:.2f}",
+                "width": f"{w:.2f}",
+                "height": f"{h:.2f}",
+                "rx": "1.0",
+                "fill": "#090d16",
+                "stroke": "#10b981",
+                "stroke-width": "0.8",
+            },
+        )
+        for sx in (-4.4 * scale, 0.0, 4.4 * scale):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + sx:.2f}",
+                    "cy": f"{y:.2f}",
+                    "r": f"{1.5 * scale:.2f}",
+                    "fill": "none",
+                    "stroke": "#6ee7b7",
+                    "stroke-width": "0.7",
+                },
+            )
+        return True
+
+    if connector == "ethercon":
+        r = 5.6 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#60a5fa",
+                "stroke-width": "0.8",
+            },
+        )
+        iw, ih = 6.2 * scale, 5.4 * scale
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - iw / 2:.2f}",
+                "y": f"{y - ih / 2:.2f}",
+                "width": f"{iw:.2f}",
+                "height": f"{ih:.2f}",
+                "rx": "0.6",
+                "fill": "#020617",
+                "stroke": "#93c5fd",
+                "stroke-width": "0.65",
+            },
+        )
+        return True
+
     return False
 
 
@@ -982,6 +1636,8 @@ def _draw_port(
     port_g = _el(parent, "g", {"id": f"port-{port.port_id}"})
 
     if _draw_ac_connector_icon(port_g, connector, x, y, compact=canvas_w_mm < 100.0):
+        return
+    if _draw_pro_av_connector_icon(port_g, connector, x, y, compact=canvas_w_mm < 100.0):
         return
     if connector in ("usp-rps", "dc-terminal"):
         w = 24.0 if connector == "usp-rps" else 16.0
@@ -1957,35 +2613,9 @@ def _draw_component_port(
 
     if _draw_ac_connector_icon(port_g, connector, x, y, compact=compact):
         return
-    if connector == "hdmi":
-        w, h = (11.0, 4.2) if compact else (14.0, 5.0)
-        _el(
-            port_g,
-            "rect",
-            {
-                "x": f"{x - w / 2:.2f}",
-                "y": f"{y - h / 2:.2f}",
-                "width": f"{w:.2f}",
-                "height": f"{h:.2f}",
-                "rx": "0.9",
-                "fill": "#020617",
-                "stroke": "#f59e0b",
-                "stroke-width": "0.65",
-            },
-        )
-        _el(
-            port_g,
-            "line",
-            {
-                "x1": f"{x - w / 2 + 1.5:.2f}",
-                "y1": f"{y:.2f}",
-                "x2": f"{x + w / 2 - 1.5:.2f}",
-                "y2": f"{y:.2f}",
-                "stroke": "#fbbf24",
-                "stroke-width": "0.6",
-            },
-        )
-    elif connector == "usb-c":
+    if _draw_pro_av_connector_icon(port_g, connector, x, y, compact=compact):
+        return
+    if connector == "usb-c":
         w, h = (7.4, 3.0) if compact else (9.0, 3.6)
         _el(
             port_g,
