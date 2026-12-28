@@ -214,7 +214,7 @@ items:
 - slug: blackmagic-decklink-studio-4k
   name: Blackmagic DeckLink Studio 4K
   height: full-height
-  slot_width: 1
+  slot_width: 2
   lanes: 4
   pcie_gen: 2
   power_watts: 22.0
@@ -1168,7 +1168,7 @@ items:
 - slug: blackmagic-decklink-8k-pro-g2
   name: Blackmagic DeckLink 8K Pro G2
   height: full-height
-  slot_width: 1
+  slot_width: 2
   lanes: 8
   pcie_gen: 3
   power_watts: 30.0

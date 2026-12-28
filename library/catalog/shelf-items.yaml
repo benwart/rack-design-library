@@ -1995,8 +1995,8 @@ items:
   name: Blackmagic Design ATEM SDI
   width_mm: 237.5
   height_mm: 35.0
-  depth_mm: 103.5
-  weight_kg: 0.55
+  depth_mm: 118.8
+  weight_kg: 0.68
   front_svg: assets/shelf-items/blackmagic-atem-sdi/front.svg
   rear_svg: assets/shelf-items/blackmagic-atem-sdi/rear.svg
   power:
@@ -2148,8 +2148,8 @@ items:
   name: Blackmagic Design ATEM SDI Pro ISO
   width_mm: 237.5
   height_mm: 35.0
-  depth_mm: 103.5
-  weight_kg: 0.55
+  depth_mm: 118.8
+  weight_kg: 0.68
   front_svg: assets/shelf-items/blackmagic-atem-sdi-pro-iso/front.svg
   rear_svg: assets/shelf-items/blackmagic-atem-sdi-pro-iso/rear.svg
   power:
@@ -2301,8 +2301,8 @@ items:
   name: Blackmagic Design ATEM SDI Extreme ISO
   width_mm: 370.0
   height_mm: 39.6
-  depth_mm: 136.6
-  weight_kg: 1.235
+  depth_mm: 151.0
+  weight_kg: 1.42
   front_svg: assets/shelf-items/blackmagic-atem-sdi-extreme-iso/front.svg
   rear_svg: assets/shelf-items/blackmagic-atem-sdi-extreme-iso/rear.svg
   power:
@@ -2519,10 +2519,10 @@ items:
 - slug: blackmagic-atem-mini-extreme-iso-g2
   manufacturer: Blackmagic Design
   name: Blackmagic Design ATEM Mini Extreme ISO G2
-  width_mm: 370.0
-  height_mm: 39.6
-  depth_mm: 151.0
-  weight_kg: 1.65
+  width_mm: 414.0
+  height_mm: 50.0
+  depth_mm: 186.8
+  weight_kg: 1.85
   front_svg: assets/shelf-items/blackmagic-atem-mini-extreme-iso-g2/front.svg
   rear_svg: assets/shelf-items/blackmagic-atem-mini-extreme-iso-g2/rear.svg
   power:
@@ -2538,8 +2538,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 16.0
-    dy_mm: 13.0
+    dx_mm: 17.9
+    dy_mm: 16.4
     label: HDMI Out 1
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2549,8 +2549,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 80.0
-    dy_mm: 13.0
+    dx_mm: 89.5
+    dy_mm: 16.4
     label: HDMI In 1
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2560,8 +2560,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 98.0
-    dy_mm: 13.0
+    dx_mm: 109.7
+    dy_mm: 16.4
     label: HDMI In 2
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2571,8 +2571,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 116.0
-    dy_mm: 13.0
+    dx_mm: 129.8
+    dy_mm: 16.4
     label: HDMI In 3
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2582,8 +2582,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 134.0
-    dy_mm: 13.0
+    dx_mm: 149.9
+    dy_mm: 16.4
     label: HDMI In 4
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2593,8 +2593,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 152.0
-    dy_mm: 13.0
+    dx_mm: 170.1
+    dy_mm: 16.4
     label: HDMI In 5
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2604,8 +2604,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 170.0
-    dy_mm: 13.0
+    dx_mm: 190.2
+    dy_mm: 16.4
     label: HDMI In 6
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2615,8 +2615,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 188.0
-    dy_mm: 13.0
+    dx_mm: 210.4
+    dy_mm: 16.4
     label: HDMI In 7
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2626,8 +2626,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 206.0
-    dy_mm: 13.0
+    dx_mm: 230.5
+    dy_mm: 16.4
     label: HDMI In 8
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2637,8 +2637,8 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
-    dx_mm: 232.0
-    dy_mm: 13.0
+    dx_mm: 259.6
+    dy_mm: 16.4
     label: Audio In 1 (XLR)
     signal_level: mic
     balanced: true
@@ -2651,8 +2651,8 @@ items:
     physical_connector: bnc
     category: audio
     direction: input
-    dx_mm: 254.0
-    dy_mm: 13.0
+    dx_mm: 284.2
+    dy_mm: 16.4
     label: MADI In (32 Ch)
     impedance_ohms: 75.0
     supported_cables:
@@ -2662,16 +2662,16 @@ items:
     physical_connector: db25
     category: data
     direction: output
-    dx_mm: 282.0
-    dy_mm: 13.0
+    dx_mm: 315.5
+    dy_mm: 16.4
     label: GPI / Tally
   - port_id: thunderbolt
     face: rear
     physical_connector: usb-c
     category: data
     direction: bidirectional
-    dx_mm: 310.0
-    dy_mm: 13.0
+    dx_mm: 346.9
+    dy_mm: 16.4
     label: Thunderbolt
     max_speed_gbps: 40.0
     supported_cables:
@@ -2681,8 +2681,8 @@ items:
     physical_connector: 10gbase-t
     category: data
     direction: bidirectional
-    dx_mm: 332.0
-    dy_mm: 13.0
+    dx_mm: 371.5
+    dy_mm: 16.4
     label: 10GbE Recording
     max_speed_gbps: 10.0
     supported_cables:
@@ -2693,8 +2693,8 @@ items:
     physical_connector: 1000base-t
     category: data
     direction: bidirectional
-    dx_mm: 332.0
-    dy_mm: 28.0
+    dx_mm: 371.5
+    dy_mm: 35.4
     label: 1GbE Control
     max_speed_gbps: 1.0
     supported_cables:
@@ -2706,8 +2706,8 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 354.0
-    dy_mm: 20.0
+    dx_mm: 396.1
+    dy_mm: 25.3
     label: 12V DC In
     max_power_watts: 120.0
     supported_cables:
@@ -2715,10 +2715,10 @@ items:
 - slug: blackmagic-gpi-and-tally-interface
   manufacturer: Blackmagic Design
   name: Blackmagic Design GPI and Tally Interface
-  width_mm: 134.0
+  width_mm: 96.0
   height_mm: 23.0
-  depth_mm: 92.0
-  weight_kg: 0.22
+  depth_mm: 90.0
+  weight_kg: 0.12
   front_svg: assets/shelf-items/blackmagic-gpi-and-tally-interface/front.svg
   rear_svg: assets/shelf-items/blackmagic-gpi-and-tally-interface/rear.svg
   power:
@@ -2733,7 +2733,7 @@ items:
     physical_connector: rj45
     category: data
     direction: bidirectional
-    dx_mm: 24.0
+    dx_mm: 17.2
     dy_mm: 11.5
     label: Ethernet In
     max_speed_gbps: 0.1
@@ -2745,7 +2745,7 @@ items:
     physical_connector: rj45
     category: data
     direction: bidirectional
-    dx_mm: 50.0
+    dx_mm: 35.8
     dy_mm: 11.5
     label: Ethernet Loop
     max_speed_gbps: 0.1
@@ -2757,7 +2757,7 @@ items:
     physical_connector: usb-a
     category: data
     direction: bidirectional
-    dx_mm: 82.0
+    dx_mm: 58.7
     dy_mm: 11.5
     label: USB Config
     max_speed_gbps: 0.48
@@ -2769,7 +2769,7 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 112.0
+    dx_mm: 80.2
     dy_mm: 11.5
     label: 12V DC In
     max_power_watts: 6.0
@@ -2780,16 +2780,16 @@ items:
     physical_connector: db25
     category: data
     direction: bidirectional
-    dx_mm: 67.0
+    dx_mm: 48.0
     dy_mm: 11.5
     label: GPI / Tally
 - slug: blackmagic-atem-microphone-converter
   manufacturer: Blackmagic Design
   name: Blackmagic Design ATEM Microphone Converter
-  width_mm: 140.0
-  height_mm: 44.0
-  depth_mm: 131.0
-  weight_kg: 0.48
+  width_mm: 125.0
+  height_mm: 40.65
+  depth_mm: 200.0
+  weight_kg: 0.85
   front_svg: assets/shelf-items/blackmagic-atem-microphone-converter/front.svg
   rear_svg: assets/shelf-items/blackmagic-atem-microphone-converter/rear.svg
   power:
@@ -2804,8 +2804,8 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
-    dx_mm: 25.0
-    dy_mm: 22.0
+    dx_mm: 22.3
+    dy_mm: 20.3
     label: Mic/Line In 1
     signal_level: mic
     balanced: true
@@ -2818,8 +2818,8 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
-    dx_mm: 55.0
-    dy_mm: 22.0
+    dx_mm: 49.1
+    dy_mm: 20.3
     label: Mic/Line In 2
     signal_level: mic
     balanced: true
@@ -2832,8 +2832,8 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
-    dx_mm: 85.0
-    dy_mm: 22.0
+    dx_mm: 75.9
+    dy_mm: 20.3
     label: Mic/Line In 3
     signal_level: mic
     balanced: true
@@ -2846,8 +2846,8 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
-    dx_mm: 115.0
-    dy_mm: 22.0
+    dx_mm: 102.7
+    dy_mm: 20.3
     label: Mic/Line In 4
     signal_level: mic
     balanced: true
@@ -2860,8 +2860,8 @@ items:
     physical_connector: bnc
     category: audio
     direction: input
-    dx_mm: 20.0
-    dy_mm: 22.0
+    dx_mm: 17.9
+    dy_mm: 20.3
     label: MADI In
     impedance_ohms: 75.0
     supported_cables:
@@ -2871,8 +2871,8 @@ items:
     physical_connector: bnc
     category: audio
     direction: output
-    dx_mm: 40.0
-    dy_mm: 22.0
+    dx_mm: 35.7
+    dy_mm: 20.3
     label: MADI Out
     impedance_ohms: 75.0
     supported_cables:
@@ -2882,8 +2882,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 64.0
-    dy_mm: 22.0
+    dx_mm: 57.1
+    dy_mm: 20.3
     label: HDMI Monitor Out
     max_bandwidth_gbps: 10.2
     supported_cables:
@@ -2893,8 +2893,8 @@ items:
     physical_connector: 1000base-t
     category: data
     direction: bidirectional
-    dx_mm: 88.0
-    dy_mm: 22.0
+    dx_mm: 78.6
+    dy_mm: 20.3
     label: 1GbE Control
     max_speed_gbps: 1.0
     supported_cables:
@@ -2905,8 +2905,8 @@ items:
     physical_connector: usb-c
     category: data
     direction: bidirectional
-    dx_mm: 108.0
-    dy_mm: 22.0
+    dx_mm: 96.4
+    dy_mm: 20.3
     label: USB-C
     max_speed_gbps: 5.0
     supported_cables:
@@ -2917,8 +2917,8 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 126.0
-    dy_mm: 22.0
+    dx_mm: 112.5
+    dy_mm: 20.3
     label: 12V DC In
     max_power_watts: 12.0
     supported_cables:
@@ -2926,10 +2926,10 @@ items:
 - slug: blackmagic-2110-ip-mini-ip-to-hdmi
   manufacturer: Blackmagic Design
   name: Blackmagic 2110 IP Mini IP to HDMI
-  width_mm: 134.0
-  height_mm: 23.0
-  depth_mm: 92.0
-  weight_kg: 0.26
+  width_mm: 66.0
+  height_mm: 28.0
+  depth_mm: 119.5
+  weight_kg: 0.205
   front_svg: assets/shelf-items/blackmagic-2110-ip-mini-ip-to-hdmi/front.svg
   rear_svg: assets/shelf-items/blackmagic-2110-ip-mini-ip-to-hdmi/rear.svg
   power:
@@ -2944,8 +2944,8 @@ items:
     physical_connector: 10gbase-t
     category: data
     direction: bidirectional
-    dx_mm: 30.0
-    dy_mm: 11.5
+    dx_mm: 15.0
+    dy_mm: 14.0
     label: 10GbE SMPTE 2110 PoE++
     max_speed_gbps: 10.0
     poe_watts: 18.0
@@ -2956,8 +2956,8 @@ items:
     physical_connector: usb-c
     category: data
     direction: bidirectional
-    dx_mm: 67.0
-    dy_mm: 11.5
+    dx_mm: 33.0
+    dy_mm: 14.0
     label: USB-C Config
     max_speed_gbps: 5.0
     supported_cables:
@@ -2968,8 +2968,8 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 104.0
-    dy_mm: 11.5
+    dx_mm: 51.0
+    dy_mm: 14.0
     label: 12V DC In
     max_power_watts: 18.0
     supported_cables:
@@ -2979,8 +2979,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 67.0
-    dy_mm: 11.5
+    dx_mm: 33.0
+    dy_mm: 14.0
     label: HDMI Out
     max_bandwidth_gbps: 18.0
     supported_cables:
@@ -2988,9 +2988,9 @@ items:
 - slug: blackmagic-2110-ip-mini-ip-to-hdmi-sfp
   manufacturer: Blackmagic Design
   name: Blackmagic 2110 IP Mini IP to HDMI SFP
-  width_mm: 134.0
-  height_mm: 23.0
-  depth_mm: 92.0
+  width_mm: 66.0
+  height_mm: 28.0
+  depth_mm: 119.5
   weight_kg: 0.26
   front_svg: assets/shelf-items/blackmagic-2110-ip-mini-ip-to-hdmi-sfp/front.svg
   rear_svg: assets/shelf-items/blackmagic-2110-ip-mini-ip-to-hdmi-sfp/rear.svg
@@ -3006,8 +3006,8 @@ items:
     physical_connector: sfp+
     category: data
     direction: bidirectional
-    dx_mm: 30.0
-    dy_mm: 11.5
+    dx_mm: 15.0
+    dy_mm: 14.0
     label: 10G SFP+ SMPTE 2110
     max_speed_gbps: 10.0
     supported_cables:
@@ -3019,8 +3019,8 @@ items:
     physical_connector: usb-c
     category: data
     direction: bidirectional
-    dx_mm: 67.0
-    dy_mm: 11.5
+    dx_mm: 33.0
+    dy_mm: 14.0
     label: USB-C Config
     max_speed_gbps: 5.0
     supported_cables:
@@ -3031,8 +3031,8 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 104.0
-    dy_mm: 11.5
+    dx_mm: 51.0
+    dy_mm: 14.0
     label: 12V DC In
     max_power_watts: 18.0
     supported_cables:
@@ -3042,8 +3042,8 @@ items:
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 67.0
-    dy_mm: 11.5
+    dx_mm: 33.0
+    dy_mm: 14.0
     label: HDMI Out
     max_bandwidth_gbps: 18.0
     supported_cables:
@@ -3051,9 +3051,9 @@ items:
 - slug: blackmagic-2110-ip-mini-bidirect-12g
   manufacturer: Blackmagic Design
   name: Blackmagic 2110 IP Mini BiDirect 12G
-  width_mm: 134.0
+  width_mm: 74.0
   height_mm: 35.0
-  depth_mm: 92.0
+  depth_mm: 146.0
   weight_kg: 0.32
   front_svg: assets/shelf-items/blackmagic-2110-ip-mini-bidirect-12g/front.svg
   rear_svg: assets/shelf-items/blackmagic-2110-ip-mini-bidirect-12g/rear.svg
@@ -3069,7 +3069,7 @@ items:
     physical_connector: 10gbase-t
     category: data
     direction: bidirectional
-    dx_mm: 30.0
+    dx_mm: 16.5
     dy_mm: 17.5
     label: 10GbE SMPTE 2110 PoE++
     max_speed_gbps: 10.0
@@ -3081,7 +3081,7 @@ items:
     physical_connector: usb-c
     category: data
     direction: bidirectional
-    dx_mm: 67.0
+    dx_mm: 37.0
     dy_mm: 17.5
     label: USB-C Config
     max_speed_gbps: 5.0
@@ -3093,7 +3093,7 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 104.0
+    dx_mm: 57.5
     dy_mm: 17.5
     label: 12V DC In
     max_power_watts: 18.0
@@ -3104,7 +3104,7 @@ items:
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 26.0
+    dx_mm: 15.0
     dy_mm: 17.5
     label: 12G-SDI In
     impedance_ohms: 75.0
@@ -3117,7 +3117,7 @@ items:
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 54.0
+    dx_mm: 31.0
     dy_mm: 17.5
     label: 12G-SDI Out
     impedance_ohms: 75.0
@@ -3130,7 +3130,7 @@ items:
     physical_connector: xlr-5
     category: audio
     direction: bidirectional
-    dx_mm: 100.0
+    dx_mm: 56.0
     dy_mm: 17.5
     label: Talkback
     signal_level: mic
@@ -3140,9 +3140,9 @@ items:
 - slug: blackmagic-2110-ip-mini-bidirect-12g-sfp
   manufacturer: Blackmagic Design
   name: Blackmagic 2110 IP Mini BiDirect 12G SFP
-  width_mm: 134.0
+  width_mm: 74.0
   height_mm: 35.0
-  depth_mm: 92.0
+  depth_mm: 146.0
   weight_kg: 0.32
   front_svg: assets/shelf-items/blackmagic-2110-ip-mini-bidirect-12g-sfp/front.svg
   rear_svg: assets/shelf-items/blackmagic-2110-ip-mini-bidirect-12g-sfp/rear.svg
@@ -3158,7 +3158,7 @@ items:
     physical_connector: sfp+
     category: data
     direction: bidirectional
-    dx_mm: 30.0
+    dx_mm: 16.5
     dy_mm: 17.5
     label: 10G SFP+ SMPTE 2110
     max_speed_gbps: 10.0
@@ -3171,7 +3171,7 @@ items:
     physical_connector: usb-c
     category: data
     direction: bidirectional
-    dx_mm: 67.0
+    dx_mm: 37.0
     dy_mm: 17.5
     label: USB-C Config
     max_speed_gbps: 5.0
@@ -3183,7 +3183,7 @@ items:
     category: power
     role: power
     direction: input
-    dx_mm: 104.0
+    dx_mm: 57.5
     dy_mm: 17.5
     label: 12V DC In
     max_power_watts: 18.0
@@ -3194,7 +3194,7 @@ items:
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 26.0
+    dx_mm: 15.0
     dy_mm: 17.5
     label: 12G-SDI In
     impedance_ohms: 75.0
@@ -3207,7 +3207,7 @@ items:
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 54.0
+    dx_mm: 31.0
     dy_mm: 17.5
     label: 12G-SDI Out
     impedance_ohms: 75.0
@@ -3220,10 +3220,125 @@ items:
     physical_connector: xlr-5
     category: audio
     direction: bidirectional
-    dx_mm: 100.0
+    dx_mm: 56.0
     dy_mm: 17.5
     label: Talkback
     signal_level: mic
     balanced: true
     supported_cables:
     - audio-xlr
+- slug: blackmagic-multiview-4-hd
+  manufacturer: Blackmagic Design
+  name: Blackmagic MultiView 4 HD
+  width_mm: 134.0
+  height_mm: 22.0
+  depth_mm: 92.0
+  weight_kg: 0.242
+  front_svg: assets/shelf-items/blackmagic-multiview-4-hd/front.svg
+  rear_svg: assets/shelf-items/blackmagic-multiview-4-hd/rear.svg
+  power:
+    max_power_watts: 5.5
+    psu_count: 1
+    psu_redundant: false
+    psu_hot_swap: false
+    heat_dissipation_btu_hr: 18.8
+  ports:
+  - port_id: sdi-in-1
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 14.0
+    dy_mm: 11.0
+    label: 3G-SDI In 1
+    sdi_standard: 3g-sdi
+    av_protocol: sdi
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
+  - port_id: sdi-in-2
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 29.0
+    dy_mm: 11.0
+    label: 3G-SDI In 2
+    sdi_standard: 3g-sdi
+    av_protocol: sdi
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
+  - port_id: sdi-in-3
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 44.0
+    dy_mm: 11.0
+    label: 3G-SDI In 3
+    sdi_standard: 3g-sdi
+    av_protocol: sdi
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
+  - port_id: sdi-in-4
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 59.0
+    dy_mm: 11.0
+    label: 3G-SDI In 4
+    sdi_standard: 3g-sdi
+    av_protocol: sdi
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
+  - port_id: sdi-mv-out
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 74.0
+    dy_mm: 11.0
+    label: MultiView HD-SDI Out
+    sdi_standard: 3g-sdi
+    av_protocol: sdi
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: output
+    dx_mm: 91.0
+    dy_mm: 11.0
+    label: MultiView HDMI Out
+    max_bandwidth_gbps: 10.2
+    supported_cables:
+    - hdmi
+  - port_id: usb-config
+    face: rear
+    physical_connector: usb-a
+    category: data
+    direction: bidirectional
+    dx_mm: 107.0
+    dy_mm: 11.0
+    label: USB Setup / Updates
+    max_speed_gbps: 0.48
+    supported_cables:
+    - usb
+  - port_id: dc-in
+    face: rear
+    physical_connector: dc-barrel
+    role: power
+    category: power
+    direction: input
+    dx_mm: 122.0
+    dy_mm: 11.0
+    label: 12V DC In
+    max_power_watts: 5.5
+    supported_cables:
+    - power-dc
