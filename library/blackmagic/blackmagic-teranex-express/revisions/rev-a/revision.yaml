@@ -1,11 +1,10 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 1U 12G-SDI Standards Converter
 part_numbers:
 - W-TER-03
-notes: 1U rackmount 12G-SDI broadcast standards converter with 12G-SDI In A/B, Loop
-  A, Out A/B, optical SDI SFP, Reference BNC, 10/100 Ethernet, USB config, and internal
-  42W AC PSU.
+notes: 1U rackmount 12G-SDI broadcast standards converter with 12G-SDI In A/B, Loop A, Out A/B,
+  optical SDI SFP, Reference BNC, 10/100 Ethernet, USB config, and internal 42W AC PSU.
 u_height: 1
 is_full_depth: false
 depth_mm: 125.0
@@ -24,16 +23,76 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 48.0
+  dy_mm: 22.22
+  nx: 0.09946125
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 42.0
+- port_id: usb-config
+  face: rear
+  physical_connector: usb-a
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 75.0
+  dy_mm: 29.0
+  nx: 0.15540821
+  ny: 0.65241845
+  exit_dir: out
+  label: USB Config
+  supported_cables:
+  - usb
+- port_id: eth-mgmt
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 96.0
+  dy_mm: 28.0
+  nx: 0.1989225
+  ny: 0.62992126
+  exit_dir: out
+  label: Ethernet
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 0.1
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 120.0
+  dy_mm: 28.0
+  nx: 0.24865313
+  ny: 0.62992126
+  exit_dir: out
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
 - port_id: sdi-in-a
   face: rear
   physical_connector: bnc
   category: video
   role: interface
   direction: input
-  dx_mm: 52.0
-  dy_mm: 24.0
-  nx: 0.10774969
-  ny: 0.53993251
+  dx_mm: 138.0
+  dy_mm: 28.0
+  nx: 0.2859511
+  ny: 0.62992126
   exit_dir: out
   label: 12G-SDI In A
   supported_cables:
@@ -47,27 +106,27 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 76.0
-  dy_mm: 24.0
-  nx: 0.15748031
-  ny: 0.53993251
+  dx_mm: 156.0
+  dy_mm: 28.0
+  nx: 0.32324907
+  ny: 0.62992126
   exit_dir: out
-  label: 12G-SDI In B
+  label: 6G-SDI In B
   supported_cables:
   - sdi-12g
   - sdi-3g
   impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
+  sdi_standard: 6g-sdi
 - port_id: sdi-loop-a
   face: rear
   physical_connector: bnc
   category: video
   role: interface
   direction: output
-  dx_mm: 100.0
-  dy_mm: 24.0
-  nx: 0.20721094
-  ny: 0.53993251
+  dx_mm: 174.0
+  dy_mm: 28.0
+  nx: 0.36054704
+  ny: 0.62992126
   exit_dir: out
   label: 12G-SDI Loop A
   supported_cables:
@@ -75,16 +134,33 @@ ports:
   - sdi-3g
   impedance_ohms: 75.0
   sdi_standard: 12g-sdi
+- port_id: sdi-loop-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 192.0
+  dy_mm: 28.0
+  nx: 0.39784501
+  ny: 0.62992126
+  exit_dir: out
+  label: 6G-SDI Loop B
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
 - port_id: sdi-out-a
   face: rear
   physical_connector: bnc
   category: video
   role: interface
   direction: output
-  dx_mm: 132.0
-  dy_mm: 24.0
-  nx: 0.27351844
-  ny: 0.53993251
+  dx_mm: 210.0
+  dy_mm: 28.0
+  nx: 0.43514298
+  ny: 0.62992126
   exit_dir: out
   label: 12G-SDI Out A
   supported_cables:
@@ -98,92 +174,32 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 156.0
-  dy_mm: 24.0
-  nx: 0.32324907
-  ny: 0.53993251
+  dx_mm: 228.0
+  dy_mm: 28.0
+  nx: 0.47244094
+  ny: 0.62992126
   exit_dir: out
-  label: 12G-SDI Out B
+  label: 6G-SDI Out B
   supported_cables:
   - sdi-12g
   - sdi-3g
   impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
+  sdi_standard: 6g-sdi
 - port_id: sfp-sdi
   face: rear
   physical_connector: sfp+
   category: video
   role: interface
   direction: bidirectional
-  dx_mm: 194.0
-  dy_mm: 24.0
-  nx: 0.40198923
-  ny: 0.53993251
+  dx_mm: 250.0
+  dy_mm: 28.0
+  nx: 0.51802735
+  ny: 0.62992126
   exit_dir: out
   label: Optical 12G-SDI SFP
   supported_cables:
   - fiber-os2
   - fiber-om3-om4
-- port_id: ref-in
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 232.0
-  dy_mm: 24.0
-  nx: 0.48072938
-  ny: 0.53993251
-  exit_dir: out
-  label: Ref In
-  supported_cables:
-  - sync-coax
-  impedance_ohms: 75.0
-- port_id: eth-mgmt
-  face: rear
-  physical_connector: rj45
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 276.0
-  dy_mm: 24.0
-  nx: 0.5719022
-  ny: 0.53993251
-  exit_dir: out
-  label: Ethernet
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  max_speed_gbps: 0.1
-- port_id: usb-config
-  face: rear
-  physical_connector: usb-a
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 312.0
-  dy_mm: 24.0
-  nx: 0.64649814
-  ny: 0.53993251
-  exit_dir: out
-  label: USB Config
-  supported_cables:
-  - usb
-- port_id: ac-in
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  direction: input
-  dx_mm: 424.0
-  dy_mm: 24.0
-  nx: 0.87857439
-  ny: 0.53993251
-  exit_dir: out
-  label: AC Power In
-  supported_cables:
-  - power-ac
-  max_power_watts: 42.0
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

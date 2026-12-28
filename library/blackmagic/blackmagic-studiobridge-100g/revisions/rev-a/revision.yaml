@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — StudioBridge 100G
 release_year: 2025
@@ -22,18 +22,123 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
+- port_id: usb-1
+  face: front
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 38.0
+  dy_mm: 22.22
+  nx: 0.07874016
+  ny: 0.49988751
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+- port_id: headphone-out
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 58.0
+  dy_mm: 22.22
+  nx: 0.12018235
+  ny: 0.49988751
+  exit_dir: out
+  label: 1/4-inch Headphone Out
+  supported_cables:
+  - audio-trs
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 48.0
+  dy_mm: 22.22
+  nx: 0.09946125
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input 1
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 80.0
+  dy_mm: 22.22
+  nx: 0.16576875
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input 2
+  supported_cables:
+  - power-ac
+- port_id: eth-ctrl
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 117.0
+  dy_mm: 28.0
+  nx: 0.2424368
+  ny: 0.62992126
+  exit_dir: out
+  label: 1G Control
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+  max_speed_gbps: 1.0
+- port_id: ip-10g-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 144.0
+  dy_mm: 28.0
+  nx: 0.29838375
+  ny: 0.62992126
+  exit_dir: out
+  label: 10G Accessories Network 1
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+  av_protocol: smpte-2110
+- port_id: ip-10g-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 165.0
+  dy_mm: 28.0
+  nx: 0.34189805
+  ny: 0.62992126
+  exit_dir: out
+  label: 10G Accessories Network 2
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-net-1
   face: rear
   physical_connector: qsfp28
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 42.0
-  dy_mm: 22.22
-  nx: 0.0870286
-  ny: 0.49988751
+  dx_mm: 198.0
+  dy_mm: 28.0
+  nx: 0.41027766
+  ny: 0.62992126
   exit_dir: out
-  label: SMPTE 2110 100G Network 1
+  label: 100G 2110 IP Video Network 1
   supported_cables:
   - fiber-os2
   - fiber-om3-om4
@@ -46,48 +151,12 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 70.0
-  dy_mm: 22.22
-  nx: 0.14504766
-  ny: 0.49988751
+  dx_mm: 223.0
+  dy_mm: 28.0
+  nx: 0.4620804
+  ny: 0.62992126
   exit_dir: out
-  label: SMPTE 2110 100G Network 2
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: qsfp28-cam-1
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 104.0
-  dy_mm: 22.22
-  nx: 0.21549938
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 100G Camera 1
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: qsfp28-cam-2
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 132.0
-  dy_mm: 22.22
-  nx: 0.27351844
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 100G Camera 2
+  label: 100G 2110 IP Video Network 2
   supported_cables:
   - fiber-os2
   - fiber-om3-om4
@@ -100,17 +169,35 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 168.0
-  dy_mm: 22.22
-  nx: 0.34811438
-  ny: 0.49988751
+  dx_mm: 256.0
+  dy_mm: 28.0
+  nx: 0.53046001
+  ny: 0.62992126
   exit_dir: out
-  label: SMPTE 2110 10G SFP+ 1
+  label: 10G SFP Accessories 1
   supported_cables:
   - fiber-os2
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
+- port_id: qsfp28-cam-1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 280.0
+  dy_mm: 28.0
+  nx: 0.58019063
+  ny: 0.62992126
+  exit_dir: out
+  label: 100G 2110 IP Camera 1
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
   av_protocol: smpte-2110
 - port_id: sfp-2
   face: rear
@@ -118,109 +205,36 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 190.0
-  dy_mm: 22.22
-  nx: 0.39370079
-  ny: 0.49988751
+  dx_mm: 312.0
+  dy_mm: 28.0
+  nx: 0.64649814
+  ny: 0.62992126
   exit_dir: out
-  label: SMPTE 2110 10G SFP+ 2
+  label: 10G SFP Accessories 2
   supported_cables:
   - fiber-os2
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
   av_protocol: smpte-2110
-- port_id: ip-10g-1
+- port_id: qsfp28-cam-2
   face: rear
-  physical_connector: 10gbase-t
+  physical_connector: qsfp28
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 218.0
-  dy_mm: 22.22
-  nx: 0.45171985
-  ny: 0.49988751
+  dx_mm: 336.0
+  dy_mm: 28.0
+  nx: 0.69622876
+  ny: 0.62992126
   exit_dir: out
-  label: SMPTE 2110 10G RJ45 1
+  label: 100G 2110 IP Camera 2
   supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
   av_protocol: smpte-2110
-- port_id: ip-10g-2
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 240.0
-  dy_mm: 22.22
-  nx: 0.49730626
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 10G RJ45 2
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  av_protocol: smpte-2110
-- port_id: eth-ctrl
-  face: rear
-  physical_connector: rj45-mgmt
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 270.0
-  dy_mm: 22.22
-  nx: 0.55946954
-  ny: 0.49988751
-  exit_dir: out
-  label: 1G NMOS Control
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  - cat6a-shielded
-  max_speed_gbps: 1.0
-- port_id: usb-1
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: console
-  direction: bidirectional
-  dx_mm: 296.0
-  dy_mm: 22.22
-  nx: 0.61334438
-  ny: 0.49988751
-  exit_dir: out
-  label: USB-C Config
-  supported_cables:
-  - usb
-- port_id: psu-1
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  direction: input
-  dx_mm: 398.0
-  dy_mm: 22.22
-  nx: 0.82469954
-  ny: 0.49988751
-  exit_dir: out
-  label: AC Power Input 1
-  supported_cables:
-  - power-ac
-- port_id: psu-2
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  direction: input
-  dx_mm: 440.0
-  dy_mm: 22.22
-  nx: 0.91172814
-  ny: 0.49988751
-  exit_dir: out
-  label: AC Power Input 2
-  supported_cables:
-  - power-ac
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

@@ -1,11 +1,11 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 6U 15.6-inch Ultra HD 12G-SDI / SMPTE 2110 Monitor
 part_numbers:
 - W-HDL-10
-notes: 6U rackmount 15.6-inch Ultra HD 4K monitor with dual 12G-SDI inputs, 12G-SDI
-  loop output, optical SDI SFP, 10GBASE-T SMPTE 2110 IP video input, DB9 tally, USB-C
-  config, and dual AC C14 + 12V DC barrel inputs.
+notes: 6U rackmount 15.6-inch Ultra HD 4K monitor with dual 12G-SDI inputs, 12G-SDI loop output,
+  optical SDI SFP, 10GBASE-T SMPTE 2110 IP video input, DB9 tally, USB-C config, and dual AC
+  C14 + 12V DC barrel inputs.
 u_height: 6
 is_full_depth: false
 depth_mm: 70.0
@@ -24,18 +24,48 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
+- port_id: tally-in
+  face: rear
+  physical_connector: db9
+  category: data
+  role: interface
+  direction: input
+  dx_mm: 426.0
+  dy_mm: 40.0
+  nx: 0.88271861
+  ny: 0.14998125
+  exit_dir: out
+  label: Tally In
+  rotation_deg: 90
+- port_id: sdi-loop-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 426.0
+  dy_mm: 72.0
+  nx: 0.88271861
+  ny: 0.26996625
+  exit_dir: out
+  label: 12G-SDI Loop Out
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
 - port_id: sdi-in-1
   face: rear
   physical_connector: bnc
   category: video
   role: interface
   direction: input
-  dx_mm: 72.0
-  dy_mm: 200.0
-  nx: 0.14919188
-  ny: 0.74990626
+  dx_mm: 426.0
+  dy_mm: 92.0
+  nx: 0.88271861
+  ny: 0.34495688
   exit_dir: out
-  label: 12G-SDI In 1
+  label: 12G-SDI In A
   supported_cables:
   - sdi-12g
   - sdi-3g
@@ -47,90 +77,63 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 96.0
-  dy_mm: 200.0
-  nx: 0.1989225
-  ny: 0.74990626
+  dx_mm: 426.0
+  dy_mm: 112.0
+  nx: 0.88271861
+  ny: 0.41994751
   exit_dir: out
-  label: 12G-SDI In 2
+  label: 12G-SDI In B
   supported_cables:
   - sdi-12g
   - sdi-3g
   impedance_ohms: 75.0
   sdi_standard: 12g-sdi
-- port_id: sdi-loop-out
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 120.0
-  dy_mm: 200.0
-  nx: 0.24865313
-  ny: 0.74990626
-  exit_dir: out
-  label: 12G-SDI Loop Out
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sfp-sdi-in
-  face: rear
-  physical_connector: sfp+
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 156.0
-  dy_mm: 200.0
-  nx: 0.32324907
-  ny: 0.74990626
-  exit_dir: out
-  label: Optical 12G-SDI In
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  av_protocol: smpte-2110
 - port_id: eth-10g
   face: rear
   physical_connector: 10gbase-t
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 204.0
-  dy_mm: 200.0
-  nx: 0.42271032
-  ny: 0.74990626
+  dx_mm: 426.0
+  dy_mm: 136.0
+  nx: 0.88271861
+  ny: 0.50993626
   exit_dir: out
-  label: 10G Ethernet (SMPTE 2110)
+  label: 10G Ethernet 2110 IP In
   supported_cables:
   - cat6a-shielded
   max_speed_gbps: 10.0
   av_protocol: smpte-2110
-- port_id: tally-in
+- port_id: sfp-sdi-in
   face: rear
-  physical_connector: db9
-  category: data
+  physical_connector: sfp+
+  category: video
   role: interface
   direction: input
-  dx_mm: 256.0
-  dy_mm: 200.0
-  nx: 0.53046001
-  ny: 0.74990626
+  dx_mm: 426.0
+  dy_mm: 160.0
+  nx: 0.88271861
+  ny: 0.59992501
   exit_dir: out
-  label: Tally In
+  label: Optical Fiber 2110 IP In
+  rotation_deg: 90
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  av_protocol: smpte-2110
 - port_id: usb-c
   face: rear
   physical_connector: usb-c
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 298.0
-  dy_mm: 200.0
-  nx: 0.6174886
-  ny: 0.74990626
+  dx_mm: 426.0
+  dy_mm: 182.0
+  nx: 0.88271861
+  ny: 0.6824147
   exit_dir: out
   label: USB-C Config
+  rotation_deg: 90
   supported_cables:
   - usb
   max_speed_gbps: 5.0
@@ -140,12 +143,12 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 356.0
+  dx_mm: 426.0
   dy_mm: 200.0
-  nx: 0.73767095
+  nx: 0.88271861
   ny: 0.74990626
   exit_dir: out
-  label: 12V DC In
+  label: +12V DC In
   supported_cables:
   - power-dc
   max_power_watts: 24.0
@@ -155,10 +158,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 412.0
-  dy_mm: 200.0
-  nx: 0.85370908
-  ny: 0.74990626
+  dx_mm: 426.0
+  dy_mm: 232.0
+  nx: 0.88271861
+  ny: 0.86989126
   exit_dir: out
   label: AC Power In
   supported_cables:
