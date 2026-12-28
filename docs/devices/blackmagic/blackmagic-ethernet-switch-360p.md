@@ -35,7 +35,7 @@
 <div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>236 mm (9.3 in) · Half depth</dd></div>
-<div class="rdl-spec-item"><dt>Weight</dt><dd>3.0 kg</dd></div>
+<div class="rdl-spec-item"><dt>Weight</dt><dd>2.9 kg</dd></div>
 <div class="rdl-spec-item"><dt>Airflow</dt><dd>side-to-rear</dd></div>
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>2024</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>W-ESW-01</code></dd></div>

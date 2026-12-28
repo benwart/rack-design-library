@@ -7,8 +7,8 @@
 <div class="rdl-spec-item"><dt>Slug</dt><dd><code>blackmagic-atem-sdi-extreme-iso</code></dd></div>
 <div class="rdl-spec-item"><dt>Width</dt><dd>370 mm</dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>39.6 mm</dd></div>
-<div class="rdl-spec-item"><dt>Depth</dt><dd>136.6 mm (5.4 in)</dd></div>
-<div class="rdl-spec-item"><dt>Weight</dt><dd>1.235 kg</dd></div>
+<div class="rdl-spec-item"><dt>Depth</dt><dd>151 mm (5.9 in)</dd></div>
+<div class="rdl-spec-item"><dt>Weight</dt><dd>1.42 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>16</dd></div>
 <div class="rdl-spec-item"><dt>Power</dt><dd>36W max · 1x PSU · 122.8 BTU/hr</dd></div>
 </dl>

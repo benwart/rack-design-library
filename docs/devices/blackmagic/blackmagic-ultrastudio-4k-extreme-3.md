@@ -35,7 +35,7 @@
 <div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>2U (88.90 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>242 mm (9.5 in) · Half depth</dd></div>
-<div class="rdl-spec-item"><dt>Weight</dt><dd>3.3 kg</dd></div>
+<div class="rdl-spec-item"><dt>Weight</dt><dd>3.9 kg</dd></div>
 <div class="rdl-spec-item"><dt>Airflow</dt><dd>side-to-rear</dd></div>
 <div class="rdl-spec-item"><dt>Release Year</dt><dd>—</dd></div>
 <div class="rdl-spec-item"><dt>Part Numbers</dt><dd><code>W-DLUS-09</code></dd></div>

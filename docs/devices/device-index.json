@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "deviceCount": 119,
-  "revisionCount": 123,
-  "catalogItemCount": 115,
+  "deviceCount": 121,
+  "revisionCount": 125,
+  "catalogItemCount": 113,
   "devices": [
     {
       "manufacturer": "Blackmagic Design",
@@ -29,7 +29,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2110 IP Converter 4x12G PWR",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 234.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-06"
@@ -65,7 +65,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2110 IP Converter 8x12G SFP",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 234.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-07"
@@ -103,7 +103,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2110 IP SDI to HDMI 12G-10",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 227.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-11"
@@ -138,7 +138,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 20x12 12G-SDI 2 M/E Switcher",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 234.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-41",
@@ -174,7 +174,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 20x12 3G-SDI 2 M/E Switcher",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 181.8,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-26",
@@ -210,7 +210,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U 40x28 12G-SDI 4 M/E Switcher",
           "u_height": 2,
-          "depth_mm": 236.0,
+          "depth_mm": 337.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-42",
@@ -246,7 +246,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 4U 80x52 12G-SDI 4 M/E Flagship Switcher",
           "u_height": 4,
-          "depth_mm": 236.0,
+          "depth_mm": 227.2,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-45",
@@ -282,7 +282,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U 40x24 3G-SDI 4 M/E Switcher",
           "u_height": 2,
-          "depth_mm": 236.0,
+          "depth_mm": 231.3,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-27",
@@ -318,7 +318,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U 32x32 SMPTE 2110 100G IP Switcher",
           "u_height": 2,
-          "depth_mm": 236.0,
+          "depth_mm": 220.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-50"
@@ -353,7 +353,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 3U 64x64 SMPTE 2110 100G IP Switcher",
           "u_height": 3,
-          "depth_mm": 236.0,
+          "depth_mm": 220.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-51"
@@ -388,7 +388,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U 40x28 12G-SDI / Quad-Link 8K Switcher",
           "u_height": 2,
-          "depth_mm": 236.0,
+          "depth_mm": 336.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-APS-12",
@@ -424,7 +424,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 20-Button SMPTE 2110 Monitoring Panel",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 227.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-ABP-15"
@@ -459,7 +459,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U 40-Button SMPTE 2110 Monitoring Panel",
           "u_height": 2,
-          "depth_mm": 236.0,
+          "depth_mm": 227.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-ABP-16"
@@ -494,7 +494,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 12G-SDI / SMPTE 2110 Audio Monitor",
           "u_height": 1,
-          "depth_mm": 245.0,
+          "depth_mm": 242.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-AUD-03"
@@ -520,17 +520,17 @@
         "backup",
         "sata",
         "10gbe",
-        "1u"
+        "3u"
       ],
       "page": "devices/blackmagic/blackmagic-cloud-backup-8.md",
       "revisions": [
         {
           "rev_id": "rev-a",
           "schema_version": "1.1.0",
-          "label": "Rev A — 1U 8-Bay 3.5-inch SATA + Dual 10GbE",
-          "u_height": 1,
-          "depth_mm": 510.0,
-          "is_full_depth": true,
+          "label": "Rev A — 3U 8-Bay 3.5-inch SATA + Dual 10GbE",
+          "u_height": 3,
+          "depth_mm": 207.0,
+          "is_full_depth": false,
           "part_numbers": [
             "W-CLD-13"
           ],
@@ -564,13 +564,83 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 4-Bay 2.5-inch SATA + Quad 10GbE",
           "u_height": 1,
-          "depth_mm": 242.0,
+          "depth_mm": 205.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CLD-07"
           ],
           "port_count": 9,
           "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Cloud Store Max 24TB",
+      "slug": "blackmagic-cloud-store-max-24tb",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "nas",
+        "100gbe",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-cloud-store-max-24tb.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 24TB Flash + 100G QSFP28 + Quad 10GbE",
+          "u_height": 1,
+          "depth_mm": 235.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CLD-09"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Cloud Store Max 48TB",
+      "slug": "blackmagic-cloud-store-max-48tb",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "nas",
+        "100gbe",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-cloud-store-max-48tb.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 48TB Flash + 100G QSFP28 + Quad 10GbE",
+          "u_height": 1,
+          "depth_mm": 235.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CLD-10"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
         }
@@ -599,7 +669,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 24TB Flash + Dual 100G QSFP28 + Quad 10GbE",
           "u_height": 1,
-          "depth_mm": 420.0,
+          "depth_mm": 230.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CLD-15"
@@ -634,7 +704,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 48TB Flash + Dual 100G QSFP28 + Quad 10GbE",
           "u_height": 1,
-          "depth_mm": 420.0,
+          "depth_mm": 230.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CLD-16"
@@ -707,7 +777,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — Ethernet Switch 820",
           "u_height": 1,
-          "depth_mm": 280.0,
+          "depth_mm": 216.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-ESW-02"
@@ -741,7 +811,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)",
           "u_height": 3,
-          "depth_mm": 252.0,
+          "depth_mm": 352.0,
           "is_full_depth": false,
           "part_numbers": [
             "HYPERD/RSTEXRMK"
@@ -776,7 +846,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U Dual 100G QSFP28 SMPTE 2110 ISO Recorder",
           "u_height": 2,
-          "depth_mm": 420.0,
+          "depth_mm": 240.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-HYD-25"
@@ -811,13 +881,13 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 12G-SDI / HDMI 2.0 + 10GbE + Redundant AC",
           "u_height": 1,
-          "depth_mm": 242.0,
+          "depth_mm": 236.4,
           "is_full_depth": false,
           "part_numbers": [
             "W-HYD-14"
           ],
           "port_count": 18,
-          "drive_bay_arrays": 0,
+          "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
         }
@@ -846,13 +916,13 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 3G-SDI / HDMI 2.0 Broadcast Deck",
           "u_height": 1,
-          "depth_mm": 242.0,
+          "depth_mm": 236.4,
           "is_full_depth": false,
           "part_numbers": [
             "W-HYD-13"
           ],
           "port_count": 16,
-          "drive_bay_arrays": 0,
+          "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
         }
@@ -881,7 +951,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 4-Bay 2.5-inch SATA + 4x USB-C 10G",
           "u_height": 1,
-          "depth_mm": 170.0,
+          "depth_mm": 153.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-DOC-02"
@@ -953,7 +1023,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — SDI Expander 8x12G",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 227.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-30"
@@ -988,7 +1058,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — Smart Videohub CleanSwitch 12x12",
           "u_height": 1,
-          "depth_mm": 140.0,
+          "depth_mm": 160.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-VHS-05"
@@ -1023,7 +1093,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 3U Dual 8-inch 6G-SDI Waveform/Monitor",
           "u_height": 3,
-          "depth_mm": 65.0,
+          "depth_mm": 32.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-HDL-07"
@@ -1058,7 +1128,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 6U 15.6-inch Ultra HD 12G-SDI / SMPTE 2110 Monitor",
           "u_height": 6,
-          "depth_mm": 65.0,
+          "depth_mm": 70.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-HDL-10"
@@ -1092,7 +1162,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 3U Dual 8-inch 3G-SDI LCD Monitor",
           "u_height": 3,
-          "depth_mm": 65.0,
+          "depth_mm": 35.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-HDL-05"
@@ -1127,7 +1197,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U Half-Width SMPTE 311M Studio Fiber Converter",
           "u_height": 2,
-          "depth_mm": 240.0,
+          "depth_mm": 371.9,
           "is_full_depth": false,
           "part_numbers": [
             "W-URSA-32",
@@ -1165,7 +1235,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — StudioBridge 100G",
           "u_height": 1,
-          "depth_mm": 250.0,
+          "depth_mm": 218.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-32"
@@ -1203,7 +1273,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — StudioBridge 10G PWR",
           "u_height": 2,
-          "depth_mm": 250.0,
+          "depth_mm": 220.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-31"
@@ -1238,7 +1308,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 12G-SDI + HDMI 2.0 AV Standards Converter",
           "u_height": 1,
-          "depth_mm": 242.0,
+          "depth_mm": 125.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-TER-05"
@@ -1273,7 +1343,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 12G-SDI Standards Converter",
           "u_height": 1,
-          "depth_mm": 242.0,
+          "depth_mm": 125.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-TER-03"
@@ -1307,7 +1377,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width)",
           "u_height": 1,
-          "depth_mm": 190.0,
+          "depth_mm": 213.0,
           "is_full_depth": false,
           "part_numbers": [
             "CONVNTRM/YA/RSH"
@@ -1342,7 +1412,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 12G-SDI Real-Time 4K Compositor",
           "u_height": 1,
-          "depth_mm": 242.0,
+          "depth_mm": 234.3,
           "is_full_depth": false,
           "part_numbers": [
             "W-ULTM-15"
@@ -1377,7 +1447,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 2U 12G-SDI Real-Time 8K Compositor",
           "u_height": 2,
-          "depth_mm": 242.0,
+          "depth_mm": 338.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-ULTM-16"
@@ -1446,7 +1516,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 1U 6-Sub-Bay Universal Carrier (1/3, 1/2, 2/3 Width)",
           "u_height": 1,
-          "depth_mm": 225.0,
+          "depth_mm": 274.0,
           "is_full_depth": false,
           "part_numbers": [
             "CONVNTRM/YA/RSU"
@@ -1482,7 +1552,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — UpDownCross 100G",
           "u_height": 1,
-          "depth_mm": 236.0,
+          "depth_mm": 218.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-CONIP-20"
@@ -1553,7 +1623,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — Videohub 120x120 12G",
           "u_height": 6,
-          "depth_mm": 266.0,
+          "depth_mm": 242.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-VHS-10"
@@ -1695,7 +1765,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — Videohub Master Control Pro",
           "u_height": 1,
-          "depth_mm": 117.0,
+          "depth_mm": 117.92,
           "is_full_depth": false,
           "part_numbers": [
             "W-VHB-08"
@@ -1931,7 +2001,7 @@
           "schema_version": "1.1.0",
           "label": "Rev A — 12x3.5\" LFF + Dual 10GbE",
           "u_height": 2,
-          "depth_mm": 647.0,
+          "depth_mm": 630.0,
           "is_full_depth": true,
           "part_numbers": [
             "SSG-6029P-E1CR12L"
@@ -1946,7 +2016,7 @@
           "schema_version": "1.1.0",
           "label": "Rev B — 12x3.5\" LFF + Rear 2x2.5\" NVMe & Dual SFP+",
           "u_height": 2,
-          "depth_mm": 647.0,
+          "depth_mm": 630.0,
           "is_full_depth": true,
           "part_numbers": [
             "SSG-6029P-E1CR12L-NVME",
@@ -2970,7 +3040,7 @@
             "UNAS-Pro"
           ],
           "port_count": 4,
-          "drive_bay_arrays": 1,
+          "drive_bay_arrays": 2,
           "pcie_slots": 0,
           "module_bays": 0
         }

@@ -45,7 +45,7 @@ def test_library_list_and_validate_on_sample_library(
     _run_cli(["library", "list", "--library-dir", str(SAMPLE_LIBRARY), "--json"])
     payload = json.loads(capsys.readouterr().out)
     slugs = [entry["slug"] for entry in payload]
-    assert len(slugs) == 119
+    assert len(slugs) == 121
     assert slugs == sorted(slugs)
     for expected_slug in (
         "dell-poweredge-r640",
@@ -97,7 +97,7 @@ def test_library_list_and_validate_on_sample_library(
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out
-    assert "Checked 119 device(s), 123 revision(s), 115 catalog item(s), 0 issue(s)." in val_out
+    assert "Checked 121 device(s), 125 revision(s), 113 catalog item(s), 0 issue(s)." in val_out
 
 
 def test_library_validate_exits_nonzero_on_invalid_library(tmp_path: Path) -> None:
@@ -297,11 +297,11 @@ def test_faceplate_render_svg_rasterize_and_export_rack_design(tmp_path: Path) -
         ]
     )
     index = json.loads((bundle_dir / "index.json").read_text(encoding="utf-8"))
-    assert len(index["devices"]) == 123
+    assert len(index["devices"]) == 125
     assert index["catalog"]["drives"]["count"] == 3
     assert index["catalog"]["cards"]["count"] == 25
-    assert index["catalog"]["modules"]["count"] == 46
-    assert index["catalog"]["shelfItems"]["count"] == 29
+    assert index["catalog"]["modules"]["count"] == 43
+    assert index["catalog"]["shelfItems"]["count"] == 30
     assert index["catalog"]["adapters"]["count"] == 3
     assert index["catalog"]["cables"]["count"] == 5
     assert index["catalog"]["zeroUPdus"]["count"] == 2

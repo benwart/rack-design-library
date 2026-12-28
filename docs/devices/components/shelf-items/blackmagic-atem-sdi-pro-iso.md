@@ -7,8 +7,8 @@
 <div class="rdl-spec-item"><dt>Slug</dt><dd><code>blackmagic-atem-sdi-pro-iso</code></dd></div>
 <div class="rdl-spec-item"><dt>Width</dt><dd>237.5 mm</dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>35 mm</dd></div>
-<div class="rdl-spec-item"><dt>Depth</dt><dd>103.5 mm (4.1 in)</dd></div>
-<div class="rdl-spec-item"><dt>Weight</dt><dd>0.55 kg</dd></div>
+<div class="rdl-spec-item"><dt>Depth</dt><dd>118.8 mm (4.7 in)</dd></div>
+<div class="rdl-spec-item"><dt>Weight</dt><dd>0.68 kg</dd></div>
 <div class="rdl-spec-item"><dt>Ports</dt><dd>11</dd></div>
 <div class="rdl-spec-item"><dt>Power</dt><dd>36W max · 1x PSU · 122.8 BTU/hr</dd></div>
 </dl>
