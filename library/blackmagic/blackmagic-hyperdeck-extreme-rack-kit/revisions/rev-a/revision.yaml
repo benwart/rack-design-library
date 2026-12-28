@@ -1,0 +1,45 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)
+release_year: 2019
+part_numbers:
+- HYPERD/RSTEXRMK
+notes: 3U EIA-310 carrier kit with two 210.0 mm x 132.0 mm half-width bays for HyperDeck
+  Extreme 4K/8K HDR and HyperDeck Extreme Control. Includes one half-width blanking
+  panel.
+u_height: 3
+is_full_depth: false
+depth_mm: 252.0
+weight_kg: 2.2
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports: []
+drive_bay_arrays: []
+module_bays:
+- id: bay-1
+  width_mm: 210.0
+  height_mm: 132.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - bmd-3u-half
+  face: both
+  bay_kind: interface
+- id: bay-2
+  width_mm: 210.0
+  height_mm: 132.0
+  max_bay_span: 1
+  accepted_form_factors:
+  - bmd-3u-half
+  face: both
+  bay_kind: interface

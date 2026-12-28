@@ -1,0 +1,17 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: HyperDeck Extreme Rack Kit
+slug: blackmagic-hyperdeck-extreme-rack-kit
+default_revision: rev-a
+summary: 3U 19-inch rack mount kit housing up to two half-width HyperDeck Extreme
+  4K/8K HDR decks or HyperDeck Extreme Control units.
+tags:
+- rack-shelf
+- carrier-tray
+- modular
+- 3u
+- blackmagic
+sources:
+- label: Blackmagic HyperDeck Extreme Product Page
+  url: https://www.blackmagicdesign.com/products/hyperdeckextreme

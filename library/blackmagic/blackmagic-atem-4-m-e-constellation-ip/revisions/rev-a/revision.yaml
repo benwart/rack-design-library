@@ -1,0 +1,233 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2U 32x32 SMPTE 2110 100G IP Switcher
+release_year: 2025
+part_numbers:
+- W-APS-50
+notes: 2U 4 M/E SMPTE ST 2110 IP switcher supporting 32 IP video inputs and 32 IP
+  video outputs over dual redundant 100G QSFP28 ports, with front/rear USB-C, front
+  6.35mm headphone jack and speaker, and dual 250W AC power supplies.
+u_height: 2
+is_full_depth: false
+depth_mm: 236.0
+weight_kg: 5.8
+airflow: left-to-right
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: headphone-trs
+  face: front
+  physical_connector: trs
+  role: interface
+  dx_mm: 422.0
+  dy_mm: 56.0
+  nx: 0.87443017
+  ny: 0.62992126
+  exit_dir: out
+  category: audio
+  direction: output
+  label: Headphones 6.35mm
+  supported_cables:
+  - audio-trs
+- port_id: usb-c-front
+  face: front
+  physical_connector: usb-c
+  role: interface
+  dx_mm: 446.0
+  dy_mm: 56.0
+  nx: 0.9241608
+  ny: 0.62992126
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: Front USB-C
+  supported_cables:
+  - usb
+- port_id: qsfp28-2110-1
+  face: rear
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 56.0
+  dy_mm: 44.45
+  nx: 0.11603813
+  ny: 0.5
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: SMPTE 2110 100G Primary
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: qsfp28-2110-2
+  face: rear
+  physical_connector: qsfp28
+  role: interface
+  dx_mm: 90.0
+  dy_mm: 44.45
+  nx: 0.18648985
+  ny: 0.5
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: SMPTE 2110 100G Secondary
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: sdi-mv-1
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 142.0
+  dy_mm: 34.0
+  nx: 0.29423954
+  ny: 0.38245219
+  exit_dir: out
+  category: video
+  direction: output
+  label: 12G-SDI Multiview 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-mv-2
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 158.0
+  dy_mm: 34.0
+  nx: 0.32739329
+  ny: 0.38245219
+  exit_dir: out
+  category: video
+  direction: output
+  label: 12G-SDI Multiview 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 142.0
+  dy_mm: 56.0
+  nx: 0.29423954
+  ny: 0.62992126
+  exit_dir: out
+  category: video
+  direction: input
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: ref-out
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 158.0
+  dy_mm: 56.0
+  nx: 0.32739329
+  ny: 0.62992126
+  exit_dir: out
+  category: video
+  direction: output
+  label: Ref Out
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: eth-ctrl-1
+  face: rear
+  physical_connector: rj45
+  role: interface
+  dx_mm: 210.0
+  dy_mm: 44.45
+  nx: 0.43514298
+  ny: 0.5
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: Ethernet Control 1
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 1.0
+- port_id: eth-ctrl-2
+  face: rear
+  physical_connector: rj45
+  role: interface
+  dx_mm: 234.0
+  dy_mm: 44.45
+  nx: 0.4848736
+  ny: 0.5
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: Ethernet Control 2
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 1.0
+- port_id: usb-c-rear
+  face: rear
+  physical_connector: usb-c
+  role: interface
+  dx_mm: 264.0
+  dy_mm: 44.45
+  nx: 0.54703688
+  ny: 0.5
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: Rear USB-C
+  supported_cables:
+  - usb
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 384.0
+  dy_mm: 44.45
+  nx: 0.79569001
+  ny: 0.5
+  exit_dir: out
+  category: power
+  direction: input
+  label: AC Power 1
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 430.0
+  dy_mm: 44.45
+  nx: 0.89100705
+  ny: 0.5
+  exit_dir: out
+  category: power
+  direction: input
+  label: AC Power 2
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+power:
+  max_power_watts: 250.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: ATEM 4 M/E Constellation IP
+slug: blackmagic-atem-4-m-e-constellation-ip
+default_revision: rev-a
+summary: 2U SMPTE ST 2110 IP live production switcher (32x32 IP video) with dual 100G
+  QSFP28 ST 2022-7 ports, 12G-SDI multiview, and dual redundant AC power.
+tags:
+- atem
+- switcher
+- smpte-2110
+- qsfp28
+- 2u
+- blackmagic
+sources:
+- label: ATEM Constellation IP Product Page
+  url: https://www.blackmagicdesign.com/products/atemconstellationip
+- label: ATEM 4 M/E Constellation IP Tech Specs
+  url: https://www.blackmagicdesign.com/products/atemconstellationip/techspecs/W-APS-50

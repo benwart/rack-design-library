@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Blackmagic Studio Fiber Converter
+slug: blackmagic-studio-fiber-converter
+default_revision: rev-a
+summary: 2U half-width studio-side SMPTE 311M hybrid fiber converter delivering 12G-SDI,
+  3x return feeds, 4x XLR audio, talkback, tally, and camera power over fiber.
+tags:
+- fiber
+- smpte-311m
+- 12g-sdi
+- 2u
+- half-width
+- blackmagic
+sources:
+- label: Blackmagic Fiber Converters Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicfiberconverters
+- label: Blackmagic Studio Fiber Converter Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicfiberconverters/techspecs/W-URSA-32

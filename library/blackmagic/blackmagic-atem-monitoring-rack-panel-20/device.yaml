@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: ATEM Monitoring Rack Panel 20
+slug: blackmagic-atem-monitoring-rack-panel-20
+default_revision: rev-a
+summary: 1U 20-button broadcast monitoring and talkback rack panel with 12G-SDI, HDMI
+  2.0, SMPTE 2110 10G IP, XLR audio, and dual redundant AC power.
+tags:
+- atem
+- monitoring
+- broadcast
+- 1u
+- blackmagic
+- smpte-2110
+sources:
+- label: ATEM Constellation IP Product Page
+  url: https://www.blackmagicdesign.com/products/atemconstellationip
+- label: ATEM Monitoring Rack Panel 20 Tech Specs
+  url: https://www.blackmagicdesign.com/products/atemconstellationip/techspecs/W-ABP-15

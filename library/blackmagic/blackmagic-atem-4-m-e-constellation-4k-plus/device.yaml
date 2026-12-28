@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: ATEM 4 M/E Constellation 4K Plus
+slug: blackmagic-atem-4-m-e-constellation-4k-plus
+default_revision: rev-a
+summary: 4U flagship Ultra HD live production switcher with 80x 12G-SDI inputs, 52x
+  12G-SDI outputs, 6x MADI BNCs, XLR timecode, and dual 400W AC power.
+tags:
+- atem
+- switcher
+- 12g-sdi
+- 4k
+- 4u
+- blackmagic
+sources:
+- label: ATEM Constellation Product Page
+  url: https://www.blackmagicdesign.com/products/atemconstellation
+- label: ATEM 4 M/E Constellation 4K Plus Tech Specs
+  url: https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-45

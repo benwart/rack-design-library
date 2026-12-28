@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: ATEM Constellation 8K
+slug: blackmagic-atem-constellation-8k
+default_revision: rev-a
+summary: 2U Ultra HD and 8K live production switcher with 40x 12G-SDI inputs, 28x
+  12G-SDI outputs, MADI audio, talkback, and dual redundant AC power.
+tags:
+- atem
+- switcher
+- 12g-sdi
+- 8k
+- 2u
+- blackmagic
+sources:
+- label: ATEM Constellation 8K Product Page
+  url: https://www.blackmagicdesign.com/products/atemconstellation8k
+- label: ATEM Constellation 8K Tech Specs
+  url: https://www.blackmagicdesign.com/products/atemconstellation8k/techspecs/W-APS-12

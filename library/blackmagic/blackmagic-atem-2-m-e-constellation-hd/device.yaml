@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: ATEM 2 M/E Constellation HD
+slug: blackmagic-atem-2-m-e-constellation-hd
+default_revision: rev-a
+summary: 1U 2 M/E HD live production switcher with 20x 3G-SDI inputs, 12x 3G-SDI outputs,
+  Fairlight audio mixer, talkback, and built-in control panel.
+tags:
+- atem
+- switcher
+- 3g-sdi
+- hd
+- 1u
+- blackmagic
+sources:
+- label: ATEM Constellation Product Page
+  url: https://www.blackmagicdesign.com/products/atemconstellation
+- label: ATEM 2 M/E Constellation HD Tech Specs
+  url: https://www.blackmagicdesign.com/products/atemconstellation/techspecs/W-APS-26

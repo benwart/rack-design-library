@@ -1,0 +1,303 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2U Half-Width SMPTE 311M Studio Fiber Converter
+release_year: 2018
+part_numbers:
+- W-URSA-32
+- CONVNTRM/MB/SFC
+notes: 2U half-width (210.0 mm) studio-side SMPTE 311M fiber converter with 5-inch
+  front LCD monitor, 2x 12G-SDI outputs, 3x 12G-SDI return inputs, 4x XLR-3 audio
+  outputs, DB25 talkback/tally, SFP, Ethernet, USB-C, and 100-240V AC power.
+u_height: 2
+is_full_depth: false
+depth_mm: 240.0
+weight_kg: 3.8
+width_mm: 210.0
+mount_kit:
+  style: rack-ears
+  spans_full_width: false
+  ear_side: both
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: smpte-fiber-1
+  face: rear
+  physical_connector: smpte-311m
+  role: interface
+  dx_mm: 158.0
+  dy_mm: 26.0
+  nx: 0.32739329
+  ny: 0.29246344
+  exit_dir: out
+  category: video
+  direction: bidirectional
+  label: SMPTE 311M Hybrid Fiber
+  supported_cables:
+  - smpte-fiber
+- port_id: sdi-out-1
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 188.0
+  dy_mm: 18.0
+  nx: 0.38955657
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: output
+  label: 12G-SDI Main Out 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-2
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 202.0
+  dy_mm: 18.0
+  nx: 0.4185661
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: output
+  label: 12G-SDI Main Out 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-ret-1
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 216.0
+  dy_mm: 18.0
+  nx: 0.44757563
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: input
+  label: 12G-SDI Return 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-ret-2
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 230.0
+  dy_mm: 18.0
+  nx: 0.47658516
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: input
+  label: 12G-SDI Return 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-ret-3
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 244.0
+  dy_mm: 18.0
+  nx: 0.5055947
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: input
+  label: 12G-SDI Return 3
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 258.0
+  dy_mm: 18.0
+  nx: 0.53460423
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: input
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: ref-out
+  face: rear
+  physical_connector: bnc
+  role: interface
+  dx_mm: 272.0
+  dy_mm: 18.0
+  nx: 0.56361376
+  ny: 0.20247469
+  exit_dir: out
+  category: video
+  direction: output
+  label: Ref Out
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: xlr-audio-1
+  face: rear
+  physical_connector: xlr-3
+  role: interface
+  dx_mm: 192.0
+  dy_mm: 46.0
+  nx: 0.39784501
+  ny: 0.51743532
+  exit_dir: out
+  category: audio
+  direction: output
+  label: Audio Out 1
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-audio-2
+  face: rear
+  physical_connector: xlr-3
+  role: interface
+  dx_mm: 218.0
+  dy_mm: 46.0
+  nx: 0.45171985
+  ny: 0.51743532
+  exit_dir: out
+  category: audio
+  direction: output
+  label: Audio Out 2
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-audio-3
+  face: rear
+  physical_connector: xlr-3
+  role: interface
+  dx_mm: 244.0
+  dy_mm: 46.0
+  nx: 0.5055947
+  ny: 0.51743532
+  exit_dir: out
+  category: audio
+  direction: output
+  label: Audio Out 3
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-audio-4
+  face: rear
+  physical_connector: xlr-3
+  role: interface
+  dx_mm: 270.0
+  dy_mm: 46.0
+  nx: 0.55946954
+  ny: 0.51743532
+  exit_dir: out
+  category: audio
+  direction: output
+  label: Audio Out 4
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: gpi-tally-db25
+  face: rear
+  physical_connector: db25
+  role: interface
+  dx_mm: 182.0
+  dy_mm: 72.0
+  nx: 0.37712391
+  ny: 0.80989876
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: GPI / Tally / Talkback
+- port_id: sfp-data
+  face: rear
+  physical_connector: sfp
+  role: interface
+  dx_mm: 234.0
+  dy_mm: 72.0
+  nx: 0.4848736
+  ny: 0.80989876
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: 1G SFP Optical
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  max_speed_gbps: 1.0
+- port_id: eth-ctrl
+  face: rear
+  physical_connector: rj45
+  role: interface
+  dx_mm: 258.0
+  dy_mm: 72.0
+  nx: 0.53460423
+  ny: 0.80989876
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: Ethernet Control
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 1.0
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  role: interface
+  dx_mm: 280.0
+  dy_mm: 72.0
+  nx: 0.58019063
+  ny: 0.80989876
+  exit_dir: out
+  category: data
+  direction: bidirectional
+  label: USB-C
+  supported_cables:
+  - usb
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  role: power
+  dx_mm: 318.0
+  dy_mm: 56.0
+  nx: 0.65893079
+  ny: 0.62992126
+  exit_dir: out
+  category: power
+  direction: input
+  label: AC Power
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+power:
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
