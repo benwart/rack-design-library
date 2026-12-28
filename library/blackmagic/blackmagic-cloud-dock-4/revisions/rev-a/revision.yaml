@@ -1,10 +1,10 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 1U 4-Bay 2.5-inch SATA + Quad 10GbE
 part_numbers:
 - W-CLD-07
-notes: 1U rackmount 4-bay 2.5-inch SATA SSD network dock with 4x 10GBASE-T ports,
-  1x 1GbE port, HDMI status monitor output, 2x USB-C ports, and internal 60W AC PSU.
+notes: 1U rackmount 4-bay 2.5-inch U.2/SSD/HDD network dock with 4x 10GBASE-T Ethernet,
+  USB-C Ethernet, HDMI monitor output, and internal 60W AC PSU.
 u_height: 1
 is_full_depth: false
 depth_mm: 205.0
@@ -23,141 +23,87 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: eth-10g-1
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 60.0
-  dy_mm: 24.0
-  nx: 0.12432656
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 1
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-10g-2
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 84.0
-  dy_mm: 24.0
-  nx: 0.17405719
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 2
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-10g-3
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 108.0
-  dy_mm: 24.0
-  nx: 0.22378782
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 3
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-10g-4
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 132.0
-  dy_mm: 24.0
-  nx: 0.27351844
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 4
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-1g
-  face: rear
-  physical_connector: 1000base-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 162.0
-  dy_mm: 24.0
-  nx: 0.33568172
-  ny: 0.53993251
-  exit_dir: out
-  label: 1G Ethernet
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  max_speed_gbps: 1.0
-- port_id: hdmi-out
-  face: rear
-  physical_connector: hdmi
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 210.0
-  dy_mm: 24.0
-  nx: 0.43514298
-  ny: 0.53993251
-  exit_dir: out
-  label: HDMI Monitor Out
-  supported_cables:
-  - hdmi
-- port_id: usb-c-1
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 252.0
-  dy_mm: 24.0
-  nx: 0.52217157
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C 1
-  supported_cables:
-  - usb
-  max_speed_gbps: 5.0
-- port_id: usb-c-2
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 280.0
-  dy_mm: 24.0
-  nx: 0.58019063
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C 2
-  supported_cables:
-  - usb
-  max_speed_gbps: 5.0
 - port_id: ac-in
+  label: AC Power Input
   face: rear
   physical_connector: c14
+  dx_mm: 46.0
+  dy_mm: 22.23
   category: power
-  role: power
   direction: input
-  dx_mm: 424.0
-  dy_mm: 24.0
-  nx: 0.87857439
-  ny: 0.53993251
-  exit_dir: out
-  label: AC Power In
+  rotation_deg: 90
   supported_cables:
   - power-ac
   max_power_watts: 60.0
+- port_id: eth-10g-1
+  label: 10G Ethernet 1
+  face: rear
+  physical_connector: 10gbase-t
+  dx_mm: 76.0
+  dy_mm: 26.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: eth-10g-2
+  label: 10G Ethernet 2
+  face: rear
+  physical_connector: 10gbase-t
+  dx_mm: 97.0
+  dy_mm: 26.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: eth-10g-3
+  label: 10G Ethernet 3
+  face: rear
+  physical_connector: 10gbase-t
+  dx_mm: 118.0
+  dy_mm: 26.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: eth-10g-4
+  label: 10G Ethernet 4
+  face: rear
+  physical_connector: 10gbase-t
+  dx_mm: 139.0
+  dy_mm: 26.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+- port_id: usb-c
+  label: Ethernet via USB-C
+  face: rear
+  physical_connector: usb-c
+  dx_mm: 165.0
+  dy_mm: 28.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: hdmi-out
+  label: HDMI Monitor Out
+  face: rear
+  physical_connector: hdmi
+  dx_mm: 190.0
+  dy_mm: 27.0
+  category: video
+  direction: output
+  supported_cables:
+  - hdmi
 drive_bay_arrays:
 - id: front-sata-25
   face: front

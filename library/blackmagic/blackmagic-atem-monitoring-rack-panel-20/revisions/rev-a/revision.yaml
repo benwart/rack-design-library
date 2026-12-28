@@ -1,12 +1,12 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 1U 20-Button SMPTE 2110 Monitoring Panel
 release_year: 2025
 part_numbers:
 - W-ABP-15
-notes: 1U monitoring rack panel with 20 backlit buttons, front XLR-5 talkback, 6.35mm
-  headphone jack, dual 12G-SDI outputs, HDMI 2.0 input, dual 10G SMPTE 2110 Ethernet,
-  and redundant dual IEC C14 power supplies.
+notes: 1U monitoring rack panel with 20 backlit buttons, front XLR-5 talkback, LCD
+  preview screen, dual 12G-SDI outputs, HDMI 4K output, dual 10G SMPTE 2110 Ethernet,
+  1G control, USB-C, and redundant dual IEC C14 power supplies.
 u_height: 1
 is_full_depth: false
 depth_mm: 227.0
@@ -26,203 +26,121 @@ variants:
       provenance: derived-svg
 ports:
 - port_id: talkback-xlr5
+  label: Talkback Headset
   face: front
   physical_connector: xlr-5
-  role: interface
-  dx_mm: 36.0
-  dy_mm: 22.2
-  nx: 0.07459594
-  ny: 0.49943757
-  exit_dir: out
+  dx_mm: 48.0
+  dy_mm: 22.23
   category: audio
   direction: bidirectional
-  label: Talkback
   supported_cables:
   - audio-xlr
-- port_id: headphone-trs
-  face: front
-  physical_connector: trs
-  role: interface
-  dx_mm: 56.0
-  dy_mm: 22.2
-  nx: 0.11603813
-  ny: 0.49943757
-  exit_dir: out
-  category: audio
-  direction: output
-  label: Headphones 6.35mm
-  supported_cables:
-  - audio-trs
-- port_id: usb-c-setup
-  face: front
-  physical_connector: usb-c
-  role: interface
-  dx_mm: 446.0
-  dy_mm: 22.2
-  nx: 0.9241608
-  ny: 0.49943757
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: USB-C Setup
-  supported_cables:
-  - usb
-- port_id: sdi-out-1
-  face: rear
-  physical_connector: bnc
-  role: interface
-  dx_mm: 42.0
-  dy_mm: 22.2
-  nx: 0.0870286
-  ny: 0.49943757
-  exit_dir: out
-  category: video
-  direction: output
-  label: 12G-SDI Out 1
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-out-2
-  face: rear
-  physical_connector: bnc
-  role: interface
-  dx_mm: 58.0
-  dy_mm: 22.2
-  nx: 0.12018235
-  ny: 0.49943757
-  exit_dir: out
-  category: video
-  direction: output
-  label: 12G-SDI Out 2
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: hdmi-in-1
-  face: rear
-  physical_connector: hdmi
-  role: interface
-  dx_mm: 86.0
-  dy_mm: 22.2
-  nx: 0.17820141
-  ny: 0.49943757
-  exit_dir: out
-  category: video
-  direction: input
-  label: HDMI 2.0 In
-  supported_cables:
-  - hdmi
-- port_id: xlr-out-l
-  face: rear
-  physical_connector: xlr-3
-  role: interface
-  dx_mm: 126.0
-  dy_mm: 22.2
-  nx: 0.26108579
-  ny: 0.49943757
-  exit_dir: out
-  category: audio
-  direction: output
-  label: Monitor Out L
-  supported_cables:
-  - audio-xlr
-  signal_level: line
+  signal_level: mic
   balanced: true
-- port_id: xlr-out-r
-  face: rear
-  physical_connector: xlr-3
-  role: interface
-  dx_mm: 154.0
-  dy_mm: 22.2
-  nx: 0.31910485
-  ny: 0.49943757
-  exit_dir: out
-  category: audio
-  direction: output
-  label: Monitor Out R
-  supported_cables:
-  - audio-xlr
-  signal_level: line
-  balanced: true
-- port_id: eth-2110-1
-  face: rear
-  physical_connector: 10gbase-t
-  role: interface
-  dx_mm: 204.0
-  dy_mm: 22.2
-  nx: 0.42271032
-  ny: 0.49943757
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: SMPTE 2110 10G 1
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  av_protocol: smpte-2110
-- port_id: eth-2110-2
-  face: rear
-  physical_connector: 10gbase-t
-  role: interface
-  dx_mm: 226.0
-  dy_mm: 22.2
-  nx: 0.46829673
-  ny: 0.49943757
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: SMPTE 2110 10G 2
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  av_protocol: smpte-2110
-- port_id: eth-ctrl
-  face: rear
-  physical_connector: rj45
-  role: interface
-  dx_mm: 252.0
-  dy_mm: 22.2
-  nx: 0.52217157
-  ny: 0.49943757
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: Ethernet Control
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  max_speed_gbps: 1.0
 - port_id: psu-1
+  label: AC Power 1
   face: rear
   physical_connector: c14
-  role: power
-  dx_mm: 386.0
-  dy_mm: 22.2
-  nx: 0.79983423
-  ny: 0.49943757
-  exit_dir: out
+  dx_mm: 48.0
+  dy_mm: 22.23
   category: power
   direction: input
-  label: AC Power 1
   supported_cables:
   - power-ac
 - port_id: psu-2
+  label: AC Power 2
   face: rear
   physical_connector: c14
-  role: power
-  dx_mm: 430.0
-  dy_mm: 22.2
-  nx: 0.89100705
-  ny: 0.49943757
-  exit_dir: out
+  dx_mm: 80.0
+  dy_mm: 22.23
   category: power
   direction: input
-  label: AC Power 2
   supported_cables:
   - power-ac
+- port_id: usb-c
+  label: USB-C
+  face: rear
+  physical_connector: usb-c
+  dx_mm: 109.0
+  dy_mm: 29.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: eth-ctrl
+  label: 1G Control
+  face: rear
+  physical_connector: rj45
+  dx_mm: 128.0
+  dy_mm: 26.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: eth-2110-1
+  label: Network 1 (10G 2110 IP)
+  face: rear
+  physical_connector: 10gbase-t
+  dx_mm: 154.0
+  dy_mm: 26.0
+  category: video
+  direction: bidirectional
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+  av_protocol: smpte-2110
+- port_id: eth-2110-2
+  label: Network 2 (10G 2110 IP)
+  face: rear
+  physical_connector: 10gbase-t
+  dx_mm: 175.0
+  dy_mm: 26.0
+  category: video
+  direction: bidirectional
+  supported_cables:
+  - cat6a-shielded
+  - cat6a-utp
+  max_speed_gbps: 10.0
+  av_protocol: smpte-2110
+- port_id: sdi-out-1
+  label: 12G-SDI Out 1
+  face: rear
+  physical_connector: bnc
+  dx_mm: 200.0
+  dy_mm: 26.0
+  category: video
+  direction: output
+  supported_cables:
+  - sdi-12g
+  sdi_standard: 12g-sdi
+  impedance_ohms: 75
+  av_protocol: sdi
+- port_id: sdi-out-2
+  label: 12G-SDI Out 2
+  face: rear
+  physical_connector: bnc
+  dx_mm: 218.0
+  dy_mm: 26.0
+  category: video
+  direction: output
+  supported_cables:
+  - sdi-12g
+  sdi_standard: 12g-sdi
+  impedance_ohms: 75
+  av_protocol: sdi
+- port_id: hdmi-out-1
+  label: HDMI 4K Out
+  face: rear
+  physical_connector: hdmi
+  dx_mm: 242.0
+  dy_mm: 29.0
+  category: video
+  direction: output
+  supported_cables:
+  - hdmi
 drive_bay_arrays: []
 power:
   psu_count: 2

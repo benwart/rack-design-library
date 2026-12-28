@@ -14,7 +14,5 @@ tags:
 - 10gbe
 - 3u
 sources:
-- label: Blackmagic Cloud Backup Product Page
-  url: https://www.blackmagicdesign.com/products/blackmagiccloudbackup
 - label: Blackmagic Cloud Backup 8 Tech Specs (W-CLD-13)
   url: https://www.blackmagicdesign.com/products/blackmagiccloudbackup/techspecs/W-CLD-13

@@ -1,10 +1,10 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 1U 24TB Flash + Dual 100G QSFP28 + Quad 10GbE
 part_numbers:
 - W-CLD-15
-notes: 1U rackmount 24TB NVMe flash network storage appliance with dual 100G QSFP28,
-  4x 10GBASE-T, 3G-SDI and HDMI status monitor outputs, USB-C config, and dual redundant
+notes: 1U rackmount 24TB NVMe flash network storage appliance with front USB-C, dual
+  100G QSFP28, 1G management Ethernet, dual SDI & HDMI monitor outputs, and dual redundant
   AC PSUs.
 u_height: 1
 is_full_depth: false
@@ -24,173 +24,108 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: qsfp28-1
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 54.0
-  dy_mm: 24.0
-  nx: 0.11189391
-  ny: 0.53993251
-  exit_dir: out
-  label: 100G Ethernet 1
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-- port_id: qsfp28-2
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 88.0
-  dy_mm: 24.0
-  nx: 0.18234563
-  ny: 0.53993251
-  exit_dir: out
-  label: 100G Ethernet 2
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-- port_id: eth-10g-1
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 130.0
-  dy_mm: 24.0
-  nx: 0.26937422
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 1
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-10g-2
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 154.0
-  dy_mm: 24.0
-  nx: 0.31910485
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 2
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-10g-3
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 178.0
-  dy_mm: 24.0
-  nx: 0.36883547
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 3
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: eth-10g-4
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 202.0
-  dy_mm: 24.0
-  nx: 0.4185661
-  ny: 0.53993251
-  exit_dir: out
-  label: 10G Ethernet 4
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-- port_id: sdi-out
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 242.0
-  dy_mm: 24.0
-  nx: 0.50145048
-  ny: 0.53993251
-  exit_dir: out
-  label: 3G-SDI Monitor Out
-  supported_cables:
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 3g-sdi
-- port_id: hdmi-out
-  face: rear
-  physical_connector: hdmi
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 272.0
-  dy_mm: 24.0
-  nx: 0.56361376
-  ny: 0.53993251
-  exit_dir: out
-  label: HDMI Monitor Out
-  supported_cables:
-  - hdmi
-- port_id: usb-c
-  face: rear
+- port_id: usb-c-front
+  label: USB-C
+  face: front
   physical_connector: usb-c
+  dx_mm: 42.0
+  dy_mm: 22.23
   category: data
-  role: interface
   direction: bidirectional
-  dx_mm: 306.0
-  dy_mm: 24.0
-  nx: 0.63406548
-  ny: 0.53993251
-  exit_dir: out
-  label: USB-C Config
   supported_cables:
   - usb
   max_speed_gbps: 5.0
 - port_id: ac-in-1
+  label: AC Power 1
   face: rear
   physical_connector: c14
+  dx_mm: 48.0
+  dy_mm: 22.23
   category: power
-  role: power
   direction: input
-  dx_mm: 376.0
-  dy_mm: 24.0
-  nx: 0.77911314
-  ny: 0.53993251
-  exit_dir: out
-  label: AC Power In 1
   supported_cables:
   - power-ac
 - port_id: ac-in-2
+  label: AC Power 2
   face: rear
   physical_connector: c14
+  dx_mm: 80.0
+  dy_mm: 22.23
   category: power
-  role: power
   direction: input
-  dx_mm: 428.0
-  dy_mm: 24.0
-  nx: 0.88686283
-  ny: 0.53993251
-  exit_dir: out
-  label: AC Power In 2
   supported_cables:
   - power-ac
+- port_id: eth-mgmt
+  label: 1G Management
+  face: rear
+  physical_connector: rj45
+  dx_mm: 111.0
+  dy_mm: 26.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: qsfp28-1
+  label: 100G Ethernet 1
+  face: rear
+  physical_connector: qsfp28
+  dx_mm: 138.0
+  dy_mm: 28.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  max_speed_gbps: 100.0
+- port_id: qsfp28-2
+  label: 100G Ethernet 2
+  face: rear
+  physical_connector: qsfp28
+  dx_mm: 162.0
+  dy_mm: 28.0
+  category: data
+  direction: bidirectional
+  supported_cables:
+  - dac-twinax
+  - fiber-om3-om4
+  max_speed_gbps: 100.0
+- port_id: sdi-out-1
+  label: SDI Monitor Out 1
+  face: rear
+  physical_connector: bnc
+  dx_mm: 190.0
+  dy_mm: 26.0
+  category: video
+  direction: output
+  supported_cables:
+  - sdi-3g
+  sdi_standard: 3g-sdi
+  impedance_ohms: 75
+  av_protocol: sdi
+- port_id: sdi-out-2
+  label: SDI Monitor Out 2
+  face: rear
+  physical_connector: bnc
+  dx_mm: 208.0
+  dy_mm: 26.0
+  category: video
+  direction: output
+  supported_cables:
+  - sdi-3g
+  sdi_standard: 3g-sdi
+  impedance_ohms: 75
+  av_protocol: sdi
+- port_id: hdmi-out
+  label: HDMI Monitor Out
+  face: rear
+  physical_connector: hdmi
+  dx_mm: 231.0
+  dy_mm: 28.0
+  category: video
+  direction: output
+  supported_cables:
+  - hdmi
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

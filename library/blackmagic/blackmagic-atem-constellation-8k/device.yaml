@@ -14,7 +14,5 @@ tags:
 - 2u
 - blackmagic
 sources:
-- label: ATEM Constellation 8K Product Page
-  url: https://www.blackmagicdesign.com/products/atemconstellation8k
 - label: ATEM Constellation 8K Tech Specs
   url: https://www.blackmagicdesign.com/products/atemconstellation8k/techspecs/W-APS-12
