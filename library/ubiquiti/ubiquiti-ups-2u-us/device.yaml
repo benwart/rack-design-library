@@ -1,20 +1,18 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi UPS 2U
 slug: ubiquiti-ups-2u-us
 default_revision: rev-a
-summary: >-
-  2U shallow-depth 1440VA / 1000W line-interactive rack UPS with 4x
-  battery-backed + 4x surge-only NEMA 5-15R outlets, NEMA 5-15P cord, and RJ45
-  management/surge ports.
+summary: 2U shallow-depth 1440VA / 1000W line-interactive rack UPS with 4x battery-backed
+  + 4x surge-only NEMA 5-15R outlets, NEMA 5-15P cord, and RJ45 management/surge ports.
 tags:
-  - ups
-  - power-distribution
-  - 2u
-  - ubiquiti
+- ups
+- power-distribution
+- 2u
+- ubiquiti
 sources:
-  - label: Ubiquiti UPS 2U Tech Specs
-    url: https://store.ui.com/us/en/products/ups-2u-us
-  - label: Ubiquiti UPS 2U Installation Guide
-    url: https://ui.com/qig/ups-2u
+- label: Ubiquiti UPS 2U Tech Specs
+  url: https://store.ui.com/us/en/products/ups-2u-us
+- label: Ubiquiti UPS 2U Installation Guide
+  url: https://ui.com/qig/ups-2u

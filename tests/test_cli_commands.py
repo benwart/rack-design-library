@@ -88,12 +88,12 @@ def test_library_list_and_validate_on_sample_library(
     )
     out = capsys.readouterr().out
     assert "Dell PowerEdge R740xd" in out
-    assert "v1.1.0" in out
+    assert "v2.0.0" in out
     assert "Supermicro" not in out
 
-    # Mixed-version sample library has rev-a on 1.0.0 and rev-b on 1.1.0
+    # All library revisions are migrated to schema_version 2.0.0
     ubiq = next(entry for entry in payload if entry["slug"] == "ubiquiti-usw-pro-24-poe")
-    assert ubiq["revision_schema_versions"] == {"rev-a": "1.0.0", "rev-b": "1.1.0"}
+    assert ubiq["revision_schema_versions"] == {"rev-a": "2.0.0", "rev-b": "2.0.0"}
 
     _run_cli(["library", "validate", "--library-dir", str(SAMPLE_LIBRARY), "--strict"])
     val_out = capsys.readouterr().out

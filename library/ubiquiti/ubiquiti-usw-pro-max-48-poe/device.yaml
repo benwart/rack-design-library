@@ -1,10 +1,11 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi USW-Pro-Max-48-PoE
 slug: ubiquiti-usw-pro-max-48-poe
 default_revision: rev-a
-summary: 1U Layer 3 48-port Etherlighting PoE+/PoE++ managed rack switch (32x 1GbE + 16x 2.5GbE + 4x 10G SFP+) with 720W PoE budget and USP-RPS DC backup.
+summary: 1U Layer 3 48-port Etherlighting PoE+/PoE++ managed rack switch (32x 1GbE
+  + 16x 2.5GbE + 4x 10G SFP+) with 720W PoE budget and USP-RPS DC backup.
 tags:
 - switch
 - 1u

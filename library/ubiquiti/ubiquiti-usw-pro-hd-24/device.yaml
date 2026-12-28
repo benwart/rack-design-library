@@ -1,11 +1,11 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi USW-Pro-HD-24
 slug: ubiquiti-usw-pro-hd-24
 default_revision: rev-a
-summary: 1U Layer 3 24-port Etherlighting rack switch (22x 2.5GbE + 2x 10GbE RJ45 +
-  4x 10G SFP+) with 1.3" touchscreen and USP-RPS redundant DC backup.
+summary: 1U Layer 3 24-port Etherlighting rack switch (22x 2.5GbE + 2x 10GbE RJ45
+  + 4x 10G SFP+) with 1.3" touchscreen and USP-RPS redundant DC backup.
 tags:
 - switch
 - 1u

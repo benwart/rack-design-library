@@ -1,11 +1,11 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 manufacturer: Blackmagic Design
 manufacturer_slug: blackmagic
 model: SmartView 4K G3
 slug: blackmagic-smartview-4k-g3
 default_revision: rev-a
-summary: 6U rackmount 15.6-inch Ultra HD 4K broadcast monitor with dual 12G-SDI inputs, optical
-  SDI SFP, SMPTE 2110 10G Ethernet, and AC/DC power.
+summary: 6U rackmount 15.6-inch Ultra HD 4K broadcast monitor with dual 12G-SDI inputs,
+  optical SDI SFP, SMPTE 2110 10G Ethernet, and AC/DC power.
 tags:
 - blackmagic
 - monitor

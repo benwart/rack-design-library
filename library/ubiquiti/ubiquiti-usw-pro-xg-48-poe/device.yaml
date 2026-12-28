@@ -1,10 +1,11 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi USW-Pro-XG-48-PoE
 slug: ubiquiti-usw-pro-xg-48-poe
 default_revision: rev-a
-summary: 1U full-depth Layer 3 48-port Etherlighting PoE+++ switch with 32x 10GbE, 16x 2.5GbE, and 4x 25G SFP28 uplinks.
+summary: 1U full-depth Layer 3 48-port Etherlighting PoE+++ switch with 32x 10GbE,
+  16x 2.5GbE, and 4x 25G SFP28 uplinks.
 tags:
 - switch
 - 1u

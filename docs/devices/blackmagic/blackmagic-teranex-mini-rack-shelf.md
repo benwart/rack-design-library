@@ -32,7 +32,7 @@
 <p class="rdl-rev-notes">1U EIA-310 carrier shelf modeled as 6x 70.0 mm sub-bays (LCM grid) accepting up to three 1/3-width (bay_span=2) Blackmagic modules.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>2.0.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>213 mm (8.4 in) · Half depth</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>1.6 kg</dd></div>

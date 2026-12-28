@@ -1,10 +1,11 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi USW-Pro-XG-Aggregation
 slug: ubiquiti-usw-pro-xg-aggregation
 default_revision: rev-a
-summary: 1U full-depth Layer 3 Etherlighting aggregation switch with 32x 25G SFP28 ports and USP-RPS redundant DC power backup.
+summary: 1U full-depth Layer 3 Etherlighting aggregation switch with 32x 25G SFP28
+  ports and USP-RPS redundant DC power backup.
 tags:
 - switch
 - 1u

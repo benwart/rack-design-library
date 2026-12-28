@@ -26,7 +26,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2110 IP Converter 4x12G PWR",
           "u_height": 1,
           "depth_mm": 234.0,
@@ -34,7 +34,7 @@
           "part_numbers": [
             "W-CONIP-06"
           ],
-          "port_count": 17,
+          "port_count": 19,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -62,7 +62,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2110 IP Converter 8x12G SFP",
           "u_height": 1,
           "depth_mm": 234.0,
@@ -70,7 +70,7 @@
           "part_numbers": [
             "W-CONIP-07"
           ],
-          "port_count": 29,
+          "port_count": 31,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -100,7 +100,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2110 IP SDI to HDMI 12G-10",
           "u_height": 1,
           "depth_mm": 227.0,
@@ -108,7 +108,7 @@
           "part_numbers": [
             "W-CONIP-11"
           ],
-          "port_count": 19,
+          "port_count": 21,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -135,7 +135,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 20x12 12G-SDI 2 M/E Switcher",
           "u_height": 1,
           "depth_mm": 234.0,
@@ -171,7 +171,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 20x12 3G-SDI 2 M/E Switcher",
           "u_height": 1,
           "depth_mm": 181.8,
@@ -207,7 +207,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 40x28 12G-SDI 4 M/E Switcher",
           "u_height": 2,
           "depth_mm": 337.0,
@@ -216,7 +216,7 @@
             "W-APS-42",
             "SWATEMSCN2/4ME4/4K"
           ],
-          "port_count": 85,
+          "port_count": 83,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -243,7 +243,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4U 80x52 12G-SDI 4 M/E Flagship Switcher",
           "u_height": 4,
           "depth_mm": 227.2,
@@ -252,7 +252,7 @@
             "W-APS-45",
             "SWATEMSCN2/4ME4P/4K"
           ],
-          "port_count": 154,
+          "port_count": 153,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -279,7 +279,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 40x24 3G-SDI 4 M/E Switcher",
           "u_height": 2,
           "depth_mm": 231.3,
@@ -288,7 +288,7 @@
             "W-APS-27",
             "SWATEMSCN2/4ME4/HD"
           ],
-          "port_count": 81,
+          "port_count": 83,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -315,7 +315,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 32x32 SMPTE 2110 100G IP Switcher",
           "u_height": 2,
           "depth_mm": 220.0,
@@ -323,7 +323,7 @@
           "part_numbers": [
             "W-APS-50"
           ],
-          "port_count": 13,
+          "port_count": 18,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -350,7 +350,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3U 64x64 SMPTE 2110 100G IP Switcher",
           "u_height": 3,
           "depth_mm": 220.0,
@@ -358,7 +358,7 @@
           "part_numbers": [
             "W-APS-51"
           ],
-          "port_count": 17,
+          "port_count": 26,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -385,7 +385,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 40x28 12G-SDI / Quad-Link 8K Switcher",
           "u_height": 2,
           "depth_mm": 336.0,
@@ -394,7 +394,7 @@
             "W-APS-12",
             "SWATEMSCN2/1ME4/8K"
           ],
-          "port_count": 85,
+          "port_count": 83,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -421,7 +421,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 20-Button SMPTE 2110 Monitoring Panel",
           "u_height": 1,
           "depth_mm": 227.0,
@@ -429,7 +429,7 @@
           "part_numbers": [
             "W-ABP-15"
           ],
-          "port_count": 13,
+          "port_count": 10,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -456,7 +456,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 40-Button SMPTE 2110 Monitoring Panel",
           "u_height": 2,
           "depth_mm": 227.0,
@@ -464,7 +464,7 @@
           "part_numbers": [
             "W-ABP-16"
           ],
-          "port_count": 13,
+          "port_count": 10,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -491,7 +491,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 12G-SDI / SMPTE 2110 Audio Monitor",
           "u_height": 1,
           "depth_mm": 242.0,
@@ -499,7 +499,7 @@
           "part_numbers": [
             "W-AUD-03"
           ],
-          "port_count": 11,
+          "port_count": 12,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -526,7 +526,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3U 8-Bay 3.5-inch SATA + Dual 10GbE",
           "u_height": 3,
           "depth_mm": 207.0,
@@ -534,7 +534,7 @@
           "part_numbers": [
             "W-CLD-13"
           ],
-          "port_count": 6,
+          "port_count": 7,
           "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
@@ -561,7 +561,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 4-Bay 2.5-inch SATA + Quad 10GbE",
           "u_height": 1,
           "depth_mm": 205.0,
@@ -569,7 +569,7 @@
           "part_numbers": [
             "W-CLD-07"
           ],
-          "port_count": 9,
+          "port_count": 7,
           "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
@@ -596,7 +596,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 24TB Flash + 100G QSFP28 + Quad 10GbE",
           "u_height": 1,
           "depth_mm": 235.0,
@@ -604,7 +604,7 @@
           "part_numbers": [
             "W-CLD-09"
           ],
-          "port_count": 9,
+          "port_count": 10,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -631,7 +631,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 48TB Flash + 100G QSFP28 + Quad 10GbE",
           "u_height": 1,
           "depth_mm": 235.0,
@@ -639,7 +639,7 @@
           "part_numbers": [
             "W-CLD-10"
           ],
-          "port_count": 9,
+          "port_count": 10,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -666,7 +666,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 24TB Flash + Dual 100G QSFP28 + Quad 10GbE",
           "u_height": 1,
           "depth_mm": 230.0,
@@ -674,7 +674,7 @@
           "part_numbers": [
             "W-CLD-15"
           ],
-          "port_count": 11,
+          "port_count": 9,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -701,7 +701,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 48TB Flash + Dual 100G QSFP28 + Quad 10GbE",
           "u_height": 1,
           "depth_mm": 230.0,
@@ -709,7 +709,7 @@
           "part_numbers": [
             "W-CLD-16"
           ],
-          "port_count": 11,
+          "port_count": 9,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -737,7 +737,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Ethernet Switch 360P",
           "u_height": 1,
           "depth_mm": 236.0,
@@ -774,7 +774,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Ethernet Switch 820",
           "u_height": 1,
           "depth_mm": 216.0,
@@ -808,7 +808,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)",
           "u_height": 3,
           "depth_mm": 352.0,
@@ -843,7 +843,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U Dual 100G QSFP28 SMPTE 2110 ISO Recorder",
           "u_height": 2,
           "depth_mm": 240.0,
@@ -851,7 +851,7 @@
           "part_numbers": [
             "W-HYD-25"
           ],
-          "port_count": 13,
+          "port_count": 18,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -878,7 +878,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 12G-SDI / HDMI 2.0 + 10GbE + Redundant AC",
           "u_height": 1,
           "depth_mm": 236.4,
@@ -886,7 +886,7 @@
           "part_numbers": [
             "W-HYD-14"
           ],
-          "port_count": 18,
+          "port_count": 19,
           "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
@@ -913,7 +913,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 3G-SDI / HDMI 2.0 Broadcast Deck",
           "u_height": 1,
           "depth_mm": 236.4,
@@ -921,7 +921,7 @@
           "part_numbers": [
             "W-HYD-13"
           ],
-          "port_count": 16,
+          "port_count": 18,
           "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
@@ -948,15 +948,15 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
-          "label": "Rev A — 1U 4-Bay 2.5-inch SATA + 4x USB-C 10G",
+          "schema_version": "2.0.0",
+          "label": "Rev A — 1U 4-Bay 2.5-inch SATA + 2x USB-C 10G",
           "u_height": 1,
           "depth_mm": 153.0,
           "is_full_depth": false,
           "part_numbers": [
             "W-DOC-02"
           ],
-          "port_count": 5,
+          "port_count": 3,
           "drive_bay_arrays": 1,
           "pcie_slots": 0,
           "module_bays": 0
@@ -983,7 +983,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — MultiView 16",
           "u_height": 1,
           "depth_mm": 153.0,
@@ -991,7 +991,7 @@
           "part_numbers": [
             "W-MVW-01"
           ],
-          "port_count": 41,
+          "port_count": 42,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1020,7 +1020,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — SDI Expander 8x12G",
           "u_height": 1,
           "depth_mm": 227.0,
@@ -1055,7 +1055,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Smart Videohub CleanSwitch 12x12",
           "u_height": 1,
           "depth_mm": 160.0,
@@ -1063,7 +1063,7 @@
           "part_numbers": [
             "W-VHS-05"
           ],
-          "port_count": 28,
+          "port_count": 29,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1090,7 +1090,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3U Dual 8-inch 6G-SDI Waveform/Monitor",
           "u_height": 3,
           "depth_mm": 32.0,
@@ -1125,7 +1125,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 6U 15.6-inch Ultra HD 12G-SDI / SMPTE 2110 Monitor",
           "u_height": 6,
           "depth_mm": 70.0,
@@ -1159,7 +1159,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3U Dual 8-inch 3G-SDI LCD Monitor",
           "u_height": 3,
           "depth_mm": 35.0,
@@ -1194,7 +1194,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U Half-Width SMPTE 311M Studio Fiber Converter",
           "u_height": 2,
           "depth_mm": 371.9,
@@ -1203,7 +1203,7 @@
             "W-URSA-32",
             "CONVNTRM/MB/SFC"
           ],
-          "port_count": 17,
+          "port_count": 18,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1232,7 +1232,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — StudioBridge 100G",
           "u_height": 1,
           "depth_mm": 218.0,
@@ -1240,7 +1240,7 @@
           "part_numbers": [
             "W-CONIP-32"
           ],
-          "port_count": 12,
+          "port_count": 13,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1270,7 +1270,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — StudioBridge 10G PWR",
           "u_height": 2,
           "depth_mm": 220.0,
@@ -1278,7 +1278,7 @@
           "part_numbers": [
             "W-CONIP-31"
           ],
-          "port_count": 14,
+          "port_count": 15,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1305,7 +1305,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 12G-SDI + HDMI 2.0 AV Standards Converter",
           "u_height": 1,
           "depth_mm": 125.0,
@@ -1313,7 +1313,7 @@
           "part_numbers": [
             "W-TER-05"
           ],
-          "port_count": 18,
+          "port_count": 23,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1340,7 +1340,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 12G-SDI Standards Converter",
           "u_height": 1,
           "depth_mm": 125.0,
@@ -1348,7 +1348,7 @@
           "part_numbers": [
             "W-TER-03"
           ],
-          "port_count": 10,
+          "port_count": 11,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1374,7 +1374,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width)",
           "u_height": 1,
           "depth_mm": 213.0,
@@ -1409,7 +1409,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 12G-SDI Real-Time 4K Compositor",
           "u_height": 1,
           "depth_mm": 234.3,
@@ -1417,7 +1417,7 @@
           "part_numbers": [
             "W-ULTM-15"
           ],
-          "port_count": 23,
+          "port_count": 31,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1444,7 +1444,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 12G-SDI Real-Time 8K Compositor",
           "u_height": 2,
           "depth_mm": 338.0,
@@ -1452,7 +1452,7 @@
           "part_numbers": [
             "W-ULTM-16"
           ],
-          "port_count": 58,
+          "port_count": 79,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1479,7 +1479,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 12G-SDI + HDMI 2.0 + Thunderbolt 3",
           "u_height": 2,
           "depth_mm": 242.0,
@@ -1487,7 +1487,7 @@
           "part_numbers": [
             "W-DLUS-09"
           ],
-          "port_count": 29,
+          "port_count": 53,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1513,7 +1513,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 6-Sub-Bay Universal Carrier (1/3, 1/2, 2/3 Width)",
           "u_height": 1,
           "depth_mm": 274.0,
@@ -1549,7 +1549,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — UpDownCross 100G",
           "u_height": 1,
           "depth_mm": 218.0,
@@ -1584,7 +1584,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub 10x10 12G",
           "u_height": 1,
           "depth_mm": 236.0,
@@ -1620,7 +1620,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub 120x120 12G",
           "u_height": 6,
           "depth_mm": 242.0,
@@ -1655,7 +1655,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub 20x20 12G",
           "u_height": 1,
           "depth_mm": 236.0,
@@ -1691,7 +1691,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub 40x40 12G",
           "u_height": 2,
           "depth_mm": 238.0,
@@ -1727,7 +1727,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub 80x80 12G",
           "u_height": 4,
           "depth_mm": 238.0,
@@ -1762,7 +1762,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub Master Control Pro",
           "u_height": 1,
           "depth_mm": 117.92,
@@ -1770,7 +1770,7 @@
           "part_numbers": [
             "W-VHB-08"
           ],
-          "port_count": 5,
+          "port_count": 6,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1797,7 +1797,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Videohub Smart Control Pro",
           "u_height": 1,
           "depth_mm": 112.0,
@@ -1805,7 +1805,7 @@
           "part_numbers": [
             "W-VHB-09"
           ],
-          "port_count": 5,
+          "port_count": 6,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
@@ -1832,7 +1832,7 @@
       "revisions": [
         {
           "rev_id": "rev-10x25-sff",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "10x2.5\" SFF Front",
           "u_height": 1,
           "depth_mm": 733.82,
@@ -1848,7 +1848,7 @@
         },
         {
           "rev_id": "rev-ready-node",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "10x2.5\" SFF (EMC Ready Node)",
           "u_height": 1,
           "depth_mm": 733.82,
@@ -1884,7 +1884,7 @@
       "revisions": [
         {
           "rev_id": "rev-a-12lff",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 12x3.5\" LFF Front",
           "u_height": 2,
           "depth_mm": 715.5,
@@ -1893,14 +1893,14 @@
             "R740XD-12LFF",
             "0W23H8"
           ],
-          "port_count": 12,
+          "port_count": 17,
           "drive_bay_arrays": 1,
           "pcie_slots": 2,
           "module_bays": 0
         },
         {
           "rev_id": "rev-b-24sff",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev B — 24x2.5\" SFF Front",
           "u_height": 2,
           "depth_mm": 715.5,
@@ -1909,7 +1909,7 @@
             "R740XD-24SFF",
             "0K8R4J"
           ],
-          "port_count": 12,
+          "port_count": 17,
           "drive_bay_arrays": 1,
           "pcie_slots": 2,
           "module_bays": 0
@@ -1933,7 +1933,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U Vented Cantilever Shelf (20 kg)",
           "u_height": 1,
           "depth_mm": 254.0,
@@ -1965,7 +1965,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4x 108 mm Modular Front Bays",
           "u_height": 1,
           "depth_mm": 180.0,
@@ -1998,7 +1998,7 @@
       "revisions": [
         {
           "rev_id": "rev-a-12lff",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 12x3.5\" LFF + Dual 10GbE",
           "u_height": 2,
           "depth_mm": 630.0,
@@ -2006,14 +2006,14 @@
           "part_numbers": [
             "SSG-6029P-E1CR12L"
           ],
-          "port_count": 7,
+          "port_count": 11,
           "drive_bay_arrays": 1,
           "pcie_slots": 2,
           "module_bays": 0
         },
         {
           "rev_id": "rev-b-12lff-nvme",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev B — 12x3.5\" LFF + Rear 2x2.5\" NVMe & Dual SFP+",
           "u_height": 2,
           "depth_mm": 630.0,
@@ -2022,7 +2022,7 @@
             "SSG-6029P-E1CR12L-NVME",
             "MCP-220-82616-0N"
           ],
-          "port_count": 9,
+          "port_count": 13,
           "drive_bay_arrays": 2,
           "pcie_slots": 1,
           "module_bays": 0
@@ -2051,7 +2051,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 20x10G SFP+ + 2x100G QSFP28 (Enterprise AV Fiber)",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -2089,7 +2089,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 24x10GbE PoE+++ + 4x100G QSFP28 + GPS/1PPS",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -2130,7 +2130,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x 2.5GbE PoE+++ + 16x 10GbE PoE+++ + 2x 25G SFP28",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2167,7 +2167,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16x10GbE + 8x2.5GbE + 4x25G SFP28 + 2x100G QSFP28",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2204,7 +2204,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16x10GbE + 8x2.5GbE PoE+++, 4x25G SFP28, 2x100G QSFP28 Stack",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2242,7 +2242,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16x2.5GbE + 32x10GbE PoE+++ + 4x25G SFP28",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2280,7 +2280,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x2.5GbE + 16x10GbE + 4x25G SFP28 + 2x100G QSFP28",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2322,7 +2322,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x2.5GbE + 16x10GbE PoE+++ + 4x25G SFP28 + 2x100G QSFP28",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2359,7 +2359,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 48x 25G SFP28 + 6x 100G QSFP28",
           "u_height": 1,
           "depth_mm": 496.0,
@@ -2396,7 +2396,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x 100G QSFP28 + Dual Hot-Swap 550W PSU",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -2437,7 +2437,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4x 100G QSFP28 + 4x 25G SFP28 + 8x 10GbE + Dual 550W PSU",
           "u_height": 1,
           "depth_mm": 400.0,
@@ -2477,7 +2477,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2x 25G SFP28 + 2x 10G SFP+ + 2x 2.5GbE + Dual 150W CRPS PSU",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -2512,7 +2512,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16-Bay 3U NAS + Dual 25G SFP28 + Dual 550W CRPS PSU",
           "u_height": 3,
           "depth_mm": 480.0,
@@ -2551,7 +2551,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16-Bay 3U + 10GbE + 2x 10G SFP+ + Dual 550W CRPS",
           "u_height": 3,
           "depth_mm": 480.0,
@@ -2590,7 +2590,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16-Bay 3U + 2x 25G SFP28 + 2x SFF-8644 + Dual 550W CRPS",
           "u_height": 3,
           "depth_mm": 550.0,
@@ -2625,7 +2625,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U Blank OCD Panel (UACC-Rack-Panel-Blank-1U)",
           "u_height": 1,
           "depth_mm": 63.5,
@@ -2660,7 +2660,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U Blank OCD Panel (UACC-Rack-Panel-Blank-2U)",
           "u_height": 2,
           "depth_mm": 63.5,
@@ -2696,7 +2696,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U Brush OCD Panel (UACC-Rack-Panel-Brush-1U)",
           "u_height": 1,
           "depth_mm": 63.5,
@@ -2731,7 +2731,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U Vented OCD Panel (UACC-Rack-Panel-Vented-1U)",
           "u_height": 1,
           "depth_mm": 63.5,
@@ -2766,7 +2766,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U Vented OCD Panel (UACC-Rack-Panel-Vented-2U)",
           "u_height": 2,
           "depth_mm": 63.5,
@@ -2801,7 +2801,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8-Bay 1U UniFi Remote KVM Rack Mount (UACC-UR-RM)",
           "u_height": 1,
           "depth_mm": 60.0,
@@ -2842,7 +2842,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4x 2.5GbE + 10GbE + 10G SFP+ PoE+++ 270W (UACC-UCG-Industrial-RM)",
           "u_height": 1,
           "depth_mm": 203.5,
@@ -2882,7 +2882,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2x 3.5\" HDD + 8x 10GbE + 2x 10G SFP+ + 2x 25G SFP28",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -2920,7 +2920,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x 1GbE + 1GbE WAN + 2x 10G SFP+ + 3.5\" HDD",
           "u_height": 1,
           "depth_mm": 285.6,
@@ -2958,7 +2958,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2x 3.5\" HDD + 8x 1GbE + 2.5GbE WAN + 2x 10G SFP+",
           "u_height": 1,
           "depth_mm": 285.6,
@@ -2997,7 +2997,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x 1GbE PoE (180W) + 2.5GbE WAN + 2x 10G SFP+ + 3.5\" HDD",
           "u_height": 1,
           "depth_mm": 285.6,
@@ -3031,7 +3031,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 7-Bay 2U NAS + 10G SFP+ + USP-RPS",
           "u_height": 2,
           "depth_mm": 325.0,
@@ -3065,7 +3065,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4-Bay 1U NAS + Dual 10G SFP+ + USP-RPS",
           "u_height": 1,
           "depth_mm": 400.0,
@@ -3100,7 +3100,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8-Bay 2U NAS + 10GbE + Dual 10G SFP+ + Dual 550W PSU",
           "u_height": 2,
           "depth_mm": 480.0,
@@ -3139,7 +3139,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4-Bay 1U + 1GbE + 10G SFP+",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -3180,7 +3180,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 4-Bay 1U + 2.5GbE + 10G SFP+ + HDMI Viewport",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -3221,7 +3221,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8-Bay 2U + 2.5GbE + 10G SFP+ + HDMI Viewport",
           "u_height": 2,
           "depth_mm": 325.0,
@@ -3260,7 +3260,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 7-Bay 2U + Front 1GbE / 10G SFP+ + 1.3\" LCM",
           "u_height": 2,
           "depth_mm": 325.0,
@@ -3293,7 +3293,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 1920VA Pure Sine Wave UPS (US, NEMA 5-20)",
           "u_height": 2,
           "depth_mm": 630.0,
@@ -3326,7 +3326,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 1440VA Line-Interactive UPS (US, NEMA 5-15)",
           "u_height": 2,
           "depth_mm": 300.0,
@@ -3360,7 +3360,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 0U Vertical 24-Outlet Smart PDU + 4x USB-C (US, NEMA L5-30P 30A)",
           "u_height": 0,
           "depth_mm": 56.0,
@@ -3393,7 +3393,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 2U 16-Outlet Smart PDU + 4x USB-C (US, 15A)",
           "u_height": 2,
           "depth_mm": 106.0,
@@ -3426,7 +3426,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 1U 6-Port 950W Redundant DC Power Supply",
           "u_height": 1,
           "depth_mm": 325.6,
@@ -3460,7 +3460,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Gen2 16xGbE (8xPoE+) + 2x1G SFP",
           "u_height": 1,
           "depth_mm": 200.0,
@@ -3495,7 +3495,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Gen2 24xGbE + 2x1G SFP",
           "u_height": 1,
           "depth_mm": 200.0,
@@ -3530,7 +3530,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Gen2 24xGbE (16 PoE+) + 2x1G SFP",
           "u_height": 1,
           "depth_mm": 200.0,
@@ -3564,7 +3564,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 48xGbE + 4x1G SFP",
           "u_height": 1,
           "depth_mm": 285.0,
@@ -3597,7 +3597,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Gen2 48xGbE (32 PoE+ / 16 non-PoE) + 4x1G SFP",
           "u_height": 1,
           "depth_mm": 285.0,
@@ -3633,7 +3633,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x10G SFP+ Fanless Aggregation Switch",
           "u_height": 1,
           "depth_mm": 120.0,
@@ -3670,7 +3670,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x100MbE PoE+++ + 1GbE/1G SFP Combo (Half-Width 1U)",
           "u_height": 1,
           "depth_mm": 260.0,
@@ -3704,7 +3704,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 9xGbE PoE+/PoE++ + 368Wh Li-Ion UPS (US)",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -3738,7 +3738,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.0.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Gen2 24xGbE PoE + 2xSFP+",
           "u_height": 1,
           "depth_mm": 285.4,
@@ -3746,14 +3746,14 @@
           "part_numbers": [
             "USW-Pro-24-PoE"
           ],
-          "port_count": 27,
+          "port_count": 28,
           "drive_bay_arrays": 0,
           "pcie_slots": 0,
           "module_bays": 0
         },
         {
           "rev_id": "rev-b",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev B — Gen2 Pro Max (16x1G + 8x2.5G + USP-RPS)",
           "u_height": 1,
           "depth_mm": 325.1,
@@ -3787,7 +3787,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — Gen2 48xGbE PoE+/PoE++ + 4x10G SFP+ (USP-RPS)",
           "u_height": 1,
           "depth_mm": 400.0,
@@ -3822,7 +3822,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 28x10G SFP+ + 4x25G SFP28",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -3858,7 +3858,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 22x2.5GbE + 2x10GbE + 4x10G SFP+ (USP-RPS)",
           "u_height": 1,
           "depth_mm": 285.0,
@@ -3893,7 +3893,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 22x2.5GbE + 2x10GbE PoE++ + 4x10G SFP+",
           "u_height": 1,
           "depth_mm": 400.0,
@@ -3926,7 +3926,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 12xGbE + 4x2.5GbE + 2x10G SFP+ (UACC-Pro-Max-16-RM)",
           "u_height": 1,
           "depth_mm": 160.0,
@@ -3962,7 +3962,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 12xGbE PoE+ + 4x2.5GbE PoE++ + 2x10G SFP+ (UACC-Pro-Max-16-RM)",
           "u_height": 1,
           "depth_mm": 160.0,
@@ -3996,7 +3996,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16x1G + 8x2.5G + 2x10G SFP+ + USP-RPS",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -4032,7 +4032,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16x1GbE + 8x2.5GbE PoE++ + 2x10G SFP+",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -4068,7 +4068,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x1GbE + 16x2.5GbE + 4x10G SFP+ (Non-PoE)",
           "u_height": 1,
           "depth_mm": 325.0,
@@ -4102,7 +4102,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x1GbE + 16x2.5GbE PoE+/PoE++ + 4x10G SFP+",
           "u_height": 1,
           "depth_mm": 400.0,
@@ -4137,7 +4137,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 10x10GbE PoE+++ + 2x10G SFP+",
           "u_height": 1,
           "depth_mm": 285.0,
@@ -4173,7 +4173,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x2.5GbE + 16x10GbE + 2x25G SFP28",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -4211,7 +4211,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 8x2.5GbE + 16x10GbE PoE+++ + 2x25G SFP28",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -4247,7 +4247,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 16x2.5GbE + 32x10GbE + 4x25G SFP28",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -4285,7 +4285,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x10GbE + 16x2.5GbE PoE+++ + 4x25G SFP28",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -4322,7 +4322,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 32x 25G SFP28 + USP-RPS",
           "u_height": 1,
           "depth_mm": 480.0,
@@ -4359,7 +4359,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3x10G SFP+ + 1xGbE MGMT + Dual AC",
           "u_height": 1,
           "depth_mm": 120.0,
@@ -4394,7 +4394,7 @@
       "revisions": [
         {
           "rev_id": "rev-a",
-          "schema_version": "1.1.0",
+          "schema_version": "2.0.0",
           "label": "Rev A — 3x10GbE RJ45 WAN + 1x1GbE MGMT + Dual AC",
           "u_height": 1,
           "depth_mm": 120.0,

@@ -1,22 +1,21 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi Enterprise NAS
 slug: ubiquiti-enas
 default_revision: rev-a
-summary: >-
-  3U full-depth 16-bay 3.5"/2.5" SATA enterprise NAS with dual hot-swap M.2 NVMe
-  cache bays, 2x 25G SFP28, 1x 10GbE RJ45, 2x SFF-8644 24G expansion ports, and
+summary: 3U full-depth 16-bay 3.5"/2.5" SATA enterprise NAS with dual hot-swap M.2
+  NVMe cache bays, 2x 25G SFP28, 1x 10GbE RJ45, 2x SFF-8644 24G expansion ports, and
   dual hot-swap 550W CRPS PSUs.
 tags:
-  - nas
-  - storage
-  - 3u
-  - sfp28
-  - 10gbe
-  - ubiquiti
+- nas
+- storage
+- 3u
+- sfp28
+- 10gbe
+- ubiquiti
 sources:
-  - label: Ubiquiti Enterprise NAS Tech Specs
-    url: https://store.ui.com/us/en/products/enas
-  - label: Ubiquiti Enterprise NAS Installation Guide
-    url: https://ui.com/qig/enas
+- label: Ubiquiti Enterprise NAS Tech Specs
+  url: https://store.ui.com/us/en/products/enas
+- label: Ubiquiti Enterprise NAS Installation Guide
+  url: https://ui.com/qig/enas

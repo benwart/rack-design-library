@@ -32,7 +32,7 @@
 <p class="rdl-rev-notes">1U 19-inch 8-bay modular rack mount for Ubiquiti UniFi Remote KVM (UR) modules. Chassis measures 442.6 x 60.0 x 43.7 mm (481.8 mm wide with included left/right 19-inch rack hangers; 0.42 kg chassis / 0.515 kg with ears) in anodized aluminum alloy, galvanized steel, and polycarbonate, shipping with snap-in silver blank bay covers. Eight horizontal 1U bays accept unifi-remote-kvm modules inserted from the front with 1.69&quot; touchscreens flush on the front face and all 6 ports accessible at the rear (78 mm UR module depth protrudes ~18 mm past the 60 mm rack mount depth).</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>2.0.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>60 mm (2.4 in) · Half depth</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>0.4 kg</dd></div>

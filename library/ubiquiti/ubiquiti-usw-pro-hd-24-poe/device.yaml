@@ -1,10 +1,12 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi USW-Pro-HD-24-PoE
 slug: ubiquiti-usw-pro-hd-24-poe
 default_revision: rev-a
-summary: 1U Layer 3 24-port multi-gigabit PoE++ Etherlighting rack switch (22x 2.5GbE PoE++ + 2x 10GbE PoE++ + 4x 10G SFP+) with 600W PoE budget and USP-RPS DC power backup.
+summary: 1U Layer 3 24-port multi-gigabit PoE++ Etherlighting rack switch (22x 2.5GbE
+  PoE++ + 2x 10GbE PoE++ + 4x 10G SFP+) with 600W PoE budget and USP-RPS DC power
+  backup.
 tags:
 - switch
 - 1u

@@ -1,10 +1,12 @@
-schema_version: "1.1.0"
+schema_version: 2.0.0
 manufacturer: Ubiquiti
 manufacturer_slug: ubiquiti
 model: UniFi ECS-48S-PoE
 slug: ubiquiti-ecs-48s-poe
 default_revision: rev-a
-summary: 1U full-depth Layer 3 Enterprise Campus 48-port PoE+++ managed rack switch (32x 2.5GbE + 16x 10GbE + 4x 25G SFP28 + 2x 100G QSFP28 stacking) with dual hot-swap 1200W PSUs.
+summary: 1U full-depth Layer 3 Enterprise Campus 48-port PoE+++ managed rack switch
+  (32x 2.5GbE + 16x 10GbE + 4x 25G SFP28 + 2x 100G QSFP28 stacking) with dual hot-swap
+  1200W PSUs.
 tags:
 - switch
 - 1u

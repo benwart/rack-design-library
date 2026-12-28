@@ -32,7 +32,7 @@
 <p class="rdl-rev-notes">1U 19-inch brush cable pass-through OCD panel matching UniFi rack-mount hardware. Panel measures 442.4 x 63.5 x 43.7 mm (17.4 x 2.5 x 1.7 in) with a 400 x 24 mm (15.75 x 0.94 in) brush pass-through opening, 420 g (14.8 oz), constructed from painted aluminum alloy, cold-rolled carbon steel (SPCC), and polypropylene (PP) bristles in UniFi silver finish. NDAA compliant. Compatible with standard 19-inch racks and UniFi enclosures.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>2.0.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>63.5 mm (2.5 in) · Half depth</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>0.4 kg</dd></div>

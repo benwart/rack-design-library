@@ -30,7 +30,7 @@
 <p class="rdl-rev-notes">Front-mounted 1U cantilever shelf with 3.0 mm steel deck, 440 mm usable width, and 20 kg static load capacity.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>2.0.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>1U (44.45 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>254 mm (10.0 in) · Half depth</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>2.1 kg</dd></div>

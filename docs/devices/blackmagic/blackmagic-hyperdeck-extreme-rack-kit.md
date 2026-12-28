@@ -6,7 +6,7 @@
 
 **Manufacturer:** Blackmagic Design (`blackmagic`) · **Device Slug:** `blackmagic-hyperdeck-extreme-rack-kit` · **Default Revision:** `rev-a` · **Tags:** `rack-shelf`, `carrier-tray`, `modular`, `3u`, `blackmagic`
 
-**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckextreme" rel="noopener noreferrer">Blackmagic HyperDeck Extreme Product Page</a>
+**Reference Documentation:** <a href="https://www.blackmagicdesign.com/products/hyperdeckextreme/accessories" rel="noopener noreferrer">Blackmagic HyperDeck Extreme Accessories (Rack Kit)</a>
 
 <div class="rdl-rev-picker" id="rev-picker-blackmagic-hyperdeck-extreme-rack-kit" data-default-rev="rev-a">
 <label class="rdl-rev-label" id="rev-label-blackmagic-hyperdeck-extreme-rack-kit">Hardware Revision</label>
@@ -32,7 +32,7 @@
 <p class="rdl-rev-notes">3U EIA-310 carrier kit with two 210.0 mm x 132.0 mm half-width bays for HyperDeck Extreme 4K/8K HDR and HyperDeck Extreme Control. Includes one half-width blanking panel.</p>
 <dl class="rdl-spec-grid">
 <div class="rdl-spec-item"><dt>Revision ID</dt><dd><code>rev-a</code></dd></div>
-<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>1.1.0</code></dd></div>
+<div class="rdl-spec-item"><dt>Schema Version</dt><dd><code>2.0.0</code></dd></div>
 <div class="rdl-spec-item"><dt>Height</dt><dd>3U (133.35 mm)</dd></div>
 <div class="rdl-spec-item"><dt>Depth</dt><dd>352 mm (13.9 in) · Half depth</dd></div>
 <div class="rdl-spec-item"><dt>Weight</dt><dd>1.2 kg</dd></div>
