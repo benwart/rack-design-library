@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-b-24sff
 label: Rev B — 24x2.5" SFF Front
 release_year: 2019
@@ -32,46 +32,61 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: front-usb
+- port_id: front-usb-1
   face: front
   physical_connector: usb-a
   category: av
   role: front-port
-  dx_mm: 454.0
-  dy_mm: 68.0
+  dx_mm: 447.0
+  dy_mm: 36.0
+  rotation_deg: 90
   exit_dir: out
-  label: USB
-- port_id: psu-1
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  dx_mm: 54.0
-  dy_mm: 58.0
-  exit_dir: out
-  label: PSU 1
-  max_power_watts: 1100.0
+  label: USB 2.0 1
   supported_cables:
-  - power-ac
-- port_id: psu-2
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  dx_mm: 104.0
-  dy_mm: 58.0
+  - usb
+- port_id: front-usb-2
+  face: front
+  physical_connector: usb-a
+  category: av
+  role: front-port
+  dx_mm: 447.0
+  dy_mm: 55.0
+  rotation_deg: 90
   exit_dir: out
-  label: PSU 2
-  max_power_watts: 1100.0
+  label: USB 2.0 2
   supported_cables:
-  - power-ac
+  - usb
+- port_id: idrac-direct
+  face: front
+  physical_connector: usb-micro-b
+  category: data
+  role: console
+  dx_mm: 447.0
+  dy_mm: 72.0
+  rotation_deg: 90
+  exit_dir: out
+  label: iDRAC Direct
+  supported_cables:
+  - usb
+- port_id: front-vga
+  face: front
+  physical_connector: vga
+  category: av
+  role: front-port
+  dx_mm: 458.5
+  dy_mm: 42.0
+  rotation_deg: 90
+  exit_dir: out
+  label: VGA
+  supported_cables:
+  - vga
 - port_id: idrac
   face: rear
   physical_connector: rj45-mgmt
   category: data
   role: interface
-  dx_mm: 164.0
-  dy_mm: 62.0
+  dx_mm: 44.0
+  dy_mm: 68.0
   exit_dir: out
   label: iDRAC9
   max_speed_gbps: 1.0
@@ -83,67 +98,104 @@ ports:
   physical_connector: de-9
   category: data
   role: console
-  dx_mm: 188.0
-  dy_mm: 62.0
+  dx_mm: 74.0
+  dy_mm: 68.0
   exit_dir: out
   label: Serial
+  supported_cables:
+  - serial-rs232
 - port_id: vga-rear
   face: rear
   physical_connector: vga
   category: av
   role: rear-port
-  dx_mm: 214.0
-  dy_mm: 62.0
+  dx_mm: 112.0
+  dy_mm: 68.0
   exit_dir: out
   label: VGA
+  supported_cables:
+  - vga
+- port_id: usb-rear-1
+  face: rear
+  physical_connector: usb-a
+  category: av
+  role: rear-port
+  dx_mm: 144.0
+  dy_mm: 63.0
+  exit_dir: out
+  label: USB 3.0 1
+  supported_cables:
+  - usb
+- port_id: usb-rear-2
+  face: rear
+  physical_connector: usb-a
+  category: av
+  role: rear-port
+  dx_mm: 144.0
+  dy_mm: 73.0
+  exit_dir: out
+  label: USB 3.0 2
+  supported_cables:
+  - usb
 - port_id: nic-1
   face: rear
   physical_connector: 1000base-t
+  category: data
   role: interface
-  dx_mm: 248.0
-  dy_mm: 62.0
-  nx: 0.51388313
-  ny: 0.69741282
+  dx_mm: 174.0
+  dy_mm: 68.0
   exit_dir: out
   label: NDC 1
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: nic-2
   face: rear
   physical_connector: 1000base-t
+  category: data
   role: interface
-  dx_mm: 266.0
-  dy_mm: 62.0
-  nx: 0.5511811
-  ny: 0.69741282
+  dx_mm: 192.0
+  dy_mm: 68.0
   exit_dir: out
   label: NDC 2
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: nic-3
   face: rear
   physical_connector: 1000base-t
+  category: data
   role: interface
-  dx_mm: 284.0
-  dy_mm: 62.0
-  nx: 0.58847907
-  ny: 0.69741282
+  dx_mm: 210.0
+  dy_mm: 68.0
   exit_dir: out
   label: NDC 3
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: nic-4
   face: rear
   physical_connector: 1000base-t
+  category: data
   role: interface
-  dx_mm: 302.0
-  dy_mm: 62.0
-  nx: 0.62577704
-  ny: 0.69741282
+  dx_mm: 228.0
+  dy_mm: 68.0
   exit_dir: out
   label: NDC 4
+  max_speed_gbps: 1.0
+  supported_cables:
+  - cat6
+  - cat6a-utp
 - port_id: sfp28-1
   face: rear
   physical_connector: sfp28
+  category: data
   role: interface
-  dx_mm: 340.0
-  dy_mm: 62.0
-  nx: 0.7045172
-  ny: 0.69741282
+  dx_mm: 256.0
+  dy_mm: 68.0
   exit_dir: out
   label: 25G 1
   max_speed_gbps: 25.0
@@ -154,11 +206,10 @@ ports:
 - port_id: sfp28-2
   face: rear
   physical_connector: sfp28
+  category: data
   role: interface
-  dx_mm: 360.0
-  dy_mm: 62.0
-  nx: 0.74595939
-  ny: 0.69741282
+  dx_mm: 274.0
+  dy_mm: 68.0
   exit_dir: out
   label: 25G 2
   max_speed_gbps: 25.0
@@ -166,6 +217,32 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 332.0
+  dy_mm: 66.0
+  rotation_deg: 90
+  exit_dir: out
+  label: PSU 1
+  max_power_watts: 1100.0
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  dx_mm: 408.0
+  dy_mm: 66.0
+  rotation_deg: 90
+  exit_dir: out
+  label: PSU 2
+  max_power_watts: 1100.0
+  supported_cables:
+  - power-ac
 drive_bay_arrays:
 - id: front-sff
   face: front
@@ -185,7 +262,7 @@ drive_bay_arrays:
   bbox:
     x_mm: 24.0
     y_mm: 12.0
-    w_mm: 418.0
+    w_mm: 414.0
     h_mm: 71.0
   slots:
   - bay: 0
