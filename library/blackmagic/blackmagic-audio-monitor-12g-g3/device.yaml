@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Audio Monitor 12G G3
+slug: blackmagic-audio-monitor-12g-g3
+default_revision: rev-a
+summary: 1U rackmount 12G-SDI and SMPTE 2110 IP broadcast audio monitor with built-in
+  stereo speakers, subwoofer, VU meters, and XLR/RCA/HDMI I/O.
+tags:
+- blackmagic
+- audio
+- monitor
+- 12g-sdi
+- smpte-2110
+- 1u
+sources:
+- label: Blackmagic Audio Monitor Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicaudiomonitor
+- label: Blackmagic Audio Monitor 12G G3 Tech Specs (W-AUD-03)
+  url: https://www.blackmagicdesign.com/products/blackmagicaudiomonitor/techspecs/W-AUD-03

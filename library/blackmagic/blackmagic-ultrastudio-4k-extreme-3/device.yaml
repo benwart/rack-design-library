@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: UltraStudio 4K Extreme 3
+slug: blackmagic-ultrastudio-4k-extreme-3
+default_revision: rev-a
+summary: 2U Thunderbolt 3 and PCIe 12G-SDI / HDMI 2.0 capture and playback unit with
+  quad-link SDI, balanced XLR audio, and optical SDI SFP.
+tags:
+- blackmagic
+- capture
+- 12g-sdi
+- thunderbolt
+- hdmi
+- 2u
+sources:
+- label: Blackmagic UltraStudio Product Page
+  url: https://www.blackmagicdesign.com/products/ultrastudio
+- label: UltraStudio 4K Extreme 3 Tech Specs (W-DLUS-09)
+  url: https://www.blackmagicdesign.com/products/ultrastudio/techspecs/W-DLUS-09

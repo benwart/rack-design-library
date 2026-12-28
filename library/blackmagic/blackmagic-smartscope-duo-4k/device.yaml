@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: SmartScope Duo 4K
+slug: blackmagic-smartscope-duo-4k
+default_revision: rev-a
+summary: 3U rackmount dual 8-inch 6G-SDI LCD monitor and waveform/vectorscope display
+  with reclocked loop outputs and Ethernet control.
+tags:
+- blackmagic
+- monitor
+- waveform
+- 6g-sdi
+- video
+- 3u
+sources:
+- label: Blackmagic SmartView Product Page
+  url: https://www.blackmagicdesign.com/products/smartview
+- label: SmartScope Duo 4K Tech Specs (W-HDL-07)
+  url: https://www.blackmagicdesign.com/products/smartview/techspecs/W-HDL-07

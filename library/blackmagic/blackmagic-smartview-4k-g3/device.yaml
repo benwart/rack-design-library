@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: SmartView 4K G3
+slug: blackmagic-smartview-4k-g3
+default_revision: rev-a
+summary: 6U rackmount 15.6-inch Ultra HD 4K broadcast monitor with dual 12G-SDI inputs,
+  optical SDI SFP, SMPTE 2110 10G Ethernet, and AC/DC power.
+tags:
+- blackmagic
+- monitor
+- 4k
+- 12g-sdi
+- smpte-2110
+- 6u
+sources:
+- label: Blackmagic SmartView 4K Product Page
+  url: https://www.blackmagicdesign.com/products/smartview4k
+- label: SmartView 4K G3 Tech Specs (W-HDL-10)
+  url: https://www.blackmagicdesign.com/products/smartview4k/techspecs/W-HDL-10

@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Cloud Store Ultra 24TB
+slug: blackmagic-cloud-store-ultra-24tb
+default_revision: rev-a
+summary: 1U 24TB high-speed NVMe flash network storage with dual 100G QSFP28, quad
+  10GBASE-T Ethernet, 3G-SDI/HDMI monitor outputs, and redundant AC power.
+tags:
+- blackmagic
+- storage
+- nas
+- 100gbe
+- 10gbe
+- 1u
+sources:
+- label: Blackmagic Cloud Store Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini
+- label: Blackmagic Cloud Store Ultra 24TB Tech Specs (W-CLD-15)
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-15

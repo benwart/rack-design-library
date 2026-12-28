@@ -1,0 +1,19 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: SmartView Duo
+slug: blackmagic-smartview-duo
+default_revision: rev-a
+summary: 3U rackmount dual 8-inch 3G-SDI LCD monitor with reclocked SDI loop outputs,
+  Ethernet loop-through control, and tally.
+tags:
+- blackmagic
+- monitor
+- 3g-sdi
+- video
+- 3u
+sources:
+- label: Blackmagic SmartView Product Page
+  url: https://www.blackmagicdesign.com/products/smartview
+- label: SmartView Duo Tech Specs (W-HDL-05)
+  url: https://www.blackmagicdesign.com/products/smartview/techspecs/W-HDL-05

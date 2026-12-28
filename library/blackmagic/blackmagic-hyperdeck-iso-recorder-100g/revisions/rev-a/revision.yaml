@@ -1,0 +1,232 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2U Dual 100G QSFP28 SMPTE 2110 ISO Recorder
+part_numbers:
+- W-HYD-25
+notes: 2U rackmount multi-channel SMPTE 2110 IP video ISO recorder with dual 100G
+  QSFP28, dual 10GBASE-T, dual 12G-SDI outputs, Ref in/out, HDMI monitor out, USB-C
+  config, front 6.35mm headphone jack, and dual redundant AC PSUs.
+u_height: 2
+is_full_depth: false
+depth_mm: 420.0
+weight_kg: 6.0
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: headphone-out
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 436.0
+  dy_mm: 44.5
+  nx: 0.9034397
+  ny: 0.50056243
+  exit_dir: out
+  label: Headphones 6.35mm
+  supported_cables:
+  - audio-trs
+- port_id: qsfp28-1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 56.0
+  dy_mm: 44.5
+  nx: 0.11603813
+  ny: 0.50056243
+  exit_dir: out
+  label: 100G Ethernet 1 (SMPTE 2110)
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: qsfp28-2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 92.0
+  dy_mm: 44.5
+  nx: 0.19063407
+  ny: 0.50056243
+  exit_dir: out
+  label: 100G Ethernet 2 (SMPTE 2110)
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: eth-10g-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 134.0
+  dy_mm: 44.5
+  nx: 0.27766266
+  ny: 0.50056243
+  exit_dir: out
+  label: 10G Ethernet 1
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-10g-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 162.0
+  dy_mm: 44.5
+  nx: 0.33568172
+  ny: 0.50056243
+  exit_dir: out
+  label: 10G Ethernet 2
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: sdi-out-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 204.0
+  dy_mm: 44.5
+  nx: 0.42271032
+  ny: 0.50056243
+  exit_dir: out
+  label: 12G-SDI Out 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 226.0
+  dy_mm: 44.5
+  nx: 0.46829673
+  ny: 0.50056243
+  exit_dir: out
+  label: 12G-SDI Out 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 252.0
+  dy_mm: 44.5
+  nx: 0.52217157
+  ny: 0.50056243
+  exit_dir: out
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: ref-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 274.0
+  dy_mm: 44.5
+  nx: 0.56775798
+  ny: 0.50056243
+  exit_dir: out
+  label: Ref Out
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 308.0
+  dy_mm: 44.5
+  nx: 0.6382097
+  ny: 0.50056243
+  exit_dir: out
+  label: HDMI Monitor Out
+  supported_cables:
+  - hdmi
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 340.0
+  dy_mm: 44.5
+  nx: 0.7045172
+  ny: 0.50056243
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: ac-in-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 390.0
+  dy_mm: 44.5
+  nx: 0.80812267
+  ny: 0.50056243
+  exit_dir: out
+  label: AC Power In 1
+  supported_cables:
+  - power-ac
+- port_id: ac-in-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 434.0
+  dy_mm: 44.5
+  nx: 0.89929548
+  ny: 0.50056243
+  exit_dir: out
+  label: AC Power In 2
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Teranex Express
+slug: blackmagic-teranex-express
+default_revision: rev-a
+summary: 1U real-time 12G-SDI broadcast standards converter with optical SDI SFP,
+  dual-link SDI I/O, genlock reference, and Ethernet control.
+tags:
+- blackmagic
+- converter
+- teranex
+- 12g-sdi
+- video
+- 1u
+sources:
+- label: Blackmagic Teranex Product Page
+  url: https://www.blackmagicdesign.com/products/teranex
+- label: Teranex Express Tech Specs (W-TER-03)
+  url: https://www.blackmagicdesign.com/products/teranex/techspecs/W-TER-03

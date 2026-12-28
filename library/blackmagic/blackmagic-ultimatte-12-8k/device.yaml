@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Ultimatte 12 8K
+slug: blackmagic-ultimatte-12-8k
+default_revision: rev-a
+summary: 2U 8K quad-link 12G-SDI real-time compositing processor with 32 SDI inputs,
+  20 SDI outputs, 10GBASE-T Ethernet, and dual redundant AC power.
+tags:
+- blackmagic
+- compositor
+- ultimatte
+- 12g-sdi
+- 8k
+- 2u
+sources:
+- label: Blackmagic Ultimatte Product Page
+  url: https://www.blackmagicdesign.com/products/ultimatte
+- label: Ultimatte 12 8K Tech Specs (W-ULTM-16)
+  url: https://www.blackmagicdesign.com/products/ultimatte/techspecs/W-ULTM-16

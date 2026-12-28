@@ -1,0 +1,202 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 4-Bay 2.5-inch SATA + Quad 10GbE
+part_numbers:
+- W-CLD-07
+notes: 1U rackmount 4-bay 2.5-inch SATA SSD network dock with 4x 10GBASE-T ports,
+  1x 1GbE port, HDMI status monitor output, 2x USB-C ports, and internal 60W AC PSU.
+u_height: 1
+is_full_depth: false
+depth_mm: 242.0
+weight_kg: 2.3
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-10g-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 60.0
+  dy_mm: 24.0
+  nx: 0.12432656
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet 1
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-10g-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 84.0
+  dy_mm: 24.0
+  nx: 0.17405719
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet 2
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-10g-3
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 108.0
+  dy_mm: 24.0
+  nx: 0.22378782
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet 3
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-10g-4
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 132.0
+  dy_mm: 24.0
+  nx: 0.27351844
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet 4
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-1g
+  face: rear
+  physical_connector: 1000base-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 162.0
+  dy_mm: 24.0
+  nx: 0.33568172
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G Ethernet
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 1.0
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 210.0
+  dy_mm: 24.0
+  nx: 0.43514298
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI Monitor Out
+  supported_cables:
+  - hdmi
+- port_id: usb-c-1
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 252.0
+  dy_mm: 24.0
+  nx: 0.52217157
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C 1
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: usb-c-2
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 280.0
+  dy_mm: 24.0
+  nx: 0.58019063
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C 2
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 424.0
+  dy_mm: 24.0
+  nx: 0.87857439
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 60.0
+drive_bay_arrays:
+- id: front-sata-25
+  face: front
+  form_factor: '2.5'
+  count: 4
+  rows: 1
+  cols: 4
+  orientation: horizontal
+  hot_swap: true
+  media: ssd
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 48.0
+    y_mm: 12.0
+    w_mm: 386.6
+    h_mm: 24.0
+  slots:
+  - bay: 1
+    populated: false
+    media: ssd
+    label: SSD 1
+  - bay: 2
+    populated: false
+    media: ssd
+    label: SSD 2
+  - bay: 3
+    populated: false
+    media: ssd
+    label: SSD 3
+  - bay: 4
+    populated: false
+    media: ssd
+    label: SSD 4
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 60.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

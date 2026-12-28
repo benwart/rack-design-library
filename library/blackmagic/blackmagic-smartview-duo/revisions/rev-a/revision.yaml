@@ -1,0 +1,171 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 3U Dual 8-inch 3G-SDI LCD Monitor
+part_numbers:
+- W-HDL-05
+notes: 3U shallow rackmount dual 8-inch LCD monitor with two independent 3G-SDI inputs
+  and reclocked loop outputs, 10/100 Ethernet loop-through, DB9 tally, USB config,
+  and 12V DC barrel input.
+u_height: 3
+is_full_depth: false
+depth_mm: 65.0
+weight_kg: 1.5
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: mon1-sdi-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 82.0
+  dy_mm: 68.0
+  nx: 0.16991297
+  ny: 0.50993626
+  exit_dir: out
+  label: Monitor 1 SDI In
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: mon1-sdi-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 106.0
+  dy_mm: 68.0
+  nx: 0.2196436
+  ny: 0.50993626
+  exit_dir: out
+  label: Monitor 1 SDI Loop
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: mon2-sdi-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 156.0
+  dy_mm: 68.0
+  nx: 0.32324907
+  ny: 0.50993626
+  exit_dir: out
+  label: Monitor 2 SDI In
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: mon2-sdi-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 180.0
+  dy_mm: 68.0
+  nx: 0.37297969
+  ny: 0.50993626
+  exit_dir: out
+  label: Monitor 2 SDI Loop
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: eth-in
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 232.0
+  dy_mm: 68.0
+  nx: 0.48072938
+  ny: 0.50993626
+  exit_dir: out
+  label: Ethernet In
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 0.1
+- port_id: eth-loop
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 260.0
+  dy_mm: 68.0
+  nx: 0.53874845
+  ny: 0.50993626
+  exit_dir: out
+  label: Ethernet Loop
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 0.1
+- port_id: tally-in
+  face: rear
+  physical_connector: db9
+  category: data
+  role: interface
+  direction: input
+  dx_mm: 306.0
+  dy_mm: 68.0
+  nx: 0.63406548
+  ny: 0.50993626
+  exit_dir: out
+  label: Tally In
+- port_id: usb-config
+  face: rear
+  physical_connector: usb-a
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 348.0
+  dy_mm: 68.0
+  nx: 0.72109407
+  ny: 0.50993626
+  exit_dir: out
+  label: USB Config
+  supported_cables:
+  - usb
+- port_id: dc-in
+  face: rear
+  physical_connector: dc-barrel
+  category: power
+  role: power
+  direction: input
+  dx_mm: 402.0
+  dy_mm: 68.0
+  nx: 0.83298798
+  ny: 0.50993626
+  exit_dir: out
+  label: 12V DC In
+  supported_cables:
+  - power-dc
+  max_power_watts: 20.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 20.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

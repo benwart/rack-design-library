@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Teranex AV
+slug: blackmagic-teranex-av
+default_revision: rev-a
+summary: 1U low-latency AV standards converter with 12G-SDI, HDMI 2.0 in/loop/out,
+  optical SDI SFP, XLR/AES-EBU and RCA audio, and 1GbE control.
+tags:
+- blackmagic
+- converter
+- teranex
+- 12g-sdi
+- hdmi
+- 1u
+sources:
+- label: Blackmagic Teranex Product Page
+  url: https://www.blackmagicdesign.com/products/teranex
+- label: Teranex AV Tech Specs (W-TER-05)
+  url: https://www.blackmagicdesign.com/products/teranex/techspecs/W-TER-05

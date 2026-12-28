@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Cloud Backup 8
+slug: blackmagic-cloud-backup-8
+default_revision: rev-a
+summary: 1U 8-bay 3.5-inch SATA HDD rackmount backup appliance with dual 10GBASE-T
+  Ethernet, HDMI status output, and redundant AC power.
+tags:
+- blackmagic
+- storage
+- backup
+- sata
+- 10gbe
+- 1u
+sources:
+- label: Blackmagic Cloud Backup Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudbackup
+- label: Blackmagic Cloud Backup 8 Tech Specs (W-CLD-13)
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudbackup/techspecs/W-CLD-13

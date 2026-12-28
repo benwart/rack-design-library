@@ -1,0 +1,172 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 6U 15.6-inch Ultra HD 12G-SDI / SMPTE 2110 Monitor
+part_numbers:
+- W-HDL-10
+notes: 6U rackmount 15.6-inch Ultra HD 4K monitor with dual 12G-SDI inputs, 12G-SDI
+  loop output, optical SDI SFP, 10GBASE-T SMPTE 2110 IP video input, DB9 tally, USB-C
+  config, and dual AC C14 + 12V DC barrel inputs.
+u_height: 6
+is_full_depth: false
+depth_mm: 65.0
+weight_kg: 3.6
+airflow: passive
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sdi-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 72.0
+  dy_mm: 200.0
+  nx: 0.14919188
+  ny: 0.74990626
+  exit_dir: out
+  label: 12G-SDI In 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 96.0
+  dy_mm: 200.0
+  nx: 0.1989225
+  ny: 0.74990626
+  exit_dir: out
+  label: 12G-SDI In 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 120.0
+  dy_mm: 200.0
+  nx: 0.24865313
+  ny: 0.74990626
+  exit_dir: out
+  label: 12G-SDI Loop Out
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sfp-sdi-in
+  face: rear
+  physical_connector: sfp+
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 156.0
+  dy_mm: 200.0
+  nx: 0.32324907
+  ny: 0.74990626
+  exit_dir: out
+  label: Optical 12G-SDI In
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+- port_id: eth-10g
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 204.0
+  dy_mm: 200.0
+  nx: 0.42271032
+  ny: 0.74990626
+  exit_dir: out
+  label: 10G Ethernet (SMPTE 2110)
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: tally-in
+  face: rear
+  physical_connector: db9
+  category: data
+  role: interface
+  direction: input
+  dx_mm: 256.0
+  dy_mm: 200.0
+  nx: 0.53046001
+  ny: 0.74990626
+  exit_dir: out
+  label: Tally In
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 298.0
+  dy_mm: 200.0
+  nx: 0.6174886
+  ny: 0.74990626
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: dc-in
+  face: rear
+  physical_connector: dc-barrel
+  category: power
+  role: power
+  direction: input
+  dx_mm: 356.0
+  dy_mm: 200.0
+  nx: 0.73767095
+  ny: 0.74990626
+  exit_dir: out
+  label: 12V DC In
+  supported_cables:
+  - power-dc
+  max_power_watts: 24.0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 412.0
+  dy_mm: 200.0
+  nx: 0.85370908
+  ny: 0.74990626
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 24.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 24.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

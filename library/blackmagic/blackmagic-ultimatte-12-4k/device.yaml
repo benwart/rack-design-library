@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Ultimatte 12 4K
+slug: blackmagic-ultimatte-12-4k
+default_revision: rev-a
+summary: 1U Ultra HD 12G-SDI real-time compositing processor with 8 SDI inputs, 9
+  SDI outputs, 10GBASE-T SMPTE 2110 Ethernet, and dual redundant AC power.
+tags:
+- blackmagic
+- compositor
+- ultimatte
+- 12g-sdi
+- smpte-2110
+- 1u
+sources:
+- label: Blackmagic Ultimatte Product Page
+  url: https://www.blackmagicdesign.com/products/ultimatte
+- label: Ultimatte 12 4K Tech Specs (W-ULTM-15)
+  url: https://www.blackmagicdesign.com/products/ultimatte/techspecs/W-ULTM-15

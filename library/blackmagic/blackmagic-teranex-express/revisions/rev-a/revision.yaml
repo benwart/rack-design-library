@@ -1,0 +1,194 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 12G-SDI Standards Converter
+part_numbers:
+- W-TER-03
+notes: 1U rackmount 12G-SDI broadcast standards converter with 12G-SDI In A/B, Loop
+  A, Out A/B, optical SDI SFP, Reference BNC, 10/100 Ethernet, USB config, and internal
+  42W AC PSU.
+u_height: 1
+is_full_depth: false
+depth_mm: 242.0
+weight_kg: 2.3
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sdi-in-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 52.0
+  dy_mm: 24.0
+  nx: 0.10774969
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI In A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 76.0
+  dy_mm: 24.0
+  nx: 0.15748031
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI In B
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 100.0
+  dy_mm: 24.0
+  nx: 0.20721094
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Loop A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 132.0
+  dy_mm: 24.0
+  nx: 0.27351844
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Out A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 156.0
+  dy_mm: 24.0
+  nx: 0.32324907
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Out B
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sfp-sdi
+  face: rear
+  physical_connector: sfp+
+  category: video
+  role: interface
+  direction: bidirectional
+  dx_mm: 194.0
+  dy_mm: 24.0
+  nx: 0.40198923
+  ny: 0.53993251
+  exit_dir: out
+  label: Optical 12G-SDI SFP
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 232.0
+  dy_mm: 24.0
+  nx: 0.48072938
+  ny: 0.53993251
+  exit_dir: out
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: eth-mgmt
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 276.0
+  dy_mm: 24.0
+  nx: 0.5719022
+  ny: 0.53993251
+  exit_dir: out
+  label: Ethernet
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 0.1
+- port_id: usb-config
+  face: rear
+  physical_connector: usb-a
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 312.0
+  dy_mm: 24.0
+  nx: 0.64649814
+  ny: 0.53993251
+  exit_dir: out
+  label: USB Config
+  supported_cables:
+  - usb
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 424.0
+  dy_mm: 24.0
+  nx: 0.87857439
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 42.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 42.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

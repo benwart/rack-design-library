@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: HyperDeck ISO Recorder 100G
+slug: blackmagic-hyperdeck-iso-recorder-100g
+default_revision: rev-a
+summary: 2U multi-channel SMPTE 2110 IP ISO recorder with dual 100G QSFP28, dual 10GBASE-T,
+  12G-SDI and HDMI monitor outputs, and redundant AC power.
+tags:
+- blackmagic
+- recorder
+- hyperdeck
+- 100gbe
+- smpte-2110
+- 2u
+sources:
+- label: Blackmagic HyperDeck ISO Recorder 100G Product Page
+  url: https://www.blackmagicdesign.com/products/hyperdeckisorecorder100g
+- label: HyperDeck ISO Recorder 100G Tech Specs (W-HYD-25)
+  url: https://www.blackmagicdesign.com/products/hyperdeckisorecorder100g/techspecs/W-HYD-25

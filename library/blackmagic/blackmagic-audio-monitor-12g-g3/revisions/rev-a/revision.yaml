@@ -1,0 +1,207 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 12G-SDI / SMPTE 2110 Audio Monitor
+part_numbers:
+- W-AUD-03
+notes: 1U rackmount broadcast audio monitor with dual speakers, LED VU meters, 2.2-inch
+  LCD, 12G-SDI in/loop, HDMI 2.0 out, balanced XLR/AES-EBU, RCA HiFi, 10GBASE-T SMPTE
+  2110 IP video, USB-C config, and internal 55W AC PSU.
+u_height: 1
+is_full_depth: false
+depth_mm: 245.0
+weight_kg: 3.1
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: headphone-out
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 268.0
+  dy_mm: 26.0
+  nx: 0.55532532
+  ny: 0.58492688
+  exit_dir: out
+  label: Headphones 6.35mm
+  supported_cables:
+  - audio-trs
+- port_id: sdi-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 52.0
+  dy_mm: 24.0
+  nx: 0.10774969
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI In
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 74.0
+  dy_mm: 24.0
+  nx: 0.1533361
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Loop Out
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 104.0
+  dy_mm: 24.0
+  nx: 0.21549938
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 Out
+  supported_cables:
+  - hdmi
+- port_id: xlr-in-1
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 148.0
+  dy_mm: 24.0
+  nx: 0.30667219
+  ny: 0.53993251
+  exit_dir: out
+  label: XLR / AES-EBU In 1
+  supported_cables:
+  - audio-xlr
+  - audio-aes-ebu
+  signal_level: line
+  balanced: true
+- port_id: xlr-in-2
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 180.0
+  dy_mm: 24.0
+  nx: 0.37297969
+  ny: 0.53993251
+  exit_dir: out
+  label: XLR / AES-EBU In 2
+  supported_cables:
+  - audio-xlr
+  - audio-aes-ebu
+  signal_level: line
+  balanced: true
+- port_id: rca-in-l
+  face: rear
+  physical_connector: rca
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 216.0
+  dy_mm: 24.0
+  nx: 0.44757563
+  ny: 0.53993251
+  exit_dir: out
+  label: HiFi RCA In L
+  supported_cables:
+  - audio-unbalanced
+  signal_level: line
+  balanced: false
+- port_id: rca-in-r
+  face: rear
+  physical_connector: rca
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 236.0
+  dy_mm: 24.0
+  nx: 0.48901782
+  ny: 0.53993251
+  exit_dir: out
+  label: HiFi RCA In R
+  supported_cables:
+  - audio-unbalanced
+  signal_level: line
+  balanced: false
+- port_id: eth-10g
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 282.0
+  dy_mm: 24.0
+  nx: 0.58433485
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet (SMPTE 2110)
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 316.0
+  dy_mm: 24.0
+  nx: 0.65478657
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 424.0
+  dy_mm: 24.0
+  nx: 0.87857439
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 55.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 55.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

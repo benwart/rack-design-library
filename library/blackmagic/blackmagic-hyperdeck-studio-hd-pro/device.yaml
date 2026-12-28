@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: HyperDeck Studio HD Pro
+slug: blackmagic-hyperdeck-studio-hd-pro
+default_revision: rev-a
+summary: 1U broadcast deck with dual SSD/SD recording, 3G-SDI and HDMI 2.0 I/O, XLR
+  timecode, RS-422 control, 1GbE, and AC/XLR-4 DC power.
+tags:
+- blackmagic
+- recorder
+- hyperdeck
+- 3g-sdi
+- hdmi
+- 1u
+sources:
+- label: Blackmagic HyperDeck Studio Product Page
+  url: https://www.blackmagicdesign.com/products/hyperdeckstudio
+- label: HyperDeck Studio HD Pro Tech Specs (W-HYD-13)
+  url: https://www.blackmagicdesign.com/products/hyperdeckstudio/techspecs/W-HYD-13

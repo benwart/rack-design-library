@@ -1,0 +1,277 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 3G-SDI / HDMI 2.0 Broadcast Deck
+part_numbers:
+- W-HYD-13
+notes: 1U rackmount broadcast recorder/player with dual SSD and dual SD slots, 3G-SDI
+  in/2x out/monitor out, HDMI 2.0 in/out, Ref in/out, XLR timecode in/out, RS-422
+  deck control, 1GbE, USB-C, 4-pin XLR 12V DC in, and internal AC PSU.
+u_height: 1
+is_full_depth: false
+depth_mm: 242.0
+weight_kg: 2.3
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: headphone-out
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 436.0
+  dy_mm: 24.0
+  nx: 0.9034397
+  ny: 0.53993251
+  exit_dir: out
+  label: Headphones 6.35mm
+  supported_cables:
+  - audio-trs
+- port_id: sdi-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 42.0
+  dy_mm: 24.0
+  nx: 0.0870286
+  ny: 0.53993251
+  exit_dir: out
+  label: 3G-SDI In
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: sdi-out-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 62.0
+  dy_mm: 24.0
+  nx: 0.12847078
+  ny: 0.53993251
+  exit_dir: out
+  label: 3G-SDI Out A
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: sdi-out-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 82.0
+  dy_mm: 24.0
+  nx: 0.16991297
+  ny: 0.53993251
+  exit_dir: out
+  label: 3G-SDI Out B
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: sdi-mon-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 102.0
+  dy_mm: 24.0
+  nx: 0.21135516
+  ny: 0.53993251
+  exit_dir: out
+  label: SDI Monitor Out
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 124.0
+  dy_mm: 24.0
+  nx: 0.25694157
+  ny: 0.53993251
+  exit_dir: out
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: ref-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 144.0
+  dy_mm: 24.0
+  nx: 0.29838375
+  ny: 0.53993251
+  exit_dir: out
+  label: Ref Out
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: hdmi-in
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 24.0
+  nx: 0.35640282
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 In
+  supported_cables:
+  - hdmi
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 200.0
+  dy_mm: 24.0
+  nx: 0.41442188
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 Out
+  supported_cables:
+  - hdmi
+- port_id: tc-in
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 234.0
+  dy_mm: 24.0
+  nx: 0.4848736
+  ny: 0.53993251
+  exit_dir: out
+  label: Timecode In
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: tc-out
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 264.0
+  dy_mm: 24.0
+  nx: 0.54703688
+  ny: 0.53993251
+  exit_dir: out
+  label: Timecode Out
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: rs422
+  face: rear
+  physical_connector: db9
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 298.0
+  dy_mm: 24.0
+  nx: 0.6174886
+  ny: 0.53993251
+  exit_dir: out
+  label: RS-422 Remote
+  supported_cables:
+  - serial-rs232
+- port_id: eth-1g
+  face: rear
+  physical_connector: 1000base-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 332.0
+  dy_mm: 24.0
+  nx: 0.68794032
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G Ethernet
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 1.0
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 358.0
+  dy_mm: 24.0
+  nx: 0.74181517
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C Ext Disk
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: dc-in
+  face: rear
+  physical_connector: xlr-4
+  category: power
+  role: power
+  direction: input
+  dx_mm: 390.0
+  dy_mm: 24.0
+  nx: 0.80812267
+  ny: 0.53993251
+  exit_dir: out
+  label: 12V DC (XLR-4)
+  supported_cables:
+  - power-dc
+  max_power_watts: 100.0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 434.0
+  dy_mm: 24.0
+  nx: 0.89929548
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 100.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 100.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

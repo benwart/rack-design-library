@@ -1,0 +1,312 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 12G-SDI / HDMI 2.0 + 10GbE + Redundant AC
+part_numbers:
+- W-HYD-14
+notes: 1U rackmount Ultra HD broadcast recorder/player with dual SSD and dual SD slots,
+  12G-SDI in/loop/2x out/monitor out, HDMI 2.0 in/out, Ref in/out, XLR timecode in/out,
+  RS-422 deck control, 10GBASE-T Ethernet, USB-C 10G, 4-pin XLR 12V DC in, and dual
+  redundant AC PSUs.
+u_height: 1
+is_full_depth: false
+depth_mm: 242.0
+weight_kg: 2.5
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: headphone-out
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 436.0
+  dy_mm: 24.0
+  nx: 0.9034397
+  ny: 0.53993251
+  exit_dir: out
+  label: Headphones 6.35mm
+  supported_cables:
+  - audio-trs
+- port_id: sdi-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 36.0
+  dy_mm: 24.0
+  nx: 0.07459594
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI In
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 54.0
+  dy_mm: 24.0
+  nx: 0.11189391
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Loop Out
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 72.0
+  dy_mm: 24.0
+  nx: 0.14919188
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Out A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 90.0
+  dy_mm: 24.0
+  nx: 0.18648985
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Out B
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-mon-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 108.0
+  dy_mm: 24.0
+  nx: 0.22378782
+  ny: 0.53993251
+  exit_dir: out
+  label: SDI Monitor Out
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 128.0
+  dy_mm: 24.0
+  nx: 0.26523
+  ny: 0.53993251
+  exit_dir: out
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: ref-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 146.0
+  dy_mm: 24.0
+  nx: 0.30252797
+  ny: 0.53993251
+  exit_dir: out
+  label: Ref Out
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: hdmi-in
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 24.0
+  nx: 0.35640282
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 In
+  supported_cables:
+  - hdmi
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 198.0
+  dy_mm: 24.0
+  nx: 0.41027766
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 Out
+  supported_cables:
+  - hdmi
+- port_id: tc-in
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 228.0
+  dy_mm: 24.0
+  nx: 0.47244094
+  ny: 0.53993251
+  exit_dir: out
+  label: Timecode In
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: tc-out
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 256.0
+  dy_mm: 24.0
+  nx: 0.53046001
+  ny: 0.53993251
+  exit_dir: out
+  label: Timecode Out
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: rs422
+  face: rear
+  physical_connector: db9
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 286.0
+  dy_mm: 24.0
+  nx: 0.59262329
+  ny: 0.53993251
+  exit_dir: out
+  label: RS-422 Remote
+  supported_cables:
+  - serial-rs232
+- port_id: eth-10g
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 316.0
+  dy_mm: 24.0
+  nx: 0.65478657
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 340.0
+  dy_mm: 24.0
+  nx: 0.7045172
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C 10G Ext Disk
+  supported_cables:
+  - usb
+  max_speed_gbps: 10.0
+- port_id: dc-in
+  face: rear
+  physical_connector: xlr-4
+  category: power
+  role: power
+  direction: input
+  dx_mm: 368.0
+  dy_mm: 24.0
+  nx: 0.76253626
+  ny: 0.53993251
+  exit_dir: out
+  label: 12V DC (XLR-4)
+  supported_cables:
+  - power-dc
+  max_power_watts: 100.0
+- port_id: ac-in-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 404.0
+  dy_mm: 24.0
+  nx: 0.8371322
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In 1
+  supported_cables:
+  - power-ac
+  max_power_watts: 100.0
+- port_id: ac-in-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 442.0
+  dy_mm: 24.0
+  nx: 0.91587236
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In 2
+  supported_cables:
+  - power-ac
+  max_power_watts: 100.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 100.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

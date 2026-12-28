@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Cloud Dock 4
+slug: blackmagic-cloud-dock-4
+default_revision: rev-a
+summary: 1U 4-bay 2.5-inch SATA SSD network storage dock with quad 10GBASE-T Ethernet,
+  HDMI status monitor output, and cloud sync.
+tags:
+- blackmagic
+- storage
+- nas
+- sata
+- 10gbe
+- 1u
+sources:
+- label: Blackmagic Cloud Dock Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini
+- label: Blackmagic Cloud Dock 4 Tech Specs (W-CLD-07)
+  url: https://www.blackmagicdesign.com/products/blackmagiccloudstoremini/techspecs/W-CLD-07

@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: MultiDock 10G
+slug: blackmagic-multidock-10g
+default_revision: rev-a
+summary: 1U 4-bay 2.5-inch SATA SSD rackmount dock with four rear 10Gb/s USB-C ports
+  and internal AC power supply.
+tags:
+- blackmagic
+- storage
+- ssd
+- sata
+- usb-c
+- 1u
+sources:
+- label: Blackmagic MultiDock Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicmultidock
+- label: Blackmagic MultiDock 10G Tech Specs (W-DOC-02)
+  url: https://www.blackmagicdesign.com/products/blackmagicmultidock/techspecs/W-DOC-02

@@ -1,0 +1,172 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 8-Bay 3.5-inch SATA + Dual 10GbE
+part_numbers:
+- W-CLD-13
+notes: 1U rackmount 8-bay 3.5-inch SATA HDD backup appliance with dual 10GBASE-T Ethernet,
+  HDMI monitor output, USB-C config, and dual redundant 180W AC PSUs.
+u_height: 1
+is_full_depth: true
+depth_mm: 510.0
+weight_kg: 7.5
+airflow: front-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-10g-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 72.0
+  dy_mm: 24.0
+  nx: 0.14919188
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet 1
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: eth-10g-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 100.0
+  dy_mm: 24.0
+  nx: 0.20721094
+  ny: 0.53993251
+  exit_dir: out
+  label: 10G Ethernet 2
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 148.0
+  dy_mm: 24.0
+  nx: 0.30667219
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI Monitor Out
+  supported_cables:
+  - hdmi
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 190.0
+  dy_mm: 24.0
+  nx: 0.39370079
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: ac-in-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 376.0
+  dy_mm: 24.0
+  nx: 0.77911314
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In 1
+  supported_cables:
+  - power-ac
+  max_power_watts: 180.0
+- port_id: ac-in-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 428.0
+  dy_mm: 24.0
+  nx: 0.88686283
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In 2
+  supported_cables:
+  - power-ac
+  max_power_watts: 180.0
+drive_bay_arrays:
+- id: front-sata-35
+  face: front
+  form_factor: '3.5'
+  count: 8
+  rows: 1
+  cols: 8
+  orientation: horizontal
+  hot_swap: true
+  media: hdd
+  supported_interfaces:
+  - sata
+  max_speed_gbps: 6.0
+  bbox:
+    x_mm: 28.0
+    y_mm: 12.0
+    w_mm: 426.6
+    h_mm: 24.0
+  slots:
+  - bay: 1
+    populated: false
+    media: hdd
+    label: HDD 1
+  - bay: 2
+    populated: false
+    media: hdd
+    label: HDD 2
+  - bay: 3
+    populated: false
+    media: hdd
+    label: HDD 3
+  - bay: 4
+    populated: false
+    media: hdd
+    label: HDD 4
+  - bay: 5
+    populated: false
+    media: hdd
+    label: HDD 5
+  - bay: 6
+    populated: false
+    media: hdd
+    label: HDD 6
+  - bay: 7
+    populated: false
+    media: hdd
+    label: HDD 7
+  - bay: 8
+    populated: false
+    media: hdd
+    label: HDD 8
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 180.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

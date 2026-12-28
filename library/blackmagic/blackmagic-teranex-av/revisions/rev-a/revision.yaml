@@ -1,0 +1,318 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 1U 12G-SDI + HDMI 2.0 AV Standards Converter
+part_numbers:
+- W-TER-05
+notes: 1U rackmount low-latency AV standards converter with 12G-SDI in/loop/quad-link
+  out, optical SDI SFP, HDMI 2.0 in/loop/out, 2x balanced XLR/AES-EBU in, 2x RCA HiFi
+  in, Reference BNC, 1GbE, USB-C config, and internal 42W AC PSU.
+u_height: 1
+is_full_depth: false
+depth_mm: 242.0
+weight_kg: 2.3
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sdi-in-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 36.0
+  dy_mm: 24.0
+  nx: 0.07459594
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI In A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 54.0
+  dy_mm: 24.0
+  nx: 0.11189391
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Loop A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 72.0
+  dy_mm: 24.0
+  nx: 0.14919188
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Out A
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 90.0
+  dy_mm: 24.0
+  nx: 0.18648985
+  ny: 0.53993251
+  exit_dir: out
+  label: 12G-SDI Out B
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-c
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 108.0
+  dy_mm: 24.0
+  nx: 0.22378782
+  ny: 0.53993251
+  exit_dir: out
+  label: Quad SDI Out C
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: sdi-out-d
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 126.0
+  dy_mm: 24.0
+  nx: 0.26108579
+  ny: 0.53993251
+  exit_dir: out
+  label: Quad SDI Out D
+  supported_cables:
+  - sdi-3g
+  impedance_ohms: 75.0
+  sdi_standard: 3g-sdi
+- port_id: sfp-sdi
+  face: rear
+  physical_connector: sfp+
+  category: video
+  role: interface
+  direction: bidirectional
+  dx_mm: 152.0
+  dy_mm: 24.0
+  nx: 0.31496063
+  ny: 0.53993251
+  exit_dir: out
+  label: Optical 12G-SDI SFP
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+- port_id: hdmi-in
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 180.0
+  dy_mm: 24.0
+  nx: 0.37297969
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 In
+  supported_cables:
+  - hdmi
+- port_id: hdmi-loop
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 204.0
+  dy_mm: 24.0
+  nx: 0.42271032
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 Loop
+  supported_cables:
+  - hdmi
+- port_id: hdmi-out
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 228.0
+  dy_mm: 24.0
+  nx: 0.47244094
+  ny: 0.53993251
+  exit_dir: out
+  label: HDMI 2.0 Out
+  supported_cables:
+  - hdmi
+- port_id: xlr-in-1
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 260.0
+  dy_mm: 24.0
+  nx: 0.53874845
+  ny: 0.53993251
+  exit_dir: out
+  label: XLR / AES-EBU In 1
+  supported_cables:
+  - audio-xlr
+  - audio-aes-ebu
+  signal_level: line
+  balanced: true
+- port_id: xlr-in-2
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 288.0
+  dy_mm: 24.0
+  nx: 0.59676751
+  ny: 0.53993251
+  exit_dir: out
+  label: XLR / AES-EBU In 2
+  supported_cables:
+  - audio-xlr
+  - audio-aes-ebu
+  signal_level: line
+  balanced: true
+- port_id: rca-in-l
+  face: rear
+  physical_connector: rca
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 314.0
+  dy_mm: 24.0
+  nx: 0.65064235
+  ny: 0.53993251
+  exit_dir: out
+  label: HiFi RCA In L
+  supported_cables:
+  - audio-unbalanced
+  signal_level: line
+  balanced: false
+- port_id: rca-in-r
+  face: rear
+  physical_connector: rca
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 330.0
+  dy_mm: 24.0
+  nx: 0.6837961
+  ny: 0.53993251
+  exit_dir: out
+  label: HiFi RCA In R
+  supported_cables:
+  - audio-unbalanced
+  signal_level: line
+  balanced: false
+- port_id: ref-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 350.0
+  dy_mm: 24.0
+  nx: 0.72523829
+  ny: 0.53993251
+  exit_dir: out
+  label: Ref In
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75.0
+- port_id: eth-1g
+  face: rear
+  physical_connector: 1000base-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 374.0
+  dy_mm: 24.0
+  nx: 0.77496892
+  ny: 0.53993251
+  exit_dir: out
+  label: 1G Ethernet
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  max_speed_gbps: 1.0
+- port_id: usb-c
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 396.0
+  dy_mm: 24.0
+  nx: 0.82055533
+  ny: 0.53993251
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+  max_speed_gbps: 5.0
+- port_id: ac-in
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 434.0
+  dy_mm: 24.0
+  nx: 0.89929548
+  ny: 0.53993251
+  exit_dir: out
+  label: AC Power In
+  supported_cables:
+  - power-ac
+  max_power_watts: 42.0
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 42.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false
