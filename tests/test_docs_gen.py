@@ -22,16 +22,16 @@ def test_build_docs_pages_generates_searchable_aria_pages_and_svg_previews(
     docs_dir = tmp_path / "docs"
     summary = build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    assert summary["devices"] == 84
-    assert summary["revisions"] == 88
-    assert summary["catalogItems"] == 40
+    assert summary["devices"] == 119
+    assert summary["revisions"] == 123
+    assert summary["catalogItems"] == 115
 
     index_meta = json.loads(
         (docs_dir / "devices" / "device-index.json").read_text(encoding="utf-8")
     )
-    assert index_meta["deviceCount"] == 84
-    assert index_meta["revisionCount"] == 88
-    assert index_meta["catalogItemCount"] == 40
+    assert index_meta["deviceCount"] == 119
+    assert index_meta["revisionCount"] == 123
+    assert index_meta["catalogItemCount"] == 115
 
     dell_md = (docs_dir / "devices" / "dell" / "dell-poweredge-r740xd.md").read_text(
         encoding="utf-8"
@@ -681,10 +681,10 @@ def test_docs_gen_builds_component_detail_pages_thumbnails_and_cross_links(
     docs_dir = tmp_path / "docs"
     build_docs_pages(library_dir=SAMPLE_LIBRARY, docs_dir=docs_dir)
 
-    # No separate docs/catalog dir; all 40 component pages live under docs/devices/components/
+    # No separate docs/catalog dir; all 115 component pages live under docs/devices/components/
     assert not (docs_dir / "catalog").exists()
     detail_files = list((docs_dir / "devices" / "components").rglob("*.md"))
-    assert len(detail_files) == 40
+    assert len(detail_files) == 115
 
     # Unified device type pages link to component detail pages and render inline thumbnails
     assert "(../components/modules/ubiquiti-ur.md)" in (

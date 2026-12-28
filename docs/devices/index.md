@@ -5,7 +5,7 @@ Searchable catalog of EIA-310 19-inch rack hardware, enclosures, modules, shelf 
 <div class="rdl-catalog-grid" markdown="1">
 <div class="rdl-catalog-card" markdown="1">
 <div class="rdl-catalog-card-header" markdown="1">
-**Browse by Manufacturer** (9)
+**Browse by Manufacturer** (10)
 
 [All Manufacturers](manufacturers/index.md)
 </div>
@@ -14,6 +14,7 @@ Jump straight to rack devices and components grouped by vendor.
 
 <div class="rdl-pill-list" markdown="1">
 
+- [Blackmagic Design (124)](manufacturers/blackmagic.md)
 - [Cable Matters (1)](manufacturers/cable-matters.md)
 - [Dell (4)](manufacturers/dell.md)
 - [FS (1)](manufacturers/fs.md)
@@ -28,7 +29,7 @@ Jump straight to rack devices and components grouped by vendor.
 </div>
 <div class="rdl-catalog-card" markdown="1">
 <div class="rdl-catalog-card-header" markdown="1">
-**Browse by Device Type** (18)
+**Browse by Device Type** (23)
 
 [All Device Types](types/index.md)
 </div>
@@ -37,24 +38,29 @@ Filter rack hardware, enclosures, modules, and accessories by role and form fact
 
 <div class="rdl-pill-list" markdown="1">
 
+- [Audio (1)](types/audio.md)
 - [Cable Adapters (3)](types/cable-adapters.md)
-- [Carrier Modules (3)](types/carrier-modules.md)
+- [Carrier Modules (46)](types/carrier-modules.md)
 - [Cloud Gateways (7)](types/cloud-gateways.md)
-- [Module Trays (2)](types/module-trays.md)
-- [Network Storage (4)](types/network-storage.md)
+- [Module Trays (5)](types/module-trays.md)
+- [Network Storage (7)](types/network-storage.md)
 - [NVRs (6)](types/nvrs.md)
-- [PCIe Add-In Cards (7)](types/pcie-add-in-cards.md)
+- [Other (19)](types/other.md)
+- [PCIe Add-In Cards (25)](types/pcie-add-in-cards.md)
 - [PDUs (2)](types/pdus.md)
 - [Power Distribution (1)](types/power-distribution.md)
 - [Rack Panels (5)](types/rack-panels.md)
 - [Racks &amp; Cabinets (4)](types/racks-cabinets.md)
+- [Routers (6)](types/routers.md)
 - [Servers (3)](types/servers.md)
-- [Shelf Items (15)](types/shelf-items.md)
+- [Shelf Items (29)](types/shelf-items.md)
 - [Shelves (1)](types/shelves.md)
 - [Specialty Cables (5)](types/specialty-cables.md)
+- [Storage (2)](types/storage.md)
 - [Storage Drives (3)](types/storage-drives.md)
-- [Switches (37)](types/switches.md)
+- [Switches (39)](types/switches.md)
 - [UPS (2)](types/ups.md)
+- [Video (13)](types/video.md)
 
 </div>
 </div>

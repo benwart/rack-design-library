@@ -140,6 +140,9 @@ def _resolve_component_manufacturer(
     raw_mfr = getattr(item, "manufacturer", None)
     if isinstance(raw_mfr, str) and raw_mfr.strip():
         cleaned = raw_mfr.strip()
+        for mfr_slug, mfr_name in sorted(known_mfrs.items()):
+            if mfr_name.lower() == cleaned.lower():
+                return (mfr_slug, mfr_name)
         slug = _slugify_manufacturer(cleaned)
         return (slug, known_mfrs.get(slug, cleaned))
 

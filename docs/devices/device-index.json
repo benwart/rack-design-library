@@ -1,9 +1,1747 @@
 {
   "schemaVersion": 1,
-  "deviceCount": 70,
-  "revisionCount": 74,
-  "catalogItemCount": 40,
+  "deviceCount": 119,
+  "revisionCount": 123,
+  "catalogItemCount": 115,
   "devices": [
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "2110 IP Converter 4x12G PWR",
+      "slug": "blackmagic-2110-ip-converter-4x12g-pwr",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "converter",
+        "smpte-2110",
+        "12g-sdi",
+        "poe-pp",
+        "10gbe",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-2110-ip-converter-4x12g-pwr.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2110 IP Converter 4x12G PWR",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-06"
+          ],
+          "port_count": 17,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "2110 IP Converter 8x12G SFP",
+      "slug": "blackmagic-2110-ip-converter-8x12g-sfp",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "converter",
+        "smpte-2110",
+        "12g-sdi",
+        "sfp-plus",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-2110-ip-converter-8x12g-sfp.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2110 IP Converter 8x12G SFP",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-07"
+          ],
+          "port_count": 29,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "2110 IP SDI to HDMI 12G-10",
+      "slug": "blackmagic-2110-ip-sdi-to-hdmi-12g-10",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "audio",
+        "converter",
+        "smpte-2110",
+        "12g-sdi",
+        "hdmi",
+        "xlr",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-2110-ip-sdi-to-hdmi-12g-10.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2110 IP SDI to HDMI 12G-10",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-11"
+          ],
+          "port_count": 19,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 2 M/E Constellation 4K",
+      "slug": "blackmagic-atem-2-m-e-constellation-4k",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "12g-sdi",
+        "4k",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-2-m-e-constellation-4k.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 20x12 12G-SDI 2 M/E Switcher",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-41",
+            "SWATEMSCN2/2ME2/4K"
+          ],
+          "port_count": 42,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 2 M/E Constellation HD",
+      "slug": "blackmagic-atem-2-m-e-constellation-hd",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "3g-sdi",
+        "hd",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-2-m-e-constellation-hd.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 20x12 3G-SDI 2 M/E Switcher",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-26",
+            "SWATEMSCN2/2ME2/HD"
+          ],
+          "port_count": 42,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 4 M/E Constellation 4K",
+      "slug": "blackmagic-atem-4-m-e-constellation-4k",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "12g-sdi",
+        "4k",
+        "2u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-4-m-e-constellation-4k.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 40x28 12G-SDI 4 M/E Switcher",
+          "u_height": 2,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-42",
+            "SWATEMSCN2/4ME4/4K"
+          ],
+          "port_count": 85,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 4 M/E Constellation 4K Plus",
+      "slug": "blackmagic-atem-4-m-e-constellation-4k-plus",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "12g-sdi",
+        "4k",
+        "4u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-4-m-e-constellation-4k-plus.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 4U 80x52 12G-SDI 4 M/E Flagship Switcher",
+          "u_height": 4,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-45",
+            "SWATEMSCN2/4ME4P/4K"
+          ],
+          "port_count": 154,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 4 M/E Constellation HD",
+      "slug": "blackmagic-atem-4-m-e-constellation-hd",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "3g-sdi",
+        "hd",
+        "2u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-4-m-e-constellation-hd.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 40x24 3G-SDI 4 M/E Switcher",
+          "u_height": 2,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-27",
+            "SWATEMSCN2/4ME4/HD"
+          ],
+          "port_count": 81,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 4 M/E Constellation IP",
+      "slug": "blackmagic-atem-4-m-e-constellation-ip",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "smpte-2110",
+        "qsfp28",
+        "2u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-4-m-e-constellation-ip.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 32x32 SMPTE 2110 100G IP Switcher",
+          "u_height": 2,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-50"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM 4 M/E Constellation IP Plus",
+      "slug": "blackmagic-atem-4-m-e-constellation-ip-plus",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "smpte-2110",
+        "qsfp28",
+        "3u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-4-m-e-constellation-ip-plus.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 3U 64x64 SMPTE 2110 100G IP Switcher",
+          "u_height": 3,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-51"
+          ],
+          "port_count": 17,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM Constellation 8K",
+      "slug": "blackmagic-atem-constellation-8k",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "switcher",
+        "12g-sdi",
+        "8k",
+        "2u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-constellation-8k.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 40x28 12G-SDI / Quad-Link 8K Switcher",
+          "u_height": 2,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-APS-12",
+            "SWATEMSCN2/1ME4/8K"
+          ],
+          "port_count": 85,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM Monitoring Rack Panel 20",
+      "slug": "blackmagic-atem-monitoring-rack-panel-20",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "monitoring",
+        "broadcast",
+        "1u",
+        "blackmagic",
+        "smpte-2110"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-monitoring-rack-panel-20.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 20-Button SMPTE 2110 Monitoring Panel",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-ABP-15"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "ATEM Monitoring Rack Panel 40",
+      "slug": "blackmagic-atem-monitoring-rack-panel-40",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "atem",
+        "monitoring",
+        "broadcast",
+        "2u",
+        "blackmagic",
+        "smpte-2110"
+      ],
+      "page": "devices/blackmagic/blackmagic-atem-monitoring-rack-panel-40.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 40-Button SMPTE 2110 Monitoring Panel",
+          "u_height": 2,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-ABP-16"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Audio Monitor 12G G3",
+      "slug": "blackmagic-audio-monitor-12g-g3",
+      "device_type": "audio",
+      "device_type_title": "Audio",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "audio",
+        "monitor",
+        "12g-sdi",
+        "smpte-2110",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-audio-monitor-12g-g3.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 12G-SDI / SMPTE 2110 Audio Monitor",
+          "u_height": 1,
+          "depth_mm": 245.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-AUD-03"
+          ],
+          "port_count": 11,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Cloud Backup 8",
+      "slug": "blackmagic-cloud-backup-8",
+      "device_type": "storage",
+      "device_type_title": "Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "backup",
+        "sata",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-cloud-backup-8.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 8-Bay 3.5-inch SATA + Dual 10GbE",
+          "u_height": 1,
+          "depth_mm": 510.0,
+          "is_full_depth": true,
+          "part_numbers": [
+            "W-CLD-13"
+          ],
+          "port_count": 6,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Cloud Dock 4",
+      "slug": "blackmagic-cloud-dock-4",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "nas",
+        "sata",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-cloud-dock-4.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 4-Bay 2.5-inch SATA + Quad 10GbE",
+          "u_height": 1,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CLD-07"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Cloud Store Ultra 24TB",
+      "slug": "blackmagic-cloud-store-ultra-24tb",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "nas",
+        "100gbe",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-cloud-store-ultra-24tb.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 24TB Flash + Dual 100G QSFP28 + Quad 10GbE",
+          "u_height": 1,
+          "depth_mm": 420.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CLD-15"
+          ],
+          "port_count": 11,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Cloud Store Ultra 48TB",
+      "slug": "blackmagic-cloud-store-ultra-48tb",
+      "device_type": "network-storage",
+      "device_type_title": "Network Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "nas",
+        "100gbe",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-cloud-store-ultra-48tb.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 48TB Flash + Dual 100G QSFP28 + Quad 10GbE",
+          "u_height": 1,
+          "depth_mm": 420.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CLD-16"
+          ],
+          "port_count": 11,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Ethernet Switch 360P",
+      "slug": "blackmagic-ethernet-switch-360p",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "ethernet",
+        "10gbe",
+        "100g",
+        "qsfp28",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-ethernet-switch-360p.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Ethernet Switch 360P",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-ESW-01"
+          ],
+          "port_count": 23,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Ethernet Switch 820",
+      "slug": "blackmagic-ethernet-switch-820",
+      "device_type": "switches",
+      "device_type_title": "Switches",
+      "default_revision": "rev-a",
+      "tags": [
+        "switch",
+        "ethernet",
+        "smpte-2110",
+        "100g",
+        "qsfp28",
+        "10gbe",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-ethernet-switch-820.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Ethernet Switch 820",
+          "u_height": 1,
+          "depth_mm": 280.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-ESW-02"
+          ],
+          "port_count": 17,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "HyperDeck Extreme Rack Kit",
+      "slug": "blackmagic-hyperdeck-extreme-rack-kit",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-shelf",
+        "carrier-tray",
+        "modular",
+        "3u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-hyperdeck-extreme-rack-kit.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)",
+          "u_height": 3,
+          "depth_mm": 252.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "HYPERD/RSTEXRMK"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "HyperDeck ISO Recorder 100G",
+      "slug": "blackmagic-hyperdeck-iso-recorder-100g",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "recorder",
+        "hyperdeck",
+        "100gbe",
+        "smpte-2110",
+        "2u"
+      ],
+      "page": "devices/blackmagic/blackmagic-hyperdeck-iso-recorder-100g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U Dual 100G QSFP28 SMPTE 2110 ISO Recorder",
+          "u_height": 2,
+          "depth_mm": 420.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-HYD-25"
+          ],
+          "port_count": 13,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "HyperDeck Studio 4K Pro",
+      "slug": "blackmagic-hyperdeck-studio-4k-pro",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "recorder",
+        "hyperdeck",
+        "12g-sdi",
+        "10gbe",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-hyperdeck-studio-4k-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 12G-SDI / HDMI 2.0 + 10GbE + Redundant AC",
+          "u_height": 1,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-HYD-14"
+          ],
+          "port_count": 18,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "HyperDeck Studio HD Pro",
+      "slug": "blackmagic-hyperdeck-studio-hd-pro",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "recorder",
+        "hyperdeck",
+        "3g-sdi",
+        "hdmi",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-hyperdeck-studio-hd-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 3G-SDI / HDMI 2.0 Broadcast Deck",
+          "u_height": 1,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-HYD-13"
+          ],
+          "port_count": 16,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "MultiDock 10G",
+      "slug": "blackmagic-multidock-10g",
+      "device_type": "storage",
+      "device_type_title": "Storage",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "storage",
+        "ssd",
+        "sata",
+        "usb-c",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-multidock-10g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 4-Bay 2.5-inch SATA + 4x USB-C 10G",
+          "u_height": 1,
+          "depth_mm": 170.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-DOC-02"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 1,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "MultiView 16",
+      "slug": "blackmagic-multiview-16",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "multiviewer",
+        "6g-sdi",
+        "hdmi",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-multiview-16.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — MultiView 16",
+          "u_height": 1,
+          "depth_mm": 153.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-MVW-01"
+          ],
+          "port_count": 41,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "SDI Expander 8x12G",
+      "slug": "blackmagic-sdi-expander-8x12g",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "converter",
+        "smpte-2110",
+        "12g-sdi",
+        "100g",
+        "qsfp28",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-sdi-expander-8x12g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — SDI Expander 8x12G",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-30"
+          ],
+          "port_count": 23,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Smart Videohub CleanSwitch 12x12",
+      "slug": "blackmagic-smart-videohub-cleanswitch-12x12",
+      "device_type": "routers",
+      "device_type_title": "Routers",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "router",
+        "videohub",
+        "6g-sdi",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-smart-videohub-cleanswitch-12x12.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Smart Videohub CleanSwitch 12x12",
+          "u_height": 1,
+          "depth_mm": 140.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHS-05"
+          ],
+          "port_count": 28,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "SmartScope Duo 4K",
+      "slug": "blackmagic-smartscope-duo-4k",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "monitor",
+        "waveform",
+        "6g-sdi",
+        "video",
+        "3u"
+      ],
+      "page": "devices/blackmagic/blackmagic-smartscope-duo-4k.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 3U Dual 8-inch 6G-SDI Waveform/Monitor",
+          "u_height": 3,
+          "depth_mm": 65.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-HDL-07"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "SmartView 4K G3",
+      "slug": "blackmagic-smartview-4k-g3",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "monitor",
+        "4k",
+        "12g-sdi",
+        "smpte-2110",
+        "6u"
+      ],
+      "page": "devices/blackmagic/blackmagic-smartview-4k-g3.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 6U 15.6-inch Ultra HD 12G-SDI / SMPTE 2110 Monitor",
+          "u_height": 6,
+          "depth_mm": 65.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-HDL-10"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "SmartView Duo",
+      "slug": "blackmagic-smartview-duo",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "monitor",
+        "3g-sdi",
+        "video",
+        "3u"
+      ],
+      "page": "devices/blackmagic/blackmagic-smartview-duo.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 3U Dual 8-inch 3G-SDI LCD Monitor",
+          "u_height": 3,
+          "depth_mm": 65.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-HDL-05"
+          ],
+          "port_count": 9,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Blackmagic Studio Fiber Converter",
+      "slug": "blackmagic-studio-fiber-converter",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "fiber",
+        "smpte-311m",
+        "12g-sdi",
+        "2u",
+        "half-width",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-studio-fiber-converter.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U Half-Width SMPTE 311M Studio Fiber Converter",
+          "u_height": 2,
+          "depth_mm": 240.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-URSA-32",
+            "CONVNTRM/MB/SFC"
+          ],
+          "port_count": 17,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "StudioBridge 100G",
+      "slug": "blackmagic-studiobridge-100g",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "bridge",
+        "smpte-2110",
+        "100g",
+        "qsfp28",
+        "sfp-plus",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-studiobridge-100g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — StudioBridge 100G",
+          "u_height": 1,
+          "depth_mm": 250.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-32"
+          ],
+          "port_count": 12,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "StudioBridge 10G PWR",
+      "slug": "blackmagic-studiobridge-10g-pwr",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "bridge",
+        "smpte-2110",
+        "100g",
+        "qsfp28",
+        "10gbe",
+        "poe-pp",
+        "2u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-studiobridge-10g-pwr.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — StudioBridge 10G PWR",
+          "u_height": 2,
+          "depth_mm": 250.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-31"
+          ],
+          "port_count": 14,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Teranex AV",
+      "slug": "blackmagic-teranex-av",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "converter",
+        "teranex",
+        "12g-sdi",
+        "hdmi",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-teranex-av.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 12G-SDI + HDMI 2.0 AV Standards Converter",
+          "u_height": 1,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-TER-05"
+          ],
+          "port_count": 18,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Teranex Express",
+      "slug": "blackmagic-teranex-express",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "converter",
+        "teranex",
+        "12g-sdi",
+        "video",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-teranex-express.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 12G-SDI Standards Converter",
+          "u_height": 1,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-TER-03"
+          ],
+          "port_count": 10,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Teranex Mini Rack Shelf",
+      "slug": "blackmagic-teranex-mini-rack-shelf",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-shelf",
+        "carrier-tray",
+        "modular",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-teranex-mini-rack-shelf.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width)",
+          "u_height": 1,
+          "depth_mm": 190.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "CONVNTRM/YA/RSH"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 6
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Ultimatte 12 4K",
+      "slug": "blackmagic-ultimatte-12-4k",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "compositor",
+        "ultimatte",
+        "12g-sdi",
+        "smpte-2110",
+        "1u"
+      ],
+      "page": "devices/blackmagic/blackmagic-ultimatte-12-4k.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 12G-SDI Real-Time 4K Compositor",
+          "u_height": 1,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-ULTM-15"
+          ],
+          "port_count": 23,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Ultimatte 12 8K",
+      "slug": "blackmagic-ultimatte-12-8k",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "compositor",
+        "ultimatte",
+        "12g-sdi",
+        "8k",
+        "2u"
+      ],
+      "page": "devices/blackmagic/blackmagic-ultimatte-12-8k.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 12G-SDI Real-Time 8K Compositor",
+          "u_height": 2,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-ULTM-16"
+          ],
+          "port_count": 58,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "UltraStudio 4K Extreme 3",
+      "slug": "blackmagic-ultrastudio-4k-extreme-3",
+      "device_type": "other",
+      "device_type_title": "Other",
+      "default_revision": "rev-a",
+      "tags": [
+        "blackmagic",
+        "capture",
+        "12g-sdi",
+        "thunderbolt",
+        "hdmi",
+        "2u"
+      ],
+      "page": "devices/blackmagic/blackmagic-ultrastudio-4k-extreme-3.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 2U 12G-SDI + HDMI 2.0 + Thunderbolt 3",
+          "u_height": 2,
+          "depth_mm": 242.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-DLUS-09"
+          ],
+          "port_count": 29,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Blackmagic Universal Rack Shelf",
+      "slug": "blackmagic-universal-rack-shelf",
+      "device_type": "module-trays",
+      "device_type_title": "Module Trays",
+      "default_revision": "rev-a",
+      "tags": [
+        "rack-shelf",
+        "carrier-tray",
+        "modular",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-universal-rack-shelf.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — 1U 6-Sub-Bay Universal Carrier (1/3, 1/2, 2/3 Width)",
+          "u_height": 1,
+          "depth_mm": 225.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "CONVNTRM/YA/RSU"
+          ],
+          "port_count": 0,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 6
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "UpDownCross 100G",
+      "slug": "blackmagic-updowncross-100g",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "converter",
+        "smpte-2110",
+        "100g",
+        "qsfp28",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-updowncross-100g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — UpDownCross 100G",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-CONIP-20"
+          ],
+          "port_count": 7,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub 10x10 12G",
+      "slug": "blackmagic-videohub-10x10-12g",
+      "device_type": "routers",
+      "device_type_title": "Routers",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "router",
+        "videohub",
+        "12g-sdi",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-10x10-12g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub 10x10 12G",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHS-06"
+          ],
+          "port_count": 25,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub 120x120 12G",
+      "slug": "blackmagic-videohub-120x120-12g",
+      "device_type": "routers",
+      "device_type_title": "Routers",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "router",
+        "videohub",
+        "12g-sdi",
+        "6u",
+        "redundant-psu",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-120x120-12g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub 120x120 12G",
+          "u_height": 6,
+          "depth_mm": 266.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHS-10"
+          ],
+          "port_count": 246,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub 20x20 12G",
+      "slug": "blackmagic-videohub-20x20-12g",
+      "device_type": "routers",
+      "device_type_title": "Routers",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "router",
+        "videohub",
+        "12g-sdi",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-20x20-12g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub 20x20 12G",
+          "u_height": 1,
+          "depth_mm": 236.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHS-07"
+          ],
+          "port_count": 45,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub 40x40 12G",
+      "slug": "blackmagic-videohub-40x40-12g",
+      "device_type": "routers",
+      "device_type_title": "Routers",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "router",
+        "videohub",
+        "12g-sdi",
+        "2u",
+        "redundant-psu",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-40x40-12g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub 40x40 12G",
+          "u_height": 2,
+          "depth_mm": 238.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHS-08"
+          ],
+          "port_count": 86,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub 80x80 12G",
+      "slug": "blackmagic-videohub-80x80-12g",
+      "device_type": "routers",
+      "device_type_title": "Routers",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "router",
+        "videohub",
+        "12g-sdi",
+        "4u",
+        "redundant-psu",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-80x80-12g.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub 80x80 12G",
+          "u_height": 4,
+          "depth_mm": 238.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHS-09"
+          ],
+          "port_count": 166,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub Master Control Pro",
+      "slug": "blackmagic-videohub-master-control-pro",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "control-panel",
+        "videohub",
+        "poe",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-master-control-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub Master Control Pro",
+          "u_height": 1,
+          "depth_mm": 117.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHB-08"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
+    {
+      "manufacturer": "Blackmagic Design",
+      "manufacturer_slug": "blackmagic",
+      "model": "Videohub Smart Control Pro",
+      "slug": "blackmagic-videohub-smart-control-pro",
+      "device_type": "video",
+      "device_type_title": "Video",
+      "default_revision": "rev-a",
+      "tags": [
+        "video",
+        "control-panel",
+        "videohub",
+        "poe",
+        "1u",
+        "blackmagic"
+      ],
+      "page": "devices/blackmagic/blackmagic-videohub-smart-control-pro.md",
+      "revisions": [
+        {
+          "rev_id": "rev-a",
+          "schema_version": "1.1.0",
+          "label": "Rev A — Videohub Smart Control Pro",
+          "u_height": 1,
+          "depth_mm": 112.0,
+          "is_full_depth": false,
+          "part_numbers": [
+            "W-VHB-09"
+          ],
+          "port_count": 5,
+          "drive_bay_arrays": 0,
+          "pcie_slots": 0,
+          "module_bays": 0
+        }
+      ]
+    },
     {
       "manufacturer": "Dell",
       "manufacturer_slug": "dell",

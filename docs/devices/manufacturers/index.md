@@ -6,6 +6,7 @@ Browse rack hardware and components organized by manufacturer.
 
 | Manufacturer | Devices | Components | Revisions | Device Types |
 |---|---|---|---|---|
+| [Blackmagic Design](blackmagic.md) | 49 | 75 | 49 | [Audio](../types/audio.md), [Carrier Modules](../types/carrier-modules.md), [Module Trays](../types/module-trays.md), [Network Storage](../types/network-storage.md), [Other](../types/other.md), [PCIe Add-In Cards](../types/pcie-add-in-cards.md), [Routers](../types/routers.md), [Shelf Items](../types/shelf-items.md), [Storage](../types/storage.md), [Switches](../types/switches.md), [Video](../types/video.md) |
 | [Cable Matters](cable-matters.md) | 0 | 1 | — | [Cable Adapters](../types/cable-adapters.md) |
 | [Dell](dell.md) | 2 | 2 | 4 | [PCIe Add-In Cards](../types/pcie-add-in-cards.md), [Servers](../types/servers.md) |
 | [FS](fs.md) | 0 | 1 | — | [Cable Adapters](../types/cable-adapters.md) |
