@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 2U 12G-SDI + HDMI 2.0 + Thunderbolt 3
 part_numbers:
@@ -24,256 +24,120 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
+- port_id: mic-in
+  face: front
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 48.0
+  dy_mm: 54.0
+  nx: 0.09946
+  ny: 0.60742
+  exit_dir: out
+  label: XLR Mic In
+  supported_cables:
+  - audio-xlr
+  balanced: true
+  phantom_power_48v: true
 - port_id: headphone-out
   face: front
   physical_connector: trs
   category: audio
   role: interface
   direction: output
-  dx_mm: 308.0
-  dy_mm: 62.0
-  nx: 0.6382097
-  ny: 0.69741282
+  dx_mm: 104.0
+  dy_mm: 54.0
+  nx: 0.2155
+  ny: 0.60742
   exit_dir: out
-  label: Headphones 6.35mm
+  label: Headphones
   supported_cables:
   - audio-trs
-- port_id: sdi-in-1
+- port_id: ac-in-1
   face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
+  physical_connector: c14
+  category: power
+  role: power
   direction: input
-  dx_mm: 44.0
+  dx_mm: 46.0
   dy_mm: 24.0
-  nx: 0.09117281
-  ny: 0.26996625
+  nx: 0.09532
+  ny: 0.26997
   exit_dir: out
-  label: 12G-SDI In A
+  label: AC IN 1
   supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-in-2
+  - power-ac
+- port_id: ac-in-2
   face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
+  physical_connector: c14
+  category: power
+  role: power
   direction: input
-  dx_mm: 64.0
-  dy_mm: 24.0
-  nx: 0.132615
-  ny: 0.26996625
+  dx_mm: 46.0
+  dy_mm: 64.0
+  nx: 0.09532
+  ny: 0.71991
   exit_dir: out
-  label: 12G-SDI In B
+  label: AC IN 2
   supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-in-3
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 84.0
-  dy_mm: 24.0
-  nx: 0.17405719
-  ny: 0.26996625
-  exit_dir: out
-  label: 6G-SDI In C
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 6g-sdi
-- port_id: sdi-in-4
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 104.0
-  dy_mm: 24.0
-  nx: 0.21549938
-  ny: 0.26996625
-  exit_dir: out
-  label: 6G-SDI In D
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 6g-sdi
-- port_id: sdi-out-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 132.0
-  dy_mm: 24.0
-  nx: 0.27351844
-  ny: 0.26996625
-  exit_dir: out
-  label: 12G-SDI Out A
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-out-2
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 152.0
-  dy_mm: 24.0
-  nx: 0.31496063
-  ny: 0.26996625
-  exit_dir: out
-  label: 12G-SDI Out B
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-out-3
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 172.0
-  dy_mm: 24.0
-  nx: 0.35640282
-  ny: 0.26996625
-  exit_dir: out
-  label: 6G-SDI Out C
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 6g-sdi
-- port_id: sdi-out-4
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 192.0
-  dy_mm: 24.0
-  nx: 0.39784501
-  ny: 0.26996625
-  exit_dir: out
-  label: 6G-SDI Out D
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 6g-sdi
+  - power-ac
 - port_id: ref-in
   face: rear
   physical_connector: bnc
   category: video
   role: interface
   direction: input
-  dx_mm: 220.0
-  dy_mm: 24.0
-  nx: 0.45586407
-  ny: 0.26996625
+  dx_mm: 78.0
+  dy_mm: 53.0
+  nx: 0.16162
+  ny: 0.59618
   exit_dir: out
-  label: Ref In
+  label: REF IN
   supported_cables:
   - sync-coax
-  impedance_ohms: 75.0
-- port_id: aes-in
+  impedance_ohms: 75
+- port_id: ref-out
   face: rear
   physical_connector: bnc
-  category: audio
-  role: interface
-  direction: input
-  dx_mm: 242.0
-  dy_mm: 24.0
-  nx: 0.50145048
-  ny: 0.26996625
-  exit_dir: out
-  label: AES/EBU In
-  supported_cables:
-  - coax
-  impedance_ohms: 75.0
-- port_id: aes-out
-  face: rear
-  physical_connector: bnc
-  category: audio
+  category: video
   role: interface
   direction: output
-  dx_mm: 264.0
-  dy_mm: 24.0
-  nx: 0.54703688
-  ny: 0.26996625
+  dx_mm: 78.0
+  dy_mm: 73.0
+  nx: 0.16162
+  ny: 0.82115
   exit_dir: out
-  label: AES/EBU Out
+  label: REF OUT
   supported_cables:
-  - coax
-  impedance_ohms: 75.0
-- port_id: sfp-sdi
+  - sync-coax
+  impedance_ohms: 75
+- port_id: pcie-1
   face: rear
-  physical_connector: sfp+
-  category: video
+  physical_connector: other
+  category: data
   role: interface
   direction: bidirectional
-  dx_mm: 296.0
-  dy_mm: 24.0
-  nx: 0.61334438
-  ny: 0.26996625
+  dx_mm: 114.0
+  dy_mm: 54.0
+  nx: 0.23622
+  ny: 0.60742
   exit_dir: out
-  label: Optical SDI SFP
+  label: PCIe External
   supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-- port_id: hdmi-in
-  face: rear
-  physical_connector: hdmi
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 334.0
-  dy_mm: 24.0
-  nx: 0.69208454
-  ny: 0.26996625
-  exit_dir: out
-  label: HDMI 2.0 In
-  supported_cables:
-  - hdmi
-- port_id: hdmi-out
-  face: rear
-  physical_connector: hdmi
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 364.0
-  dy_mm: 24.0
-  nx: 0.75424782
-  ny: 0.26996625
-  exit_dir: out
-  label: HDMI 2.0 Out
-  supported_cables:
-  - hdmi
+  - dac-twinax
 - port_id: tb3-1
   face: rear
   physical_connector: thunderbolt
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 398.0
-  dy_mm: 24.0
-  nx: 0.82469954
-  ny: 0.26996625
+  dx_mm: 102.0
+  dy_mm: 73.0
+  nx: 0.21136
+  ny: 0.82115
   exit_dir: out
-  label: Thunderbolt 3 1
+  label: 'Thunderbolt 3 #1'
   supported_cables:
   - usb
   max_speed_gbps: 40.0
@@ -283,78 +147,562 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 424.0
-  dy_mm: 24.0
-  nx: 0.87857439
-  ny: 0.26996625
+  dx_mm: 124.0
+  dy_mm: 73.0
+  nx: 0.25694
+  ny: 0.82115
   exit_dir: out
-  label: Thunderbolt 3 2
+  label: 'Thunderbolt 3 #2'
   supported_cables:
   - usb
   max_speed_gbps: 40.0
-- port_id: xlr-in-1
+- port_id: hdmi-out
   face: rear
-  physical_connector: xlr-3
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 144.0
+  dy_mm: 24.0
+  nx: 0.29838
+  ny: 0.26997
+  exit_dir: out
+  label: HDMI 2.0 Out
+  supported_cables:
+  - hdmi
+- port_id: hdmi-in
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 144.0
+  dy_mm: 42.0
+  nx: 0.29838
+  ny: 0.47244
+  exit_dir: out
+  label: HDMI 2.0 In
+  supported_cables:
+  - hdmi
+- port_id: sfp-sdi-b
+  face: rear
+  physical_connector: sfp+
+  category: video
+  role: interface
+  direction: bidirectional
+  dx_mm: 144.0
+  dy_mm: 58.0
+  nx: 0.29838
+  ny: 0.65242
+  exit_dir: out
+  label: Optical B Out/In
+  supported_cables:
+  - fiber-os2
+- port_id: sfp-sdi-a
+  face: rear
+  physical_connector: sfp+
+  category: video
+  role: interface
+  direction: bidirectional
+  dx_mm: 144.0
+  dy_mm: 74.0
+  nx: 0.29838
+  ny: 0.8324
+  exit_dir: out
+  label: Optical A Out/In
+  supported_cables:
+  - fiber-os2
+- port_id: ntsc-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 166.0
+  dy_mm: 20.0
+  nx: 0.34397
+  ny: 0.22497
+  exit_dir: out
+  label: NTSC/PAL Out
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: ntsc-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 166.0
+  dy_mm: 37.5
+  nx: 0.34397
+  ny: 0.42182
+  exit_dir: out
+  label: NTSC/PAL In
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: comp-y-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 183.0
+  dy_mm: 20.0
+  nx: 0.3792
+  ny: 0.22497
+  exit_dir: out
+  label: Y Out
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: comp-y-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 183.0
+  dy_mm: 37.5
+  nx: 0.3792
+  ny: 0.42182
+  exit_dir: out
+  label: Y In
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: comp-by-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 200.0
+  dy_mm: 20.0
+  nx: 0.41442
+  ny: 0.22497
+  exit_dir: out
+  label: B-Y Out
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: comp-by-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 200.0
+  dy_mm: 37.5
+  nx: 0.41442
+  ny: 0.42182
+  exit_dir: out
+  label: B-Y In
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: comp-ry-out
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 217.0
+  dy_mm: 20.0
+  nx: 0.44965
+  ny: 0.22497
+  exit_dir: out
+  label: R-Y Out
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: comp-ry-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 217.0
+  dy_mm: 37.5
+  nx: 0.44965
+  ny: 0.42182
+  exit_dir: out
+  label: R-Y In
+  supported_cables:
+  - coax
+  impedance_ohms: 75
+- port_id: aes-out
+  face: rear
+  physical_connector: bnc
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 234.0
+  dy_mm: 20.0
+  nx: 0.48487
+  ny: 0.22497
+  exit_dir: out
+  label: AES/EBU Out
+  supported_cables:
+  - audio-aes-ebu
+  impedance_ohms: 75
+- port_id: aes-in
+  face: rear
+  physical_connector: bnc
   category: audio
   role: interface
   direction: input
-  dx_mm: 48.0
-  dy_mm: 62.0
-  nx: 0.09946125
-  ny: 0.69741282
+  dx_mm: 234.0
+  dy_mm: 37.5
+  nx: 0.48487
+  ny: 0.42182
   exit_dir: out
-  label: Analog Audio In 1
+  label: AES/EBU In
+  supported_cables:
+  - audio-aes-ebu
+  impedance_ohms: 75
+- port_id: sdi-in-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 166.0
+  dy_mm: 56.0
+  nx: 0.34397
+  ny: 0.62992
+  exit_dir: out
+  label: SDI In A
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-a
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 166.0
+  dy_mm: 73.5
+  nx: 0.34397
+  ny: 0.82677
+  exit_dir: out
+  label: SDI Loop A
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 183.0
+  dy_mm: 56.0
+  nx: 0.3792
+  ny: 0.62992
+  exit_dir: out
+  label: SDI In B
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-b
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 183.0
+  dy_mm: 73.5
+  nx: 0.3792
+  ny: 0.82677
+  exit_dir: out
+  label: SDI Loop B
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-c
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 200.0
+  dy_mm: 56.0
+  nx: 0.41442
+  ny: 0.62992
+  exit_dir: out
+  label: SDI In C
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-c
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 200.0
+  dy_mm: 73.5
+  nx: 0.41442
+  ny: 0.82677
+  exit_dir: out
+  label: SDI Loop C
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-d
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 217.0
+  dy_mm: 56.0
+  nx: 0.44965
+  ny: 0.62992
+  exit_dir: out
+  label: SDI In D
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-loop-d
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 217.0
+  dy_mm: 73.5
+  nx: 0.44965
+  ny: 0.82677
+  exit_dir: out
+  label: SDI Loop D
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: rs422-1
+  face: rear
+  physical_connector: db9
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 276.5
+  dy_mm: 20.0
+  nx: 0.57294
+  ny: 0.22497
+  exit_dir: out
+  label: Remote 1 RS-422
+  supported_cables:
+  - serial-rs422
+- port_id: rs422-2
+  face: rear
+  physical_connector: db9
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 276.5
+  dy_mm: 37.5
+  nx: 0.57294
+  ny: 0.42182
+  exit_dir: out
+  label: Remote 2 RS-422
+  supported_cables:
+  - serial-rs422
+- port_id: sdi-out-a-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 251.0
+  dy_mm: 56.0
+  nx: 0.5201
+  ny: 0.62992
+  exit_dir: out
+  label: 'SDI Out A #1'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-a-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 251.0
+  dy_mm: 73.5
+  nx: 0.5201
+  ny: 0.82677
+  exit_dir: out
+  label: 'SDI Out A #2'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-b-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 268.0
+  dy_mm: 56.0
+  nx: 0.55533
+  ny: 0.62992
+  exit_dir: out
+  label: 'SDI Out B #1'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-b-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 268.0
+  dy_mm: 73.5
+  nx: 0.55533
+  ny: 0.82677
+  exit_dir: out
+  label: 'SDI Out B #2'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-c-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 285.0
+  dy_mm: 56.0
+  nx: 0.59055
+  ny: 0.62992
+  exit_dir: out
+  label: 'SDI Out C #1'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-c-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 285.0
+  dy_mm: 73.5
+  nx: 0.59055
+  ny: 0.82677
+  exit_dir: out
+  label: 'SDI Out C #2'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-d-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 302.0
+  dy_mm: 56.0
+  nx: 0.62578
+  ny: 0.62992
+  exit_dir: out
+  label: 'SDI Out D #1'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-d-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 302.0
+  dy_mm: 73.5
+  nx: 0.62578
+  ny: 0.82677
+  exit_dir: out
+  label: 'SDI Out D #2'
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: rca-in-l
+  face: rear
+  physical_connector: rca
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 320.0
+  dy_mm: 56.0
+  nx: 0.66308
+  ny: 0.62992
+  exit_dir: out
+  label: Stereo L In
+  supported_cables:
+  - audio-unbalanced
+- port_id: rca-in-r
+  face: rear
+  physical_connector: rca
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 320.0
+  dy_mm: 73.5
+  nx: 0.66308
+  ny: 0.82677
+  exit_dir: out
+  label: Stereo R In
+  supported_cables:
+  - audio-unbalanced
+- port_id: tc-out
+  face: rear
+  physical_connector: xlr-3
+  category: av
+  role: interface
+  direction: output
+  dx_mm: 342.0
+  dy_mm: 26.0
+  nx: 0.70866
+  ny: 0.29246
+  exit_dir: out
+  label: Timecode Out
   supported_cables:
   - audio-xlr
-  signal_level: line
   balanced: true
-- port_id: xlr-in-2
+- port_id: tc-in
   face: rear
   physical_connector: xlr-3
-  category: audio
+  category: av
   role: interface
   direction: input
-  dx_mm: 78.0
-  dy_mm: 62.0
-  nx: 0.16162453
-  ny: 0.69741282
+  dx_mm: 342.0
+  dy_mm: 63.0
+  nx: 0.70866
+  ny: 0.70866
   exit_dir: out
-  label: Analog Audio In 2
+  label: Timecode In
   supported_cables:
   - audio-xlr
-  signal_level: line
-  balanced: true
-- port_id: xlr-in-3
-  face: rear
-  physical_connector: xlr-3
-  category: audio
-  role: interface
-  direction: input
-  dx_mm: 108.0
-  dy_mm: 62.0
-  nx: 0.22378782
-  ny: 0.69741282
-  exit_dir: out
-  label: Analog Audio In 3
-  supported_cables:
-  - audio-xlr
-  signal_level: line
-  balanced: true
-- port_id: xlr-in-4
-  face: rear
-  physical_connector: xlr-3
-  category: audio
-  role: interface
-  direction: input
-  dx_mm: 138.0
-  dy_mm: 62.0
-  nx: 0.2859511
-  ny: 0.69741282
-  exit_dir: out
-  label: Analog Audio In 4
-  supported_cables:
-  - audio-xlr
-  signal_level: line
   balanced: true
 - port_id: xlr-out-1
   face: rear
@@ -362,15 +710,29 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 174.0
-  dy_mm: 62.0
-  nx: 0.36054704
-  ny: 0.69741282
+  dx_mm: 369.0
+  dy_mm: 26.0
+  nx: 0.76461
+  ny: 0.29246
   exit_dir: out
-  label: Analog Audio Out 1
+  label: Audio Out Ch 1
   supported_cables:
   - audio-xlr
-  signal_level: line
+  balanced: true
+- port_id: xlr-in-1
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 369.0
+  dy_mm: 63.0
+  nx: 0.76461
+  ny: 0.70866
+  exit_dir: out
+  label: Audio In Ch 1
+  supported_cables:
+  - audio-xlr
   balanced: true
 - port_id: xlr-out-2
   face: rear
@@ -378,15 +740,29 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 204.0
-  dy_mm: 62.0
-  nx: 0.42271032
-  ny: 0.69741282
+  dx_mm: 396.0
+  dy_mm: 26.0
+  nx: 0.82056
+  ny: 0.29246
   exit_dir: out
-  label: Analog Audio Out 2
+  label: Audio Out Ch 2
   supported_cables:
   - audio-xlr
-  signal_level: line
+  balanced: true
+- port_id: xlr-in-2
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 396.0
+  dy_mm: 63.0
+  nx: 0.82056
+  ny: 0.70866
+  exit_dir: out
+  label: Audio In Ch 2
+  supported_cables:
+  - audio-xlr
   balanced: true
 - port_id: xlr-out-3
   face: rear
@@ -394,15 +770,29 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 234.0
-  dy_mm: 62.0
-  nx: 0.4848736
-  ny: 0.69741282
+  dx_mm: 423.0
+  dy_mm: 26.0
+  nx: 0.8765
+  ny: 0.29246
   exit_dir: out
-  label: Analog Audio Out 3
+  label: Audio Out Ch 3
   supported_cables:
   - audio-xlr
-  signal_level: line
+  balanced: true
+- port_id: xlr-in-3
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: input
+  dx_mm: 423.0
+  dy_mm: 63.0
+  nx: 0.8765
+  ny: 0.70866
+  exit_dir: out
+  label: Audio In Ch 3
+  supported_cables:
+  - audio-xlr
   balanced: true
 - port_id: xlr-out-4
   face: rear
@@ -410,76 +800,30 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 264.0
-  dy_mm: 62.0
-  nx: 0.54703688
-  ny: 0.69741282
+  dx_mm: 450.0
+  dy_mm: 26.0
+  nx: 0.93245
+  ny: 0.29246
   exit_dir: out
-  label: Analog Audio Out 4
+  label: Audio Out Ch 4
   supported_cables:
   - audio-xlr
-  signal_level: line
   balanced: true
-- port_id: rca-in-l
+- port_id: xlr-in-4
   face: rear
-  physical_connector: rca
+  physical_connector: xlr-3
   category: audio
   role: interface
   direction: input
-  dx_mm: 298.0
-  dy_mm: 62.0
-  nx: 0.6174886
-  ny: 0.69741282
+  dx_mm: 450.0
+  dy_mm: 63.0
+  nx: 0.93245
+  ny: 0.70866
   exit_dir: out
-  label: HiFi RCA In L
+  label: Audio In Ch 4
   supported_cables:
-  - audio-unbalanced
-  signal_level: line
-  balanced: false
-- port_id: rca-in-r
-  face: rear
-  physical_connector: rca
-  category: audio
-  role: interface
-  direction: input
-  dx_mm: 318.0
-  dy_mm: 62.0
-  nx: 0.65893079
-  ny: 0.69741282
-  exit_dir: out
-  label: HiFi RCA In R
-  supported_cables:
-  - audio-unbalanced
-  signal_level: line
-  balanced: false
-- port_id: rs422
-  face: rear
-  physical_connector: db9
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 354.0
-  dy_mm: 62.0
-  nx: 0.73352673
-  ny: 0.69741282
-  exit_dir: out
-  label: RS-422 Remote
-  supported_cables:
-  - serial-rs422
-- port_id: ac-in
-  face: rear
-  physical_connector: c14
-  category: power
-  role: power
-  direction: input
-  dx_mm: 424.0
-  dy_mm: 62.0
-  nx: 0.87857439
-  ny: 0.69741282
-  exit_dir: out
-  label: AC Power In
-  supported_cables:
-  - power-ac
+  - audio-xlr
+  balanced: true
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

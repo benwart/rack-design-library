@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Videohub Master Control Pro
 release_year: 2019
@@ -22,82 +22,93 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: eth-in
-  face: rear
-  physical_connector: rj45
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 64.0
-  dy_mm: 22.22
-  nx: 0.132615
-  ny: 0.49988751
-  exit_dir: out
-  label: Ethernet In (PoE)
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  - cat6a-shielded
-  max_speed_gbps: 1.0
-- port_id: eth-out
-  face: rear
-  physical_connector: rj45
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 88.0
-  dy_mm: 22.22
-  nx: 0.18234563
-  ny: 0.49988751
-  exit_dir: out
-  label: Ethernet Out (Loop)
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  - cat6a-shielded
-  max_speed_gbps: 1.0
-- port_id: rs422-1
-  face: rear
-  physical_connector: db9
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 124.0
-  dy_mm: 22.22
-  nx: 0.25694157
-  ny: 0.49988751
-  exit_dir: out
-  label: RS-422 Remote
-  supported_cables:
-  - serial-rs422
-- port_id: usb-1
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: console
-  direction: bidirectional
-  dx_mm: 156.0
-  dy_mm: 22.22
-  nx: 0.32324907
-  ny: 0.49988751
-  exit_dir: out
-  label: USB-C Config
-  supported_cables:
-  - usb
 - port_id: psu-1
   face: rear
   physical_connector: c14
   category: power
   role: power
   direction: input
-  dx_mm: 440.0
-  dy_mm: 22.22
-  nx: 0.91172814
-  ny: 0.49988751
+  dx_mm: 44.0
+  dy_mm: 22.2
+  nx: 0.09117
+  ny: 0.49944
   exit_dir: out
-  label: AC Power Input
+  label: AC IN
   supported_cables:
   - power-ac
+- port_id: usb-1
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 74.0
+  dy_mm: 28.0
+  nx: 0.15334
+  ny: 0.62992
+  exit_dir: out
+  label: USB-C
+  supported_cables:
+  - usb
+- port_id: eth-in
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 96.0
+  dy_mm: 24.0
+  nx: 0.19892
+  ny: 0.53993
+  exit_dir: out
+  label: Ethernet PoE+
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+  poe_watts: 15.4
+- port_id: eth-out
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 113.0
+  dy_mm: 24.0
+  nx: 0.23415
+  ny: 0.53993
+  exit_dir: out
+  label: Ethernet Loop Through
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: rs422-in
+  face: rear
+  physical_connector: db9
+  category: data
+  role: console
+  direction: input
+  dx_mm: 145.0
+  dy_mm: 24.0
+  nx: 0.30046
+  ny: 0.53993
+  exit_dir: out
+  label: RS-422 IN
+  supported_cables:
+  - serial-rs422
+- port_id: rs422-out
+  face: rear
+  physical_connector: db9
+  category: data
+  role: console
+  direction: output
+  dx_mm: 185.0
+  dy_mm: 24.0
+  nx: 0.38334
+  ny: 0.53993
+  exit_dir: out
+  label: RS-422 OUT
+  supported_cables:
+  - serial-rs422
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

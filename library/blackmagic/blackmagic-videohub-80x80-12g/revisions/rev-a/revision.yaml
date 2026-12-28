@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — Videohub 80x80 12G
 release_year: 2024
@@ -22,2961 +22,19 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: sdi-in-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 28.0
-  dy_mm: 10.0
-  nx: 0.05801906
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 1
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-2
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 45.0
-  dy_mm: 10.0
-  nx: 0.09324492
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 2
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-3
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 62.0
-  dy_mm: 10.0
-  nx: 0.12847078
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 3
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-4
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 79.0
-  dy_mm: 10.0
-  nx: 0.16369664
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 4
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-5
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 96.0
-  dy_mm: 10.0
-  nx: 0.1989225
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 5
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-6
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 113.0
-  dy_mm: 10.0
-  nx: 0.23414836
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 6
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-7
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 130.0
-  dy_mm: 10.0
-  nx: 0.26937422
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 7
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-8
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 147.0
-  dy_mm: 10.0
-  nx: 0.30460008
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 8
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-9
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 164.0
-  dy_mm: 10.0
-  nx: 0.33982594
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 9
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-10
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 181.0
-  dy_mm: 10.0
-  nx: 0.3750518
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 10
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-11
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 198.0
-  dy_mm: 10.0
-  nx: 0.41027766
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 11
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-12
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 215.0
-  dy_mm: 10.0
-  nx: 0.44550352
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 12
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-13
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 232.0
-  dy_mm: 10.0
-  nx: 0.48072938
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 13
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-14
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 249.0
-  dy_mm: 10.0
-  nx: 0.51595524
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 14
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-15
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 266.0
-  dy_mm: 10.0
-  nx: 0.5511811
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 15
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-16
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 283.0
-  dy_mm: 10.0
-  nx: 0.58640696
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 16
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-17
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 300.0
-  dy_mm: 10.0
-  nx: 0.62163282
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 17
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-18
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 317.0
-  dy_mm: 10.0
-  nx: 0.65685868
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 18
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-19
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 334.0
-  dy_mm: 10.0
-  nx: 0.69208454
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 19
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-20
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 351.0
-  dy_mm: 10.0
-  nx: 0.7273104
-  ny: 0.05624297
-  exit_dir: out
-  label: 12G-SDI In 20
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-21
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 28.0
-  dy_mm: 32.83
-  nx: 0.05801906
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 21
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-22
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 45.0
-  dy_mm: 32.83
-  nx: 0.09324492
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 22
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-23
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 62.0
-  dy_mm: 32.83
-  nx: 0.12847078
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 23
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-24
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 79.0
-  dy_mm: 32.83
-  nx: 0.16369664
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 24
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-25
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 96.0
-  dy_mm: 32.83
-  nx: 0.1989225
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 25
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-26
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 113.0
-  dy_mm: 32.83
-  nx: 0.23414836
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 26
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-27
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 130.0
-  dy_mm: 32.83
-  nx: 0.26937422
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 27
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-28
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 147.0
-  dy_mm: 32.83
-  nx: 0.30460008
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 28
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-29
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 164.0
-  dy_mm: 32.83
-  nx: 0.33982594
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 29
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-30
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 181.0
-  dy_mm: 32.83
-  nx: 0.3750518
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 30
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-31
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 198.0
-  dy_mm: 32.83
-  nx: 0.41027766
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 31
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-32
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 215.0
-  dy_mm: 32.83
-  nx: 0.44550352
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 32
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-33
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 232.0
-  dy_mm: 32.83
-  nx: 0.48072938
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 33
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-34
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 249.0
-  dy_mm: 32.83
-  nx: 0.51595524
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 34
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-35
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 266.0
-  dy_mm: 32.83
-  nx: 0.5511811
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 35
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-36
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 283.0
-  dy_mm: 32.83
-  nx: 0.58640696
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 36
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-37
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 300.0
-  dy_mm: 32.83
-  nx: 0.62163282
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 37
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-38
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 317.0
-  dy_mm: 32.83
-  nx: 0.65685868
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 38
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-39
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 334.0
-  dy_mm: 32.83
-  nx: 0.69208454
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 39
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-40
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 351.0
-  dy_mm: 32.83
-  nx: 0.7273104
-  ny: 0.18464567
-  exit_dir: out
-  label: 12G-SDI In 40
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-41
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 28.0
-  dy_mm: 55.66
-  nx: 0.05801906
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 41
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-42
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 45.0
-  dy_mm: 55.66
-  nx: 0.09324492
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 42
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-43
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 62.0
-  dy_mm: 55.66
-  nx: 0.12847078
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 43
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-44
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 79.0
-  dy_mm: 55.66
-  nx: 0.16369664
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 44
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-45
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 96.0
-  dy_mm: 55.66
-  nx: 0.1989225
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 45
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-46
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 113.0
-  dy_mm: 55.66
-  nx: 0.23414836
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 46
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-47
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 130.0
-  dy_mm: 55.66
-  nx: 0.26937422
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 47
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-48
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 147.0
-  dy_mm: 55.66
-  nx: 0.30460008
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 48
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-49
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 164.0
-  dy_mm: 55.66
-  nx: 0.33982594
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 49
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-50
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 181.0
-  dy_mm: 55.66
-  nx: 0.3750518
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 50
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-51
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 198.0
-  dy_mm: 55.66
-  nx: 0.41027766
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 51
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-52
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 215.0
-  dy_mm: 55.66
-  nx: 0.44550352
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 52
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-53
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 232.0
-  dy_mm: 55.66
-  nx: 0.48072938
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 53
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-54
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 249.0
-  dy_mm: 55.66
-  nx: 0.51595524
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 54
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-55
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 266.0
-  dy_mm: 55.66
-  nx: 0.5511811
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 55
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-56
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 283.0
-  dy_mm: 55.66
-  nx: 0.58640696
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 56
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-57
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 300.0
-  dy_mm: 55.66
-  nx: 0.62163282
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 57
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-58
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 317.0
-  dy_mm: 55.66
-  nx: 0.65685868
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 58
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-59
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 334.0
-  dy_mm: 55.66
-  nx: 0.69208454
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 59
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-60
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 351.0
-  dy_mm: 55.66
-  nx: 0.7273104
-  ny: 0.31304837
-  exit_dir: out
-  label: 12G-SDI In 60
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-61
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 28.0
-  dy_mm: 78.49
-  nx: 0.05801906
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 61
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-62
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 45.0
-  dy_mm: 78.49
-  nx: 0.09324492
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 62
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-63
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 62.0
-  dy_mm: 78.49
-  nx: 0.12847078
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 63
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-64
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 79.0
-  dy_mm: 78.49
-  nx: 0.16369664
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 64
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-65
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 96.0
-  dy_mm: 78.49
-  nx: 0.1989225
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 65
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-66
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 113.0
-  dy_mm: 78.49
-  nx: 0.23414836
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 66
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-67
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 130.0
-  dy_mm: 78.49
-  nx: 0.26937422
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 67
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-68
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 147.0
-  dy_mm: 78.49
-  nx: 0.30460008
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 68
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-69
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 164.0
-  dy_mm: 78.49
-  nx: 0.33982594
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 69
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-70
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 181.0
-  dy_mm: 78.49
-  nx: 0.3750518
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 70
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-71
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 198.0
-  dy_mm: 78.49
-  nx: 0.41027766
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 71
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-72
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 215.0
-  dy_mm: 78.49
-  nx: 0.44550352
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 72
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-73
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 232.0
-  dy_mm: 78.49
-  nx: 0.48072938
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 73
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-74
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 249.0
-  dy_mm: 78.49
-  nx: 0.51595524
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 74
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-75
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 266.0
-  dy_mm: 78.49
-  nx: 0.5511811
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 75
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-76
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 283.0
-  dy_mm: 78.49
-  nx: 0.58640696
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 76
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-77
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 300.0
-  dy_mm: 78.49
-  nx: 0.62163282
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 77
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-78
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 317.0
-  dy_mm: 78.49
-  nx: 0.65685868
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 78
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-79
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 334.0
-  dy_mm: 78.49
-  nx: 0.69208454
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 79
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-80
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 351.0
-  dy_mm: 78.49
-  nx: 0.7273104
-  ny: 0.44145107
-  exit_dir: out
-  label: 12G-SDI In 80
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 28.0
-  dy_mm: 101.31
-  nx: 0.05801906
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 1
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-2
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 45.0
-  dy_mm: 101.31
-  nx: 0.09324492
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 2
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-3
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 62.0
-  dy_mm: 101.31
-  nx: 0.12847078
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 3
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-4
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 79.0
-  dy_mm: 101.31
-  nx: 0.16369664
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 4
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-5
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 96.0
-  dy_mm: 101.31
-  nx: 0.1989225
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 5
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-6
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 113.0
-  dy_mm: 101.31
-  nx: 0.23414836
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 6
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-7
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 130.0
-  dy_mm: 101.31
-  nx: 0.26937422
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 7
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-8
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 147.0
-  dy_mm: 101.31
-  nx: 0.30460008
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 8
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-9
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 164.0
-  dy_mm: 101.31
-  nx: 0.33982594
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 9
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-10
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 181.0
-  dy_mm: 101.31
-  nx: 0.3750518
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 10
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-11
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 198.0
-  dy_mm: 101.31
-  nx: 0.41027766
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 11
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-12
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 215.0
-  dy_mm: 101.31
-  nx: 0.44550352
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 12
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-13
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 232.0
-  dy_mm: 101.31
-  nx: 0.48072938
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 13
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-14
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 249.0
-  dy_mm: 101.31
-  nx: 0.51595524
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 14
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-15
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 266.0
-  dy_mm: 101.31
-  nx: 0.5511811
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 15
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-16
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 283.0
-  dy_mm: 101.31
-  nx: 0.58640696
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 16
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-17
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 300.0
-  dy_mm: 101.31
-  nx: 0.62163282
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 17
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-18
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 317.0
-  dy_mm: 101.31
-  nx: 0.65685868
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 18
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-19
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 334.0
-  dy_mm: 101.31
-  nx: 0.69208454
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 19
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-20
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 351.0
-  dy_mm: 101.31
-  nx: 0.7273104
-  ny: 0.56979753
-  exit_dir: out
-  label: 12G-SDI Out 20
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-21
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 28.0
-  dy_mm: 124.14
-  nx: 0.05801906
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 21
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-22
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 45.0
-  dy_mm: 124.14
-  nx: 0.09324492
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 22
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-23
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 62.0
-  dy_mm: 124.14
-  nx: 0.12847078
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 23
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-24
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 79.0
-  dy_mm: 124.14
-  nx: 0.16369664
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 24
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-25
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 96.0
-  dy_mm: 124.14
-  nx: 0.1989225
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 25
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-26
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 113.0
-  dy_mm: 124.14
-  nx: 0.23414836
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 26
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-27
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 130.0
-  dy_mm: 124.14
-  nx: 0.26937422
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 27
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-28
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 147.0
-  dy_mm: 124.14
-  nx: 0.30460008
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 28
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-29
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 164.0
-  dy_mm: 124.14
-  nx: 0.33982594
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 29
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-30
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 181.0
-  dy_mm: 124.14
-  nx: 0.3750518
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 30
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-31
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 198.0
-  dy_mm: 124.14
-  nx: 0.41027766
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 31
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-32
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 215.0
-  dy_mm: 124.14
-  nx: 0.44550352
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 32
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-33
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 232.0
-  dy_mm: 124.14
-  nx: 0.48072938
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 33
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-34
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 249.0
-  dy_mm: 124.14
-  nx: 0.51595524
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 34
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-35
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 266.0
-  dy_mm: 124.14
-  nx: 0.5511811
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 35
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-36
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 283.0
-  dy_mm: 124.14
-  nx: 0.58640696
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 36
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-37
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 300.0
-  dy_mm: 124.14
-  nx: 0.62163282
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 37
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-38
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 317.0
-  dy_mm: 124.14
-  nx: 0.65685868
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 38
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-39
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 334.0
-  dy_mm: 124.14
-  nx: 0.69208454
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 39
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-40
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 351.0
-  dy_mm: 124.14
-  nx: 0.7273104
-  ny: 0.69820022
-  exit_dir: out
-  label: 12G-SDI Out 40
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-41
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 28.0
-  dy_mm: 146.97
-  nx: 0.05801906
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 41
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-42
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 45.0
-  dy_mm: 146.97
-  nx: 0.09324492
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 42
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-43
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 62.0
-  dy_mm: 146.97
-  nx: 0.12847078
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 43
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-44
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 79.0
-  dy_mm: 146.97
-  nx: 0.16369664
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 44
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-45
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 96.0
-  dy_mm: 146.97
-  nx: 0.1989225
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 45
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-46
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 113.0
-  dy_mm: 146.97
-  nx: 0.23414836
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 46
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-47
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 130.0
-  dy_mm: 146.97
-  nx: 0.26937422
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 47
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-48
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 147.0
-  dy_mm: 146.97
-  nx: 0.30460008
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 48
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-49
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 164.0
-  dy_mm: 146.97
-  nx: 0.33982594
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 49
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-50
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 181.0
-  dy_mm: 146.97
-  nx: 0.3750518
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 50
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-51
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 198.0
-  dy_mm: 146.97
-  nx: 0.41027766
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 51
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-52
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 215.0
-  dy_mm: 146.97
-  nx: 0.44550352
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 52
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-53
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 232.0
-  dy_mm: 146.97
-  nx: 0.48072938
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 53
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-54
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 249.0
-  dy_mm: 146.97
-  nx: 0.51595524
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 54
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-55
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 266.0
-  dy_mm: 146.97
-  nx: 0.5511811
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 55
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-56
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 283.0
-  dy_mm: 146.97
-  nx: 0.58640696
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 56
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-57
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 300.0
-  dy_mm: 146.97
-  nx: 0.62163282
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 57
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-58
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 317.0
-  dy_mm: 146.97
-  nx: 0.65685868
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 58
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-59
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 334.0
-  dy_mm: 146.97
-  nx: 0.69208454
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 59
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-60
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 351.0
-  dy_mm: 146.97
-  nx: 0.7273104
-  ny: 0.82660292
-  exit_dir: out
-  label: 12G-SDI Out 60
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-61
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 28.0
-  dy_mm: 169.8
-  nx: 0.05801906
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 61
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-62
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 45.0
-  dy_mm: 169.8
-  nx: 0.09324492
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 62
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-63
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 62.0
-  dy_mm: 169.8
-  nx: 0.12847078
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 63
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-64
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 79.0
-  dy_mm: 169.8
-  nx: 0.16369664
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 64
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-65
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 96.0
-  dy_mm: 169.8
-  nx: 0.1989225
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 65
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-66
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 113.0
-  dy_mm: 169.8
-  nx: 0.23414836
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 66
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-67
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 130.0
-  dy_mm: 169.8
-  nx: 0.26937422
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 67
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-68
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 147.0
-  dy_mm: 169.8
-  nx: 0.30460008
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 68
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-69
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 164.0
-  dy_mm: 169.8
-  nx: 0.33982594
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 69
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-70
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 181.0
-  dy_mm: 169.8
-  nx: 0.3750518
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 70
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-71
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 198.0
-  dy_mm: 169.8
-  nx: 0.41027766
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 71
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-72
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 215.0
-  dy_mm: 169.8
-  nx: 0.44550352
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 72
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-73
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 232.0
-  dy_mm: 169.8
-  nx: 0.48072938
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 73
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-74
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 249.0
-  dy_mm: 169.8
-  nx: 0.51595524
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 74
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-75
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 266.0
-  dy_mm: 169.8
-  nx: 0.5511811
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 75
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-76
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 283.0
-  dy_mm: 169.8
-  nx: 0.58640696
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 76
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-77
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 300.0
-  dy_mm: 169.8
-  nx: 0.62163282
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 77
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-78
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 317.0
-  dy_mm: 169.8
-  nx: 0.65685868
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 78
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-79
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 334.0
-  dy_mm: 169.8
-  nx: 0.69208454
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 79
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-80
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 351.0
-  dy_mm: 169.8
-  nx: 0.7273104
-  ny: 0.95500562
-  exit_dir: out
-  label: 12G-SDI Out 80
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: ref-in-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 384.0
-  dy_mm: 18.0
-  nx: 0.79569001
-  ny: 0.10123735
-  exit_dir: out
-  label: Reference In
-  supported_cables:
-  - sync-coax
-  - coax
-  impedance_ohms: 75.0
-- port_id: ref-out-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 402.0
-  dy_mm: 18.0
-  nx: 0.83298798
-  ny: 0.10123735
-  exit_dir: out
-  label: Reference Out
-  supported_cables:
-  - sync-coax
-  - coax
-  impedance_ohms: 75.0
-- port_id: eth-1
-  face: rear
-  physical_connector: rj45-mgmt
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 388.0
-  dy_mm: 38.0
-  nx: 0.80397845
-  ny: 0.21372328
-  exit_dir: out
-  label: Ethernet Control
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  - cat6a-shielded
-  max_speed_gbps: 1.0
-- port_id: usb-1
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: console
-  direction: bidirectional
-  dx_mm: 412.0
-  dy_mm: 38.0
-  nx: 0.85370908
-  ny: 0.21372328
-  exit_dir: out
-  label: USB-C Config
-  supported_cables:
-  - usb
 - port_id: psu-1
   face: rear
   physical_connector: c14
   category: power
   role: power
   direction: input
-  dx_mm: 442.0
-  dy_mm: 131.8
-  nx: 0.91587236
-  ny: 0.74128234
+  dx_mm: 40.0
+  dy_mm: 114.8
+  nx: 0.08288
+  ny: 0.64567
   exit_dir: out
-  label: AC Power Input 1
+  label: AC IN 1
+  rotation_deg: 90
   supported_cables:
   - power-ac
 - port_id: psu-2
@@ -2985,14 +43,2634 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 442.0
-  dy_mm: 157.8
-  nx: 0.91587236
-  ny: 0.88751406
+  dx_mm: 40.0
+  dy_mm: 151.8
+  nx: 0.08288
+  ny: 0.85377
   exit_dir: out
-  label: AC Power Input 2
+  label: AC IN 2
+  rotation_deg: 90
   supported_cables:
   - power-ac
+- port_id: ref-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 66.0
+  dy_mm: 108.8
+  nx: 0.13676
+  ny: 0.61192
+  exit_dir: out
+  label: REF IN
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75
+- port_id: ref-out-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 66.0
+  dy_mm: 128.8
+  nx: 0.13676
+  ny: 0.72441
+  exit_dir: out
+  label: REF OUT
+  supported_cables:
+  - sync-coax
+  impedance_ohms: 75
+- port_id: eth-1
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 66.0
+  dy_mm: 156.8
+  nx: 0.13676
+  ny: 0.88189
+  exit_dir: out
+  label: Ethernet
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: usb-1
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 83.0
+  dy_mm: 160.8
+  nx: 0.17199
+  ny: 0.90439
+  exit_dir: out
+  label: USB-C
+  supported_cables:
+  - usb
+- port_id: sdi-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 20.0
+  nx: 0.2155
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 1
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 39.5
+  nx: 0.2155
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 2
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 59.0
+  nx: 0.2155
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 3
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 78.5
+  nx: 0.2155
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 4
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-5
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 98.0
+  nx: 0.2155
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 5
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-6
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 117.5
+  nx: 0.2155
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 6
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-7
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 137.0
+  nx: 0.2155
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 7
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-8
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 104.0
+  dy_mm: 156.5
+  nx: 0.2155
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 8
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-9
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 20.0
+  nx: 0.25073
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 9
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-10
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 39.5
+  nx: 0.25073
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 10
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-11
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 59.0
+  nx: 0.25073
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 11
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-12
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 78.5
+  nx: 0.25073
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 12
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-13
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 98.0
+  nx: 0.25073
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 13
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-14
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 117.5
+  nx: 0.25073
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 14
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-15
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 137.0
+  nx: 0.25073
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 15
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-16
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 121.0
+  dy_mm: 156.5
+  nx: 0.25073
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 16
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-17
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 20.0
+  nx: 0.28595
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 17
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-18
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 39.5
+  nx: 0.28595
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 18
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-19
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 59.0
+  nx: 0.28595
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 19
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-20
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 78.5
+  nx: 0.28595
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 20
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-21
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 98.0
+  nx: 0.28595
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 21
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-22
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 117.5
+  nx: 0.28595
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 22
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-23
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 137.0
+  nx: 0.28595
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 23
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-24
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.0
+  dy_mm: 156.5
+  nx: 0.28595
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 24
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-25
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 20.0
+  nx: 0.32118
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 25
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-26
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 39.5
+  nx: 0.32118
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 26
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-27
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 59.0
+  nx: 0.32118
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 27
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-28
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 78.5
+  nx: 0.32118
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 28
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-29
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 98.0
+  nx: 0.32118
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 29
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-30
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 117.5
+  nx: 0.32118
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 30
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-31
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 137.0
+  nx: 0.32118
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 31
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-32
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 155.0
+  dy_mm: 156.5
+  nx: 0.32118
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 32
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-33
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 20.0
+  nx: 0.3564
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 33
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-34
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 39.5
+  nx: 0.3564
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 34
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-35
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 59.0
+  nx: 0.3564
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 35
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-36
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 78.5
+  nx: 0.3564
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 36
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-37
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 98.0
+  nx: 0.3564
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 37
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-38
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 117.5
+  nx: 0.3564
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 38
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-39
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 137.0
+  nx: 0.3564
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 39
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-40
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 172.0
+  dy_mm: 156.5
+  nx: 0.3564
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 40
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-41
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 20.0
+  nx: 0.39163
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 41
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-42
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 39.5
+  nx: 0.39163
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 42
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-43
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 59.0
+  nx: 0.39163
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 43
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-44
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 78.5
+  nx: 0.39163
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 44
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-45
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 98.0
+  nx: 0.39163
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 45
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-46
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 117.5
+  nx: 0.39163
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 46
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-47
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 137.0
+  nx: 0.39163
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 47
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-48
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 189.0
+  dy_mm: 156.5
+  nx: 0.39163
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 48
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-49
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 20.0
+  nx: 0.42685
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 49
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-50
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 39.5
+  nx: 0.42685
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 50
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-51
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 59.0
+  nx: 0.42685
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 51
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-52
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 78.5
+  nx: 0.42685
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 52
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-53
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 98.0
+  nx: 0.42685
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 53
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-54
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 117.5
+  nx: 0.42685
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 54
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-55
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 137.0
+  nx: 0.42685
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 55
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-56
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 206.0
+  dy_mm: 156.5
+  nx: 0.42685
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 56
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-57
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 20.0
+  nx: 0.46208
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 57
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-58
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 39.5
+  nx: 0.46208
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 58
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-59
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 59.0
+  nx: 0.46208
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 59
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-60
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 78.5
+  nx: 0.46208
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 60
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-61
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 98.0
+  nx: 0.46208
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 61
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-62
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 117.5
+  nx: 0.46208
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 62
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-63
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 137.0
+  nx: 0.46208
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 63
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-64
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 223.0
+  dy_mm: 156.5
+  nx: 0.46208
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 64
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-65
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 20.0
+  nx: 0.49731
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 65
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-66
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 39.5
+  nx: 0.49731
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 66
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-67
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 59.0
+  nx: 0.49731
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 67
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-68
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 78.5
+  nx: 0.49731
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 68
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-69
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 98.0
+  nx: 0.49731
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 69
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-70
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 117.5
+  nx: 0.49731
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 70
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-71
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 137.0
+  nx: 0.49731
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 71
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-72
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 240.0
+  dy_mm: 156.5
+  nx: 0.49731
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 72
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-73
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 20.0
+  nx: 0.53253
+  ny: 0.11249
+  exit_dir: out
+  label: SDI IN 73
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-74
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 39.5
+  nx: 0.53253
+  ny: 0.22216
+  exit_dir: out
+  label: SDI IN 74
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-75
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 59.0
+  nx: 0.53253
+  ny: 0.33183
+  exit_dir: out
+  label: SDI IN 75
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-76
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 78.5
+  nx: 0.53253
+  ny: 0.44151
+  exit_dir: out
+  label: SDI IN 76
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-77
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 98.0
+  nx: 0.53253
+  ny: 0.55118
+  exit_dir: out
+  label: SDI IN 77
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-78
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 117.5
+  nx: 0.53253
+  ny: 0.66085
+  exit_dir: out
+  label: SDI IN 78
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-79
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 137.0
+  nx: 0.53253
+  ny: 0.77053
+  exit_dir: out
+  label: SDI IN 79
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-in-80
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 257.0
+  dy_mm: 156.5
+  nx: 0.53253
+  ny: 0.8802
+  exit_dir: out
+  label: SDI IN 80
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 20.0
+  nx: 0.58433
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 1
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 39.5
+  nx: 0.58433
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 2
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 59.0
+  nx: 0.58433
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 3
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 78.5
+  nx: 0.58433
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 4
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-5
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 98.0
+  nx: 0.58433
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 5
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-6
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 117.5
+  nx: 0.58433
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 6
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-7
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 137.0
+  nx: 0.58433
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 7
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-8
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 282.0
+  dy_mm: 156.5
+  nx: 0.58433
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 8
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-9
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 20.0
+  nx: 0.61956
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 9
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-10
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 39.5
+  nx: 0.61956
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 10
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-11
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 59.0
+  nx: 0.61956
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 11
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-12
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 78.5
+  nx: 0.61956
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 12
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-13
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 98.0
+  nx: 0.61956
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 13
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-14
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 117.5
+  nx: 0.61956
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 14
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-15
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 137.0
+  nx: 0.61956
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 15
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-16
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 299.0
+  dy_mm: 156.5
+  nx: 0.61956
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 16
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-17
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 20.0
+  nx: 0.65479
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 17
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-18
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 39.5
+  nx: 0.65479
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 18
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-19
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 59.0
+  nx: 0.65479
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 19
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-20
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 78.5
+  nx: 0.65479
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 20
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-21
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 98.0
+  nx: 0.65479
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 21
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-22
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 117.5
+  nx: 0.65479
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 22
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-23
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 137.0
+  nx: 0.65479
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 23
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-24
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 156.5
+  nx: 0.65479
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 24
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-25
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 20.0
+  nx: 0.69001
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 25
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-26
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 39.5
+  nx: 0.69001
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 26
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-27
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 59.0
+  nx: 0.69001
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 27
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-28
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 78.5
+  nx: 0.69001
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 28
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-29
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 98.0
+  nx: 0.69001
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 29
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-30
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 117.5
+  nx: 0.69001
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 30
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-31
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 137.0
+  nx: 0.69001
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 31
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-32
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 333.0
+  dy_mm: 156.5
+  nx: 0.69001
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 32
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-33
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 20.0
+  nx: 0.72524
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 33
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-34
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 39.5
+  nx: 0.72524
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 34
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-35
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 59.0
+  nx: 0.72524
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 35
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-36
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 78.5
+  nx: 0.72524
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 36
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-37
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 98.0
+  nx: 0.72524
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 37
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-38
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 117.5
+  nx: 0.72524
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 38
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-39
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 137.0
+  nx: 0.72524
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 39
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-40
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 350.0
+  dy_mm: 156.5
+  nx: 0.72524
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 40
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-41
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 20.0
+  nx: 0.76046
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 41
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-42
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 39.5
+  nx: 0.76046
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 42
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-43
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 59.0
+  nx: 0.76046
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 43
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-44
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 78.5
+  nx: 0.76046
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 44
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-45
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 98.0
+  nx: 0.76046
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 45
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-46
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 117.5
+  nx: 0.76046
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 46
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-47
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 137.0
+  nx: 0.76046
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 47
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-48
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 367.0
+  dy_mm: 156.5
+  nx: 0.76046
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 48
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-49
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 20.0
+  nx: 0.79569
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 49
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-50
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 39.5
+  nx: 0.79569
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 50
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-51
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 59.0
+  nx: 0.79569
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 51
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-52
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 78.5
+  nx: 0.79569
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 52
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-53
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 98.0
+  nx: 0.79569
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 53
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-54
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 117.5
+  nx: 0.79569
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 54
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-55
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 137.0
+  nx: 0.79569
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 55
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-56
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 384.0
+  dy_mm: 156.5
+  nx: 0.79569
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 56
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-57
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 20.0
+  nx: 0.83092
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 57
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-58
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 39.5
+  nx: 0.83092
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 58
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-59
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 59.0
+  nx: 0.83092
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 59
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-60
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 78.5
+  nx: 0.83092
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 60
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-61
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 98.0
+  nx: 0.83092
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 61
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-62
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 117.5
+  nx: 0.83092
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 62
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-63
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 137.0
+  nx: 0.83092
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 63
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-64
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 401.0
+  dy_mm: 156.5
+  nx: 0.83092
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 64
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-65
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 20.0
+  nx: 0.86614
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 65
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-66
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 39.5
+  nx: 0.86614
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 66
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-67
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 59.0
+  nx: 0.86614
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 67
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-68
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 78.5
+  nx: 0.86614
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 68
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-69
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 98.0
+  nx: 0.86614
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 69
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-70
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 117.5
+  nx: 0.86614
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 70
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-71
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 137.0
+  nx: 0.86614
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 71
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-72
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 418.0
+  dy_mm: 156.5
+  nx: 0.86614
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 72
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-73
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 20.0
+  nx: 0.90137
+  ny: 0.11249
+  exit_dir: out
+  label: SDI OUT 73
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-74
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 39.5
+  nx: 0.90137
+  ny: 0.22216
+  exit_dir: out
+  label: SDI OUT 74
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-75
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 59.0
+  nx: 0.90137
+  ny: 0.33183
+  exit_dir: out
+  label: SDI OUT 75
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-76
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 78.5
+  nx: 0.90137
+  ny: 0.44151
+  exit_dir: out
+  label: SDI OUT 76
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-77
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 98.0
+  nx: 0.90137
+  ny: 0.55118
+  exit_dir: out
+  label: SDI OUT 77
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-78
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 117.5
+  nx: 0.90137
+  ny: 0.66085
+  exit_dir: out
+  label: SDI OUT 78
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-79
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 137.0
+  nx: 0.90137
+  ny: 0.77053
+  exit_dir: out
+  label: SDI OUT 79
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
+- port_id: sdi-out-80
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 435.0
+  dy_mm: 156.5
+  nx: 0.90137
+  ny: 0.8802
+  exit_dir: out
+  label: SDI OUT 80
+  supported_cables:
+  - sdi-12g
+  impedance_ohms: 75
+  sdi_standard: 12g-sdi
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

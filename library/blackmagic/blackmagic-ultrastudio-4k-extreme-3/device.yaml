@@ -14,7 +14,5 @@ tags:
 - hdmi
 - 2u
 sources:
-- label: Blackmagic UltraStudio Product Page
-  url: https://www.blackmagicdesign.com/products/ultrastudio
 - label: UltraStudio 4K Extreme 3 Tech Specs (W-DLUS-09)
   url: https://www.blackmagicdesign.com/products/ultrastudio/techspecs/W-DLUS-09

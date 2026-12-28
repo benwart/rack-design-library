@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — UpDownCross 100G
 release_year: 2025
@@ -22,100 +22,46 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
+- port_id: usb-1
+  face: front
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 40.0
+  dy_mm: 22.2
+  nx: 0.08288
+  ny: 0.49944
+  exit_dir: out
+  label: USB-C
+  supported_cables:
+  - usb
 - port_id: hp-1
   face: front
   physical_connector: trs
   category: audio
   role: interface
   direction: output
-  dx_mm: 414.0
-  dy_mm: 22.22
-  nx: 0.85785329
-  ny: 0.49988751
+  dx_mm: 59.0
+  dy_mm: 22.2
+  nx: 0.12225
+  ny: 0.49944
   exit_dir: out
-  label: Headphones (6.35mm)
+  label: Headphone
   supported_cables:
   - audio-trs
-  signal_level: line
-- port_id: qsfp28-1
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 60.0
-  dy_mm: 22.22
-  nx: 0.12432656
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 100G Primary
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: qsfp28-2
-  face: rear
-  physical_connector: qsfp28
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 90.0
-  dy_mm: 22.22
-  nx: 0.18648985
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 100G Secondary
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: eth-ctrl
-  face: rear
-  physical_connector: rj45-mgmt
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 132.0
-  dy_mm: 22.22
-  nx: 0.27351844
-  ny: 0.49988751
-  exit_dir: out
-  label: 1G NMOS Control
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  - cat6a-shielded
-  max_speed_gbps: 1.0
-- port_id: usb-1
-  face: rear
-  physical_connector: usb-c
-  category: data
-  role: console
-  direction: bidirectional
-  dx_mm: 162.0
-  dy_mm: 22.22
-  nx: 0.33568172
-  ny: 0.49988751
-  exit_dir: out
-  label: USB-C Config
-  supported_cables:
-  - usb
 - port_id: psu-1
   face: rear
   physical_connector: c14
   category: power
   role: power
   direction: input
-  dx_mm: 398.0
-  dy_mm: 22.22
-  nx: 0.82469954
-  ny: 0.49988751
+  dx_mm: 44.0
+  dy_mm: 22.2
+  nx: 0.09117
+  ny: 0.49944
   exit_dir: out
-  label: AC Power Input 1
+  label: AC IN 1
   supported_cables:
   - power-ac
 - port_id: psu-2
@@ -124,14 +70,61 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 440.0
-  dy_mm: 22.22
-  nx: 0.91172814
-  ny: 0.49988751
+  dx_mm: 76.0
+  dy_mm: 22.2
+  nx: 0.15748
+  ny: 0.49944
   exit_dir: out
-  label: AC Power Input 2
+  label: AC IN 2
   supported_cables:
   - power-ac
+- port_id: eth-ctrl
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 114.0
+  dy_mm: 22.2
+  nx: 0.23622
+  ny: 0.49944
+  exit_dir: out
+  label: 1G Control
+  supported_cables:
+  - cat6
+  max_speed_gbps: 1.0
+- port_id: qsfp28-1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 148.0
+  dy_mm: 22.2
+  nx: 0.30667
+  ny: 0.49944
+  exit_dir: out
+  label: 100G 2110 Network 1
+  supported_cables:
+  - fiber-os2
+  - dac-twinax
+  max_speed_gbps: 100.0
+- port_id: qsfp28-2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 174.0
+  dy_mm: 22.2
+  nx: 0.36055
+  ny: 0.49944
+  exit_dir: out
+  label: 100G 2110 Network 2
+  supported_cables:
+  - fiber-os2
+  - dac-twinax
+  max_speed_gbps: 100.0
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []
