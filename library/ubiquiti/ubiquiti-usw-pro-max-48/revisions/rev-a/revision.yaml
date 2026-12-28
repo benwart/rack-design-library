@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 32x1GbE + 16x2.5GbE + 4x10G SFP+ (Non-PoE)
 release_year: 2024
@@ -39,6 +39,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-2
   face: front
   physical_connector: 1000base-t
@@ -67,6 +68,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-4
   face: front
   physical_connector: 1000base-t
@@ -95,6 +97,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-6
   face: front
   physical_connector: 1000base-t
@@ -123,6 +126,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-8
   face: front
   physical_connector: 1000base-t
@@ -151,6 +155,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-10
   face: front
   physical_connector: 1000base-t
@@ -179,6 +184,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-12
   face: front
   physical_connector: 1000base-t
@@ -207,6 +213,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-14
   face: front
   physical_connector: 1000base-t
@@ -235,6 +242,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-16
   face: front
   physical_connector: 1000base-t
@@ -263,6 +271,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-18
   face: front
   physical_connector: 1000base-t
@@ -291,6 +300,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-20
   face: front
   physical_connector: 1000base-t
@@ -319,6 +329,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-22
   face: front
   physical_connector: 1000base-t
@@ -347,6 +358,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-24
   face: front
   physical_connector: 1000base-t
@@ -375,6 +387,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-26
   face: front
   physical_connector: 1000base-t
@@ -403,6 +416,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-28
   face: front
   physical_connector: 1000base-t
@@ -431,6 +445,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-30
   face: front
   physical_connector: 1000base-t
@@ -459,6 +474,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 1.0
+  rotation_deg: 180
 - port_id: eth-32
   face: front
   physical_connector: 1000base-t
@@ -487,6 +503,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-34
   face: front
   physical_connector: rj45
@@ -515,6 +532,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-36
   face: front
   physical_connector: rj45
@@ -543,6 +561,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-38
   face: front
   physical_connector: rj45
@@ -571,6 +590,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-40
   face: front
   physical_connector: rj45
@@ -599,6 +619,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-42
   face: front
   physical_connector: rj45
@@ -627,6 +648,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-44
   face: front
   physical_connector: rj45
@@ -655,6 +677,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-46
   face: front
   physical_connector: rj45
@@ -683,6 +706,7 @@ ports:
   - cat6
   - cat6a-utp
   max_speed_gbps: 2.5
+  rotation_deg: 180
 - port_id: eth25g-48
   face: front
   physical_connector: rj45
@@ -712,6 +736,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 10.0
+  rotation_deg: 180
 - port_id: sfpp-50
   face: front
   physical_connector: sfp+
@@ -742,6 +767,7 @@ ports:
   - fiber-om3-om4
   - fiber-os2
   max_speed_gbps: 10.0
+  rotation_deg: 180
 - port_id: sfpp-52
   face: front
   physical_connector: sfp+

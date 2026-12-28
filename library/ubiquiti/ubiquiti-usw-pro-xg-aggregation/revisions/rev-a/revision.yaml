@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 32x 25G SFP28 + USP-RPS
 release_year: 2025
@@ -41,6 +41,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-2
   face: front
   physical_connector: sfp28
@@ -71,6 +72,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-4
   face: front
   physical_connector: sfp28
@@ -101,6 +103,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-6
   face: front
   physical_connector: sfp28
@@ -131,6 +134,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-8
   face: front
   physical_connector: sfp28
@@ -161,6 +165,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-10
   face: front
   physical_connector: sfp28
@@ -191,6 +196,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-12
   face: front
   physical_connector: sfp28
@@ -221,6 +227,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-14
   face: front
   physical_connector: sfp28
@@ -251,6 +258,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-16
   face: front
   physical_connector: sfp28
@@ -281,6 +289,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-18
   face: front
   physical_connector: sfp28
@@ -311,6 +320,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-20
   face: front
   physical_connector: sfp28
@@ -341,6 +351,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-22
   face: front
   physical_connector: sfp28
@@ -371,6 +382,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-24
   face: front
   physical_connector: sfp28
@@ -401,6 +413,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-26
   face: front
   physical_connector: sfp28
@@ -431,6 +444,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-28
   face: front
   physical_connector: sfp28
@@ -461,6 +475,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-30
   face: front
   physical_connector: sfp28
@@ -491,6 +506,7 @@ ports:
   - dac-twinax
   - fiber-om3-om4
   - fiber-os2
+  rotation_deg: 180
 - port_id: sfp28-32
   face: front
   physical_connector: sfp28
