@@ -15,6 +15,8 @@ from rack_design_library.models import (
     CLEAR_OPENING_MM,
     EAR_WIDTH_MM,
     IMAGE_VERTICAL_INSET_MM,
+    M2_2280_LENGTH_MM,
+    M2_2280_WIDTH_MM,
     MOUNTING_PITCH_MM,
     PANEL_WIDTH_MM,
     U_HEIGHT_MM,
@@ -508,8 +510,12 @@ def _draw_pcie_slots(parent: ET.Element, revision: DeviceRevision, face: ViewFac
 
     for idx, slot in enumerate(matching):
         orient = slot.orientation or "horizontal"
-        base_len = 80.0 if slot.height == "low-profile" else 120.0
-        base_thick = 18.0 * (slot.max_slot_width or 1)
+        if slot.form_factor == "m.2":
+            base_len = M2_2280_LENGTH_MM
+            base_thick = M2_2280_WIDTH_MM
+        else:
+            base_len = 80.0 if slot.height == "low-profile" else 120.0
+            base_thick = 18.0 * (slot.max_slot_width or 1)
         if orient == "vertical":
             w = min(base_thick, CLEAR_OPENING_MM - 4.0)
             h = min(base_len, panel_h - 2.0 * IMAGE_VERTICAL_INSET_MM - 2.0)
@@ -1295,6 +1301,49 @@ def _draw_pro_av_connector_icon(
             )
         return True
 
+    if connector == "xlr-4":
+        r = 5.4 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#ef4444",
+                "stroke-width": "0.8",
+            },
+        )
+        _el(
+            port_g,
+            "rect",
+            {
+                "x": f"{x - 1.2 * scale:.2f}",
+                "y": f"{y - r - 0.3:.2f}",
+                "width": f"{2.4 * scale:.2f}",
+                "height": f"{1.4 * scale:.2f}",
+                "fill": "#f87171",
+            },
+        )
+        for px_off, py_off in (
+            (-2.2 * scale, -1.0 * scale),
+            (2.2 * scale, -1.0 * scale),
+            (-1.4 * scale, 2.0 * scale),
+            (1.4 * scale, 2.0 * scale),
+        ):
+            _el(
+                port_g,
+                "circle",
+                {
+                    "cx": f"{x + px_off:.2f}",
+                    "cy": f"{y + py_off:.2f}",
+                    "r": f"{0.85 * scale:.2f}",
+                    "fill": "#fca5a5",
+                },
+            )
+        return True
+
     if connector == "xlr-5":
         r = 5.6 * scale
         _el(
@@ -1371,6 +1420,45 @@ def _draw_pro_av_connector_icon(
                 "cx": f"{x:.2f}",
                 "cy": f"{y:.2f}",
                 "r": f"{1.3 * scale:.2f}",
+                "fill": "#d8b4fe",
+            },
+        )
+        return True
+
+    if connector == "trs-3-5":
+        r = 3.6 * scale
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{r:.2f}",
+                "fill": "#090d16",
+                "stroke": "#a855f7",
+                "stroke-width": "0.75",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{2.2 * scale:.2f}",
+                "fill": "none",
+                "stroke": "#c084fc",
+                "stroke-width": "0.65",
+                "stroke-dasharray": "1.6 0.9",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": f"{1.1 * scale:.2f}",
                 "fill": "#d8b4fe",
             },
         )
@@ -1712,6 +1800,104 @@ def _draw_port(
                 "cx": f"{x:.2f}",
                 "cy": f"{y:.2f}",
                 "r": "1.2",
+                "fill": "#fde047",
+            },
+        )
+    elif connector == "micro-bnc":
+        # Compact HD-BNC / Micro-BNC coax with side bayonet lugs
+        for lx in (-4.1, 4.1):
+            _el(
+                port_g,
+                "line",
+                {
+                    "x1": f"{x + lx:.2f}",
+                    "y1": f"{y - 0.8:.2f}",
+                    "x2": f"{x + lx:.2f}",
+                    "y2": f"{y + 0.8:.2f}",
+                    "stroke": "#eab308",
+                    "stroke-width": "0.9",
+                },
+            )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "3.3",
+                "fill": "#090d16",
+                "stroke": "#eab308",
+                "stroke-width": "0.75",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "1.8",
+                "fill": "none",
+                "stroke": "#fde047",
+                "stroke-width": "0.6",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "0.75",
+                "fill": "#fde047",
+            },
+        )
+    elif connector == "din-1-0-2-3":
+        # Miniature DIN 1.0/2.3 push-pull coax with top/bottom collar flats
+        for ly in (-4.1, 4.1):
+            _el(
+                port_g,
+                "line",
+                {
+                    "x1": f"{x - 1.6:.2f}",
+                    "y1": f"{y + ly:.2f}",
+                    "x2": f"{x + 1.6:.2f}",
+                    "y2": f"{y + ly:.2f}",
+                    "stroke": "#eab308",
+                    "stroke-width": "0.9",
+                },
+            )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "3.4",
+                "fill": "#090d16",
+                "stroke": "#eab308",
+                "stroke-width": "0.75",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "1.9",
+                "fill": "none",
+                "stroke": "#fde047",
+                "stroke-width": "0.6",
+            },
+        )
+        _el(
+            port_g,
+            "circle",
+            {
+                "cx": f"{x:.2f}",
+                "cy": f"{y:.2f}",
+                "r": "0.8",
                 "fill": "#fde047",
             },
         )
@@ -2571,9 +2757,11 @@ def render_rack_profile_svg(rack: RackModelSpec) -> str:
 
 
 def card_bracket_dimensions_mm(card: AddInCardSpec) -> tuple[float, float]:
-    """Return standard PCIe bracket (width_mm, height_mm) matching rack-design pcie-layout."""
+    """Return standard PCIe bracket or M.2 2280 (width_mm, height_mm) matching rack-design."""
+    if card.form_factor == "m.2":
+        return (M2_2280_LENGTH_MM, M2_2280_WIDTH_MM)
     width_mm = 80.0 if card.height == "low-profile" else 120.0
-    height_mm = 18.0 * card.slot_width
+    height_mm = 18.0 * (card.slot_width or 1)
     return (width_mm, height_mm)
 
 
@@ -3220,7 +3408,83 @@ def render_add_in_card_svg(card: AddInCardSpec, *, face: ViewFace = "rear") -> s
     _el(root, "title", text=f"{card.name} ({card.slug}) - {face}")
 
     body_g = _el(root, "g", {"id": f"card-{face}-body"})
-    if face == "rear":
+    if card.form_factor == "m.2":
+        # M.2 2280 PCB with left M-key edge connector pads and right standoff cutout
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "0.5",
+                "y": "0.5",
+                "width": f"{width_mm - 1.0:.2f}",
+                "height": f"{height_mm - 1.0:.2f}",
+                "rx": "1.2",
+                "fill": "#0f2922",
+                "stroke": "#14b8a6",
+                "stroke-width": "0.7",
+            },
+        )
+        # M-key gold edge pads on left edge (top segment + M-key notch + bottom segment)
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "1.0",
+                "y": "1.8",
+                "width": "3.4",
+                "height": "11.5",
+                "rx": "0.4",
+                "fill": "#eab308",
+            },
+        )
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "1.0",
+                "y": "16.0",
+                "width": "3.4",
+                "height": "4.2",
+                "rx": "0.4",
+                "fill": "#eab308",
+            },
+        )
+        # Standoff mounting hole on right edge
+        _el(
+            body_g,
+            "circle",
+            {
+                "cx": f"{width_mm - 4.0:.2f}",
+                "cy": f"{height_mm / 2.0:.2f}",
+                "r": "2.0",
+                "fill": "#090d16",
+                "stroke": "#94a3b8",
+                "stroke-width": "0.6",
+            },
+        )
+        matching_ports = [p for p in card.ports if p.face == face]
+        if matching_ports:
+            ports_g = _el(root, "g", {"id": f"card-{face}-ports"})
+            for idx, port in enumerate(matching_ports):
+                px, py = _resolve_component_port_xy(
+                    port, idx, len(matching_ports), width_mm, height_mm
+                )
+                _draw_component_port(ports_g, port, x=px, y=py, compact=True)
+        else:
+            _el(
+                body_g,
+                "text",
+                {
+                    "x": f"{width_mm / 2.0:.2f}",
+                    "y": f"{height_mm / 2.0 + 1.4:.2f}",
+                    "text-anchor": "middle",
+                    "font-family": "sans-serif",
+                    "font-size": "3.8",
+                    "fill": "#e2e8f0",
+                },
+                text=card.name[:32],
+            )
+    elif face == "rear":
         # Metallic PCIe I/O bracket with left mounting flange
         _el(
             body_g,

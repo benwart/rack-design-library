@@ -32,7 +32,7 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>ip-2110-sfp</code></td><td>rear</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>bidirectional · 10 Gbps · fiber-os2, fiber-om3-om4, dac-twinax</td><td>44.0</td><td>9.0</td><td>out</td><td>SMPTE 2110 10G SFP+</td></tr>
+<tr><td><code>ip-2110-sfp</code></td><td>rear</td><td><code>sfp+</code></td><td><code>sfp+</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · fiber-os2, fiber-om3-om4, dac-twinax</td><td>44.0</td><td>9.0</td><td>out</td><td>SMPTE 2110 10G SFP+</td></tr>
 </tbody>
 </table></div>
 

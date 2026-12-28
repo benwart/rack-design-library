@@ -97,7 +97,7 @@
 <tr><td><code>xlr-out-4</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>264.0</td><td>62.0</td><td>out</td><td>Analog Audio Out 4</td></tr>
 <tr><td><code>rca-in-l</code></td><td>rear</td><td><code>rca</code></td><td><code>rca</code></td><td>interface</td><td>input · line · unbalanced · audio-unbalanced</td><td>298.0</td><td>62.0</td><td>out</td><td>HiFi RCA In L</td></tr>
 <tr><td><code>rca-in-r</code></td><td>rear</td><td><code>rca</code></td><td><code>rca</code></td><td>interface</td><td>input · line · unbalanced · audio-unbalanced</td><td>318.0</td><td>62.0</td><td>out</td><td>HiFi RCA In R</td></tr>
-<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs232</td><td>354.0</td><td>62.0</td><td>out</td><td>RS-422 Remote</td></tr>
+<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs422</td><td>354.0</td><td>62.0</td><td>out</td><td>RS-422 Remote</td></tr>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · power-ac</td><td>424.0</td><td>62.0</td><td>out</td><td>AC Power In</td></tr>
 </tbody>
 </table></div>

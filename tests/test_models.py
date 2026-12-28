@@ -1244,8 +1244,8 @@ def test_v1_16_pro_av_schema_models() -> None:
         ViewMode,
     )
 
-    assert len(get_args(RackDesignPortConnector)) == 46
-    assert len(get_args(CableType)) == 28
+    assert len(get_args(RackDesignPortConnector)) == 50
+    assert len(get_args(CableType)) == 30
     assert set(get_args(CableCategory)) == {"data", "power", "av", "video", "audio", "lighting"}
     assert {"1x2", "1x4"}.issubset(set(get_args(ViewMode)))
 
@@ -1356,4 +1356,96 @@ def test_v1_16_pro_av_schema_models() -> None:
             from_connector="bnc",
             to_connector="bnc",
             max_distance_m=5000.0,
+        )
+
+
+def test_v1_17_m2_cards_32_port_caps_and_pro_av_connectors() -> None:
+    from rack_design_library.models import (
+        MAX_MODULE_PORTS,
+        MAX_SHELF_ITEM_PORTS,
+        AddInCardSpec,
+        ModuleSpec,
+        PcieSlotSpec,
+        ShelfItemCatalogSpec,
+    )
+
+    assert MAX_MODULE_PORTS == 32
+    assert MAX_SHELF_ITEM_PORTS == 32
+
+    # New v1.17.0 connectors downcast cleanly and map to right default categories
+    assert downcast_connector("xlr-4") == "xlr-4"
+    assert default_cable_category("xlr-4") == "power"
+    assert downcast_connector("trs-3-5") == "trs-3-5"
+    assert default_cable_category("trs-3-5") == "audio"
+    assert downcast_connector("micro-bnc") == "micro-bnc"
+    assert downcast_connector("hd-bnc") == "micro-bnc"
+    assert downcast_connector("din-1-0-2-3") == "din-1-0-2-3"
+
+    # M.2 add-in card & slot accept omitted height/slot_width
+    m2_slot = PcieSlotSpec(id="m2-1", form_factor="m.2", lanes=1, pcie_gen=3)
+    assert m2_slot.form_factor == "m.2"
+    assert m2_slot.height is None
+
+    m2_card = AddInCardSpec(
+        slug="test-m2-sdi",
+        name="Test M.2 SDI Capture",
+        form_factor="m.2",
+        lanes=1,
+        pcie_gen=3,
+        power_watts=4.0,
+        ports=[
+            PortSpec(
+                port_id="sdi-in",
+                face="rear",
+                physical_connector="micro-bnc",
+                category="video",
+                sdi_standard="3g-sdi",
+                av_protocol="sdi",
+                supported_cables=["sdi-3g"],
+                dx_mm=28.0,
+                dy_mm=11.0,
+            )
+        ],
+    )
+    assert m2_card.form_factor == "m.2"
+    assert m2_card.height is None
+    assert m2_card.slot_width is None
+
+    with pytest.raises(ValidationError, match="slot_width"):
+        AddInCardSpec(slug="bad-m2", name="Bad M.2", form_factor="m.2", slot_width=2)
+
+    with pytest.raises(ValidationError, match="height"):
+        AddInCardSpec(slug="bad-pcie", name="Bad PCIe", slot_width=1)
+
+    with pytest.raises(ValidationError, match="height"):
+        PcieSlotSpec(id="bad-pcie-slot")
+
+    # 32-port caps on ModuleSpec and ShelfItemCatalogSpec
+    ports_32 = [
+        PortSpec(
+            port_id=f"p-{idx}",
+            face="rear",
+            physical_connector="bnc",
+            av_protocol="madi" if idx == 0 else "smpte-2110",
+            supported_cables=["serial-rs422"]
+            if idx == 1
+            else ["gpi-tally-db25"]
+            if idx == 2
+            else ["sdi-12g"],
+        )
+        for idx in range(32)
+    ]
+    mod_32 = ModuleSpec(slug="mod-32", name="32-Port Module", width_mm=280.0, ports=ports_32)
+    assert len(mod_32.ports) == 32
+    si_32 = ShelfItemCatalogSpec(
+        slug="si-32", name="32-Port Shelf Item", width_mm=370.0, height_mm=40.0, ports=ports_32
+    )
+    assert len(si_32.ports) == 32
+
+    ports_33 = [*ports_32, PortSpec(port_id="p-32", face="rear", physical_connector="bnc")]
+    with pytest.raises(ValidationError):
+        ModuleSpec(slug="mod-33", name="33-Port Module", width_mm=280.0, ports=ports_33)
+    with pytest.raises(ValidationError):
+        ShelfItemCatalogSpec(
+            slug="si-33", name="33-Port Shelf Item", width_mm=370.0, height_mm=40.0, ports=ports_33
         )

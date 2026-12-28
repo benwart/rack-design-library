@@ -8,7 +8,7 @@
 <div class="rdl-spec-item"><dt>Dimensions</dt><dd>210 × 44 mm</dd></div>
 <div class="rdl-spec-item"><dt>Bay Span</dt><dd>3</dd></div>
 <div class="rdl-spec-item"><dt>Form Factor</dt><dd><code>bmd-1u-half</code></dd></div>
-<div class="rdl-spec-item"><dt>Ports</dt><dd>16</dd></div>
+<div class="rdl-spec-item"><dt>Ports</dt><dd>17</dd></div>
 </dl>
 
 <h2>Faceplates</h2>
@@ -16,7 +16,7 @@
 <div class="rdl-variant-card" data-face="front" data-variant="default">
 <div class="rdl-variant-header"><span class="rdl-variant-title">Front Faceplate</span><span class="rdl-badge">front</span></div>
 <div class="rdl-variant-body">
-<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210.00 44.00" class="rdl-component-svg" focusable="false" role="img"><title>Teranex Mini SDI to HDMI 8K HDR (blackmagic-teranex-mini-sdi-to-hdmi-8k-hdr) - front</title><g><rect x="0.5" y="0.5" width="209.00" height="43.00" rx="1.6" fill="#1e293b" stroke="#64748b" stroke-width="0.7" /><rect x="2.2" y="2.2" width="205.60" height="39.60" rx="1.2" fill="#111827" stroke="#475569" stroke-width="0.5" /><rect x="15.00" y="7.00" width="69.00" height="30.00" rx="1.4" fill="#020617" stroke="#38bdf8" stroke-width="0.6" /><text x="49.50" y="20.50" text-anchor="middle" font-family="sans-serif" font-size="3.6" font-weight="600" fill="#38bdf8">8K HDR</text><text x="49.50" y="27.00" text-anchor="middle" font-family="sans-serif" font-size="2.8" fill="#94a3b8">Teranex Mini 8K HDMI</text><rect x="94.50" y="10.00" width="13.50" height="5.50" rx="0.9" fill="#1e293b" stroke="#64748b" stroke-width="0.5" /><rect x="94.50" y="19.00" width="13.50" height="5.50" rx="0.9" fill="#1e293b" stroke="#64748b" stroke-width="0.5" /><rect x="94.50" y="28.00" width="13.50" height="5.50" rx="0.9" fill="#1e293b" stroke="#64748b" stroke-width="0.5" /><circle cx="141.00" cy="22.00" r="10.0" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8" /><circle cx="141.00" cy="22.00" r="6.5" fill="#0f172a" /><text x="189.00" y="14.00" text-anchor="middle" font-family="sans-serif" font-size="2.6" fill="#94a3b8">BMD</text></g></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/modules/blackmagic-teranex-mini-sdi-to-hdmi-8k-hdr/front.svg</code>)</figcaption></figure>
+<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210.00 44.00" class="rdl-component-svg" focusable="false" role="img"><title>Teranex Mini SDI to HDMI 8K HDR (blackmagic-teranex-mini-sdi-to-hdmi-8k-hdr) - front</title><g><rect x="0.5" y="0.5" width="209.00" height="43.00" rx="1.6" fill="#1e293b" stroke="#64748b" stroke-width="0.7" /></g><g><g><rect x="179.50" y="20.20" width="9.00" height="3.60" rx="1.80" fill="#020617" stroke="#a78bfa" stroke-width="0.6" /><line x1="180.90" y1="22.00" x2="187.10" y2="22.00" stroke="#c4b5fd" stroke-width="0.5" /></g></g></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/modules/blackmagic-teranex-mini-sdi-to-hdmi-8k-hdr/front.svg</code>)</figcaption></figure>
 </div>
 </div>
 <div class="rdl-variant-card" data-face="rear" data-variant="default">
@@ -47,6 +47,7 @@
 <tr><td><code>rca-out-r</code></td><td>rear</td><td><code>rca</code></td><td><code>rca</code></td><td>interface</td><td>output · line · unbalanced · audio-unbalanced</td><td>117.0</td><td>34.0</td><td>out</td><td>Analog Audio R Out</td></tr>
 <tr><td><code>eth0</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp</td><td>147.0</td><td>22.0</td><td>out</td><td>Ethernet</td></tr>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · 25W · power-ac</td><td>184.5</td><td>22.0</td><td>out</td><td>AC Power In</td></tr>
+<tr><td><code>usb-c</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · usb</td><td>184.0</td><td>22.0</td><td>out</td><td>USB-C Setup</td></tr>
 </tbody>
 </table></div>
 

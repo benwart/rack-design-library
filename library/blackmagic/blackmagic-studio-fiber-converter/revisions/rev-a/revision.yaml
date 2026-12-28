@@ -236,6 +236,8 @@ ports:
   category: data
   direction: bidirectional
   label: GPI / Tally / Talkback
+  supported_cables:
+  - gpi-tally-db25
 - port_id: sfp-data
   face: rear
   physical_connector: sfp

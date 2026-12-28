@@ -465,7 +465,7 @@ ports:
   exit_dir: out
   label: RS-422 Remote
   supported_cables:
-  - serial-rs232
+  - serial-rs422
 - port_id: ac-in
   face: rear
   physical_connector: c14

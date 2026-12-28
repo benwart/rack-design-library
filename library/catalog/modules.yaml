@@ -136,8 +136,6 @@ items:
     max_power_watts: 15.0
     supported_cables:
     - usb
-
-# --- Blackmagic R2-M1a ---
 - slug: blackmagic-teranex-mini-sdi-to-hdmi-12g
   name: Teranex Mini SDI to HDMI 12G
   width_mm: 140.0
@@ -1485,7 +1483,6 @@ items:
   form_factor: bmd-1u-half
   front_svg: assets/modules/blackmagic-teranex-mini-sdi-to-hdmi-8k-hdr/front.svg
   rear_svg: assets/modules/blackmagic-teranex-mini-sdi-to-hdmi-8k-hdr/rear.svg
-  # shortcut: capped at 16 ports per MAX_MODULE_PORTS (front USB-C drawn in front.svg)
   ports:
   - port_id: sdi-in-a
     face: rear
@@ -1691,6 +1688,16 @@ items:
     supported_cables:
     - power-ac
     max_power_watts: 25.0
+  - port_id: usb-c
+    face: front
+    physical_connector: usb-c
+    category: data
+    direction: bidirectional
+    dx_mm: 184.0
+    dy_mm: 22.0
+    label: USB-C Setup
+    supported_cables:
+    - usb
 - slug: blackmagic-teranex-mini-sdi-to-displayport-8k-hdr
   name: Teranex Mini SDI to DisplayPort 8K HDR
   width_mm: 210.0
@@ -2004,6 +2011,7 @@ items:
     supported_cables:
     - cat6a-shielded
     poe_watts: 25.5
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: rear
     physical_connector: usb-c
@@ -2144,6 +2152,7 @@ items:
     max_speed_gbps: 10.0
     supported_cables:
     - cat6a-shielded
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: rear
     physical_connector: usb-c
@@ -2273,6 +2282,7 @@ items:
     max_speed_gbps: 10.0
     supported_cables:
     - cat6a-shielded
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: rear
     physical_connector: usb-c
@@ -2402,6 +2412,7 @@ items:
     max_speed_gbps: 10.0
     supported_cables:
     - cat6a-shielded
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: rear
     physical_connector: usb-c
@@ -2964,7 +2975,6 @@ items:
   form_factor: bmd-1u-two-thirds
   front_svg: assets/modules/blackmagic-videohub-mini-8x4-12g/front.svg
   rear_svg: assets/modules/blackmagic-videohub-mini-8x4-12g/rear.svg
-  # shortcut: capped at 16 ports per MAX_MODULE_PORTS (front SDI Out 4 mirror and rear 12V DC drawn in SVGs)
   ports:
   - port_id: sdi-in-8-front
     face: front
@@ -3183,8 +3193,32 @@ items:
     supported_cables:
     - power-ac
     max_power_watts: 23.0
-
-# --- Blackmagic R2-M1b ---
+  - port_id: sdi-out-4-front
+    face: front
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 224.0
+    dy_mm: 23.1
+    label: 12G-SDI Out 4 (Front Mirror)
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables:
+    - sdi-12g
+    - sdi-3g
+  - port_id: dc-in
+    face: rear
+    physical_connector: dc-barrel
+    category: power
+    role: power
+    direction: input
+    dx_mm: 206.0
+    dy_mm: 32.6
+    label: 12V DC In
+    supported_cables:
+    - power-dc
 - slug: blackmagic-atem-1-m-e-constellation-hd
   name: ATEM 1 M/E Constellation HD
   width_mm: 280.0
@@ -3193,7 +3227,6 @@ items:
   form_factor: bmd-1u-two-thirds
   front_svg: assets/modules/blackmagic-atem-1-m-e-constellation-hd/front.svg
   rear_svg: assets/modules/blackmagic-atem-1-m-e-constellation-hd/rear.svg
-  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
   ports:
   - port_id: talkback
     face: front
@@ -3365,6 +3398,8 @@ items:
     category: data
     direction: bidirectional
     label: GPI / Tally
+    supported_cables:
+    - gpi-tally-db25
   - port_id: eth0
     face: rear
     physical_connector: 1000base-t
@@ -3388,6 +3423,110 @@ items:
     supported_cables:
     - usb
     max_speed_gbps: 0.48
+  - port_id: sdi-in-7
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 64.0
+    dy_mm: 31.0
+    label: 3G-SDI In 7
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: &id001
+    - sdi-3g
+  - port_id: sdi-in-8
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 80.0
+    dy_mm: 31.0
+    label: 3G-SDI In 8
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: *id001
+  - port_id: sdi-in-9
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 96.0
+    dy_mm: 31.0
+    label: 3G-SDI In 9
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: *id001
+  - port_id: sdi-in-10
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 112.0
+    dy_mm: 31.0
+    label: 3G-SDI In 10
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: *id001
+  - port_id: sdi-out-4
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 132.0
+    dy_mm: 31.0
+    label: 3G-SDI Out 4
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: *id001
+  - port_id: sdi-out-5
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 148.0
+    dy_mm: 31.0
+    label: 3G-SDI Out 5
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: *id001
+  - port_id: sdi-out-6
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 164.0
+    dy_mm: 31.0
+    label: 3G-SDI Out 6
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables: *id001
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: trs
+    category: audio
+    direction: input
+    dx_mm: 200.0
+    dy_mm: 31.0
+    label: Balanced Analog Audio In 2
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-trs
 - slug: blackmagic-atem-1-m-e-constellation-4k
   name: ATEM 1 M/E Constellation 4K
   width_mm: 280.0
@@ -3396,7 +3535,6 @@ items:
   form_factor: bmd-1u-two-thirds
   front_svg: assets/modules/blackmagic-atem-1-m-e-constellation-4k/front.svg
   rear_svg: assets/modules/blackmagic-atem-1-m-e-constellation-4k/rear.svg
-  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
   ports:
   - port_id: talkback
     face: front
@@ -3568,6 +3706,8 @@ items:
     category: data
     direction: bidirectional
     label: GPI / Tally
+    supported_cables:
+    - gpi-tally-db25
   - port_id: eth0
     face: rear
     physical_connector: 1000base-t
@@ -3591,6 +3731,111 @@ items:
     supported_cables:
     - usb
     max_speed_gbps: 0.48
+  - port_id: sdi-in-7
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 64.0
+    dy_mm: 31.0
+    label: 12G-SDI In 7
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: &id002
+    - sdi-12g
+    - sdi-3g
+  - port_id: sdi-in-8
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 80.0
+    dy_mm: 31.0
+    label: 12G-SDI In 8
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: *id002
+  - port_id: sdi-in-9
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 96.0
+    dy_mm: 31.0
+    label: 12G-SDI In 9
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: *id002
+  - port_id: sdi-in-10
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 112.0
+    dy_mm: 31.0
+    label: 12G-SDI In 10
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: *id002
+  - port_id: sdi-out-4
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 132.0
+    dy_mm: 31.0
+    label: 12G-SDI Out 4
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: *id002
+  - port_id: sdi-out-5
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 148.0
+    dy_mm: 31.0
+    label: 12G-SDI Out 5
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: *id002
+  - port_id: sdi-out-6
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 164.0
+    dy_mm: 31.0
+    label: 12G-SDI Out 6
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables: *id002
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: trs
+    category: audio
+    direction: input
+    dx_mm: 200.0
+    dy_mm: 31.0
+    label: Balanced Analog Audio In 2
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-trs
 - slug: blackmagic-cloud-store-mini-8tb
   name: Blackmagic Cloud Store Mini 8TB
   width_mm: 210.0
@@ -3855,7 +4100,6 @@ items:
   form_factor: bmd-3u-half
   front_svg: assets/modules/blackmagic-hyperdeck-extreme-8k-hdr/front.svg
   rear_svg: assets/modules/blackmagic-hyperdeck-extreme-8k-hdr/rear.svg
-  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
   ports:
   - port_id: headphone
     face: front
@@ -4022,7 +4266,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: eth-10g
     face: rear
     physical_connector: 10gbase-t
@@ -4046,6 +4290,128 @@ items:
     supported_cables:
     - usb
     max_speed_gbps: 5.0
+  - port_id: sdi-out-c
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 140.0
+    dy_mm: 24.0
+    label: 12G-SDI Out C
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables:
+    - sdi-12g
+  - port_id: sdi-out-d
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 158.0
+    dy_mm: 24.0
+    label: 12G-SDI Out D
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    av_protocol: sdi
+    supported_cables:
+    - sdi-12g
+  - port_id: sdi-mon-out
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 182.0
+    dy_mm: 24.0
+    label: 3G-SDI Monitor Out
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables:
+    - sdi-3g
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 48.0
+    dy_mm: 80.0
+    label: XLR Analog Audio In 2
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-xlr
+  - port_id: audio-in-3
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 72.0
+    dy_mm: 80.0
+    label: XLR Analog Audio In 3
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-xlr
+  - port_id: audio-in-4
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 96.0
+    dy_mm: 80.0
+    label: XLR Analog Audio In 4
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-xlr
+  - port_id: rca-in-l
+    face: rear
+    physical_connector: rca
+    category: audio
+    direction: input
+    dx_mm: 122.0
+    dy_mm: 80.0
+    label: RCA Audio In L
+    signal_level: line
+    balanced: false
+    supported_cables:
+    - audio-unbalanced
+  - port_id: rca-in-r
+    face: rear
+    physical_connector: rca
+    category: audio
+    direction: input
+    dx_mm: 138.0
+    dy_mm: 80.0
+    label: RCA Audio In R
+    signal_level: line
+    balanced: false
+    supported_cables:
+    - audio-unbalanced
+  - port_id: tc-in
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 160.0
+    dy_mm: 80.0
+    label: Timecode In
+    supported_cables:
+    - audio-xlr
+  - port_id: tc-out
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: output
+    dx_mm: 184.0
+    dy_mm: 80.0
+    label: Timecode Out
+    supported_cables:
+    - audio-xlr
 - slug: blackmagic-hyperdeck-extreme-control
   name: HyperDeck Extreme Control
   width_mm: 210.0
@@ -4087,7 +4453,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 1
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-2
     face: rear
     physical_connector: db9
@@ -4097,7 +4463,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 2
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-3
     face: rear
     physical_connector: db9
@@ -4107,7 +4473,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 3
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-4
     face: rear
     physical_connector: db9
@@ -4117,7 +4483,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 4
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-5
     face: rear
     physical_connector: db9
@@ -4127,7 +4493,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 5
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-6
     face: rear
     physical_connector: db9
@@ -4137,7 +4503,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 6
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-7
     face: rear
     physical_connector: db9
@@ -4147,7 +4513,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 7
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: rs422-8
     face: rear
     physical_connector: db9
@@ -4157,7 +4523,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote 8
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: ref-in
     face: rear
     physical_connector: bnc
@@ -4200,7 +4566,6 @@ items:
   form_factor: bmd-3u-half
   front_svg: assets/modules/blackmagic-hyperdeck-extreme-4k-hdr/front.svg
   rear_svg: assets/modules/blackmagic-hyperdeck-extreme-4k-hdr/rear.svg
-  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
   ports:
   - port_id: headphone
     face: front
@@ -4363,7 +4728,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: eth-10g
     face: rear
     physical_connector: 10gbase-t
@@ -4387,6 +4752,64 @@ items:
     supported_cables:
     - usb
     max_speed_gbps: 5.0
+  - port_id: audio-in-3
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 72.0
+    dy_mm: 80.0
+    label: XLR Analog Audio In 3
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-xlr
+  - port_id: audio-in-4
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 96.0
+    dy_mm: 80.0
+    label: XLR Analog Audio In 4
+    signal_level: line
+    balanced: true
+    supported_cables:
+    - audio-xlr
+  - port_id: rca-in-l
+    face: rear
+    physical_connector: rca
+    category: audio
+    direction: input
+    dx_mm: 122.0
+    dy_mm: 80.0
+    label: RCA Audio In L
+    signal_level: line
+    balanced: false
+    supported_cables:
+    - audio-unbalanced
+  - port_id: rca-in-r
+    face: rear
+    physical_connector: rca
+    category: audio
+    direction: input
+    dx_mm: 138.0
+    dy_mm: 80.0
+    label: RCA Audio In R
+    signal_level: line
+    balanced: false
+    supported_cables:
+    - audio-unbalanced
+  - port_id: tc-out
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: output
+    dx_mm: 184.0
+    dy_mm: 80.0
+    label: Timecode Out
+    supported_cables:
+    - audio-xlr
 - slug: blackmagic-hyperdeck-studio-hd-mini
   name: HyperDeck Studio HD Mini
   width_mm: 140.0
@@ -4487,7 +4910,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: eth0
     face: rear
     physical_connector: 1000base-t
@@ -4645,7 +5068,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: eth0
     face: rear
     physical_connector: 1000base-t
@@ -4855,7 +5278,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: tb3
     face: rear
     physical_connector: usb-c
@@ -5704,7 +6127,7 @@ items:
     direction: bidirectional
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: eth-10g
     face: rear
     physical_connector: 10gbase-t

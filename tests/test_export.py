@@ -792,3 +792,52 @@ def test_export_pro_av_ports_and_cables(tmp_path: Path) -> None:
     assert cables[0]["impedanceOhms"] == 75.0
     assert cables[0]["sdiStandard"] == "12g-sdi"
     assert cables[0]["maxDistanceM"] == 70.0
+
+
+def test_export_v1_17_m2_cards_32_port_models_and_native_pro_av(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = tmp_path / "export-v1-17"
+    index = export_rack_design(
+        library_dir=repo_root / "library",
+        out_dir=out_dir,
+        include_default_aliases=False,
+    )
+
+    assert index["catalog"]["cards"]["count"] == 27
+    cards = json.loads((out_dir / "catalog" / "cards.json").read_text(encoding="utf-8"))
+    cards_by_slug = {c["slug"]: c for c in cards}
+
+    micro_rec = cards_by_slug["blackmagic-decklink-micro-recorder"]
+    assert micro_rec["formFactor"] == "m.2"
+    assert "height" not in micro_rec
+    assert "slotWidth" not in micro_rec
+    assert micro_rec["ports"][0]["connector"] == "micro-bnc"
+
+    sdi_micro = cards_by_slug["blackmagic-decklink-sdi-micro"]
+    assert sdi_micro["formFactor"] == "m.2"
+    assert len(sdi_micro["ports"]) == 3
+    assert all(p["connector"] == "micro-bnc" for p in sdi_micro["ports"])
+
+    duo_mini = cards_by_slug["blackmagic-decklink-duo-2-mini"]
+    assert all(p["connector"] == "din-1-0-2-3" for p in duo_mini["ports"])
+
+    modules = json.loads((out_dir / "catalog" / "modules.json").read_text(encoding="utf-8"))
+    mods_by_slug = {m["slug"]: m for m in modules}
+    hd_8k = mods_by_slug["blackmagic-hyperdeck-extreme-8k-hdr"]
+    assert len(hd_8k["ports"]) == 26
+    hd_8k_ports = {p["portId"]: p for p in hd_8k["ports"]}
+    assert hd_8k_ports["dc-in"]["connector"] == "xlr-4"
+    assert hd_8k_ports["rs422"]["supportedCables"] == ["serial-rs422"]
+
+    shelf_items = json.loads((out_dir / "catalog" / "shelf-items.json").read_text(encoding="utf-8"))
+    si_by_slug = {s["slug"]: s for s in shelf_items}
+    g2 = si_by_slug["blackmagic-atem-mini-extreme-iso-g2"]
+    assert len(g2["ports"]) == 22
+    g2_ports = {p["portId"]: p for p in g2["ports"]}
+    assert g2_ports["madi-in"]["avProtocol"] == "madi"
+    assert g2_ports["tally-db25"]["supportedCables"] == ["gpi-tally-db25"]
+
+    mini_ext = si_by_slug["blackmagic-atem-mini-extreme"]
+    assert len(mini_ext["ports"]) == 17
+    mini_ext_ports = {p["portId"]: p for p in mini_ext["ports"]}
+    assert mini_ext_ports["headphone"]["connector"] == "trs-3-5"

@@ -38,7 +38,7 @@
 <tr><td><code>tc-in</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 75Ω · sync-coax</td><td>70.0</td><td>14.0</td><td>out</td><td>Timecode In</td></tr>
 <tr><td><code>tc-out</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 75Ω · sync-coax</td><td>70.0</td><td>31.0</td><td>out</td><td>Timecode Out</td></tr>
 <tr><td><code>hdmi-out</code></td><td>rear</td><td><code>hdmi</code></td><td><code>hdmi</code></td><td>interface</td><td>output · 10.2 Gbps BW · hdmi</td><td>88.0</td><td>14.0</td><td>out</td><td>HDMI Out</td></tr>
-<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs232</td><td>88.0</td><td>31.0</td><td>out</td><td>RS-422 Remote</td></tr>
+<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs422</td><td>88.0</td><td>31.0</td><td>out</td><td>RS-422 Remote</td></tr>
 <tr><td><code>eth0</code></td><td>rear</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp</td><td>112.0</td><td>22.0</td><td>out</td><td>1GbE Control</td></tr>
 <tr><td><code>usb-c</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · 5 Gbps · usb</td><td>129.0</td><td>22.0</td><td>out</td><td>USB-C Ext Disk/Webcam</td></tr>
 </tbody>

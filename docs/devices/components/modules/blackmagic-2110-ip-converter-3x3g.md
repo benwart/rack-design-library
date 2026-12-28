@@ -38,7 +38,7 @@
 <tr><td><code>sdi-out-2</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 3 Gbps BW · 3G-SDI · sdi · sdi-3g</td><td>26.0</td><td>31.0</td><td>out</td><td>3G-SDI Out 2</td></tr>
 <tr><td><code>sdi-out-3</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 3 Gbps BW · 3G-SDI · sdi · sdi-3g</td><td>40.0</td><td>31.0</td><td>out</td><td>3G-SDI Out 3</td></tr>
 <tr><td><code>ref-in</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 75Ω · sync-coax, coax</td><td>56.0</td><td>22.0</td><td>out</td><td>Reference In</td></tr>
-<tr><td><code>eth-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · PoE 25.5W · cat6a-shielded</td><td>78.0</td><td>22.0</td><td>out</td><td>10GBASE-T SMPTE 2110 / PoE+</td></tr>
+<tr><td><code>eth-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · PoE 25.5W · smpte-2110 · cat6a-shielded</td><td>78.0</td><td>22.0</td><td>out</td><td>10GBASE-T SMPTE 2110 / PoE+</td></tr>
 <tr><td><code>usb-c</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · 5 Gbps · usb</td><td>97.0</td><td>22.0</td><td>out</td><td>USB-C Config</td></tr>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · 20W · power-ac</td><td>122.0</td><td>22.0</td><td>out</td><td>AC Power In</td></tr>
 </tbody>

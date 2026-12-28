@@ -39,7 +39,7 @@
 <tr><td><code>audio-in-2</code></td><td>rear</td><td><code>xlr-combo</code></td><td><code>xlr-3</code></td><td>interface</td><td>input · mic · balanced · +48V · audio-xlr</td><td>82.0</td><td>22.0</td><td>out</td><td>Audio In 2 (XLR/TRS Combo)</td></tr>
 <tr><td><code>audio-out-1</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>106.0</td><td>22.0</td><td>out</td><td>Balanced Audio Out 1</td></tr>
 <tr><td><code>audio-out-2</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>128.0</td><td>22.0</td><td>out</td><td>Balanced Audio Out 2</td></tr>
-<tr><td><code>eth-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · cat6a-shielded</td><td>152.0</td><td>22.0</td><td>out</td><td>10GBASE-T SMPTE 2110</td></tr>
+<tr><td><code>eth-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded</td><td>152.0</td><td>22.0</td><td>out</td><td>10GBASE-T SMPTE 2110</td></tr>
 <tr><td><code>usb-c</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · 5 Gbps · usb</td><td>170.0</td><td>22.0</td><td>out</td><td>USB-C Config / Webcam</td></tr>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · power-ac</td><td>192.0</td><td>22.0</td><td>out</td><td>AC Power In</td></tr>
 </tbody>

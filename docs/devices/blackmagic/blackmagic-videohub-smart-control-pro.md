@@ -72,7 +72,7 @@
 <tbody>
 <tr><td><code>eth-in</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp, cat6a-shielded</td><td>64.0</td><td>22.2</td><td>out</td><td>Ethernet In (PoE)</td></tr>
 <tr><td><code>eth-out</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp, cat6a-shielded</td><td>88.0</td><td>22.2</td><td>out</td><td>Ethernet Out (Loop)</td></tr>
-<tr><td><code>rs422-1</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs232</td><td>124.0</td><td>22.2</td><td>out</td><td>RS-422 Remote</td></tr>
+<tr><td><code>rs422-1</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs422</td><td>124.0</td><td>22.2</td><td>out</td><td>RS-422 Remote</td></tr>
 <tr><td><code>usb-1</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>console</td><td>bidirectional · usb</td><td>156.0</td><td>22.2</td><td>out</td><td>USB-C Config</td></tr>
 <tr><td><code>psu-1</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · power-ac</td><td>440.0</td><td>22.2</td><td>out</td><td>AC Power Input</td></tr>
 </tbody>

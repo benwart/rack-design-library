@@ -521,7 +521,11 @@ def test_v1_11_component_faceplate_svg_renderers_and_png_rasterization(tmp_path:
     for card in catalog.cards:
         cw, ch = card_bracket_dimensions_mm(card)
         assert cw in (80.0, 120.0)
-        assert ch == 18.0 * card.slot_width
+        if card.form_factor == "m.2":
+            assert ch == 22.0
+        else:
+            assert card.slot_width is not None
+            assert ch == 18.0 * card.slot_width
         assert sanitize_svg(render_add_in_card_svg(card, face="front")).startswith("<svg ")
         assert sanitize_svg(render_add_in_card_svg(card, face="rear")).startswith("<svg ")
 
@@ -595,8 +599,10 @@ def test_render_pro_av_connectors_faceplate_and_component_sanitized() -> None:
         "smpte-311m",
         "opticalcon",
         "xlr-3",
+        "xlr-4",
         "xlr-5",
         "trs",
+        "trs-3-5",
         "ts",
         "rca",
         "speakon",
@@ -606,6 +612,8 @@ def test_render_pro_av_connectors_faceplate_and_component_sanitized() -> None:
         "powercon-20a",
         "powercon-true1",
         "12g-sdi",
+        "micro-bnc",
+        "din-1-0-2-3",
     ]
     ports = [
         PortSpec(
@@ -628,7 +636,7 @@ def test_render_pro_av_connectors_faceplate_and_component_sanitized() -> None:
     revision = DeviceRevision(
         rev_id="rev-a",
         label="Rev A",
-        u_height=2,
+        u_height=3,
         ports=ports,
     )
     rear_svg = render_faceplate_svg(device, revision, face="rear", variant="default")

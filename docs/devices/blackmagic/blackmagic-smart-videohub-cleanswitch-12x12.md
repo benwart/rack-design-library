@@ -95,7 +95,7 @@
 <tr><td><code>sdi-in-12</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 6 Gbps · 6G-SDI · 75Ω · sdi · sdi-12g, sdi-3g</td><td>204.5</td><td>13.0</td><td>out</td><td>SDI In 12</td></tr>
 <tr><td><code>sdi-out-12</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 6 Gbps · 6G-SDI · 75Ω · sdi · sdi-12g, sdi-3g</td><td>204.5</td><td>30.5</td><td>out</td><td>SDI Out 12</td></tr>
 <tr><td><code>ref-in-1</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 75Ω · sync-coax, coax</td><td>374.0</td><td>14.0</td><td>out</td><td>Reference In</td></tr>
-<tr><td><code>rs422-1</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs232</td><td>398.0</td><td>15.0</td><td>out</td><td>RS-422 Remote</td></tr>
+<tr><td><code>rs422-1</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs422</td><td>398.0</td><td>15.0</td><td>out</td><td>RS-422 Remote</td></tr>
 <tr><td><code>eth-1</code></td><td>rear</td><td><code>rj45-mgmt</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp, cat6a-shielded</td><td>398.0</td><td>31.0</td><td>out</td><td>Ethernet Control</td></tr>
 <tr><td><code>psu-1</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · power-ac</td><td>442.0</td><td>22.2</td><td>out</td><td>AC Power Input</td></tr>
 </tbody>

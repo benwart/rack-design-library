@@ -342,6 +342,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-2
   face: rear
   physical_connector: sfp+
@@ -359,6 +360,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-3
   face: rear
   physical_connector: sfp+
@@ -376,6 +378,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-4
   face: rear
   physical_connector: sfp+
@@ -393,6 +396,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-5
   face: rear
   physical_connector: sfp+
@@ -410,6 +414,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-6
   face: rear
   physical_connector: sfp+
@@ -427,6 +432,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-7
   face: rear
   physical_connector: sfp+
@@ -444,6 +450,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2110-8
   face: rear
   physical_connector: sfp+
@@ -461,6 +468,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: eth-mgmt
   face: rear
   physical_connector: rj45-mgmt

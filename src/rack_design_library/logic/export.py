@@ -260,8 +260,11 @@ def _serialize_shelf(shelf: RackShelfSpec) -> dict[str, Any]:
 def _serialize_pcie_slot(slot: PcieSlotSpec) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": slot.id,
-        "height": slot.height,
     }
+    if slot.form_factor != "pcie":
+        out["formFactor"] = slot.form_factor
+    if slot.height is not None:
+        out["height"] = slot.height
     if slot.orientation is not None:
         out["orientation"] = slot.orientation
     if slot.max_slot_width is not None:
@@ -403,9 +406,13 @@ def _serialize_add_in_card(
     out: dict[str, Any] = {
         "slug": card.slug,
         "name": card.name,
-        "height": card.height,
-        "slotWidth": card.slot_width,
     }
+    if card.form_factor != "pcie":
+        out["formFactor"] = card.form_factor
+    if card.height is not None:
+        out["height"] = card.height
+    if card.slot_width is not None:
+        out["slotWidth"] = card.slot_width
     if card.lanes is not None:
         out["lanes"] = card.lanes
     if card.pcie_gen is not None:

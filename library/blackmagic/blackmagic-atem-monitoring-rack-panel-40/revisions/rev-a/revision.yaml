@@ -162,6 +162,7 @@ ports:
   supported_cables:
   - cat6a-shielded
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: eth-2110-2
   face: rear
   physical_connector: 10gbase-t
@@ -177,6 +178,7 @@ ports:
   supported_cables:
   - cat6a-shielded
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: eth-ctrl
   face: rear
   physical_connector: rj45

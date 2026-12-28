@@ -107,7 +107,7 @@
 <tr><td><code>ref-out</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 75Ω · sync-coax</td><td>200.0</td><td>30.0</td><td>out</td><td>Ref Out</td></tr>
 <tr><td><code>audio-in-l</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>input · line · balanced · audio-trs</td><td>220.0</td><td>15.0</td><td>out</td><td>Audio In L</td></tr>
 <tr><td><code>audio-in-r</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>input · line · balanced · audio-trs</td><td>220.0</td><td>30.0</td><td>out</td><td>Audio In R</td></tr>
-<tr><td><code>gpi-tally</code></td><td>rear</td><td><code>db25</code></td><td><code>db25</code></td><td>interface</td><td>bidirectional</td><td>260.0</td><td>22.2</td><td>out</td><td>GPI / Tally</td></tr>
+<tr><td><code>gpi-tally</code></td><td>rear</td><td><code>db25</code></td><td><code>db25</code></td><td>interface</td><td>bidirectional · gpi-tally-db25</td><td>260.0</td><td>22.2</td><td>out</td><td>GPI / Tally</td></tr>
 <tr><td><code>eth-ctrl</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 1 Gbps · cat6, cat6a-utp</td><td>304.0</td><td>22.2</td><td>out</td><td>Ethernet Control</td></tr>
 <tr><td><code>talkback-rj45</code></td><td>rear</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · cat6, cat6a-utp</td><td>326.0</td><td>22.2</td><td>out</td><td>Talkback RJ45</td></tr>
 <tr><td><code>usb-c</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · usb</td><td>352.0</td><td>22.2</td><td>out</td><td>USB-C</td></tr>

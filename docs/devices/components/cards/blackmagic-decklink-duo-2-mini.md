@@ -32,11 +32,11 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>sdi-1</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>16.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
-<tr><td><code>sdi-2</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>29.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
-<tr><td><code>sdi-3</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>42.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
-<tr><td><code>sdi-4</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>55.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
-<tr><td><code>ref-in</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 75Ω · sync-coax, coax</td><td>68.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 Ref In</td></tr>
+<tr><td><code>sdi-1</code></td><td>rear</td><td><code>din-1-0-2-3</code></td><td><code>din-1-0-2-3</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>16.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
+<tr><td><code>sdi-2</code></td><td>rear</td><td><code>din-1-0-2-3</code></td><td><code>din-1-0-2-3</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>29.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
+<tr><td><code>sdi-3</code></td><td>rear</td><td><code>din-1-0-2-3</code></td><td><code>din-1-0-2-3</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>42.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
+<tr><td><code>sdi-4</code></td><td>rear</td><td><code>din-1-0-2-3</code></td><td><code>din-1-0-2-3</code></td><td>interface</td><td>bidirectional · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>55.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 SDI</td></tr>
+<tr><td><code>ref-in</code></td><td>rear</td><td><code>din-1-0-2-3</code></td><td><code>din-1-0-2-3</code></td><td>interface</td><td>input · 75Ω · sync-coax, coax</td><td>68.0</td><td>9.0</td><td>out</td><td>DIN 1.0/2.3 Ref In</td></tr>
 </tbody>
 </table></div>
 

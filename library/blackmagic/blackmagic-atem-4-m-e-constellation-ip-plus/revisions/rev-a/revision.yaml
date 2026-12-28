@@ -70,6 +70,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-2110-2
   face: rear
   physical_connector: qsfp28
@@ -87,6 +88,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-2110-3
   face: rear
   physical_connector: qsfp28
@@ -104,6 +106,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-2110-4
   face: rear
   physical_connector: qsfp28
@@ -121,6 +124,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: sdi-mv-1
   face: rear
   physical_connector: bnc

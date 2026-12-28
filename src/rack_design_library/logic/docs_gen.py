@@ -215,7 +215,10 @@ def _build_catalog_entries(
 
     for card in catalog.cards:
         mfr_slug, mfr_name = _resolve_component_manufacturer(card, known_mfrs)
-        bits = [card.height, f"{card.slot_width}-slot"]
+        if card.form_factor == "m.2":
+            bits = ["M.2 2280"]
+        else:
+            bits = [card.height or "pcie", f"{card.slot_width}-slot"]
         if card.pcie_gen is not None:
             lane_txt = f" x{card.lanes}" if card.lanes is not None else ""
             bits.append(f"PCIe Gen{card.pcie_gen}{lane_txt}")
@@ -790,10 +793,15 @@ def _compatible_cards_for_revision(
     matched: list[AddInCardSpec] = []
     for card in catalog.cards:
         for slot in rev.pcie_slots:
+            if slot.form_factor != card.form_factor:
+                continue
+            if card.form_factor == "m.2":
+                matched.append(card)
+                break
             height_ok = slot.height == card.height or (
                 slot.height == "full-height" and card.height == "low-profile"
             )
-            width_ok = (slot.max_slot_width or 1) >= card.slot_width
+            width_ok = (slot.max_slot_width or 1) >= (card.slot_width or 1)
             if height_ok and width_ok:
                 matched.append(card)
                 break
@@ -916,10 +924,11 @@ def _render_pcie_slots_table(rev: DeviceRevision, catalog: ComponentCatalog | No
             if slot.dx_mm is not None and slot.dy_mm is not None
             else "—"
         )
+        slot_height_label = "M.2 2280" if slot.form_factor == "m.2" else (slot.height or "—")
         rows_html.append(
             "<tr>"
             f"<td><code>{_esc(slot.id)}</code></td>"
-            f"<td>{_esc(slot.height)}</td>"
+            f"<td>{_esc(slot_height_label)}</td>"
             f"<td>{_esc(orient)}</td>"
             f"<td>{_esc(width)}</td>"
             f"<td>{_esc(lanes)}</td>"
@@ -1684,11 +1693,17 @@ def _render_card_detail_markdown(
     for loaded in devices:
         for rev in loaded.revisions.values():
             if any(
-                (
-                    slot.height == card.height
-                    or (slot.height == "full-height" and card.height == "low-profile")
+                slot.form_factor == card.form_factor
+                and (
+                    card.form_factor == "m.2"
+                    or (
+                        (
+                            slot.height == card.height
+                            or (slot.height == "full-height" and card.height == "low-profile")
+                        )
+                        and (slot.max_slot_width or 1) >= (card.slot_width or 1)
+                    )
                 )
-                and (slot.max_slot_width or 1) >= card.slot_width
                 for slot in rev.pcie_slots
             ):
                 compat_devices.append(loaded)
@@ -1699,11 +1714,15 @@ def _render_card_detail_markdown(
         pcie_bits.append(f"Gen{card.pcie_gen}")
     if card.lanes is not None:
         pcie_bits.append(f"x{card.lanes}")
+    is_m2 = card.form_factor == "m.2"
     specs: list[tuple[str, str]] = [
-        ("Catalog Kind", "PCIe Add-In Card"),
+        ("Catalog Kind", "M.2 Add-In Card" if is_m2 else "PCIe Add-In Card"),
         ("Slug", f"<code>{_esc(card.slug)}</code>"),
-        ("Bracket Height", _esc(card.height)),
-        ("Slot Width", f"{card.slot_width}-slot"),
+        (
+            "Form Factor" if is_m2 else "Bracket Height",
+            "M.2 2280" if is_m2 else _esc(card.height or "—"),
+        ),
+        ("Slot Width", "M.2" if is_m2 else f"{card.slot_width}-slot"),
         ("PCIe Interface", _esc(" ".join(pcie_bits)) if pcie_bits else "—"),
         ("Power", f"{card.power_watts:g}W" if card.power_watts is not None else "—"),
         ("Ports", str(len(card.ports))),
@@ -2002,11 +2021,13 @@ def _render_component_type_page_markdown(
             )
             rel = f"../components/cards/{entry.asset_slug}.md"
             mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
+            height_label = "M.2 2280" if card.form_factor == "m.2" else (card.height or "—")
+            width_label = "M.2" if card.form_factor == "m.2" else f"{card.slot_width}-slot"
             lines.append(
                 f"| {entry.thumb_html} | "
                 f"[{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "
                 f"[{_esc_md(card.name)}]({rel}) | "
-                f"{_esc_md(card.height)} | {card.slot_width}-slot | {_esc_md(pcie_str)} | "
+                f"{_esc_md(height_label)} | {width_label} | {_esc_md(pcie_str)} | "
                 f"{_esc_md(power_str)} | {ports_str} |"
             )
     elif kind == "modules":

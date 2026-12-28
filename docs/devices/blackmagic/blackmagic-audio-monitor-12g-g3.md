@@ -78,7 +78,7 @@
 <tr><td><code>xlr-in-2</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>input · line · balanced · audio-xlr, audio-aes-ebu</td><td>180.0</td><td>24.0</td><td>out</td><td>XLR / AES-EBU In 2</td></tr>
 <tr><td><code>rca-in-l</code></td><td>rear</td><td><code>rca</code></td><td><code>rca</code></td><td>interface</td><td>input · line · unbalanced · audio-unbalanced</td><td>216.0</td><td>24.0</td><td>out</td><td>HiFi RCA In L</td></tr>
 <tr><td><code>rca-in-r</code></td><td>rear</td><td><code>rca</code></td><td><code>rca</code></td><td>interface</td><td>input · line · unbalanced · audio-unbalanced</td><td>236.0</td><td>24.0</td><td>out</td><td>HiFi RCA In R</td></tr>
-<tr><td><code>eth-10g</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · cat6a-shielded</td><td>282.0</td><td>24.0</td><td>out</td><td>10G Ethernet (SMPTE 2110)</td></tr>
+<tr><td><code>eth-10g</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded</td><td>282.0</td><td>24.0</td><td>out</td><td>10G Ethernet (SMPTE 2110)</td></tr>
 <tr><td><code>usb-c</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · 5 Gbps · usb</td><td>316.0</td><td>24.0</td><td>out</td><td>USB-C Config</td></tr>
 <tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · 55W · power-ac</td><td>424.0</td><td>24.0</td><td>out</td><td>AC Power In</td></tr>
 </tbody>

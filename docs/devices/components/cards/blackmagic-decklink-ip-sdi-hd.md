@@ -32,7 +32,7 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>ip-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · cat6a-shielded, cat6a-utp</td><td>20.0</td><td>9.0</td><td>out</td><td>SMPTE 2110 10G</td></tr>
+<tr><td><code>ip-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded, cat6a-utp</td><td>20.0</td><td>9.0</td><td>out</td><td>SMPTE 2110 10G</td></tr>
 <tr><td><code>sdi-in-1</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>38.0</td><td>9.0</td><td>out</td><td>3G-SDI In 1</td></tr>
 <tr><td><code>sdi-in-2</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>56.0</td><td>9.0</td><td>out</td><td>3G-SDI In 2</td></tr>
 <tr><td><code>sdi-out-1</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 3 Gbps BW · 3G-SDI · 75Ω · sdi-3g</td><td>74.0</td><td>9.0</td><td>out</td><td>3G-SDI Out 1</td></tr>

@@ -74,8 +74,8 @@
 <tr><td><code>sdi-in-1</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 12 Gbps · 12G-SDI · 75Ω · sdi · sdi-12g</td><td>32.0</td><td>14.0</td><td>out</td><td>12G-SDI In</td></tr>
 <tr><td><code>sdi-loop-1</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>output · 12 Gbps · 12G-SDI · 75Ω · sdi · sdi-12g</td><td>32.0</td><td>30.5</td><td>out</td><td>12G-SDI Loop Out</td></tr>
 <tr><td><code>hdmi-out-1</code></td><td>rear</td><td><code>hdmi</code></td><td><code>hdmi</code></td><td>interface</td><td>output · hdmi</td><td>56.0</td><td>22.2</td><td>out</td><td>HDMI 2.0 Out</td></tr>
-<tr><td><code>ip-2110-1</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · cat6a-shielded</td><td>84.0</td><td>22.2</td><td>out</td><td>SMPTE 2110 10G Primary</td></tr>
-<tr><td><code>ip-2110-2</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · cat6a-shielded</td><td>104.0</td><td>22.2</td><td>out</td><td>SMPTE 2110 10G Secondary</td></tr>
+<tr><td><code>ip-2110-1</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded</td><td>84.0</td><td>22.2</td><td>out</td><td>SMPTE 2110 10G Primary</td></tr>
+<tr><td><code>ip-2110-2</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded</td><td>104.0</td><td>22.2</td><td>out</td><td>SMPTE 2110 10G Secondary</td></tr>
 <tr><td><code>usb-1</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>console</td><td>bidirectional · usb</td><td>126.0</td><td>22.2</td><td>out</td><td>USB-C Webcam / Config</td></tr>
 <tr><td><code>xlr-out-1</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>156.0</td><td>13.0</td><td>out</td><td>Analog Audio Out 1</td></tr>
 <tr><td><code>xlr-out-2</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>180.0</td><td>13.0</td><td>out</td><td>Analog Audio Out 2</td></tr>
@@ -87,7 +87,7 @@
 <tr><td><code>xlr-out-8</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>204.0</td><td>31.5</td><td>out</td><td>Analog Audio Out 8</td></tr>
 <tr><td><code>xlr-out-9</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>228.0</td><td>31.5</td><td>out</td><td>Analog Audio Out 9</td></tr>
 <tr><td><code>xlr-out-10</code></td><td>rear</td><td><code>xlr-3</code></td><td><code>xlr-3</code></td><td>interface</td><td>output · line · balanced · audio-xlr</td><td>252.0</td><td>31.5</td><td>out</td><td>Analog Audio Out 10</td></tr>
-<tr><td><code>dc-in-1</code></td><td>rear</td><td><code>xlr-4</code></td><td><code>other</code></td><td>power</td><td>input · power-dc</td><td>398.0</td><td>22.2</td><td>out</td><td>12V DC (XLR-4)</td></tr>
+<tr><td><code>dc-in-1</code></td><td>rear</td><td><code>xlr-4</code></td><td><code>xlr-4</code></td><td>power</td><td>input · power-dc</td><td>398.0</td><td>22.2</td><td>out</td><td>12V DC (XLR-4)</td></tr>
 <tr><td><code>psu-1</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · power-ac</td><td>440.0</td><td>22.2</td><td>out</td><td>AC Power Input</td></tr>
 </tbody>
 </table></div>

@@ -14,7 +14,7 @@ Jump straight to rack devices and components grouped by vendor.
 
 <div class="rdl-pill-list" markdown="1">
 
-- [Blackmagic Design (124)](manufacturers/blackmagic.md)
+- [Blackmagic Design (126)](manufacturers/blackmagic.md)
 - [Cable Matters (1)](manufacturers/cable-matters.md)
 - [Dell (4)](manufacturers/dell.md)
 - [FS (1)](manufacturers/fs.md)
@@ -46,7 +46,7 @@ Filter rack hardware, enclosures, modules, and accessories by role and form fact
 - [Network Storage (9)](types/network-storage.md)
 - [NVRs (6)](types/nvrs.md)
 - [Other (19)](types/other.md)
-- [PCIe Add-In Cards (25)](types/pcie-add-in-cards.md)
+- [PCIe Add-In Cards (27)](types/pcie-add-in-cards.md)
 - [PDUs (2)](types/pdus.md)
 - [Power Distribution (1)](types/power-distribution.md)
 - [Rack Panels (5)](types/rack-panels.md)

@@ -33,7 +33,7 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>eth-10g</code></td><td>front</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · PoE 18W · cat6a-shielded</td><td>16.5</td><td>17.5</td><td>out</td><td>10GbE SMPTE 2110 PoE++</td></tr>
+<tr><td><code>eth-10g</code></td><td>front</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · PoE 18W · smpte-2110 · cat6a-shielded</td><td>16.5</td><td>17.5</td><td>out</td><td>10GbE SMPTE 2110 PoE++</td></tr>
 <tr><td><code>usb-c</code></td><td>front</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · 5 Gbps · usb</td><td>37.0</td><td>17.5</td><td>out</td><td>USB-C Config</td></tr>
 <tr><td><code>dc-in</code></td><td>front</td><td><code>dc-barrel</code></td><td><code>dc-barrel</code></td><td>power</td><td>input · 18W · power-dc</td><td>57.5</td><td>17.5</td><td>out</td><td>12V DC In</td></tr>
 <tr><td><code>sdi-in</code></td><td>rear</td><td><code>bnc</code></td><td><code>bnc</code></td><td>interface</td><td>input · 12G-SDI · 75Ω · sdi · sdi-12g</td><td>15.0</td><td>17.5</td><td>out</td><td>12G-SDI In</td></tr>

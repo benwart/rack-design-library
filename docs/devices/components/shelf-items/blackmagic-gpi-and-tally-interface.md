@@ -37,7 +37,7 @@
 <tr><td><code>eth-loop</code></td><td>front</td><td><code>rj45</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 0.1 Gbps · cat6, cat6a-utp</td><td>35.8</td><td>11.5</td><td>out</td><td>Ethernet Loop</td></tr>
 <tr><td><code>usb-config</code></td><td>front</td><td><code>usb-a</code></td><td><code>usb-a</code></td><td>interface</td><td>bidirectional · 0.48 Gbps · usb</td><td>58.7</td><td>11.5</td><td>out</td><td>USB Config</td></tr>
 <tr><td><code>dc-in</code></td><td>front</td><td><code>dc-barrel</code></td><td><code>dc-barrel</code></td><td>power</td><td>input · 6W · power-dc</td><td>80.2</td><td>11.5</td><td>out</td><td>12V DC In</td></tr>
-<tr><td><code>gpi-tally</code></td><td>rear</td><td><code>db25</code></td><td><code>db25</code></td><td>interface</td><td>bidirectional</td><td>48.0</td><td>11.5</td><td>out</td><td>GPI / Tally</td></tr>
+<tr><td><code>gpi-tally</code></td><td>rear</td><td><code>db25</code></td><td><code>db25</code></td><td>interface</td><td>bidirectional · gpi-tally-db25</td><td>48.0</td><td>11.5</td><td>out</td><td>GPI / Tally</td></tr>
 </tbody>
 </table></div>
 

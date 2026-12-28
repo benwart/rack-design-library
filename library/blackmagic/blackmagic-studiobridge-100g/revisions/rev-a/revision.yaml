@@ -39,6 +39,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-net-2
   face: rear
   physical_connector: qsfp28
@@ -56,6 +57,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-cam-1
   face: rear
   physical_connector: qsfp28
@@ -73,6 +75,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-cam-2
   face: rear
   physical_connector: qsfp28
@@ -90,6 +93,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: sfp-1
   face: rear
   physical_connector: sfp+
@@ -107,6 +111,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: sfp-2
   face: rear
   physical_connector: sfp+
@@ -124,6 +129,7 @@ ports:
   - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: ip-10g-1
   face: rear
   physical_connector: 10gbase-t
@@ -139,6 +145,7 @@ ports:
   supported_cables:
   - cat6a-shielded
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: ip-10g-2
   face: rear
   physical_connector: 10gbase-t
@@ -154,6 +161,7 @@ ports:
   supported_cables:
   - cat6a-shielded
   max_speed_gbps: 10.0
+  av_protocol: smpte-2110
 - port_id: eth-ctrl
   face: rear
   physical_connector: rj45-mgmt

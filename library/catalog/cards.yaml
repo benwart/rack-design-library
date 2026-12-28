@@ -66,11 +66,6 @@ items:
   front_svg: assets/cards/nvidia-l4-lp-1slot/front.svg
   rear_svg: assets/cards/nvidia-l4-lp-1slot/rear.svg
   ports: []
-# Ubiquiti UACC-UR-ATX (https://store.ui.com/us/en/products/uacc-ur-atx)
-# 1-slot PCIe bracket-mounted ATX bridge (no PCIe edge connector); ships with both
-# low-profile (80 mm) and full-height (120 mm) brackets. External rear USB-C port
-# connects to UniFi Remote KVM (UR) accessory port; internal 2x5-pin ATX front-panel
-# pass-through headers (PWR BTN, RST BTN, PWR LED, HDD LED).
 - slug: ubiquiti-uacc-ur-atx
   name: Ubiquiti UniFi Remote KVM ATX (UACC-UR-ATX)
   height: low-profile
@@ -88,9 +83,6 @@ items:
     max_power_watts: 5.0
     supported_cables:
     - usb
-# Dell EMC BOSS-S1 Boot Optimized Storage Solution (P/N 72WKY / JV70F)
-# Low-profile PCIe Gen2 x2 (x8 physical edge) dual M.2 2280 SATA RAID-1 boot card
-# used in Dell EMC vSAN Ready Node R640 configurations to isolate ESXi boot media.
 - slug: dell-boss-s1-dual-m2
   name: Dell BOSS-S1 Dual M.2 SATA Boot Controller
   height: low-profile
@@ -101,9 +93,6 @@ items:
   front_svg: assets/cards/dell-boss-s1-dual-m2/front.svg
   rear_svg: assets/cards/dell-boss-s1-dual-m2/rear.svg
   ports: []
-# Dell EMC HBA330 12Gbps SAS PCIe Adapter (P/N J7TNV, LSI SAS3008)
-# Low-profile PCIe Gen3 x8 non-RAID pass-through SAS/SATA HBA (2x internal SFF-8643)
-# validated for VMware vSAN Ready Node direct disk pass-through.
 - slug: dell-hba330-12g-sas
   name: Dell HBA330 12Gbps SAS PCIe Adapter
   height: low-profile
@@ -114,8 +103,6 @@ items:
   front_svg: assets/cards/dell-hba330-12g-sas/front.svg
   rear_svg: assets/cards/dell-hba330-12g-sas/rear.svg
   ports: []
-# Mellanox ConnectX-4 Lx Dual-Port 25GbE SFP28 (MCX4121A-ACAT / Dell OEM)
-# Low-profile PCIe Gen3 x8 dual 25GbE SFP28 NIC validated for Dell EMC vSAN Ready Nodes.
 - slug: mellanox-connectx4-lx-2x25g-sfp28
   name: Mellanox ConnectX-4 Lx Dual 25GbE SFP28
   height: low-profile
@@ -148,8 +135,6 @@ items:
     - dac-twinax
     - fiber-om3-om4
     - fiber-os2
-# Blackmagic Design DeckLink SDI 4K (W-DLK-11)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-11
 - slug: blackmagic-decklink-sdi-4k
   name: Blackmagic DeckLink SDI 4K
   height: full-height
@@ -208,9 +193,7 @@ items:
     dy_mm: 9.0
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
-# Blackmagic Design DeckLink Studio 4K (W-DLK-12)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-12
+    - serial-rs422
 - slug: blackmagic-decklink-studio-4k
   name: Blackmagic DeckLink Studio 4K
   height: full-height
@@ -304,10 +287,7 @@ items:
     dy_mm: 9.0
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
-# Blackmagic Design DeckLink 4K Extreme 12G (W-DLK-25)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-25
-# 2-slot full-height card with HDMI 2.0 mezzanine daughterboard
+    - serial-rs422
 - slug: blackmagic-decklink-4k-extreme-12g
   name: Blackmagic DeckLink 4K Extreme 12G
   height: full-height
@@ -394,7 +374,7 @@ items:
     dy_mm: 9.0
     label: RS-422 Remote
     supported_cables:
-    - serial-rs232
+    - serial-rs422
   - port_id: hdmi-in
     face: rear
     physical_connector: hdmi
@@ -465,8 +445,6 @@ items:
     balanced: true
     supported_cables:
     - audio-xlr
-# Blackmagic Design DeckLink Quad 2 (W-DLK-30)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-30
 - slug: blackmagic-decklink-quad-2
   name: Blackmagic DeckLink Quad 2
   height: full-height
@@ -593,8 +571,6 @@ items:
     supported_cables:
     - sync-coax
     - coax
-# Blackmagic Design DeckLink Duo 2 (W-DLK-31)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-31
 - slug: blackmagic-decklink-duo-2
   name: Blackmagic DeckLink Duo 2
   height: full-height
@@ -669,8 +645,6 @@ items:
     supported_cables:
     - sync-coax
     - coax
-# Blackmagic Design DeckLink Mini Monitor 4K (W-DLK-32)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-32
 - slug: blackmagic-decklink-mini-monitor-4k
   name: Blackmagic DeckLink Mini Monitor 4K
   height: low-profile
@@ -705,8 +679,6 @@ items:
     max_bandwidth_gbps: 18.0
     supported_cables:
     - hdmi
-# Blackmagic Design DeckLink Mini Recorder 4K (W-DLK-33)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-33
 - slug: blackmagic-decklink-mini-recorder-4k
   name: Blackmagic DeckLink Mini Recorder 4K
   height: low-profile
@@ -742,8 +714,6 @@ items:
     max_bandwidth_gbps: 18.0
     supported_cables:
     - hdmi
-# Blackmagic Design DeckLink Quad HDMI Recorder (W-DLK-36)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-36
 - slug: blackmagic-decklink-quad-hdmi-recorder
   name: Blackmagic DeckLink Quad HDMI Recorder
   height: full-height
@@ -798,8 +768,6 @@ items:
     max_bandwidth_gbps: 18.0
     supported_cables:
     - hdmi
-# Blackmagic Design DeckLink Duo 2 Mini (W-DLK-37)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-37
 - slug: blackmagic-decklink-duo-2-mini
   name: Blackmagic DeckLink Duo 2 Mini
   height: low-profile
@@ -812,7 +780,7 @@ items:
   ports:
   - port_id: sdi-1
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 16.0
@@ -825,7 +793,7 @@ items:
     - sdi-3g
   - port_id: sdi-2
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 29.0
@@ -838,7 +806,7 @@ items:
     - sdi-3g
   - port_id: sdi-3
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 42.0
@@ -851,7 +819,7 @@ items:
     - sdi-3g
   - port_id: sdi-4
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: bidirectional
     dx_mm: 55.0
@@ -864,7 +832,7 @@ items:
     - sdi-3g
   - port_id: ref-in
     face: rear
-    physical_connector: bnc
+    physical_connector: din-1-0-2-3
     category: video
     direction: input
     dx_mm: 68.0
@@ -874,8 +842,6 @@ items:
     supported_cables:
     - sync-coax
     - coax
-# Blackmagic Design DeckLink Mini Monitor HD (W-DLK-38)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-38
 - slug: blackmagic-decklink-mini-monitor-hd
   name: Blackmagic DeckLink Mini Monitor HD
   height: low-profile
@@ -910,8 +876,6 @@ items:
     max_bandwidth_gbps: 4.95
     supported_cables:
     - hdmi
-# Blackmagic Design DeckLink Mini Recorder HD (W-DLK-39)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-39
 - slug: blackmagic-decklink-mini-recorder-hd
   name: Blackmagic DeckLink Mini Recorder HD
   height: low-profile
@@ -946,8 +910,6 @@ items:
     max_bandwidth_gbps: 4.95
     supported_cables:
     - hdmi
-# Blackmagic Design DeckLink IP/SDI HD (W-DLK-41)
-# https://www.blackmagicdesign.com/products/decklinkip/techspecs/W-DLK-41
 - slug: blackmagic-decklink-ip-sdi-hd
   name: Blackmagic DeckLink IP/SDI HD
   height: full-height
@@ -970,6 +932,7 @@ items:
     supported_cables:
     - cat6a-shielded
     - cat6a-utp
+    av_protocol: smpte-2110
   - port_id: sdi-in-1
     face: rear
     physical_connector: bnc
@@ -1034,8 +997,6 @@ items:
     supported_cables:
     - sync-coax
     - coax
-# Blackmagic Design DeckLink IP HD (W-DLK-42)
-# https://www.blackmagicdesign.com/products/decklinkip/techspecs/W-DLK-42
 - slug: blackmagic-decklink-ip-hd
   name: Blackmagic DeckLink IP HD
   height: low-profile
@@ -1058,8 +1019,7 @@ items:
     supported_cables:
     - cat6a-shielded
     - cat6a-utp
-# Blackmagic Design DeckLink IP HD Optical (W-DLK-43)
-# https://www.blackmagicdesign.com/products/decklinkip/techspecs/W-DLK-43
+    av_protocol: smpte-2110
 - slug: blackmagic-decklink-ip-hd-optical
   name: Blackmagic DeckLink IP HD Optical
   height: low-profile
@@ -1083,8 +1043,7 @@ items:
     - fiber-os2
     - fiber-om3-om4
     - dac-twinax
-# Blackmagic Design DeckLink 8K Pro Mini (W-DLK-44)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-44
+    av_protocol: smpte-2110
 - slug: blackmagic-decklink-8k-pro-mini
   name: Blackmagic DeckLink 8K Pro Mini
   height: low-profile
@@ -1097,7 +1056,7 @@ items:
   ports:
   - port_id: sdi-1
     face: rear
-    physical_connector: bnc
+    physical_connector: micro-bnc
     category: video
     direction: bidirectional
     dx_mm: 16.0
@@ -1111,7 +1070,7 @@ items:
     - sdi-3g
   - port_id: sdi-2
     face: rear
-    physical_connector: bnc
+    physical_connector: micro-bnc
     category: video
     direction: bidirectional
     dx_mm: 29.0
@@ -1125,7 +1084,7 @@ items:
     - sdi-3g
   - port_id: sdi-3
     face: rear
-    physical_connector: bnc
+    physical_connector: micro-bnc
     category: video
     direction: bidirectional
     dx_mm: 42.0
@@ -1139,7 +1098,7 @@ items:
     - sdi-3g
   - port_id: sdi-4
     face: rear
-    physical_connector: bnc
+    physical_connector: micro-bnc
     category: video
     direction: bidirectional
     dx_mm: 55.0
@@ -1153,7 +1112,7 @@ items:
     - sdi-3g
   - port_id: ref-in
     face: rear
-    physical_connector: bnc
+    physical_connector: micro-bnc
     category: video
     direction: input
     dx_mm: 68.0
@@ -1163,8 +1122,6 @@ items:
     supported_cables:
     - sync-coax
     - coax
-# Blackmagic Design DeckLink 8K Pro G2 (W-DLK-45)
-# https://www.blackmagicdesign.com/products/decklink/techspecs/W-DLK-45
 - slug: blackmagic-decklink-8k-pro-g2
   name: Blackmagic DeckLink 8K Pro G2
   height: full-height
@@ -1265,8 +1222,6 @@ items:
     supported_cables:
     - sync-coax
     - coax
-# Blackmagic Design DeckLink IP 100G (W-DLK-46)
-# https://www.blackmagicdesign.com/products/decklinkip/techspecs/W-DLK-46
 - slug: blackmagic-decklink-ip-100g
   name: Blackmagic DeckLink IP 100G
   height: full-height
@@ -1290,6 +1245,7 @@ items:
     - fiber-os2
     - fiber-om3-om4
     - dac-twinax
+    av_protocol: smpte-2110
   - port_id: ip-2110-2
     face: rear
     physical_connector: qsfp28
@@ -1303,8 +1259,7 @@ items:
     - fiber-os2
     - fiber-om3-om4
     - dac-twinax
-# Blackmagic Design Intensity Pro 4K (W-INT-05)
-# https://www.blackmagicdesign.com/products/intensitypro4k/techspecs/W-INT-05
+    av_protocol: smpte-2110
 - slug: blackmagic-intensity-pro-4k
   name: Blackmagic Intensity Pro 4K
   height: full-height
@@ -1383,3 +1338,86 @@ items:
     balanced: false
     supported_cables:
     - audio-unbalanced
+- slug: blackmagic-decklink-micro-recorder
+  name: Blackmagic DeckLink Micro Recorder
+  form_factor: m.2
+  lanes: 1
+  pcie_gen: 1
+  power_watts: 3.0
+  front_svg: assets/cards/blackmagic-decklink-micro-recorder/front.svg
+  rear_svg: assets/cards/blackmagic-decklink-micro-recorder/rear.svg
+  ports:
+  - port_id: sdi-in
+    face: rear
+    physical_connector: micro-bnc
+    category: video
+    direction: input
+    dx_mm: 28.0
+    dy_mm: 11.0
+    label: HD-SDI In
+    sdi_standard: hd-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 1.5
+    av_protocol: sdi
+    supported_cables:
+    - sdi-3g
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: input
+    dx_mm: 54.0
+    dy_mm: 11.0
+    label: HDMI In
+    max_bandwidth_gbps: 4.95
+    supported_cables:
+    - hdmi
+- slug: blackmagic-decklink-sdi-micro
+  name: Blackmagic DeckLink SDI Micro
+  form_factor: m.2
+  lanes: 1
+  pcie_gen: 3
+  power_watts: 4.03
+  front_svg: assets/cards/blackmagic-decklink-sdi-micro/front.svg
+  rear_svg: assets/cards/blackmagic-decklink-sdi-micro/rear.svg
+  ports:
+  - port_id: sdi-in
+    face: rear
+    physical_connector: micro-bnc
+    category: video
+    direction: input
+    dx_mm: 22.0
+    dy_mm: 11.0
+    label: 3G-SDI In
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables:
+    - sdi-3g
+  - port_id: sdi-out
+    face: rear
+    physical_connector: micro-bnc
+    category: video
+    direction: output
+    dx_mm: 40.0
+    dy_mm: 11.0
+    label: 3G-SDI Out
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    av_protocol: sdi
+    supported_cables:
+    - sdi-3g
+  - port_id: ref-in
+    face: rear
+    physical_connector: micro-bnc
+    category: video
+    direction: input
+    dx_mm: 58.0
+    dy_mm: 11.0
+    label: Reference Sync In
+    impedance_ohms: 75.0
+    supported_cables:
+    - sync-coax
+    - coax

@@ -14,7 +14,7 @@ Browse rack hardware, enclosures, modules, and accessories organized by device t
 | [Network Storage](network-storage.md) | 9 | 9 | [Blackmagic Design](../manufacturers/blackmagic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [NVRs](nvrs.md) | 6 | 6 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Other](other.md) | 19 | 19 | [Blackmagic Design](../manufacturers/blackmagic.md) |
-| [PCIe Add-In Cards](pcie-add-in-cards.md) | 25 | — | [Blackmagic Design](../manufacturers/blackmagic.md), [Dell](../manufacturers/dell.md), [Generic](../manufacturers/generic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
+| [PCIe Add-In Cards](pcie-add-in-cards.md) | 27 | — | [Blackmagic Design](../manufacturers/blackmagic.md), [Dell](../manufacturers/dell.md), [Generic](../manufacturers/generic.md), [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [PDUs](pdus.md) | 2 | 2 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Power Distribution](power-distribution.md) | 1 | 1 | [Ubiquiti](../manufacturers/ubiquiti.md) |
 | [Rack Panels](rack-panels.md) | 5 | 5 | [Ubiquiti](../manufacturers/ubiquiti.md) |

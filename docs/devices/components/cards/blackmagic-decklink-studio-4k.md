@@ -38,6 +38,6 @@
 <tr><td><code>hdmi-out</code></td><td>rear</td><td><code>hdmi</code></td><td><code>hdmi</code></td><td>interface</td><td>output · 10.2 Gbps BW · hdmi</td><td>62.0</td><td>9.0</td><td>out</td><td>HDMI Out</td></tr>
 <tr><td><code>audio-in</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>input · line · balanced · audio-trs</td><td>77.0</td><td>9.0</td><td>out</td><td>Analog Audio In 1-4</td></tr>
 <tr><td><code>audio-out</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>output · line · balanced · audio-trs</td><td>90.0</td><td>9.0</td><td>out</td><td>Analog Audio Out 1-4</td></tr>
-<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs232</td><td>105.0</td><td>9.0</td><td>out</td><td>RS-422 Remote</td></tr>
+<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs422</td><td>105.0</td><td>9.0</td><td>out</td><td>RS-422 Remote</td></tr>
 </tbody>
 </table></div>

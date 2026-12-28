@@ -1808,7 +1808,6 @@ items:
     psu_redundant: false
     psu_hot_swap: false
     heat_dissipation_btu_hr: 122.8
-  # shortcut: capped at 16 ports per MAX_SHELF_ITEM_PORTS
   ports:
   - port_id: hdmi-out-1
     face: rear
@@ -1990,6 +1989,18 @@ items:
     max_power_watts: 36.0
     supported_cables:
     - power-dc
+  - port_id: headphone
+    face: rear
+    physical_connector: trs-3-5
+    category: audio
+    direction: output
+    dx_mm: 268.0
+    dy_mm: 20.0
+    label: 3.5mm Headphone Out
+    signal_level: line
+    supported_cables:
+    - audio-trs
+    - audio-unbalanced
 - slug: blackmagic-atem-sdi
   manufacturer: Blackmagic Design
   name: Blackmagic Design ATEM SDI
@@ -2311,7 +2322,6 @@ items:
     psu_redundant: false
     psu_hot_swap: false
     heat_dissipation_btu_hr: 122.8
-  # shortcut: capped at 16 ports per MAX_SHELF_ITEM_PORTS
   ports:
   - port_id: sdi-out-1
     face: rear
@@ -2516,6 +2526,40 @@ items:
     max_power_watts: 36.0
     supported_cables:
     - power-dc
+  - port_id: mic-2
+    face: rear
+    physical_connector: trs-3-5
+    category: audio
+    direction: input
+    dx_mm: 250.0
+    dy_mm: 20.0
+    label: 3.5mm Stereo Mic In 2
+    signal_level: mic
+    supported_cables:
+    - audio-trs
+    - audio-unbalanced
+  - port_id: headphone
+    face: rear
+    physical_connector: trs-3-5
+    category: audio
+    direction: output
+    dx_mm: 266.0
+    dy_mm: 20.0
+    label: 3.5mm Headphone Out
+    signal_level: line
+    supported_cables:
+    - audio-trs
+    - audio-unbalanced
+  - port_id: usb-b
+    face: rear
+    physical_connector: usb-c
+    category: data
+    direction: bidirectional
+    dx_mm: 302.0
+    dy_mm: 20.0
+    label: USB-C B
+    supported_cables:
+    - usb
 - slug: blackmagic-atem-mini-extreme-iso-g2
   manufacturer: Blackmagic Design
   name: Blackmagic Design ATEM Mini Extreme ISO G2
@@ -2531,7 +2575,6 @@ items:
     psu_redundant: false
     psu_hot_swap: false
     heat_dissipation_btu_hr: 409.4
-  # shortcut: capped at 16 ports per MAX_SHELF_ITEM_PORTS
   ports:
   - port_id: hdmi-out-1
     face: rear
@@ -2657,6 +2700,7 @@ items:
     impedance_ohms: 75.0
     supported_cables:
     - coax
+    av_protocol: madi
   - port_id: tally-db25
     face: rear
     physical_connector: db25
@@ -2665,6 +2709,8 @@ items:
     dx_mm: 315.5
     dy_mm: 16.4
     label: GPI / Tally
+    supported_cables:
+    - gpi-tally-db25
   - port_id: thunderbolt
     face: rear
     physical_connector: usb-c
@@ -2712,6 +2758,71 @@ items:
     max_power_watts: 120.0
     supported_cables:
     - power-dc
+  - port_id: hdmi-out-2
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: output
+    dx_mm: 38.0
+    dy_mm: 16.4
+    label: HDMI Out 2
+    supported_cables:
+    - hdmi
+  - port_id: hdmi-out-3
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: output
+    dx_mm: 58.0
+    dy_mm: 16.4
+    label: HDMI Out 3
+    supported_cables:
+    - hdmi
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: xlr-3
+    category: audio
+    direction: input
+    dx_mm: 259.6
+    dy_mm: 35.4
+    label: XLR/TRS Combo Audio In 2
+    signal_level: mic
+    balanced: true
+    phantom_power_48v: true
+    supported_cables:
+    - audio-xlr
+    - audio-trs
+  - port_id: headphone
+    face: rear
+    physical_connector: trs
+    category: audio
+    direction: output
+    dx_mm: 284.2
+    dy_mm: 35.4
+    label: 6.35mm Headphone Out
+    signal_level: line
+    supported_cables:
+    - audio-trs
+  - port_id: usb-a
+    face: rear
+    physical_connector: usb-c
+    category: data
+    direction: bidirectional
+    dx_mm: 315.5
+    dy_mm: 35.4
+    label: USB-C A
+    supported_cables:
+    - usb
+  - port_id: usb-b
+    face: rear
+    physical_connector: usb-c
+    category: data
+    direction: bidirectional
+    dx_mm: 346.9
+    dy_mm: 35.4
+    label: USB-C B
+    supported_cables:
+    - usb
 - slug: blackmagic-gpi-and-tally-interface
   manufacturer: Blackmagic Design
   name: Blackmagic Design GPI and Tally Interface
@@ -2783,6 +2894,8 @@ items:
     dx_mm: 48.0
     dy_mm: 11.5
     label: GPI / Tally
+    supported_cables:
+    - gpi-tally-db25
 - slug: blackmagic-atem-microphone-converter
   manufacturer: Blackmagic Design
   name: Blackmagic Design ATEM Microphone Converter
@@ -2866,6 +2979,7 @@ items:
     impedance_ohms: 75.0
     supported_cables:
     - coax
+    av_protocol: madi
   - port_id: madi-out
     face: rear
     physical_connector: bnc
@@ -2877,6 +2991,7 @@ items:
     impedance_ohms: 75.0
     supported_cables:
     - coax
+    av_protocol: madi
   - port_id: hdmi-out
     face: rear
     physical_connector: hdmi
@@ -2951,6 +3066,7 @@ items:
     poe_watts: 18.0
     supported_cables:
     - cat6a-shielded
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: front
     physical_connector: usb-c
@@ -3014,6 +3130,7 @@ items:
     - fiber-os2
     - fiber-om3-om4
     - dac-twinax
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: front
     physical_connector: usb-c
@@ -3076,6 +3193,7 @@ items:
     poe_watts: 18.0
     supported_cables:
     - cat6a-shielded
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: front
     physical_connector: usb-c
@@ -3166,6 +3284,7 @@ items:
     - fiber-os2
     - fiber-om3-om4
     - dac-twinax
+    av_protocol: smpte-2110
   - port_id: usb-c
     face: front
     physical_connector: usb-c

@@ -45,7 +45,7 @@
 <tr><td><code>audio-in-2</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>input · line · balanced · audio-trs</td><td>135.0</td><td>13.6</td><td>out</td><td>Audio In 2</td></tr>
 <tr><td><code>audio-out-1</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>output · line · balanced · audio-trs</td><td>153.0</td><td>13.6</td><td>out</td><td>Audio Out 1</td></tr>
 <tr><td><code>audio-out-2</code></td><td>rear</td><td><code>trs</code></td><td><code>trs</code></td><td>interface</td><td>output · line · balanced · audio-trs</td><td>171.0</td><td>13.6</td><td>out</td><td>Audio Out 2</td></tr>
-<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs232</td><td>156.0</td><td>32.5</td><td>out</td><td>RS-422 Remote</td></tr>
+<tr><td><code>rs422</code></td><td>rear</td><td><code>db9</code></td><td><code>db9</code></td><td>interface</td><td>bidirectional · serial-rs422</td><td>156.0</td><td>32.5</td><td>out</td><td>RS-422 Remote</td></tr>
 <tr><td><code>tb3</code></td><td>rear</td><td><code>usb-c</code></td><td><code>usb-c</code></td><td>interface</td><td>bidirectional · 40 Gbps · usb</td><td>192.0</td><td>23.1</td><td>out</td><td>Thunderbolt 3</td></tr>
 </tbody>
 </table></div>

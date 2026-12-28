@@ -197,6 +197,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  av_protocol: smpte-2110
 - port_id: ip-2110-2
   face: rear
   physical_connector: 10gbase-t
@@ -213,6 +214,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  av_protocol: smpte-2110
 - port_id: ip-2110-3
   face: rear
   physical_connector: 10gbase-t
@@ -229,6 +231,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  av_protocol: smpte-2110
 - port_id: ip-2110-4
   face: rear
   physical_connector: 10gbase-t
@@ -245,6 +248,7 @@ ports:
   - cat6a-shielded
   max_speed_gbps: 10.0
   poe_watts: 90.0
+  av_protocol: smpte-2110
 - port_id: eth-mgmt
   face: rear
   physical_connector: rj45-mgmt

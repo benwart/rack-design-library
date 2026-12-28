@@ -1046,6 +1046,7 @@ ports:
   supported_cables:
   - coax
   impedance_ohms: 75.0
+  av_protocol: madi
 - port_id: madi-out-1
   face: rear
   physical_connector: bnc
@@ -1061,6 +1062,7 @@ ports:
   supported_cables:
   - coax
   impedance_ohms: 75.0
+  av_protocol: madi
 - port_id: madi-out-2
   face: rear
   physical_connector: bnc
@@ -1076,6 +1078,7 @@ ports:
   supported_cables:
   - coax
   impedance_ohms: 75.0
+  av_protocol: madi
 - port_id: audio-in-l
   face: rear
   physical_connector: trs
@@ -1152,6 +1155,8 @@ ports:
   category: data
   direction: bidirectional
   label: GPI / Tally
+  supported_cables:
+  - gpi-tally-db25
 - port_id: rs422-remote
   face: rear
   physical_connector: db9
@@ -1165,7 +1170,7 @@ ports:
   direction: bidirectional
   label: RS-422 Remote
   supported_cables:
-  - serial-rs232
+  - serial-rs422
 - port_id: eth-ctrl
   face: rear
   physical_connector: rj45

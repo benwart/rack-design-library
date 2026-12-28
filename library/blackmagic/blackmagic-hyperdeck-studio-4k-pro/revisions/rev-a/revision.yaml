@@ -226,7 +226,7 @@ ports:
   exit_dir: out
   label: RS-422 Remote
   supported_cables:
-  - serial-rs232
+  - serial-rs422
 - port_id: eth-10g
   face: rear
   physical_connector: 10gbase-t

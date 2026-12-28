@@ -22,12 +22,15 @@ MAX_INSTALLED_CARDS: int = 32
 MAX_CARD_PORTS: int = 16
 MAX_MODULE_BAYS: int = 48
 MAX_INSTALLED_MODULES: int = 48
-MAX_MODULE_PORTS: int = 16
+MAX_MODULE_PORTS: int = 32
 MAX_MODULE_FORM_FACTORS: int = 16
 MAX_MODULE_BAY_SPAN: int = 16
 MAX_MODULE_DIMENSION_MM: float = 2000.0
 MAX_SHELF_ITEMS: int = 16
-MAX_SHELF_ITEM_PORTS: int = 16
+MAX_SHELF_ITEM_PORTS: int = 32
+M2_2280_LENGTH_MM: float = 80.0
+M2_2280_WIDTH_MM: float = 22.0
+M2_SLOT_PITCH_MM: float = 24.0
 MAX_SHELF_ITEM_DIMENSION_MM: float = 2000.0
 MAX_SHELF_DECK_THICKNESS_MM: float = 25.0
 MAX_SHELF_LOAD_KG: float = 500.0
@@ -191,6 +194,8 @@ CableType = Literal[
     "power-dc",
     "coax",
     "serial-rs232",
+    "serial-rs422",
+    "gpi-tally-db25",
     "sdi-3g",
     "sdi-12g",
     "displayport",
@@ -207,7 +212,9 @@ CableType = Literal[
 ]
 SdiStandard = Literal["hd-sdi", "3g-sdi", "6g-sdi", "12g-sdi"]
 AudioSignalLevel = Literal["mic", "line", "speaker", "aes-ebu", "dmx"]
-AvProtocol = Literal["dante", "aes67", "aes50", "ndi", "sacn", "artnet", "sdi", "dmx"]
+AvProtocol = Literal[
+    "dante", "aes67", "aes50", "ndi", "sacn", "artnet", "sdi", "dmx", "smpte-2110", "madi"
+]
 CableLengthMode = Literal["standard", "custom"]
 CableLengthUnit = Literal["metric", "imperial"]
 CableTermination = Literal["factory", "field"]
@@ -220,6 +227,7 @@ DriveBayOrientation = Literal["horizontal", "vertical"]
 DriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata", "empty"]
 DriveInterface = Literal["sata", "sas", "nvme"]
 StorageDriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata"]
+CardFormFactor = Literal["pcie", "m.2"]
 PcieBracketHeight = Literal["full-height", "low-profile"]
 PcieSlotWidth = Literal[1, 2, 3, 4]
 PcieLanes = Literal[1, 2, 4, 8, 16]
@@ -242,7 +250,7 @@ AirflowDirection = Literal[
     "mixed",
 ]
 
-# Closed 46-value union matching rack-design/packages/core/src/types.ts PortConnector (v1.16.0)
+# Closed 50-value union matching rack-design/packages/core/src/types.ts PortConnector (v1.17.0)
 RackDesignPortConnector = Literal[
     "rj45",
     "sfp",
@@ -273,14 +281,18 @@ RackDesignPortConnector = Literal[
     "dc-terminal",
     "sma",
     "bnc",
+    "micro-bnc",
+    "din-1-0-2-3",
     "db9",
     "console",
     "displayport",
     "smpte-311m",
     "opticalcon",
     "xlr-3",
+    "xlr-4",
     "xlr-5",
     "trs",
+    "trs-3-5",
     "ts",
     "rca",
     "speakon",
@@ -374,6 +386,11 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "dc-terminal": "dc-terminal",
     "sma": "sma",
     "bnc": "bnc",
+    "micro-bnc": "micro-bnc",
+    "hd-bnc": "micro-bnc",
+    "microbnc": "micro-bnc",
+    "din-1-0-2-3": "din-1-0-2-3",
+    "din1023": "din-1-0-2-3",
     "sdi": "bnc",
     "hd-sdi": "bnc",
     "3g-sdi": "bnc",
@@ -399,12 +416,16 @@ _CONNECTOR_DOWNCAST_MAP: dict[str, RackDesignPortConnector] = {
     "xlr": "xlr-3",
     "xlr3": "xlr-3",
     "xlr-combo": "xlr-3",
+    "xlr-4": "xlr-4",
+    "xlr4": "xlr-4",
     "xlr-5": "xlr-5",
     "xlr5": "xlr-5",
     "dmx-5": "xlr-5",
     "trs": "trs",
     "trs-1-4": "trs",
-    "trs-3-5": "trs",
+    "trs-3-5": "trs-3-5",
+    "3-5mm": "trs-3-5",
+    "minijack": "trs-3-5",
     "jack-trs": "trs",
     "ts": "ts",
     "ts-1-4": "ts",
@@ -445,6 +466,7 @@ _POWER_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
         "usp-rps",
         "dc-barrel",
         "dc-terminal",
+        "xlr-4",
         "powercon-20a",
         "powercon-true1",
     }
@@ -456,7 +478,7 @@ _VIDEO_OTHER_PHYSICAL: frozenset[str] = frozenset(
     {"dvi", "sdi", "hd-sdi", "3g-sdi", "6g-sdi", "12g-sdi"}
 )
 _AUDIO_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset(
-    {"xlr-3", "trs", "ts", "rca", "speakon", "db25", "phoenix"}
+    {"xlr-3", "trs", "trs-3-5", "ts", "rca", "speakon", "db25", "phoenix"}
 )
 _AUDIO_OTHER_PHYSICAL: frozenset[str] = frozenset({"audio"})
 _LIGHTING_CONNECTORS: frozenset[RackDesignPortConnector] = frozenset({"xlr-5"})
@@ -651,7 +673,7 @@ def catalog_asset_slug(slug: str) -> str:
 
 
 def downcast_connector(physical_connector: str) -> RackDesignPortConnector:
-    """Map a library physical_connector string to rack-design's closed 46-value PortConnector."""
+    """Map a library physical_connector string to rack-design's closed 50-value PortConnector."""
     return _CONNECTOR_DOWNCAST_MAP.get(physical_connector.lower(), "other")
 
 
@@ -870,7 +892,7 @@ class PortSpec(BaseModel):
     ny: float | None = Field(default=None, ge=0.0, le=1.0)
     exit_dir: ExitDirection = "out"
     label: str | None = None
-    supported_cables: list[CableType] | None = Field(default=None, max_length=28)
+    supported_cables: list[CableType] | None = Field(default=None, max_length=30)
     max_speed_gbps: float | None = Field(default=None, gt=0.0, le=MAX_SPEED_GBPS)
     max_power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
     poe_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
@@ -1045,7 +1067,8 @@ class PcieSlotSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
-    height: PcieBracketHeight
+    form_factor: CardFormFactor = "pcie"
+    height: PcieBracketHeight | None = None
     orientation: PcieSlotOrientation | None = None
     max_slot_width: PcieSlotWidth | None = None
     lanes: PcieLanes | None = None
@@ -1069,6 +1092,9 @@ class PcieSlotSpec(BaseModel):
 
     @model_validator(mode="after")
     def _check_coordinates(self) -> PcieSlotSpec:
+        if self.form_factor != "m.2" and self.height is None:
+            msg = f"PCIe slot {self.id!r} requires 'height' when form_factor is 'pcie'"
+            raise ValueError(msg)
         has_x = self.dx_mm is not None or self.nx is not None
         has_y = self.dy_mm is not None or self.ny is not None
         if has_x != has_y:
@@ -1082,8 +1108,9 @@ class AddInCardSpec(BaseModel):
 
     slug: str
     name: str
-    height: PcieBracketHeight
-    slot_width: PcieSlotWidth
+    form_factor: CardFormFactor = "pcie"
+    height: PcieBracketHeight | None = None
+    slot_width: PcieSlotWidth | None = None
     lanes: PcieLanes | None = None
     pcie_gen: int | None = Field(default=None, ge=1, le=MAX_PCIE_GEN)
     power_watts: float | None = Field(default=None, gt=0.0, le=MAX_POWER_WATTS)
@@ -1115,6 +1142,17 @@ class AddInCardSpec(BaseModel):
 
     @model_validator(mode="after")
     def _check_ports(self) -> AddInCardSpec:
+        if self.form_factor == "m.2":
+            if self.slot_width is not None and self.slot_width > 1:
+                msg = f"M.2 add-in card {self.slug!r} cannot exceed slot_width=1"
+                raise ValueError(msg)
+        else:
+            if self.height is None:
+                msg = f"PCIe add-in card {self.slug!r} requires 'height'"
+                raise ValueError(msg)
+            if self.slot_width is None:
+                msg = f"PCIe add-in card {self.slug!r} requires 'slot_width'"
+                raise ValueError(msg)
         _check_unique_port_ids(self.ports, context=f"add-in card {self.slug!r}")
         return self
 
@@ -1125,6 +1163,7 @@ class InstalledCardSpec(BaseModel):
     slot: str
     slug: str | None = None
     name: str | None = None
+    form_factor: CardFormFactor | None = None
     height: PcieBracketHeight | None = None
     slot_width: PcieSlotWidth | None = None
     lanes: PcieLanes | None = None
