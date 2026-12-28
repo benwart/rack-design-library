@@ -1,0 +1,23 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: StudioBridge 10G PWR
+slug: blackmagic-studiobridge-10g-pwr
+default_revision: rev-a
+summary: 2U 100G to 10G SMPTE 2110 IP bridge with dual QSFP28 ST 2022-7 uplinks, 8x
+  10GBASE-T PoE++ (90W) camera ports, and dual redundant AC PSUs.
+tags:
+- video
+- bridge
+- smpte-2110
+- 100g
+- qsfp28
+- 10gbe
+- poe-pp
+- 2u
+- blackmagic
+sources:
+- label: Blackmagic StudioBridge 10G PWR Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic StudioBridge 10G PWR Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-31

@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Ethernet Switch 360P
+slug: blackmagic-ethernet-switch-360p
+default_revision: rev-a
+summary: 1U broadcast Ethernet switch with 16x 10GBASE-T ports, 2x 100G QSFP28 uplinks,
+  router-style front control panel, SDI/HDMI monitor out, and AC + 12V DC XLR-4 power.
+tags:
+- switch
+- ethernet
+- 10gbe
+- 100g
+- qsfp28
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic Ethernet Switch 360P Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch
+- label: Blackmagic Ethernet Switch 360P Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch/techspecs/W-ESW-01

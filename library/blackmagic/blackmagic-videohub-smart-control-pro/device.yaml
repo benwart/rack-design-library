@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Videohub Smart Control Pro
+slug: blackmagic-videohub-smart-control-pro
+default_revision: rev-a
+summary: 1U 48-button programmable hardware router control panel with PoE Ethernet
+  loop-through, RS-422 remote, USB-C config, and internal AC PSU.
+tags:
+- video
+- control-panel
+- videohub
+- poe
+- 1u
+- blackmagic
+sources:
+- label: Videohub Smart Control Pro Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
+- label: Videohub Smart Control Pro Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHB-09

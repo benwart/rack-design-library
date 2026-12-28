@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: UpDownCross 100G
+slug: blackmagic-updowncross-100g
+default_revision: rev-a
+summary: 1U 8-channel 100G SMPTE 2110 IP standards converter with dual QSFP28 ST 2022-7
+  redundant network ports and dual AC power supplies.
+tags:
+- video
+- converter
+- smpte-2110
+- 100g
+- qsfp28
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic UpDownCross 100G Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic UpDownCross 100G Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-20

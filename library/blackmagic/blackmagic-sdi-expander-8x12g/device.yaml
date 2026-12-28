@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: SDI Expander 8x12G
+slug: blackmagic-sdi-expander-8x12g
+default_revision: rev-a
+summary: 1U 8-in / 8-out 12G-SDI to 100G SMPTE 2110 IP bridge with dual QSFP28 ST
+  2022-7 redundant ports and dual AC power supplies.
+tags:
+- video
+- converter
+- smpte-2110
+- 12g-sdi
+- 100g
+- qsfp28
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic SDI Expander 8x12G Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic SDI Expander 8x12G Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-30

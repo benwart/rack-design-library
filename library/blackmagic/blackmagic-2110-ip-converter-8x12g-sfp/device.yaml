@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: 2110 IP Converter 8x12G SFP
+slug: blackmagic-2110-ip-converter-8x12g-sfp
+default_revision: rev-a
+summary: 1U 8-channel bidirectional 12G-SDI to SMPTE 2110 IP converter with 8x 10G
+  SFP+ cages and dual redundant AC power supplies.
+tags:
+- video
+- converter
+- smpte-2110
+- 12g-sdi
+- sfp-plus
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic 2110 IP Converter 8x12G SFP Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic 2110 IP Converter 8x12G SFP Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-07

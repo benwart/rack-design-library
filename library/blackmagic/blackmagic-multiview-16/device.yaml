@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: MultiView 16
+slug: blackmagic-multiview-16
+default_revision: rev-a
+summary: 1U 16-input 6G-SDI multiviewer with 16 loop outputs, 4x SDI and 1x HDMI multiview
+  outputs, front LCD/spin-knob control, and internal AC PSU.
+tags:
+- video
+- multiviewer
+- 6g-sdi
+- hdmi
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic MultiView 16 Product Page
+  url: https://www.blackmagicdesign.com/products/multiview
+- label: Blackmagic MultiView 16 Tech Specs
+  url: https://www.blackmagicdesign.com/products/multiview/techspecs/W-MVW-01

@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Videohub 80x80 12G
+slug: blackmagic-videohub-80x80-12g
+default_revision: rev-a
+summary: 4U zero-latency 80x80 12G-SDI broadcast video router with 5-inch front LCD,
+  machined spin knob, backlit routing matrix, and dual redundant AC PSUs.
+tags:
+- video
+- router
+- videohub
+- 12g-sdi
+- 4u
+- redundant-psu
+- blackmagic
+sources:
+- label: Blackmagic Videohub 80x80 12G Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
+- label: Blackmagic Videohub 80x80 12G Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-09

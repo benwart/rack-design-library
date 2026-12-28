@@ -1,0 +1,21 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Videohub 120x120 12G
+slug: blackmagic-videohub-120x120-12g
+default_revision: rev-a
+summary: 6U zero-latency 120x120 12G-SDI flagship broadcast video router with 5-inch
+  front LCD, spin knob, backlit routing matrix, and dual redundant AC PSUs.
+tags:
+- video
+- router
+- videohub
+- 12g-sdi
+- 6u
+- redundant-psu
+- blackmagic
+sources:
+- label: Blackmagic Videohub 120x120 12G Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
+- label: Blackmagic Videohub 120x120 12G Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-10

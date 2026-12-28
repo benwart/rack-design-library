@@ -1,0 +1,791 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — MultiView 16
+release_year: 2015
+part_numbers:
+- W-MVW-01
+u_height: 1
+is_full_depth: false
+depth_mm: 153.0
+weight_kg: 2.3
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: sdi-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 28.0
+  dy_mm: 13.0
+  nx: 0.05801906
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 44.5
+  dy_mm: 13.0
+  nx: 0.09220887
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 61.0
+  dy_mm: 13.0
+  nx: 0.12639867
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 3
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 77.5
+  dy_mm: 13.0
+  nx: 0.16058848
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 4
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-5
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 94.0
+  dy_mm: 13.0
+  nx: 0.19477828
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 5
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-6
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 110.5
+  dy_mm: 13.0
+  nx: 0.22896809
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 6
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-7
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 127.0
+  dy_mm: 13.0
+  nx: 0.26315789
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 7
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-8
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 143.5
+  dy_mm: 13.0
+  nx: 0.2973477
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 8
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-9
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 160.0
+  dy_mm: 13.0
+  nx: 0.33153751
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 9
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-10
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 176.5
+  dy_mm: 13.0
+  nx: 0.36572731
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 10
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-11
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 193.0
+  dy_mm: 13.0
+  nx: 0.39991712
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 11
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-12
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 209.5
+  dy_mm: 13.0
+  nx: 0.43410692
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 12
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-13
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 226.0
+  dy_mm: 13.0
+  nx: 0.46829673
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 13
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-14
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 242.5
+  dy_mm: 13.0
+  nx: 0.50248653
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 14
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-15
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 259.0
+  dy_mm: 13.0
+  nx: 0.53667634
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 15
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-16
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 275.5
+  dy_mm: 13.0
+  nx: 0.57086614
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI In 16
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 28.0
+  dy_mm: 31.0
+  nx: 0.05801906
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 44.5
+  dy_mm: 31.0
+  nx: 0.09220887
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 61.0
+  dy_mm: 31.0
+  nx: 0.12639867
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 3
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 77.5
+  dy_mm: 31.0
+  nx: 0.16058848
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 4
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-5
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 94.0
+  dy_mm: 31.0
+  nx: 0.19477828
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 5
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-6
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 110.5
+  dy_mm: 31.0
+  nx: 0.22896809
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 6
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-7
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 127.0
+  dy_mm: 31.0
+  nx: 0.26315789
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 7
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-8
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 143.5
+  dy_mm: 31.0
+  nx: 0.2973477
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 8
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-9
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 160.0
+  dy_mm: 31.0
+  nx: 0.33153751
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 9
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-10
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 176.5
+  dy_mm: 31.0
+  nx: 0.36572731
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 10
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-11
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 193.0
+  dy_mm: 31.0
+  nx: 0.39991712
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 11
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-12
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 209.5
+  dy_mm: 31.0
+  nx: 0.43410692
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 12
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-13
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 226.0
+  dy_mm: 31.0
+  nx: 0.46829673
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 13
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-14
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 242.5
+  dy_mm: 31.0
+  nx: 0.50248653
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 14
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-15
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 259.0
+  dy_mm: 31.0
+  nx: 0.53667634
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 15
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-16
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 275.5
+  dy_mm: 31.0
+  nx: 0.57086614
+  ny: 0.69741282
+  exit_dir: out
+  label: 6G-SDI Loop Out 16
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: mv-sdi-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 300.0
+  dy_mm: 13.0
+  nx: 0.62163282
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI MultiView Out 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: mv-sdi-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 13.0
+  nx: 0.65478657
+  ny: 0.29246344
+  exit_dir: out
+  label: 6G-SDI MultiView Out 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: mv-hd-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 300.0
+  dy_mm: 31.0
+  nx: 0.62163282
+  ny: 0.69741282
+  exit_dir: out
+  label: HD-SDI MultiView Out 1
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: mv-hd-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 316.0
+  dy_mm: 31.0
+  nx: 0.65478657
+  ny: 0.69741282
+  exit_dir: out
+  label: HD-SDI MultiView Out 2
+  supported_cables:
+  - sdi-12g
+  - sdi-3g
+  max_speed_gbps: 6.0
+  impedance_ohms: 75.0
+  sdi_standard: 6g-sdi
+  av_protocol: sdi
+- port_id: ref-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 336.0
+  dy_mm: 13.0
+  nx: 0.69622876
+  ny: 0.29246344
+  exit_dir: out
+  label: Reference In
+  supported_cables:
+  - sync-coax
+  - coax
+  impedance_ohms: 75.0
+- port_id: hdmi-out-1
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 342.0
+  dy_mm: 31.0
+  nx: 0.70866142
+  ny: 0.69741282
+  exit_dir: out
+  label: HDMI MultiView Out
+  supported_cables:
+  - hdmi
+- port_id: eth-1
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 374.0
+  dy_mm: 15.0
+  nx: 0.77496892
+  ny: 0.33745782
+  exit_dir: out
+  label: Ethernet Control
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+  max_speed_gbps: 1.0
+- port_id: usb-1
+  face: rear
+  physical_connector: usb-a
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 374.0
+  dy_mm: 31.0
+  nx: 0.77496892
+  ny: 0.69741282
+  exit_dir: out
+  label: USB Config
+  supported_cables:
+  - usb
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 440.0
+  dy_mm: 22.22
+  nx: 0.91172814
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 45.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

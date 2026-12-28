@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: StudioBridge 100G
+slug: blackmagic-studiobridge-100g
+default_revision: rev-a
+summary: 1U 100G SMPTE 2110 IP camera and network bridge with 4x 100G QSFP28, 2x 10G
+  SFP+, 2x 10GBASE-T, and dual redundant AC power supplies.
+tags:
+- video
+- bridge
+- smpte-2110
+- 100g
+- qsfp28
+- sfp-plus
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic StudioBridge 100G Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic StudioBridge 100G Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-32

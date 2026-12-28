@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Videohub Master Control Pro
+slug: blackmagic-videohub-master-control-pro
+default_revision: rev-a
+summary: 1U hardware router control panel with LCD display, machined spin knob, backlit
+  routing buttons, PoE Ethernet loop-through, and RS-422 remote.
+tags:
+- video
+- control-panel
+- videohub
+- poe
+- 1u
+- blackmagic
+sources:
+- label: Videohub Master Control Pro Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
+- label: Videohub Master Control Pro Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHB-08

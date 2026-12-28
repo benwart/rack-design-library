@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Videohub 20x20 12G
+slug: blackmagic-videohub-20x20-12g
+default_revision: rev-a
+summary: 1U zero-latency 20x20 12G-SDI broadcast video router with front LCD preview,
+  machined spin knob, backlit routing buttons, and reference sync.
+tags:
+- video
+- router
+- videohub
+- 12g-sdi
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic Videohub 20x20 12G Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
+- label: Blackmagic Videohub 20x20 12G Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-07

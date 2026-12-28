@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Ethernet Switch 820
+slug: blackmagic-ethernet-switch-820
+default_revision: rev-a
+summary: 1U high-performance SMPTE 2110 broadcast core switch with 8x 100G QSFP28
+  ports, 2x 10GBASE-T, PTP clock reference ports, and dual redundant AC PSUs.
+tags:
+- switch
+- ethernet
+- smpte-2110
+- 100g
+- qsfp28
+- 10gbe
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic Ethernet Switch 820 Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch
+- label: Blackmagic Ethernet Switch 820 Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicethernetswitch/techspecs/W-ESW-02

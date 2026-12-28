@@ -1,0 +1,108 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — Videohub Master Control Pro
+release_year: 2019
+part_numbers:
+- W-VHB-08
+u_height: 1
+is_full_depth: false
+depth_mm: 117.0
+weight_kg: 1.0
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: eth-in
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 64.0
+  dy_mm: 22.22
+  nx: 0.132615
+  ny: 0.49988751
+  exit_dir: out
+  label: Ethernet In (PoE)
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+  max_speed_gbps: 1.0
+- port_id: eth-out
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 88.0
+  dy_mm: 22.22
+  nx: 0.18234563
+  ny: 0.49988751
+  exit_dir: out
+  label: Ethernet Out (Loop)
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+  max_speed_gbps: 1.0
+- port_id: rs422-1
+  face: rear
+  physical_connector: db9
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 124.0
+  dy_mm: 22.22
+  nx: 0.25694157
+  ny: 0.49988751
+  exit_dir: out
+  label: RS-422 Remote
+  supported_cables:
+  - serial-rs232
+- port_id: usb-1
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 156.0
+  dy_mm: 22.22
+  nx: 0.32324907
+  ny: 0.49988751
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 440.0
+  dy_mm: 22.22
+  nx: 0.91172814
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 15.0
+  psu_count: 1
+  psu_redundant: false
+  psu_hot_swap: false

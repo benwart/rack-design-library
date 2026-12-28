@@ -1,0 +1,530 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2110 IP Converter 8x12G SFP
+release_year: 2025
+part_numbers:
+- W-CONIP-07
+u_height: 1
+is_full_depth: false
+depth_mm: 236.0
+weight_kg: 2.6
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: hp-1
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 414.0
+  dy_mm: 22.22
+  nx: 0.85785329
+  ny: 0.49988751
+  exit_dir: out
+  label: Headphones (6.35mm)
+  supported_cables:
+  - audio-trs
+  signal_level: line
+- port_id: sdi-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 30.0
+  dy_mm: 13.0
+  nx: 0.06216328
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 1
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 45.5
+  dy_mm: 13.0
+  nx: 0.09428098
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 2
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 61.0
+  dy_mm: 13.0
+  nx: 0.12639867
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 3
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 76.5
+  dy_mm: 13.0
+  nx: 0.15851637
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 4
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-5
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 92.0
+  dy_mm: 13.0
+  nx: 0.19063407
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 5
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-6
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 107.5
+  dy_mm: 13.0
+  nx: 0.22275176
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 6
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-7
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 123.0
+  dy_mm: 13.0
+  nx: 0.25486946
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 7
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-in-8
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 138.5
+  dy_mm: 13.0
+  nx: 0.28698715
+  ny: 0.29246344
+  exit_dir: out
+  label: 12G-SDI In 8
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 30.0
+  dy_mm: 31.0
+  nx: 0.06216328
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 1
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 45.5
+  dy_mm: 31.0
+  nx: 0.09428098
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 2
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 61.0
+  dy_mm: 31.0
+  nx: 0.12639867
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 3
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 76.5
+  dy_mm: 31.0
+  nx: 0.15851637
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 4
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-5
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 92.0
+  dy_mm: 31.0
+  nx: 0.19063407
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 5
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-6
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 107.5
+  dy_mm: 31.0
+  nx: 0.22275176
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 6
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-7
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 123.0
+  dy_mm: 31.0
+  nx: 0.25486946
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 7
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-out-8
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 138.5
+  dy_mm: 31.0
+  nx: 0.28698715
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI Out 8
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sfp-2110-1
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 174.0
+  dy_mm: 22.22
+  nx: 0.36054704
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 1
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-2
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 192.0
+  dy_mm: 22.22
+  nx: 0.39784501
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 2
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-3
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 210.0
+  dy_mm: 22.22
+  nx: 0.43514298
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 3
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-4
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 228.0
+  dy_mm: 22.22
+  nx: 0.47244094
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 4
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-5
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 246.0
+  dy_mm: 22.22
+  nx: 0.50973891
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 5
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-6
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 264.0
+  dy_mm: 22.22
+  nx: 0.54703688
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 6
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-7
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 282.0
+  dy_mm: 22.22
+  nx: 0.58433485
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 7
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: sfp-2110-8
+  face: rear
+  physical_connector: sfp+
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 300.0
+  dy_mm: 22.22
+  nx: 0.62163282
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G SFP+ 8
+  supported_cables:
+  - fiber-os2
+  - fiber-om3-om4
+  - dac-twinax
+  max_speed_gbps: 10.0
+- port_id: eth-mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 332.0
+  dy_mm: 22.22
+  nx: 0.68794032
+  ny: 0.49988751
+  exit_dir: out
+  label: 1G Config / NMOS
+  supported_cables:
+  - cat6
+  - cat6a-utp
+  - cat6a-shielded
+  max_speed_gbps: 1.0
+- port_id: usb-1
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 356.0
+  dy_mm: 22.22
+  nx: 0.73767095
+  ny: 0.49988751
+  exit_dir: out
+  label: USB-C Config
+  supported_cables:
+  - usb
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 400.0
+  dy_mm: 22.22
+  nx: 0.82884376
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input 1
+  supported_cables:
+  - power-ac
+- port_id: psu-2
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 442.0
+  dy_mm: 22.22
+  nx: 0.91587236
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input 2
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 70.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

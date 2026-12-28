@@ -1,0 +1,20 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: Smart Videohub CleanSwitch 12x12
+slug: blackmagic-smart-videohub-cleanswitch-12x12
+default_revision: rev-a
+summary: 1U 12x12 6G-SDI video router with full re-synchronization on every input
+  for clean glitch-free switching, front LCD/spin-knob, and RS-422 remote.
+tags:
+- video
+- router
+- videohub
+- 6g-sdi
+- 1u
+- blackmagic
+sources:
+- label: Smart Videohub CleanSwitch 12x12 Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub
+- label: Smart Videohub CleanSwitch 12x12 Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagicvideohub/techspecs/W-VHS-05

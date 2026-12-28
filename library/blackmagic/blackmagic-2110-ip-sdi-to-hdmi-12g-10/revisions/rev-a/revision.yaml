@@ -1,0 +1,329 @@
+schema_version: 1.1.0
+rev_id: rev-a
+label: Rev A — 2110 IP SDI to HDMI 12G-10
+release_year: 2025
+part_numbers:
+- W-CONIP-11
+u_height: 1
+is_full_depth: false
+depth_mm: 236.0
+weight_kg: 2.5
+airflow: side-to-rear
+crop_frame: panel
+variants:
+  front:
+    default:
+      svg: assets/front.svg
+      license: CC0-1.0
+      provenance: derived-svg
+  rear:
+    default:
+      svg: assets/rear.svg
+      license: CC0-1.0
+      provenance: derived-svg
+ports:
+- port_id: hp-1
+  face: front
+  physical_connector: trs
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 414.0
+  dy_mm: 22.22
+  nx: 0.85785329
+  ny: 0.49988751
+  exit_dir: out
+  label: Headphones (6.35mm)
+  supported_cables:
+  - audio-trs
+  signal_level: line
+- port_id: sdi-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 32.0
+  dy_mm: 14.0
+  nx: 0.0663075
+  ny: 0.31496063
+  exit_dir: out
+  label: 12G-SDI In
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: sdi-loop-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 32.0
+  dy_mm: 30.5
+  nx: 0.0663075
+  ny: 0.68616423
+  exit_dir: out
+  label: 12G-SDI Loop Out
+  supported_cables:
+  - sdi-12g
+  max_speed_gbps: 12.0
+  impedance_ohms: 75.0
+  sdi_standard: 12g-sdi
+  av_protocol: sdi
+- port_id: hdmi-out-1
+  face: rear
+  physical_connector: hdmi
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 56.0
+  dy_mm: 22.22
+  nx: 0.11603813
+  ny: 0.49988751
+  exit_dir: out
+  label: HDMI 2.0 Out
+  supported_cables:
+  - hdmi
+- port_id: ip-2110-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 84.0
+  dy_mm: 22.22
+  nx: 0.17405719
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G Primary
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: ip-2110-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 104.0
+  dy_mm: 22.22
+  nx: 0.21549938
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G Secondary
+  supported_cables:
+  - cat6a-shielded
+  max_speed_gbps: 10.0
+- port_id: usb-1
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: console
+  direction: bidirectional
+  dx_mm: 126.0
+  dy_mm: 22.22
+  nx: 0.26108579
+  ny: 0.49988751
+  exit_dir: out
+  label: USB-C Webcam / Config
+  supported_cables:
+  - usb
+- port_id: xlr-out-1
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 156.0
+  dy_mm: 13.0
+  nx: 0.32324907
+  ny: 0.29246344
+  exit_dir: out
+  label: Analog Audio Out 1
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-2
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 180.0
+  dy_mm: 13.0
+  nx: 0.37297969
+  ny: 0.29246344
+  exit_dir: out
+  label: Analog Audio Out 2
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-3
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 204.0
+  dy_mm: 13.0
+  nx: 0.42271032
+  ny: 0.29246344
+  exit_dir: out
+  label: Analog Audio Out 3
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-4
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 228.0
+  dy_mm: 13.0
+  nx: 0.47244094
+  ny: 0.29246344
+  exit_dir: out
+  label: Analog Audio Out 4
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-5
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 252.0
+  dy_mm: 13.0
+  nx: 0.52217157
+  ny: 0.29246344
+  exit_dir: out
+  label: Analog Audio Out 5
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-6
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 156.0
+  dy_mm: 31.5
+  nx: 0.32324907
+  ny: 0.70866142
+  exit_dir: out
+  label: Analog Audio Out 6
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-7
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 180.0
+  dy_mm: 31.5
+  nx: 0.37297969
+  ny: 0.70866142
+  exit_dir: out
+  label: Analog Audio Out 7
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-8
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 204.0
+  dy_mm: 31.5
+  nx: 0.42271032
+  ny: 0.70866142
+  exit_dir: out
+  label: Analog Audio Out 8
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-9
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 228.0
+  dy_mm: 31.5
+  nx: 0.47244094
+  ny: 0.70866142
+  exit_dir: out
+  label: Analog Audio Out 9
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: xlr-out-10
+  face: rear
+  physical_connector: xlr-3
+  category: audio
+  role: interface
+  direction: output
+  dx_mm: 252.0
+  dy_mm: 31.5
+  nx: 0.52217157
+  ny: 0.70866142
+  exit_dir: out
+  label: Analog Audio Out 10
+  supported_cables:
+  - audio-xlr
+  signal_level: line
+  balanced: true
+- port_id: dc-in-1
+  face: rear
+  physical_connector: xlr-4
+  category: power
+  role: power
+  direction: input
+  dx_mm: 398.0
+  dy_mm: 22.22
+  nx: 0.82469954
+  ny: 0.49988751
+  exit_dir: out
+  label: 12V DC (XLR-4)
+  supported_cables:
+  - power-dc
+- port_id: psu-1
+  face: rear
+  physical_connector: c14
+  category: power
+  role: power
+  direction: input
+  dx_mm: 440.0
+  dy_mm: 22.22
+  nx: 0.91172814
+  ny: 0.49988751
+  exit_dir: out
+  label: AC Power Input
+  supported_cables:
+  - power-ac
+drive_bay_arrays: []
+pcie_slots: []
+module_bays: []
+power:
+  max_power_watts: 65.0
+  psu_count: 2
+  psu_redundant: true
+  psu_hot_swap: false

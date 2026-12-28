@@ -1,0 +1,22 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: 2110 IP Converter 4x12G PWR
+slug: blackmagic-2110-ip-converter-4x12g-pwr
+default_revision: rev-a
+summary: 1U 4-channel bidirectional 12G-SDI to SMPTE 2110 IP converter with 4x 10GBASE-T
+  PoE++ (90W) ports and dual redundant AC power supplies.
+tags:
+- video
+- converter
+- smpte-2110
+- 12g-sdi
+- poe-pp
+- 10gbe
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic 2110 IP Converter 4x12G PWR Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic 2110 IP Converter 4x12G PWR Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-06

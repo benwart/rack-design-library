@@ -1,0 +1,23 @@
+schema_version: 1.1.0
+manufacturer: Blackmagic Design
+manufacturer_slug: blackmagic
+model: 2110 IP SDI to HDMI 12G-10
+slug: blackmagic-2110-ip-sdi-to-hdmi-12g-10
+default_revision: rev-a
+summary: 1U SMPTE 2110 IP and 12G-SDI to HDMI 2.0 monitoring converter with 10 balanced
+  XLR-3 surround analog audio outputs and AC + 12V DC XLR-4 power.
+tags:
+- video
+- audio
+- converter
+- smpte-2110
+- 12g-sdi
+- hdmi
+- xlr
+- 1u
+- blackmagic
+sources:
+- label: Blackmagic 2110 IP SDI to HDMI 12G-10 Product Page
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter
+- label: Blackmagic 2110 IP SDI to HDMI 12G-10 Tech Specs
+  url: https://www.blackmagicdesign.com/products/blackmagic2110ipconverter/techspecs/W-CONIP-11
