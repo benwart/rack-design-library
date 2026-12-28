@@ -136,6 +136,7 @@ items:
     max_power_watts: 15.0
     supported_cables:
     - usb
+
 # --- Blackmagic R2-M1a ---
 - slug: blackmagic-teranex-mini-sdi-to-hdmi-12g
   name: Teranex Mini SDI to HDMI 12G
@@ -3290,3 +3291,2789 @@ items:
     supported_cables:
     - power-ac
     max_power_watts: 23.0
+
+# --- Blackmagic R2-M1b ---
+- slug: blackmagic-atem-1-m-e-constellation-hd
+  name: ATEM 1 M/E Constellation HD
+  width_mm: 280.0
+  height_mm: 44.0
+  bay_span: 4
+  form_factor: bmd-1u-two-thirds
+  front_svg: assets/modules/blackmagic-atem-1-m-e-constellation-hd/front.svg
+  rear_svg: assets/modules/blackmagic-atem-1-m-e-constellation-hd/rear.svg
+  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
+  ports:
+  - port_id: talkback
+    face: front
+    physical_connector: xlr-5
+    dx_mm: 258.0
+    dy_mm: 22.0
+    category: audio
+    direction: bidirectional
+    label: Talkback
+    supported_cables:
+    - audio-xlr
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 20.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 36.0
+  - port_id: sdi-in-1
+    face: rear
+    physical_connector: bnc
+    dx_mm: 48.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 1
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-2
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 2
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-3
+    face: rear
+    physical_connector: bnc
+    dx_mm: 80.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 3
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-4
+    face: rear
+    physical_connector: bnc
+    dx_mm: 96.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 4
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-5
+    face: rear
+    physical_connector: bnc
+    dx_mm: 112.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 5
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-6
+    face: rear
+    physical_connector: bnc
+    dx_mm: 48.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: SDI In 6
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-1
+    face: rear
+    physical_connector: bnc
+    dx_mm: 132.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: SDI Out 1
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-2
+    face: rear
+    physical_connector: bnc
+    dx_mm: 148.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: SDI Out 2
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-3
+    face: rear
+    physical_connector: bnc
+    dx_mm: 164.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: SDI Out 3
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 182.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: audio-in-1
+    face: rear
+    physical_connector: trs
+    dx_mm: 182.0
+    dy_mm: 31.0
+    category: audio
+    direction: input
+    label: Balanced Audio In 1
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: tally-gpi
+    face: rear
+    physical_connector: db25
+    dx_mm: 218.0
+    dy_mm: 13.0
+    category: data
+    direction: bidirectional
+    label: GPI / Tally
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 246.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 266.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Webcam/Control
+    supported_cables:
+    - usb
+    max_speed_gbps: 0.48
+- slug: blackmagic-atem-1-m-e-constellation-4k
+  name: ATEM 1 M/E Constellation 4K
+  width_mm: 280.0
+  height_mm: 44.0
+  bay_span: 4
+  form_factor: bmd-1u-two-thirds
+  front_svg: assets/modules/blackmagic-atem-1-m-e-constellation-4k/front.svg
+  rear_svg: assets/modules/blackmagic-atem-1-m-e-constellation-4k/rear.svg
+  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
+  ports:
+  - port_id: talkback
+    face: front
+    physical_connector: xlr-5
+    dx_mm: 258.0
+    dy_mm: 22.0
+    category: audio
+    direction: bidirectional
+    label: Talkback
+    supported_cables:
+    - audio-xlr
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 20.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 90.0
+  - port_id: sdi-in-1
+    face: rear
+    physical_connector: bnc
+    dx_mm: 48.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 1
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-2
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 2
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-3
+    face: rear
+    physical_connector: bnc
+    dx_mm: 80.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 3
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-4
+    face: rear
+    physical_connector: bnc
+    dx_mm: 96.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 4
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-5
+    face: rear
+    physical_connector: bnc
+    dx_mm: 112.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: SDI In 5
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-6
+    face: rear
+    physical_connector: bnc
+    dx_mm: 48.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: SDI In 6
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-1
+    face: rear
+    physical_connector: bnc
+    dx_mm: 132.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: SDI Out 1
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-2
+    face: rear
+    physical_connector: bnc
+    dx_mm: 148.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: SDI Out 2
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-3
+    face: rear
+    physical_connector: bnc
+    dx_mm: 164.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: SDI Out 3
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 182.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: audio-in-1
+    face: rear
+    physical_connector: trs
+    dx_mm: 182.0
+    dy_mm: 31.0
+    category: audio
+    direction: input
+    label: Balanced Audio In 1
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: tally-gpi
+    face: rear
+    physical_connector: db25
+    dx_mm: 218.0
+    dy_mm: 13.0
+    category: data
+    direction: bidirectional
+    label: GPI / Tally
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 246.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 266.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Webcam/Control
+    supported_cables:
+    - usb
+    max_speed_gbps: 0.48
+- slug: blackmagic-cloud-store-mini-8tb
+  name: Blackmagic Cloud Store Mini 8TB
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-cloud-store-mini-8tb/front.svg
+  rear_svg: assets/modules/blackmagic-cloud-store-mini-8tb/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 24.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 35.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: dc-barrel
+    dx_mm: 56.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC In
+    supported_cables:
+    - power-dc
+  - port_id: eth-10g
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 88.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 10GbE
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-1g
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 112.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: hdmi-mon
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 142.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: usb-c-1
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 170.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ingest 1
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: usb-c-2
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 190.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ingest 2
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-cloud-store-mini-16tb
+  name: Blackmagic Cloud Store Mini 16TB
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-cloud-store-mini-16tb/front.svg
+  rear_svg: assets/modules/blackmagic-cloud-store-mini-16tb/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 24.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 35.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: dc-barrel
+    dx_mm: 56.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC In
+    supported_cables:
+    - power-dc
+  - port_id: eth-10g
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 88.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 10GbE
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-1g
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 112.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: hdmi-mon
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 142.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: usb-c-1
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 170.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ingest 1
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: usb-c-2
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 190.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ingest 2
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-cloud-dock-2
+  name: Blackmagic Cloud Dock 2
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-cloud-dock-2/front.svg
+  rear_svg: assets/modules/blackmagic-cloud-dock-2/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 24.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 25.0
+  - port_id: eth-10g-1
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 68.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 1
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-2
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 94.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 2
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: hdmi-mon
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 128.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: usb-c-1
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 162.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Management
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: usb-c-2
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 186.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ingest
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-cloud-store-max-24tb
+  name: Blackmagic Cloud Store Max 24TB
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-cloud-store-max-24tb/front.svg
+  rear_svg: assets/modules/blackmagic-cloud-store-max-24tb/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 20.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 150.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 48.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: eth-100g
+    face: rear
+    physical_connector: qsfp28
+    dx_mm: 76.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 100G Ethernet
+    supported_cables:
+    - fiber-os2
+    - fiber-om3-om4
+    - dac-twinax
+    max_speed_gbps: 100.0
+  - port_id: eth-10g-1
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 102.0
+    dy_mm: 13.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 1
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-2
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 122.0
+    dy_mm: 13.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 2
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-3
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 102.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 3
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-4
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 122.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 4
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: hdmi-mon
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 154.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 184.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Management
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-cloud-store-max-48tb
+  name: Blackmagic Cloud Store Max 48TB
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-cloud-store-max-48tb/front.svg
+  rear_svg: assets/modules/blackmagic-cloud-store-max-48tb/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 20.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 150.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 48.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: eth-100g
+    face: rear
+    physical_connector: qsfp28
+    dx_mm: 76.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 100G Ethernet
+    supported_cables:
+    - fiber-os2
+    - fiber-om3-om4
+    - dac-twinax
+    max_speed_gbps: 100.0
+  - port_id: eth-10g-1
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 102.0
+    dy_mm: 13.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 1
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-2
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 122.0
+    dy_mm: 13.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 2
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-3
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 102.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 3
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: eth-10g-4
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 122.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: 10GbE 4
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: hdmi-mon
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 154.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 184.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Management
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-hyperdeck-extreme-8k-hdr
+  name: HyperDeck Extreme 8K HDR
+  width_mm: 210.0
+  height_mm: 132.0
+  bay_span: 1
+  form_factor: bmd-3u-half
+  front_svg: assets/modules/blackmagic-hyperdeck-extreme-8k-hdr/front.svg
+  rear_svg: assets/modules/blackmagic-hyperdeck-extreme-8k-hdr/rear.svg
+  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
+  ports:
+  - port_id: headphone
+    face: front
+    physical_connector: trs
+    dx_mm: 22.0
+    dy_mm: 116.0
+    category: audio
+    direction: output
+    label: Headphone
+    supported_cables:
+    - audio-trs
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 24.0
+    dy_mm: 108.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 190.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 56.0
+    dy_mm: 108.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: sdi-in-a
+    face: rear
+    physical_connector: bnc
+    dx_mm: 24.0
+    dy_mm: 24.0
+    category: video
+    direction: input
+    label: 12G-SDI In A
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-b
+    face: rear
+    physical_connector: bnc
+    dx_mm: 42.0
+    dy_mm: 24.0
+    category: video
+    direction: input
+    label: 12G-SDI In B
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-c
+    face: rear
+    physical_connector: bnc
+    dx_mm: 60.0
+    dy_mm: 24.0
+    category: video
+    direction: input
+    label: 12G-SDI In C
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-in-d
+    face: rear
+    physical_connector: bnc
+    dx_mm: 78.0
+    dy_mm: 24.0
+    category: video
+    direction: input
+    label: 12G-SDI In D
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-a
+    face: rear
+    physical_connector: bnc
+    dx_mm: 104.0
+    dy_mm: 24.0
+    category: video
+    direction: output
+    label: 12G-SDI Out A
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-b
+    face: rear
+    physical_connector: bnc
+    dx_mm: 122.0
+    dy_mm: 24.0
+    category: video
+    direction: output
+    label: 12G-SDI Out B
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 100.0
+    dy_mm: 52.0
+    category: video
+    direction: input
+    label: HDMI 2.0 In
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 126.0
+    dy_mm: 52.0
+    category: video
+    direction: output
+    label: HDMI 2.0 Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 24.0
+    dy_mm: 52.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: audio-in-1
+    face: rear
+    physical_connector: xlr-3
+    dx_mm: 24.0
+    dy_mm: 80.0
+    category: audio
+    direction: input
+    label: Analog Audio In 1
+    supported_cables:
+    - audio-xlr
+    signal_level: line
+    balanced: true
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    dx_mm: 160.0
+    dy_mm: 52.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote
+    supported_cables:
+    - serial-rs232
+  - port_id: eth-10g
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 156.0
+    dy_mm: 108.0
+    category: data
+    direction: bidirectional
+    label: 10GbE
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 184.0
+    dy_mm: 108.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ext Disk/Update
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-hyperdeck-extreme-control
+  name: HyperDeck Extreme Control
+  width_mm: 210.0
+  height_mm: 132.0
+  bay_span: 1
+  form_factor: bmd-3u-half
+  front_svg: assets/modules/blackmagic-hyperdeck-extreme-control/front.svg
+  rear_svg: assets/modules/blackmagic-hyperdeck-extreme-control/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 24.0
+    dy_mm: 108.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 20.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 58.0
+    dy_mm: 108.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: rs422-1
+    face: rear
+    physical_connector: db9
+    dx_mm: 34.0
+    dy_mm: 28.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 1
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-2
+    face: rear
+    physical_connector: db9
+    dx_mm: 80.0
+    dy_mm: 28.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 2
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-3
+    face: rear
+    physical_connector: db9
+    dx_mm: 126.0
+    dy_mm: 28.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 3
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-4
+    face: rear
+    physical_connector: db9
+    dx_mm: 172.0
+    dy_mm: 28.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 4
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-5
+    face: rear
+    physical_connector: db9
+    dx_mm: 34.0
+    dy_mm: 58.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 5
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-6
+    face: rear
+    physical_connector: db9
+    dx_mm: 80.0
+    dy_mm: 58.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 6
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-7
+    face: rear
+    physical_connector: db9
+    dx_mm: 126.0
+    dy_mm: 58.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 7
+    supported_cables:
+    - serial-rs232
+  - port_id: rs422-8
+    face: rear
+    physical_connector: db9
+    dx_mm: 172.0
+    dy_mm: 58.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote 8
+    supported_cables:
+    - serial-rs232
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 102.0
+    dy_mm: 108.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 142.0
+    dy_mm: 108.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 178.0
+    dy_mm: 108.0
+    category: data
+    direction: bidirectional
+    label: USB-C Update
+    supported_cables:
+    - usb
+    max_speed_gbps: 0.48
+- slug: blackmagic-hyperdeck-extreme-4k-hdr
+  name: HyperDeck Extreme 4K HDR
+  width_mm: 210.0
+  height_mm: 132.0
+  bay_span: 1
+  form_factor: bmd-3u-half
+  front_svg: assets/modules/blackmagic-hyperdeck-extreme-4k-hdr/front.svg
+  rear_svg: assets/modules/blackmagic-hyperdeck-extreme-4k-hdr/rear.svg
+  # shortcut: capped at 16 ports per MAX_MODULE_PORTS
+  ports:
+  - port_id: headphone
+    face: front
+    physical_connector: trs
+    dx_mm: 22.0
+    dy_mm: 116.0
+    category: audio
+    direction: output
+    label: Headphone
+    supported_cables:
+    - audio-trs
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 24.0
+    dy_mm: 108.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 190.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 56.0
+    dy_mm: 108.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 24.0
+    dy_mm: 24.0
+    category: video
+    direction: input
+    label: 12G-SDI In
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-a
+    face: rear
+    physical_connector: bnc
+    dx_mm: 52.0
+    dy_mm: 24.0
+    category: video
+    direction: output
+    label: 12G-SDI Out A
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-b
+    face: rear
+    physical_connector: bnc
+    dx_mm: 70.0
+    dy_mm: 24.0
+    category: video
+    direction: output
+    label: 12G-SDI Out B
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-mon-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 92.0
+    dy_mm: 24.0
+    category: video
+    direction: output
+    label: 3G-SDI Mon Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 126.0
+    dy_mm: 24.0
+    category: video
+    direction: input
+    label: HDMI 2.0 In
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 156.0
+    dy_mm: 24.0
+    category: video
+    direction: output
+    label: HDMI 2.0 Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 24.0
+    dy_mm: 52.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: audio-in-1
+    face: rear
+    physical_connector: xlr-3
+    dx_mm: 24.0
+    dy_mm: 80.0
+    category: audio
+    direction: input
+    label: Analog Audio In 1
+    supported_cables:
+    - audio-xlr
+    signal_level: line
+    balanced: true
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: xlr-3
+    dx_mm: 48.0
+    dy_mm: 80.0
+    category: audio
+    direction: input
+    label: Analog Audio In 2
+    supported_cables:
+    - audio-xlr
+    signal_level: line
+    balanced: true
+  - port_id: tc-in
+    face: rear
+    physical_connector: xlr-3
+    dx_mm: 160.0
+    dy_mm: 80.0
+    category: data
+    direction: input
+    label: Timecode In
+    supported_cables:
+    - audio-xlr
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    dx_mm: 160.0
+    dy_mm: 52.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote
+    supported_cables:
+    - serial-rs232
+  - port_id: eth-10g
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 156.0
+    dy_mm: 108.0
+    category: data
+    direction: bidirectional
+    label: 10GbE
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 184.0
+    dy_mm: 108.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ext Disk/Update
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-hyperdeck-studio-hd-mini
+  name: HyperDeck Studio HD Mini
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-hyperdeck-studio-hd-mini/front.svg
+  rear_svg: assets/modules/blackmagic-hyperdeck-studio-hd-mini/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 17.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 50.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: dc-barrel
+    dx_mm: 38.0
+    dy_mm: 31.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC In
+    supported_cables:
+    - power-dc
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 54.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: 3G-SDI In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 54.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: 3G-SDI Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: tc-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 70.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: Timecode In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: tc-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 70.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: Timecode Out
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 88.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: HDMI Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    dx_mm: 88.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote
+    supported_cables:
+    - serial-rs232
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 112.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 129.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ext Disk/Webcam
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-hyperdeck-studio-hd-plus
+  name: HyperDeck Studio HD Plus
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-hyperdeck-studio-hd-plus/front.svg
+  rear_svg: assets/modules/blackmagic-hyperdeck-studio-hd-plus/rear.svg
+  ports:
+  - port_id: headphone
+    face: front
+    physical_connector: trs
+    dx_mm: 196.0
+    dy_mm: 31.0
+    category: audio
+    direction: output
+    label: Headphone
+    supported_cables:
+    - audio-trs
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 19.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 100.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 44.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 66.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: 6G-SDI In
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 6.0
+    impedance_ohms: 75.0
+    sdi_standard: 6g-sdi
+  - port_id: sdi-out-1
+    face: rear
+    physical_connector: bnc
+    dx_mm: 82.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: 6G-SDI Out 1
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 6.0
+    impedance_ohms: 75.0
+    sdi_standard: 6g-sdi
+  - port_id: sdi-out-2
+    face: rear
+    physical_connector: bnc
+    dx_mm: 98.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: 6G-SDI Out 2
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 6.0
+    impedance_ohms: 75.0
+    sdi_standard: 6g-sdi
+  - port_id: tc-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 66.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: Timecode In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: tc-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 82.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: Timecode Out
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 122.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: HDMI 2.0 In
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 146.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: HDMI 2.0 Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    dx_mm: 134.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote
+    supported_cables:
+    - serial-rs232
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 174.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 195.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Ext Disk/Webcam
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-ultrastudio-4k-mini
+  name: UltraStudio 4K Mini
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-ultrastudio-4k-mini/front.svg
+  rear_svg: assets/modules/blackmagic-ultrastudio-4k-mini/rear.svg
+  ports:
+  - port_id: mic-in
+    face: front
+    physical_connector: xlr-3
+    dx_mm: 94.0
+    dy_mm: 22.0
+    category: audio
+    direction: input
+    label: Mic In (48V)
+    supported_cables:
+    - audio-xlr
+    signal_level: mic
+    balanced: true
+    phantom_power_48v: true
+  - port_id: headphone
+    face: front
+    physical_connector: trs
+    dx_mm: 124.0
+    dy_mm: 22.0
+    category: audio
+    direction: output
+    label: Headphone
+    supported_cables:
+    - audio-trs
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 16.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 75.3
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 36.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: 12G-SDI In
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-loop-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 36.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: 12G-SDI Loop Out
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-a
+    face: rear
+    physical_connector: bnc
+    dx_mm: 50.0
+    dy_mm: 13.0
+    category: video
+    direction: output
+    label: 12G-SDI Out A
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-b
+    face: rear
+    physical_connector: bnc
+    dx_mm: 50.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: 12G-SDI Out B
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 13.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 64.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: HDMI 2.0 In
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 82.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: HDMI 2.0 Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: audio-in-1
+    face: rear
+    physical_connector: trs
+    dx_mm: 78.0
+    dy_mm: 13.0
+    category: audio
+    direction: input
+    label: Audio In 1
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: trs
+    dx_mm: 90.0
+    dy_mm: 13.0
+    category: audio
+    direction: input
+    label: Audio In 2
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: audio-out-1
+    face: rear
+    physical_connector: trs
+    dx_mm: 102.0
+    dy_mm: 13.0
+    category: audio
+    direction: output
+    label: Audio Out 1
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: audio-out-2
+    face: rear
+    physical_connector: trs
+    dx_mm: 114.0
+    dy_mm: 13.0
+    category: audio
+    direction: output
+    label: Audio Out 2
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    dx_mm: 104.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote
+    supported_cables:
+    - serial-rs232
+  - port_id: tb3
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 128.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: Thunderbolt 3
+    supported_cables:
+    - usb
+    max_speed_gbps: 40.0
+- slug: blackmagic-ultrastudio-express-hd
+  name: UltraStudio Express HD
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-ultrastudio-express-hd/front.svg
+  rear_svg: assets/modules/blackmagic-ultrastudio-express-hd/rear.svg
+  ports:
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 18.0
+    dy_mm: 22.0
+    category: video
+    direction: input
+    label: 3G-SDI In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-a
+    face: rear
+    physical_connector: bnc
+    dx_mm: 34.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: 3G-SDI Out A
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-b
+    face: rear
+    physical_connector: bnc
+    dx_mm: 50.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: 3G-SDI Out B
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 66.0
+    dy_mm: 22.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 86.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: audio-in-1
+    face: rear
+    physical_connector: trs
+    dx_mm: 104.0
+    dy_mm: 14.0
+    category: audio
+    direction: input
+    label: Audio In 1
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: audio-in-2
+    face: rear
+    physical_connector: trs
+    dx_mm: 104.0
+    dy_mm: 31.0
+    category: audio
+    direction: input
+    label: Audio In 2
+    supported_cables:
+    - audio-trs
+    signal_level: line
+    balanced: true
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 124.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C 40Gbps Host
+    supported_cables:
+    - usb
+    max_speed_gbps: 40.0
+- slug: blackmagic-ultimatte-12-hd-mini
+  name: Ultimatte 12 HD Mini
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-ultimatte-12-hd-mini/front.svg
+  rear_svg: assets/modules/blackmagic-ultimatte-12-hd-mini/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 17.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 12.0
+  - port_id: hdmi-in-fg
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 40.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: HDMI FG In
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: hdmi-in-bg
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 40.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: HDMI BG In
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 62.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Program Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 10.2
+  - port_id: sdi-in-mon
+    face: rear
+    physical_connector: bnc
+    dx_mm: 80.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: SDI Monitor In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-ret
+    face: rear
+    physical_connector: bnc
+    dx_mm: 80.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: SDI Return In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-pgm
+    face: rear
+    physical_connector: bnc
+    dx_mm: 96.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: SDI Program Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-mon
+    face: rear
+    physical_connector: bnc
+    dx_mm: 96.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: SDI Monitor Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 114.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 130.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Config
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-ultimatte-12-hd
+  name: Ultimatte 12 HD
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-ultimatte-12-hd/front.svg
+  rear_svg: assets/modules/blackmagic-ultimatte-12-hd/rear.svg
+  ports:
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 20.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 15.0
+  - port_id: sdi-in-fg
+    face: rear
+    physical_connector: bnc
+    dx_mm: 48.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: FG In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-bg
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: BG In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-garbage
+    face: rear
+    physical_connector: bnc
+    dx_mm: 80.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: Garbage Matte In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-holdout
+    face: rear
+    physical_connector: bnc
+    dx_mm: 96.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: Holdout Matte In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-in-layer
+    face: rear
+    physical_connector: bnc
+    dx_mm: 112.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: Layer In
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-pgm
+    face: rear
+    physical_connector: bnc
+    dx_mm: 48.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: Program Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-fill
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: Fill Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-key
+    face: rear
+    physical_connector: bnc
+    dx_mm: 80.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: Key Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: sdi-out-mon
+    face: rear
+    physical_connector: bnc
+    dx_mm: 96.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: Monitor Out
+    supported_cables:
+    - sdi-3g
+    max_bandwidth_gbps: 3.0
+    impedance_ohms: 75.0
+    sdi_standard: 3g-sdi
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 162.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Control
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 188.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Config
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-streaming-decoder-4k
+  name: Blackmagic Streaming Decoder 4K
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-streaming-decoder-4k/front.svg
+  rear_svg: assets/modules/blackmagic-streaming-decoder-4k/rear.svg
+  ports:
+  - port_id: usb-c-front
+    face: front
+    physical_connector: usb-c
+    dx_mm: 126.0
+    dy_mm: 30.0
+    category: data
+    direction: bidirectional
+    label: USB-C Tether
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 18.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 42.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: sdi-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: 12G-SDI Out
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 88.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI 2.0 Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 112.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Streaming
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c-rear
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 129.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Rear
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-streaming-encoder-4k
+  name: Blackmagic Streaming Encoder 4K
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-streaming-encoder-4k/front.svg
+  rear_svg: assets/modules/blackmagic-streaming-encoder-4k/rear.svg
+  ports:
+  - port_id: usb-c-front
+    face: front
+    physical_connector: usb-c
+    dx_mm: 126.0
+    dy_mm: 30.0
+    category: data
+    direction: bidirectional
+    label: USB-C Tether
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 18.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 25.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 42.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: SDI In
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-loop-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: SDI Loop Out
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: hdmi-mon-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 88.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 112.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Streaming
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c-rear
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 129.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Webcam Out
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-streaming-encoder-hd
+  name: Blackmagic Streaming Encoder HD
+  width_mm: 140.0
+  height_mm: 44.0
+  bay_span: 2
+  form_factor: bmd-1u-third
+  front_svg: assets/modules/blackmagic-streaming-encoder-hd/front.svg
+  rear_svg: assets/modules/blackmagic-streaming-encoder-hd/rear.svg
+  ports:
+  - port_id: usb-c-front
+    face: front
+    physical_connector: usb-c
+    dx_mm: 126.0
+    dy_mm: 30.0
+    category: data
+    direction: bidirectional
+    label: USB-C Tether
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 18.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 21.0
+  - port_id: dc-in
+    face: rear
+    physical_connector: xlr-4
+    dx_mm: 42.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: 12V DC (XLR-4)
+    supported_cables:
+    - power-dc
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: SDI In
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-loop-out
+    face: rear
+    physical_connector: bnc
+    dx_mm: 64.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: SDI Loop Out
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: hdmi-mon-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 88.0
+    dy_mm: 22.0
+    category: video
+    direction: output
+    label: HDMI Monitor Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: eth0
+    face: rear
+    physical_connector: 1000base-t
+    dx_mm: 112.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 1GbE Streaming
+    supported_cables:
+    - cat6
+    - cat6a-utp
+    max_speed_gbps: 1.0
+  - port_id: usb-c-rear
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 129.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Webcam Out
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+- slug: blackmagic-media-player-10g
+  name: Blackmagic Media Player 10G
+  width_mm: 210.0
+  height_mm: 44.0
+  bay_span: 3
+  form_factor: bmd-1u-half
+  front_svg: assets/modules/blackmagic-media-player-10g/front.svg
+  rear_svg: assets/modules/blackmagic-media-player-10g/rear.svg
+  ports:
+  - port_id: headphone
+    face: front
+    physical_connector: trs
+    dx_mm: 168.0
+    dy_mm: 22.0
+    category: audio
+    direction: output
+    label: Headphone
+    supported_cables:
+    - audio-trs
+  - port_id: usb-c-front
+    face: front
+    physical_connector: usb-c
+    dx_mm: 190.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: USB-C Front
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
+  - port_id: ac-in
+    face: rear
+    physical_connector: c14
+    dx_mm: 18.0
+    dy_mm: 22.0
+    category: power
+    role: power
+    direction: input
+    label: AC Power In
+    supported_cables:
+    - power-ac
+    max_power_watts: 85.2
+  - port_id: sdi-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 42.0
+    dy_mm: 14.0
+    category: video
+    direction: input
+    label: 12G-SDI In
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-a
+    face: rear
+    physical_connector: bnc
+    dx_mm: 58.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: 12G-SDI Out A
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: sdi-out-b
+    face: rear
+    physical_connector: bnc
+    dx_mm: 74.0
+    dy_mm: 14.0
+    category: video
+    direction: output
+    label: 12G-SDI Out B
+    supported_cables:
+    - sdi-12g
+    max_bandwidth_gbps: 12.0
+    impedance_ohms: 75.0
+    sdi_standard: 12g-sdi
+  - port_id: ref-in
+    face: rear
+    physical_connector: bnc
+    dx_mm: 42.0
+    dy_mm: 31.0
+    category: video
+    direction: input
+    label: Ref In
+    supported_cables:
+    - sync-coax
+    impedance_ohms: 75.0
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    dx_mm: 66.0
+    dy_mm: 31.0
+    category: video
+    direction: output
+    label: HDMI Out
+    supported_cables:
+    - hdmi
+    max_bandwidth_gbps: 18.0
+  - port_id: audio-out-1
+    face: rear
+    physical_connector: xlr-3
+    dx_mm: 96.0
+    dy_mm: 22.0
+    category: audio
+    direction: output
+    label: XLR Audio Out L
+    supported_cables:
+    - audio-xlr
+    signal_level: line
+    balanced: true
+  - port_id: audio-out-2
+    face: rear
+    physical_connector: xlr-3
+    dx_mm: 118.0
+    dy_mm: 22.0
+    category: audio
+    direction: output
+    label: XLR Audio Out R
+    supported_cables:
+    - audio-xlr
+    signal_level: line
+    balanced: true
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    dx_mm: 142.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: RS-422 Remote
+    supported_cables:
+    - serial-rs232
+  - port_id: eth-10g
+    face: rear
+    physical_connector: 10gbase-t
+    dx_mm: 166.0
+    dy_mm: 22.0
+    category: data
+    direction: bidirectional
+    label: 10GbE
+    supported_cables:
+    - cat6a-shielded
+    - cat6a-utp
+    max_speed_gbps: 10.0
+  - port_id: tb3
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 186.0
+    dy_mm: 14.0
+    category: data
+    direction: bidirectional
+    label: Thunderbolt 3
+    supported_cables:
+    - usb
+    max_speed_gbps: 40.0
+  - port_id: usb-c-rear
+    face: rear
+    physical_connector: usb-c
+    dx_mm: 186.0
+    dy_mm: 31.0
+    category: data
+    direction: bidirectional
+    label: USB-C Accessory
+    supported_cables:
+    - usb
+    max_speed_gbps: 5.0
