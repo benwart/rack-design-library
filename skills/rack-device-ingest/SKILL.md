@@ -17,6 +17,13 @@ Use this skill when adding a new 19-inch rack device or hardware revision to `ra
 - Store all downloaded reference photos and temporary check overlays strictly inside the gitignored scratch directory `.cache/ingest/<device-slug>/`.
 - Commit only clean-room derived vector SVG faceplates (`assets/*.svg`), YAML metadata (`device.yaml`, `revision.yaml`), and optional user-owned/CC0/synthetic rasters with explicit `license` and `provenance` fields.
 
+## Dimension & Visual Verification Rules (Mandatory)
+
+- **Image/Diagram Dimension Extraction Rule**: Many vendors (e.g. Blackmagic Design `/techspecs/<id>`, Dell/Supermicro mechanical drawings, Ubiquiti spec diagrams) publish width, height, depth, and U-height inside a **diagram image** rather than HTML text. Whenever HTML text omits exact dimensions, U-height, or bay/port geometry, you **MUST** download the vendor's mechanical/dimension diagram image **and** front/rear product photos into `.cache/ingest/<device-slug>/`, then visually inspect them with an image-reading tool (e.g. `read_file` on the PNG/JPG/WebP) to read exact millimeter callouts, U-height, drive-bay orientation (`vertical` vs `horizontal`), and front/rear layout.
+- **No Guessing / No Family Placeholders**: Never invent or copy a family placeholder `depth_mm` (e.g. `236.0` or `220.0`) or guess `u_height` from a product name. If an authoritative dimension diagram, datasheet, or product photo cannot be fetched or read, mark the item `blocked` and report it rather than guessing.
+- **Batch-Ingest Guardrail**: Even when ingesting multiple devices in a batch, **every single device** MUST have its dimensions (`width_mm`, `depth_mm`), `u_height`, and bay/port orientation verified individually from its own datasheet, dimension diagram image, or product photo before authoring `revision.yaml` or SVGs.
+- **Drive-Bay & Physical Geometry Sanity Check**: Always cross-check drive-bay dimensions and orientation against `u_height` and the front product photo (e.g. vertical 3.5" drives require `>= 2U` whereas horizontal 3.5" drives fit in `1U`; confirm actual bay orientation visually from the front photo before writing `drive_bay_arrays` or rendering SVGs).
+
 ## EIA-310-D Mechanical Reference
 
 All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **panel frame** in millimeters:
@@ -35,11 +42,12 @@ All port and drive-bay coordinates in `revision.yaml` use the full 19-inch **pan
 
 ### Step 1: Research Specs & Record Sources
 Gather authoritative hardware facts from:
-1. Manufacturer technical guide / QuickSpecs PDF (U-height, **exact chassis `depth_mm`** and `is_full_depth`, weight kg, airflow, drive-bay layout, PSU wattage, rear I/O). Always record accurate `depth_mm` (<= 2500 mm) so `rack-design` v1.1.0 depth validation and side views work accurately.
-2. NetBox `devicetype-library` YAML (if available) for canonical port names and connector types.
-3. DMTF Redfish / vendor SKU tables for exact revision identifiers (`rev_id`, `part_numbers`, `release_year`).
+1. Manufacturer technical guide / QuickSpecs PDF / mechanical dimension diagram (U-height, **exact chassis `depth_mm`** and `is_full_depth`, weight kg, airflow, drive-bay layout and orientation, PSU wattage, rear I/O). Always record verified `depth_mm` (`<= 2500 mm`) so `rack-design` v1.1.0 depth validation and side views work accurately; never guess or copy a family placeholder.
+2. Vendor dimension diagram images and front/rear product photos: download them into `.cache/ingest/<device-slug>/` (e.g. `dimensions.png`, `front-raw.jpg`, `rear-raw.jpg`) and visually inspect them with `read_file` whenever HTML text omits exact millimeter dimensions, U-height, or bay/port geometry. If the diagram or datasheet cannot be fetched/read, mark the item `blocked` rather than guessing.
+3. NetBox `devicetype-library` YAML (if available) for canonical port names and connector types.
+4. DMTF Redfish / vendor SKU tables for exact revision identifiers (`rev_id`, `part_numbers`, `release_year`).
 
-Record public documentation URLs in `device.yaml` under `sources`. Save any reference photos from listings strictly to `.cache/ingest/<device-slug>/front-raw.jpg` and `rear-raw.jpg`.
+Record public documentation URLs in `device.yaml` under `sources`. Save all downloaded reference photos and dimension diagrams strictly inside `.cache/ingest/<device-slug>/`.
 
 ### Step 2: Scaffold Device & Revision
 If a NetBox YAML exists:
@@ -75,9 +83,9 @@ Populate `ports`, `drive_bay_arrays`, and optional v1.3+ hardware fields in `lib
 - Use `stamp_port_grid(...)` from `rack_design_library.logic.extraction` for evenly spaced port banks (switch ports, NIC rows, rear I/O) to guarantee exact `dx_mm`, `dy_mm`, `nx`, and `ny`.
 - Annotate port capabilities when known: `direction` (`input`, `output`, `bidirectional`), `category` (`data`, `power`, `video`, `audio`, `lighting`, `av`), `supported_cables` (including `power-dc`, `coax`, `serial-rs232`, `sdi-3g`, `sdi-12g`, `displayport`, `smpte-fiber`, `sync-coax`, `audio-xlr`, `audio-aes-ebu`, `audio-trs`, `audio-unbalanced`, `audio-speaker`, `audio-snake-db25`, `audio-install`, `dmx`), `max_speed_gbps`, `poe_watts`, `max_power_watts`, `max_bandwidth_gbps`, and Pro-AV metadata (`impedance_ohms`, `sdi_standard`: `hd-sdi`|`3g-sdi`|`6g-sdi`|`12g-sdi`, `signal_level`: `mic`|`line`|`speaker`|`aes-ebu`|`dmx`, `balanced`, `phantom_power_48v`, `av_protocol`: `dante`|`aes67`|`aes50`|`ndi`|`sacn`|`artnet`|`sdi`|`dmx`, `dmx_universe`).
 - Populate `power` (`DevicePowerSpec`: `max_power_watts`, `poe_budget_watts`, `psu_count`, `psu_redundant`, `psu_hot_swap`, `heat_dissipation_btu_hr`, `ups_battery_backup`) when published in the datasheet.
-- Use `build_drive_bay_array(...)` for `2.5"` / `3.5"` horizontal or vertical drive-bay grids with exact `bbox`, `slots`, and optional `supported_interfaces`, `max_speed_gbps`, `pcie_gen`, and `pcie_lanes`.
+- Use `build_drive_bay_array(...)` for `2.5"` / `3.5"` horizontal or vertical drive-bay grids with exact `bbox`, `slots`, and optional `supported_interfaces`, `max_speed_gbps`, `pcie_gen`, and `pcie_lanes`. Cross-check bay dimensions and orientation against `u_height` and the front product photo (e.g. vertical 3.5" drives require `>= 2U`; horizontal 3.5" drives fit in `1U`).
 - Add `pcie_slots` (rear/front expansion slots with `id`, `height`, `orientation`, `max_slot_width`, `lanes`, `pcie_gen`, `max_power_watts`, and `dx_mm`/`dy_mm`) for servers and appliances.
-- Always populate `depth_mm` (exact manufacturer chassis depth in mm, `0 < depth_mm <= 2500`) and consistent `is_full_depth` (`true` for full-depth servers/chassis, `false` for shallow switches, shelves, and carrier trays); `export` writes `depthMm` directly into `DeviceMetadata`.
+- Always populate `depth_mm` (verified manufacturer chassis depth in mm from datasheet or dimension diagram, `0 < depth_mm <= 2500` — never a guessed or family placeholder value) and consistent `is_full_depth` (`true` for full-depth servers/chassis, `false` for shallow switches, shelves, and carrier trays); `export` writes `depthMm` directly into `DeviceMetadata`.
 - Add `module_bays` (`id`, `width_mm`, `height_mm`, `max_bay_span`, `accepted_form_factors`, `face`: `front` | `rear` | `both`, `bay_kind`: `interface` | `psu` | `fan` | `storage`, `hot_swappable`, up to 48 bays) for modular carrier trays, switches, and hot-swap PSU/fan bays.
 - For sub-width hardware (`width_mm < 450.85`), set `width_mm` and `mount_kit` (`style`: `rack-ears`, `extended-ear`, or `shelf`; `spans_full_width`; `ear_side`).
 - For rack shelves, set `shelf` (`mount_style`, `support_direction`, `support_u`, `deck_thickness_mm`, `usable_width_mm`, `clearance_u`, `max_load_kg`).
