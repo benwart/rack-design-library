@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 2110 IP Converter 4x12G PWR
 release_year: 2025
@@ -28,254 +28,25 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 414.0
-  dy_mm: 22.22
-  nx: 0.85785329
-  ny: 0.49988751
+  dx_mm: 36.0
+  dy_mm: 31.0
+  nx: 0.07459594
+  ny: 0.69741282
   exit_dir: out
   label: Headphones (6.35mm)
   supported_cables:
   - audio-trs
   signal_level: line
-- port_id: sdi-in-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 34.0
-  dy_mm: 13.0
-  nx: 0.07045172
-  ny: 0.29246344
-  exit_dir: out
-  label: 12G-SDI In 1
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-2
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 52.0
-  dy_mm: 13.0
-  nx: 0.10774969
-  ny: 0.29246344
-  exit_dir: out
-  label: 12G-SDI In 2
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-3
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 70.0
-  dy_mm: 13.0
-  nx: 0.14504766
-  ny: 0.29246344
-  exit_dir: out
-  label: 12G-SDI In 3
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-in-4
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: input
-  dx_mm: 88.0
-  dy_mm: 13.0
-  nx: 0.18234563
-  ny: 0.29246344
-  exit_dir: out
-  label: 12G-SDI In 4
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-1
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 34.0
-  dy_mm: 31.0
-  nx: 0.07045172
-  ny: 0.69741282
-  exit_dir: out
-  label: 12G-SDI Out 1
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-2
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 52.0
-  dy_mm: 31.0
-  nx: 0.10774969
-  ny: 0.69741282
-  exit_dir: out
-  label: 12G-SDI Out 2
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-3
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 70.0
-  dy_mm: 31.0
-  nx: 0.14504766
-  ny: 0.69741282
-  exit_dir: out
-  label: 12G-SDI Out 3
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: sdi-out-4
-  face: rear
-  physical_connector: bnc
-  category: video
-  role: interface
-  direction: output
-  dx_mm: 88.0
-  dy_mm: 31.0
-  nx: 0.18234563
-  ny: 0.69741282
-  exit_dir: out
-  label: 12G-SDI Out 4
-  supported_cables:
-  - sdi-12g
-  max_speed_gbps: 12.0
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-  av_protocol: sdi
-- port_id: ip-2110-1
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 132.0
-  dy_mm: 22.22
-  nx: 0.27351844
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 10G PoE++ 1
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  poe_watts: 90.0
-  av_protocol: smpte-2110
-- port_id: ip-2110-2
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 156.0
-  dy_mm: 22.22
-  nx: 0.32324907
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 10G PoE++ 2
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  poe_watts: 90.0
-  av_protocol: smpte-2110
-- port_id: ip-2110-3
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 180.0
-  dy_mm: 22.22
-  nx: 0.37297969
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 10G PoE++ 3
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  poe_watts: 90.0
-  av_protocol: smpte-2110
-- port_id: ip-2110-4
-  face: rear
-  physical_connector: 10gbase-t
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 204.0
-  dy_mm: 22.22
-  nx: 0.42271032
-  ny: 0.49988751
-  exit_dir: out
-  label: SMPTE 2110 10G PoE++ 4
-  supported_cables:
-  - cat6a-shielded
-  max_speed_gbps: 10.0
-  poe_watts: 90.0
-  av_protocol: smpte-2110
-- port_id: eth-mgmt
-  face: rear
-  physical_connector: rj45-mgmt
-  category: data
-  role: interface
-  direction: bidirectional
-  dx_mm: 244.0
-  dy_mm: 22.22
-  nx: 0.5055947
-  ny: 0.49988751
-  exit_dir: out
-  label: 1G Config / NMOS
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  - cat6a-shielded
-  max_speed_gbps: 1.0
 - port_id: usb-1
-  face: rear
+  face: front
   physical_connector: usb-c
   category: data
-  role: console
+  role: interface
   direction: bidirectional
-  dx_mm: 272.0
-  dy_mm: 22.22
-  nx: 0.56361376
-  ny: 0.49988751
+  dx_mm: 54.0
+  dy_mm: 31.0
+  nx: 0.11189391
+  ny: 0.69741282
   exit_dir: out
   label: USB-C Config
   supported_cables:
@@ -284,11 +55,11 @@ ports:
   face: rear
   physical_connector: c14
   category: power
-  role: power
+  role: interface
   direction: input
-  dx_mm: 398.0
+  dx_mm: 48.0
   dy_mm: 22.22
-  nx: 0.82469954
+  nx: 0.09946125
   ny: 0.49988751
   exit_dir: out
   label: AC Power Input 1
@@ -298,16 +69,226 @@ ports:
   face: rear
   physical_connector: c14
   category: power
-  role: power
+  role: interface
   direction: input
-  dx_mm: 440.0
+  dx_mm: 80.0
   dy_mm: 22.22
-  nx: 0.91172814
+  nx: 0.16576875
   ny: 0.49988751
   exit_dir: out
   label: AC Power Input 2
   supported_cables:
   - power-ac
+- port_id: eth-mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 112.0
+  dy_mm: 27.0
+  nx: 0.23207625
+  ny: 0.60742407
+  exit_dir: out
+  label: 1G Ethernet Config / NMOS
+  supported_cables:
+  - cat6
+- port_id: pgm-loop
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 139.0
+  dy_mm: 13.5
+  nx: 0.28802321
+  ny: 0.30371204
+  exit_dir: out
+  label: 12G-SDI PGM Loop Out
+  supported_cables:
+  - sdi-12g
+- port_id: pgm-in
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 139.0
+  dy_mm: 31.0
+  nx: 0.28802321
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI PGM In
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-out-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 161.0
+  dy_mm: 13.5
+  nx: 0.33360961
+  ny: 0.30371204
+  exit_dir: out
+  label: 12G-SDI Out 1
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-in-1
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 161.0
+  dy_mm: 31.0
+  nx: 0.33360961
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI In 1
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-out-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 179.0
+  dy_mm: 13.5
+  nx: 0.37090758
+  ny: 0.30371204
+  exit_dir: out
+  label: 12G-SDI Out 2
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-in-2
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 179.0
+  dy_mm: 31.0
+  nx: 0.37090758
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI In 2
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-out-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 197.0
+  dy_mm: 13.5
+  nx: 0.40820555
+  ny: 0.30371204
+  exit_dir: out
+  label: 12G-SDI Out 3
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-in-3
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 197.0
+  dy_mm: 31.0
+  nx: 0.40820555
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI In 3
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-out-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: output
+  dx_mm: 215.0
+  dy_mm: 13.5
+  nx: 0.44550352
+  ny: 0.30371204
+  exit_dir: out
+  label: 12G-SDI Out 4
+  supported_cables:
+  - sdi-12g
+- port_id: sdi-in-4
+  face: rear
+  physical_connector: bnc
+  category: video
+  role: interface
+  direction: input
+  dx_mm: 215.0
+  dy_mm: 31.0
+  nx: 0.44550352
+  ny: 0.69741282
+  exit_dir: out
+  label: 12G-SDI In 4
+  supported_cables:
+  - sdi-12g
+- port_id: ip-2110-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 242.0
+  dy_mm: 22.22
+  nx: 0.50145048
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G PoE++ 1
+  supported_cables:
+  - cat6a-shielded
+- port_id: ip-2110-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 262.0
+  dy_mm: 22.22
+  nx: 0.54289266
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G PoE++ 2
+  supported_cables:
+  - cat6a-shielded
+- port_id: ip-2110-3
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 282.0
+  dy_mm: 22.22
+  nx: 0.58433485
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G PoE++ 3
+  supported_cables:
+  - cat6a-shielded
+- port_id: ip-2110-4
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 302.0
+  dy_mm: 22.22
+  nx: 0.62577704
+  ny: 0.49988751
+  exit_dir: out
+  label: SMPTE 2110 10G PoE++ 4
+  supported_cables:
+  - cat6a-shielded
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

@@ -1,12 +1,12 @@
-schema_version: 1.1.0
+schema_version: 2.0.0
 rev_id: rev-a
 label: Rev A — 2U 32x32 SMPTE 2110 100G IP Switcher
 release_year: 2025
 part_numbers:
 - W-APS-50
-notes: 2U 4 M/E SMPTE ST 2110 IP switcher supporting 32 IP video inputs and 32 IP
-  video outputs over dual redundant 100G QSFP28 ports, with front/rear USB-C, front
-  6.35mm headphone jack and speaker, and dual 250W AC power supplies.
+notes: 2U 4 M/E SMPTE ST 2110 IP switcher with 8x 100G QSFP28 IP video ports (4 redundant pairs), 1G management,
+  dual 2110 PTP clock, dual 10G control, front/rear USB-C, front 6.35mm headphones, and dual AC power
+  inputs.
 u_height: 2
 is_full_depth: false
 depth_mm: 220.0
@@ -25,208 +25,268 @@ variants:
       license: CC0-1.0
       provenance: derived-svg
 ports:
-- port_id: headphone-trs
-  face: front
-  physical_connector: trs
-  role: interface
-  dx_mm: 422.0
-  dy_mm: 56.0
-  nx: 0.87443017
-  ny: 0.62992126
-  exit_dir: out
-  category: audio
-  direction: output
-  label: Headphones 6.35mm
-  supported_cables:
-  - audio-trs
 - port_id: usb-c-front
   face: front
   physical_connector: usb-c
-  role: interface
-  dx_mm: 446.0
-  dy_mm: 56.0
-  nx: 0.9241608
-  ny: 0.62992126
-  exit_dir: out
   category: data
+  role: interface
   direction: bidirectional
+  dx_mm: 42.0
+  dy_mm: 44.45
+  nx: 0.0870286
+  ny: 0.5
+  exit_dir: out
   label: Front USB-C
   supported_cables:
   - usb
-- port_id: qsfp28-2110-1
-  face: rear
-  physical_connector: qsfp28
+- port_id: headphone-trs
+  face: front
+  physical_connector: trs
+  category: audio
   role: interface
-  dx_mm: 56.0
-  dy_mm: 44.45
-  nx: 0.11603813
-  ny: 0.5
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: SMPTE 2110 100G Primary
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: qsfp28-2110-2
-  face: rear
-  physical_connector: qsfp28
-  role: interface
-  dx_mm: 90.0
-  dy_mm: 44.45
-  nx: 0.18648985
-  ny: 0.5
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: SMPTE 2110 100G Secondary
-  supported_cables:
-  - fiber-os2
-  - fiber-om3-om4
-  - dac-twinax
-  max_speed_gbps: 100.0
-  av_protocol: smpte-2110
-- port_id: sdi-mv-1
-  face: rear
-  physical_connector: bnc
-  role: interface
-  dx_mm: 142.0
-  dy_mm: 34.0
-  nx: 0.29423954
-  ny: 0.38245219
-  exit_dir: out
-  category: video
   direction: output
-  label: 12G-SDI Multiview 1
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: sdi-mv-2
-  face: rear
-  physical_connector: bnc
-  role: interface
-  dx_mm: 158.0
-  dy_mm: 34.0
-  nx: 0.32739329
-  ny: 0.38245219
-  exit_dir: out
-  category: video
-  direction: output
-  label: 12G-SDI Multiview 2
-  supported_cables:
-  - sdi-12g
-  - sdi-3g
-  impedance_ohms: 75.0
-  sdi_standard: 12g-sdi
-- port_id: ref-in
-  face: rear
-  physical_connector: bnc
-  role: interface
-  dx_mm: 142.0
-  dy_mm: 56.0
-  nx: 0.29423954
-  ny: 0.62992126
-  exit_dir: out
-  category: video
-  direction: input
-  label: Ref In
-  supported_cables:
-  - sync-coax
-  impedance_ohms: 75.0
-- port_id: ref-out
-  face: rear
-  physical_connector: bnc
-  role: interface
-  dx_mm: 158.0
-  dy_mm: 56.0
-  nx: 0.32739329
-  ny: 0.62992126
-  exit_dir: out
-  category: video
-  direction: output
-  label: Ref Out
-  supported_cables:
-  - sync-coax
-  impedance_ohms: 75.0
-- port_id: eth-ctrl-1
-  face: rear
-  physical_connector: rj45
-  role: interface
-  dx_mm: 210.0
+  dx_mm: 58.0
   dy_mm: 44.45
-  nx: 0.43514298
+  nx: 0.12018235
   ny: 0.5
   exit_dir: out
-  category: data
-  direction: bidirectional
-  label: Ethernet Control 1
+  label: Headphones (6.35mm)
   supported_cables:
-  - cat6
-  - cat6a-utp
-  max_speed_gbps: 1.0
-- port_id: eth-ctrl-2
-  face: rear
-  physical_connector: rj45
-  role: interface
-  dx_mm: 234.0
-  dy_mm: 44.45
-  nx: 0.4848736
-  ny: 0.5
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: Ethernet Control 2
-  supported_cables:
-  - cat6
-  - cat6a-utp
-  max_speed_gbps: 1.0
-- port_id: usb-c-rear
-  face: rear
-  physical_connector: usb-c
-  role: interface
-  dx_mm: 264.0
-  dy_mm: 44.45
-  nx: 0.54703688
-  ny: 0.5
-  exit_dir: out
-  category: data
-  direction: bidirectional
-  label: Rear USB-C
-  supported_cables:
-  - usb
+  - audio-trs
+  signal_level: line
 - port_id: psu-1
   face: rear
   physical_connector: c14
-  role: power
-  dx_mm: 384.0
-  dy_mm: 44.45
-  nx: 0.79569001
-  ny: 0.5
-  exit_dir: out
   category: power
+  role: interface
   direction: input
-  label: AC Power 1
+  dx_mm: 48.0
+  dy_mm: 64.0
+  nx: 0.09946125
+  ny: 0.71991001
+  exit_dir: out
+  label: AC Power Input 1
   supported_cables:
   - power-ac
 - port_id: psu-2
   face: rear
   physical_connector: c14
-  role: power
-  dx_mm: 430.0
-  dy_mm: 44.45
-  nx: 0.89100705
-  ny: 0.5
-  exit_dir: out
   category: power
+  role: interface
   direction: input
-  label: AC Power 2
+  dx_mm: 80.0
+  dy_mm: 64.0
+  nx: 0.16576875
+  ny: 0.71991001
+  exit_dir: out
+  label: AC Power Input 2
   supported_cables:
   - power-ac
+- port_id: usb-c-rear
+  face: rear
+  physical_connector: usb-c
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 114.0
+  dy_mm: 69.0
+  nx: 0.23622047
+  ny: 0.77615298
+  exit_dir: out
+  label: Rear USB-C
+  supported_cables:
+  - usb
+  rotation_deg: 90
+- port_id: eth-mgmt
+  face: rear
+  physical_connector: rj45-mgmt
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 142.0
+  dy_mm: 67.0
+  nx: 0.29423954
+  ny: 0.75365579
+  exit_dir: out
+  label: 1G Management
+  supported_cables:
+  - cat6
+- port_id: ptp-clock-1
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 168.0
+  dy_mm: 67.0
+  nx: 0.34811438
+  ny: 0.75365579
+  exit_dir: out
+  label: 2110 PTP Clock 1
+  supported_cables:
+  - cat6
+- port_id: ptp-clock-2
+  face: rear
+  physical_connector: rj45
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 188.0
+  dy_mm: 67.0
+  nx: 0.38955657
+  ny: 0.75365579
+  exit_dir: out
+  label: 2110 PTP Clock 2
+  supported_cables:
+  - cat6
+- port_id: eth-ctrl-1
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 214.0
+  dy_mm: 67.0
+  nx: 0.44343141
+  ny: 0.75365579
+  exit_dir: out
+  label: 10G Control 1
+  supported_cables:
+  - cat6a-shielded
+- port_id: eth-ctrl-2
+  face: rear
+  physical_connector: 10gbase-t
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 234.0
+  dy_mm: 67.0
+  nx: 0.4848736
+  ny: 0.75365579
+  exit_dir: out
+  label: 10G Control 2
+  supported_cables:
+  - cat6a-shielded
+- port_id: qsfp28-1-net1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 144.0
+  dy_mm: 30.0
+  nx: 0.29838375
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 1 Network 1
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-1-net2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 168.0
+  dy_mm: 30.0
+  nx: 0.34811438
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 1 Network 2
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-2-net1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 226.0
+  dy_mm: 30.0
+  nx: 0.46829673
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 2 Network 1
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-2-net2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 250.0
+  dy_mm: 30.0
+  nx: 0.51802735
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 2 Network 2
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-3-net1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 308.0
+  dy_mm: 30.0
+  nx: 0.6382097
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 3 Network 1
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-3-net2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 332.0
+  dy_mm: 30.0
+  nx: 0.68794032
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 3 Network 2
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-4-net1
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 390.0
+  dy_mm: 30.0
+  nx: 0.80812267
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 4 Network 1
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
+- port_id: qsfp28-4-net2
+  face: rear
+  physical_connector: qsfp28
+  category: data
+  role: interface
+  direction: bidirectional
+  dx_mm: 414.0
+  dy_mm: 30.0
+  nx: 0.85785329
+  ny: 0.33745782
+  exit_dir: out
+  label: 100G 2110 IP Group 4 Network 2
+  supported_cables:
+  - fiber-om3-om4
+  - dac-twinax
 drive_bay_arrays: []
 power:
   max_power_watts: 250.0
