@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: "2.0.0"
 rev_id: rev-a
 label: Rev A — 16-Bay 3U + 10GbE + 2x 10G SFP+ + Dual 550W CRPS
 part_numbers:
@@ -84,10 +84,11 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 344.0
-  dy_mm: 104.0
-  nx: 0.71280564
-  ny: 0.77990251
+  dx_mm: 334.0
+  dy_mm: 103.0
+  nx: 0.69208454
+  ny: 0.77240345
+  rotation_deg: 270
   exit_dir: out
   label: PSU 1 AC In
   max_power_watts: 550.0
@@ -98,10 +99,11 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 432.0
-  dy_mm: 104.0
-  nx: 0.89515126
-  ny: 0.77990251
+  dx_mm: 422.0
+  dy_mm: 103.0
+  nx: 0.87443017
+  ny: 0.77240345
+  rotation_deg: 270
   exit_dir: out
   label: PSU 2 AC In
   max_power_watts: 550.0

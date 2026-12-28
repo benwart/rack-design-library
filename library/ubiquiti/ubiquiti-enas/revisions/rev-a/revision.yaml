@@ -1,4 +1,4 @@
-schema_version: "1.1.0"
+schema_version: "2.0.0"
 rev_id: rev-a
 label: Rev A — 16-Bay 3U NAS + Dual 25G SFP28 + Dual 550W CRPS PSU
 release_year: 2025
@@ -41,7 +41,7 @@ ports:
     physical_connector: console
     role: console
     dx_mm: 44.0
-    dy_mm: 108.0
+    dy_mm: 112.0
     exit_dir: out
     label: Console
     supported_cables:
@@ -51,8 +51,8 @@ ports:
     face: rear
     physical_connector: 10gbase-t
     role: interface
-    dx_mm: 68.0
-    dy_mm: 108.0
+    dx_mm: 64.0
+    dy_mm: 112.0
     exit_dir: out
     label: 10GbE
     max_speed_gbps: 10.0
@@ -63,8 +63,8 @@ ports:
     face: rear
     physical_connector: sfp28
     role: interface
-    dx_mm: 94.0
-    dy_mm: 108.0
+    dx_mm: 84.0
+    dy_mm: 101.0
     exit_dir: out
     label: 25G SFP28 1
     max_speed_gbps: 25.0
@@ -76,8 +76,8 @@ ports:
     face: rear
     physical_connector: sfp28
     role: interface
-    dx_mm: 114.0
-    dy_mm: 108.0
+    dx_mm: 84.0
+    dy_mm: 113.0
     exit_dir: out
     label: 25G SFP28 2
     max_speed_gbps: 25.0
@@ -89,8 +89,9 @@ ports:
     face: rear
     physical_connector: mini-sas-hd
     role: interface
-    dx_mm: 152.0
-    dy_mm: 108.0
+    dx_mm: 104.0
+    dy_mm: 111.0
+    rotation_deg: 90
     exit_dir: out
     label: SFF-8644 Exp 1
     max_speed_gbps: 24.0
@@ -100,8 +101,9 @@ ports:
     face: rear
     physical_connector: mini-sas-hd
     role: interface
-    dx_mm: 180.0
-    dy_mm: 108.0
+    dx_mm: 119.0
+    dy_mm: 111.0
+    rotation_deg: 90
     exit_dir: out
     label: SFF-8644 Exp 2
     max_speed_gbps: 24.0
@@ -113,8 +115,9 @@ ports:
     category: power
     role: power
     direction: input
-    dx_mm: 342.0
+    dx_mm: 348.0
     dy_mm: 102.0
+    rotation_deg: 270
     exit_dir: out
     label: PSU 1 AC In
     max_power_watts: 550.0
@@ -126,8 +129,9 @@ ports:
     category: power
     role: power
     direction: input
-    dx_mm: 422.0
+    dx_mm: 428.0
     dy_mm: 102.0
+    rotation_deg: 270
     exit_dir: out
     label: PSU 2 AC In
     max_power_watts: 550.0
@@ -183,10 +187,10 @@ drive_bay_arrays:
     supported_interfaces:
       - nvme
     bbox:
-      x_mm: 216.0
-      y_mm: 100.0
-      w_mm: 60.0
-      h_mm: 14.0
+      x_mm: 162.0
+      y_mm: 97.0
+      w_mm: 80.0
+      h_mm: 24.0
     slots:
       - {bay: 0, populated: false, media: nvme, label: M.2 Cache 1}
       - {bay: 1, populated: false, media: nvme, label: M.2 Cache 2}

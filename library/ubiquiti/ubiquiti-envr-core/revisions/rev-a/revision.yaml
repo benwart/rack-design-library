@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: "2.0.0"
 rev_id: rev-a
 label: Rev A — 16-Bay 3U + 2x 25G SFP28 + 2x SFF-8644 + Dual 550W CRPS
 part_numbers:
@@ -84,9 +84,10 @@ ports:
   physical_connector: sff-8644
   role: interface
   dx_mm: 100.0
-  dy_mm: 112.0
+  dy_mm: 111.0
   nx: 0.20721094
-  ny: 0.83989501
+  ny: 0.83239595
+  rotation_deg: 90
   exit_dir: out
   label: EXP 1
   max_speed_gbps: 24.0
@@ -97,9 +98,10 @@ ports:
   physical_connector: sff-8644
   role: interface
   dx_mm: 116.0
-  dy_mm: 112.0
+  dy_mm: 111.0
   nx: 0.24036469
-  ny: 0.83989501
+  ny: 0.83239595
+  rotation_deg: 90
   exit_dir: out
   label: EXP 2
   max_speed_gbps: 24.0
@@ -110,10 +112,11 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 344.0
-  dy_mm: 104.0
-  nx: 0.71280564
-  ny: 0.77990251
+  dx_mm: 334.0
+  dy_mm: 103.0
+  nx: 0.69208454
+  ny: 0.77240345
+  rotation_deg: 270
   exit_dir: out
   label: PSU 1 AC In
   max_power_watts: 550.0
@@ -124,10 +127,11 @@ ports:
   physical_connector: c14
   category: power
   role: power
-  dx_mm: 432.0
-  dy_mm: 104.0
-  nx: 0.89515126
-  ny: 0.77990251
+  dx_mm: 422.0
+  dy_mm: 103.0
+  nx: 0.87443017
+  ny: 0.77240345
+  rotation_deg: 270
   exit_dir: out
   label: PSU 2 AC In
   max_power_watts: 550.0

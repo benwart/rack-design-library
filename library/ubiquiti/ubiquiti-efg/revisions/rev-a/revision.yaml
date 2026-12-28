@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: "2.0.0"
 rev_id: rev-a
 label: Rev A — 2x 25G SFP28 + 2x 10G SFP+ + 2x 2.5GbE + Dual 150W CRPS PSU
 release_year: 2024
@@ -48,6 +48,7 @@ ports:
   dy_mm: 29.5
   nx: 0.77704103
   ny: 0.66366704
+  rotation_deg: 180
   exit_dir: out
   label: 2.5G 2 WAN
   max_speed_gbps: 2.5
@@ -118,10 +119,11 @@ ports:
   face: rear
   physical_connector: c14
   role: power
-  dx_mm: 336.0
-  dy_mm: 22.0
-  nx: 0.69622876
-  ny: 0.49493813
+  dx_mm: 344.0
+  dy_mm: 22.2
+  nx: 0.71280564
+  ny: 0.49943757
+  rotation_deg: 270
   exit_dir: out
   label: PSU 1 AC In
   category: power
@@ -133,10 +135,11 @@ ports:
   face: rear
   physical_connector: c14
   role: power
-  dx_mm: 414.0
-  dy_mm: 22.0
-  nx: 0.85785329
-  ny: 0.49493813
+  dx_mm: 422.0
+  dy_mm: 22.2
+  nx: 0.87443017
+  ny: 0.49943757
+  rotation_deg: 270
   exit_dir: out
   label: PSU 2 AC In
   category: power

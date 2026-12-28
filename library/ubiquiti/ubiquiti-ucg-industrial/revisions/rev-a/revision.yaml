@@ -1,4 +1,4 @@
-schema_version: 1.1.0
+schema_version: "2.0.0"
 rev_id: rev-a
 label: Rev A — 4x 2.5GbE + 10GbE + 10G SFP+ PoE+++ 270W (UACC-UCG-Industrial-RM)
 release_year: 2026
@@ -148,9 +148,9 @@ ports:
   face: front
   physical_connector: dc-barrel
   role: power
-  dx_mm: 231.0
+  dx_mm: 234.0
   dy_mm: 23.0
-  nx: 0.47865727
+  nx: 0.4848736
   ny: 0.51743532
   exit_dir: out
   label: 54V DC In
