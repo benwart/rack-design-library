@@ -9,7 +9,7 @@ notes: 24-bay 2.5-inch SFF vertical front chassis for high-density NVMe/SAS work
 u_height: 2
 is_full_depth: true
 depth_mm: 715.5
-weight_kg: 31.4
+weight_kg: 28.1
 airflow: front-to-rear
 crop_frame: panel
 variants:

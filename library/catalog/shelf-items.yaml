@@ -5,7 +5,7 @@ items:
   width_mm: 127.0
   height_mm: 50.0
   depth_mm: 127.0
-  weight_kg: 0.73
+  weight_kg: 0.67
   front_svg: assets/shelf-items/apple-mac-mini-m4/front.svg
   rear_svg: assets/shelf-items/apple-mac-mini-m4/rear.svg
   ports:
@@ -28,7 +28,7 @@ items:
     - hdmi
   - port_id: ac-in
     face: rear
-    physical_connector: c14
+    physical_connector: c8
     role: power
     dx_mm: 98.0
     dy_mm: 28.0

@@ -79,14 +79,38 @@ ports:
     supported_cables:
       - power-ac
 drive_bay_arrays:
-  - id: front-lff
+  - id: front-bays-top
     face: front
     form_factor: "3.5"
     accepted_form_factors:
       - "3.5"
       - "2.5"
-    count: 7
-    rows: 2
+    count: 3
+    rows: 1
+    cols: 3
+    orientation: horizontal
+    hot_swap: true
+    media: sata
+    supported_interfaces:
+      - sata
+    max_speed_gbps: 6.0
+    bbox:
+      x_mm: 56.0
+      y_mm: 14.0
+      w_mm: 326.0
+      h_mm: 31.0
+    slots:
+      - {bay: 0, populated: false, media: sata, label: Bay 1}
+      - {bay: 1, populated: false, media: sata, label: Bay 2}
+      - {bay: 2, populated: false, media: sata, label: Bay 3}
+  - id: front-bays-bottom
+    face: front
+    form_factor: "3.5"
+    accepted_form_factors:
+      - "3.5"
+      - "2.5"
+    count: 4
+    rows: 1
     cols: 4
     orientation: horizontal
     hot_swap: true
@@ -96,13 +120,10 @@ drive_bay_arrays:
     max_speed_gbps: 6.0
     bbox:
       x_mm: 24.0
-      y_mm: 10.0
-      w_mm: 398.0
-      h_mm: 68.9
+      y_mm: 49.0
+      w_mm: 434.6
+      h_mm: 31.0
     slots:
-      - {bay: 0, populated: false, media: sata, label: Bay 1}
-      - {bay: 1, populated: false, media: sata, label: Bay 2}
-      - {bay: 2, populated: false, media: sata, label: Bay 3}
       - {bay: 3, populated: false, media: sata, label: Bay 4}
       - {bay: 4, populated: false, media: sata, label: Bay 5}
       - {bay: 5, populated: false, media: sata, label: Bay 6}

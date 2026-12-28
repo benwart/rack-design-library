@@ -9,8 +9,8 @@ notes: Adds rear 2x2.5-inch NVMe boot/cache flex bay kit and dual 10GbE SFP+ mez
   uplinks.
 u_height: 2
 is_full_depth: true
-depth_mm: 647.0
-weight_kg: 30.2
+depth_mm: 630.0
+weight_kg: 27.7
 airflow: front-to-rear
 crop_frame: panel
 variants:

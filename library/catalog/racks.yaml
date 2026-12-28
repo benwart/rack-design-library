@@ -59,8 +59,8 @@ items:
   name: StarTech.com 12U Enclosed Server Rack Cabinet (36 in Deep)
   u_height: 12
   width_mm: 600
-  depth_mm: 914.0
-  usable_depth_mm: 787.0
+  depth_mm: 899.2
+  usable_depth_mm: 740.0
   side_cable_clearance_mm: 58.7
   finish: powder-coated
   enclosure:
@@ -91,9 +91,9 @@ items:
   name: Ubiquiti UniFi Toolless Mini Rack (6U)
   u_height: 6
   width_mm: 600
-  depth_mm: 465.0
+  depth_mm: 460.0
   usable_depth_mm: 400.0
-  side_cable_clearance_mm: 58.7
+  side_cable_clearance_mm: 18.2
   finish: anodized-silver
   enclosure:
     front_door:
@@ -106,4 +106,4 @@ items:
       material: open
     top_panel:
       material: open
-  notes: Compact 6U open-frame toolless rack with anodized silver frame, lockable casters, and integrated 24-port blank patch panel.
+  notes: Compact 6U open-frame toolless rack (actual outer frame width 519 mm; nominal width_mm set to 600 for RackWidthMm schema compatibility) with anodized silver frame, lockable casters, and integrated 24-port blank patch panel.

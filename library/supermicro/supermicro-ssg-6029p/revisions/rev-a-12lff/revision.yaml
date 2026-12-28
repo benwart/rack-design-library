@@ -8,8 +8,8 @@ notes: Standard 12-bay 3.5-inch LFF chassis with redundant 1200W PSUs, dedicated
   and dual 10GBase-T.
 u_height: 2
 is_full_depth: true
-depth_mm: 647.0
-weight_kg: 29.5
+depth_mm: 630.0
+weight_kg: 27.7
 airflow: front-to-rear
 crop_frame: panel
 variants:
