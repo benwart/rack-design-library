@@ -118,6 +118,7 @@ ports:
 - port_id: gpio-db15
   face: rear
   physical_connector: vga
+  gender: female
   category: data
   role: interface
   direction: bidirectional

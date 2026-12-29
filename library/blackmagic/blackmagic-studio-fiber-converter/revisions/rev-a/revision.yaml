@@ -38,6 +38,7 @@ ports:
   category: video
   role: interface
   direction: bidirectional
+  gender: female
   dx_mm: 186.0
   dy_mm: 34.0
   nx: 0.38541235
@@ -80,6 +81,7 @@ ports:
   category: data
   role: interface
   direction: bidirectional
+  gender: female
   dx_mm: 200.0
   dy_mm: 56.0
   nx: 0.41442188
@@ -94,6 +96,7 @@ ports:
   category: data
   role: interface
   direction: bidirectional
+  gender: female
   dx_mm: 200.0
   dy_mm: 76.0
   nx: 0.41442188
@@ -140,6 +143,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 248.0
   dy_mm: 26.5
   nx: 0.51388313
@@ -156,6 +160,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 275.0
   dy_mm: 26.5
   nx: 0.56983009
@@ -172,6 +177,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 302.0
   dy_mm: 26.5
   nx: 0.62577704
@@ -188,6 +194,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 329.0
   dy_mm: 26.5
   nx: 0.681724

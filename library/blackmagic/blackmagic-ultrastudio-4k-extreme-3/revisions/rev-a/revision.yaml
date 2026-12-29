@@ -27,6 +27,7 @@ ports:
 - port_id: mic-in
   face: front
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input
@@ -493,6 +494,7 @@ ports:
 - port_id: rs422-1
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: console
   direction: bidirectional
@@ -507,6 +509,7 @@ ports:
 - port_id: rs422-2
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: console
   direction: bidirectional
@@ -677,6 +680,7 @@ ports:
 - port_id: tc-out
   face: rear
   physical_connector: xlr-3
+  gender: male
   category: av
   role: interface
   direction: output
@@ -692,6 +696,7 @@ ports:
 - port_id: tc-in
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: av
   role: interface
   direction: input
@@ -707,6 +712,7 @@ ports:
 - port_id: xlr-out-1
   face: rear
   physical_connector: xlr-3
+  gender: male
   category: audio
   role: interface
   direction: output
@@ -722,6 +728,7 @@ ports:
 - port_id: xlr-in-1
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input
@@ -737,6 +744,7 @@ ports:
 - port_id: xlr-out-2
   face: rear
   physical_connector: xlr-3
+  gender: male
   category: audio
   role: interface
   direction: output
@@ -752,6 +760,7 @@ ports:
 - port_id: xlr-in-2
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input
@@ -767,6 +776,7 @@ ports:
 - port_id: xlr-out-3
   face: rear
   physical_connector: xlr-3
+  gender: male
   category: audio
   role: interface
   direction: output
@@ -782,6 +792,7 @@ ports:
 - port_id: xlr-in-3
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input
@@ -797,6 +808,7 @@ ports:
 - port_id: xlr-out-4
   face: rear
   physical_connector: xlr-3
+  gender: male
   category: audio
   role: interface
   direction: output
@@ -812,6 +824,7 @@ ports:
 - port_id: xlr-in-4
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input

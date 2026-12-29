@@ -56,6 +56,7 @@ ports:
 - port_id: serial
   face: rear
   physical_connector: de-9
+  gender: male
   category: data
   role: console
   dx_mm: 162.0
@@ -150,6 +151,7 @@ ports:
 - port_id: vga
   face: rear
   physical_connector: vga
+  gender: female
   category: av
   role: rear-port
   dx_mm: 288.0

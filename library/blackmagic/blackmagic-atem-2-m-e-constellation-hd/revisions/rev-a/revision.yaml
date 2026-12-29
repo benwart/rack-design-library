@@ -31,6 +31,7 @@ ports:
   category: audio
   role: interface
   direction: bidirectional
+  gender: female
   dx_mm: 46.0
   dy_mm: 22.22
   nx: 0.09531703

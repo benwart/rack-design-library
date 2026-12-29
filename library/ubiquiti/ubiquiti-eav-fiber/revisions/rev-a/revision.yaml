@@ -384,6 +384,7 @@ ports:
 - port_id: gps-1pps
   face: rear
   physical_connector: sma
+  gender: female
   category: data
   role: interface
   dx_mm: 35.57

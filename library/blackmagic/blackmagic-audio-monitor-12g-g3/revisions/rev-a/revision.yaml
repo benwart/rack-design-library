@@ -115,6 +115,7 @@ ports:
   dy_mm: 22.5
   category: audio
   direction: input
+  gender: female
   supported_cables:
   - audio-aes-ebu
   signal_level: aes-ebu
@@ -127,6 +128,7 @@ ports:
   dy_mm: 22.5
   category: audio
   direction: input
+  gender: female
   supported_cables:
   - audio-xlr
   signal_level: line
@@ -139,6 +141,7 @@ ports:
   dy_mm: 22.5
   category: audio
   direction: input
+  gender: female
   supported_cables:
   - audio-xlr
   signal_level: line

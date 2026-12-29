@@ -103,6 +103,7 @@ ports:
 - port_id: xlr-in-1
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input
@@ -120,6 +121,7 @@ ports:
 - port_id: xlr-in-2
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input

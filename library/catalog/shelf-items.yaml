@@ -2794,6 +2794,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 340.5
     dy_mm: 31.0
     label: Line/Mic 2 (XLR/TRS Combo)
@@ -2808,6 +2809,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 367.0
     dy_mm: 31.0
     label: Line/Mic 1 (XLR/TRS Combo)
@@ -2896,6 +2898,7 @@ items:
     physical_connector: db25
     category: data
     direction: bidirectional
+    gender: female
     dx_mm: 45.0
     dy_mm: 11.5
     label: Contact Closure and Tally Port (DB25)
@@ -2922,6 +2925,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 21.2
     dy_mm: 21.5
     label: Mic/Line In 1
@@ -2936,6 +2940,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 48.7
     dy_mm: 21.5
     label: Mic/Line In 2
@@ -2950,6 +2955,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 76.2
     dy_mm: 21.5
     label: Mic/Line In 3
@@ -2964,6 +2970,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 103.7
     dy_mm: 21.5
     label: Mic/Line In 4
@@ -3227,6 +3234,7 @@ items:
     physical_connector: xlr-5
     category: audio
     direction: bidirectional
+    gender: female
     dx_mm: 18.0
     dy_mm: 17.0
     label: Talkback
@@ -3318,6 +3326,7 @@ items:
     physical_connector: xlr-5
     category: audio
     direction: bidirectional
+    gender: female
     dx_mm: 18.0
     dy_mm: 17.0
     label: Talkback

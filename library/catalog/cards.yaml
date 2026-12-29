@@ -150,6 +150,7 @@ items:
     physical_connector: db9
     category: data
     direction: bidirectional
+    gender: female
     dx_mm: 39.5
     dy_mm: 9.0
     label: RS-422 Deck Control
@@ -210,6 +211,7 @@ items:
     physical_connector: db25
     category: video
     direction: bidirectional
+    gender: female
     dx_mm: 38.0
     dy_mm: 9.0
     label: Breakout Cable (Analog Video/Audio/Sync/RS-422)
@@ -326,6 +328,7 @@ items:
     physical_connector: vga
     category: video
     direction: bidirectional
+    gender: female
     dx_mm: 25.5
     dy_mm: 27.0
     label: Analog Breakout (Video/Audio/RS-422)
@@ -1057,6 +1060,7 @@ items:
     physical_connector: db9
     category: data
     direction: bidirectional
+    gender: female
     dx_mm: 28.5
     dy_mm: 9.0
     label: RS-422 Deck Control
@@ -1203,6 +1207,7 @@ items:
     physical_connector: vga
     category: video
     direction: bidirectional
+    gender: female
     dx_mm: 30.0
     dy_mm: 9.0
     label: Analog Breakout (Video/Audio)

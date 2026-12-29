@@ -27,6 +27,7 @@ ports:
 - port_id: tally-in
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: interface
   direction: input

@@ -61,6 +61,7 @@ ports:
   category: data
   role: interface
   direction: input
+  gender: female
   dx_mm: 196.3
   dy_mm: 94.5
   nx: 0.40675508

@@ -57,6 +57,7 @@ ports:
 - port_id: dc-in
   face: rear
   physical_connector: xlr-4
+  gender: male
   category: power
   role: power
   direction: input
@@ -71,6 +72,7 @@ ports:
 - port_id: rs422-in
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: console
   direction: input
@@ -116,6 +118,7 @@ ports:
 - port_id: rs422-out
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: console
   direction: output
@@ -178,6 +181,7 @@ ports:
 - port_id: tc-in
   face: rear
   physical_connector: xlr-3
+  gender: female
   category: audio
   role: interface
   direction: input
@@ -192,6 +196,7 @@ ports:
 - port_id: tc-out
   face: rear
   physical_connector: xlr-3
+  gender: male
   category: audio
   role: interface
   direction: output

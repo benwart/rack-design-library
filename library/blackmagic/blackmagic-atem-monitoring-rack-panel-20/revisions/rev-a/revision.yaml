@@ -29,6 +29,7 @@ ports:
   label: Talkback Headset
   face: front
   physical_connector: xlr-5
+  gender: female
   dx_mm: 46.0
   dy_mm: 21.5
   category: audio

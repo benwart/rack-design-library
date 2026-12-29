@@ -73,6 +73,7 @@ ports:
   physical_connector: vga
   category: av
   role: front-port
+  gender: female
   dx_mm: 458.5
   dy_mm: 42.0
   rotation_deg: 90
@@ -98,6 +99,7 @@ ports:
   physical_connector: de-9
   category: data
   role: console
+  gender: male
   dx_mm: 74.0
   dy_mm: 68.0
   exit_dir: out
@@ -109,6 +111,7 @@ ports:
   physical_connector: vga
   category: av
   role: rear-port
+  gender: female
   dx_mm: 112.0
   dy_mm: 68.0
   exit_dir: out

@@ -29,6 +29,7 @@ ports:
 - port_id: talkback-xlr5
   face: front
   physical_connector: xlr-5
+  gender: female
   category: audio
   role: interface
   direction: bidirectional

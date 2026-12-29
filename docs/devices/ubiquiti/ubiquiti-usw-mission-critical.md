@@ -79,10 +79,10 @@
 <tr><td><code>eth-7</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 60W · cat6, cat6a-utp</td><td>382.3</td><td>27.1</td><td>out</td><td>Port 7</td></tr>
 <tr><td><code>eth-8</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · PoE 60W · cat6, cat6a-utp</td><td>398.0</td><td>27.1</td><td>out</td><td>Port 8</td></tr>
 <tr><td><code>eth-9</code></td><td>front</td><td><code>1000base-t</code></td><td><code>rj45</code></td><td>interface</td><td>1 Gbps · cat6, cat6a-utp</td><td>432.6</td><td>28.0</td><td>out</td><td>Port 9</td></tr>
-<tr><td><code>ac-out-1</code></td><td>rear</td><td><code>nema-5-15</code></td><td><code>nema-5-15</code></td><td>power</td><td>80W · power-ac</td><td>50.1</td><td>25.0</td><td>out</td><td>AC Out 1</td></tr>
-<tr><td><code>ac-out-2</code></td><td>rear</td><td><code>nema-5-15</code></td><td><code>nema-5-15</code></td><td>power</td><td>80W · power-ac</td><td>101.7</td><td>25.0</td><td>out</td><td>AC Out 2</td></tr>
+<tr><td><code>ac-out-1</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 80W · power-ac</td><td>50.1</td><td>25.0</td><td>out</td><td>AC Out 1</td></tr>
+<tr><td><code>ac-out-2</code></td><td>rear</td><td><code>nema-5-15r</code></td><td><code>nema-5-15</code></td><td>power</td><td>output · 80W · power-ac</td><td>101.7</td><td>25.0</td><td>out</td><td>AC Out 2</td></tr>
 <tr><td><code>dc-battery</code></td><td>rear</td><td><code>dc-terminal</code></td><td><code>dc-terminal</code></td><td>power</td><td>input · 240W · power-dc</td><td>352.4</td><td>25.0</td><td>out</td><td>48V DC Battery</td></tr>
-<tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>240W · power-ac</td><td>412.7</td><td>25.0</td><td>out</td><td>AC In</td></tr>
+<tr><td><code>ac-in</code></td><td>rear</td><td><code>c14</code></td><td><code>c14</code></td><td>power</td><td>input · 240W · power-ac</td><td>412.7</td><td>25.0</td><td>out</td><td>AC In</td></tr>
 </tbody>
 </table></div>
 </section>

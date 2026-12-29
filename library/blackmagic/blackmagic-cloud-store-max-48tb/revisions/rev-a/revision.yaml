@@ -54,6 +54,7 @@ ports:
   dy_mm: 21.9
   category: power
   direction: input
+  gender: male
   supported_cables:
   - power-dc
   max_power_watts: 150.0

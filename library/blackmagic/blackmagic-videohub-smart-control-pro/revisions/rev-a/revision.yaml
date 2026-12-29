@@ -84,6 +84,7 @@ ports:
 - port_id: rs422-in
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: console
   direction: input
@@ -98,6 +99,7 @@ ports:
 - port_id: rs422-out
   face: rear
   physical_connector: db9
+  gender: female
   category: data
   role: console
   direction: output

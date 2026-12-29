@@ -166,9 +166,10 @@ ports:
   - cat6a-utp
 - port_id: ac-out-1
   face: rear
-  physical_connector: nema-5-15
+  physical_connector: nema-5-15r
   category: power
   role: power
+  direction: output
   dx_mm: 50.1
   dy_mm: 25.0
   nx: 0.10381268
@@ -180,9 +181,10 @@ ports:
   - power-ac
 - port_id: ac-out-2
   face: rear
-  physical_connector: nema-5-15
+  physical_connector: nema-5-15r
   category: power
   role: power
+  direction: output
   dx_mm: 101.7
   dy_mm: 25.0
   nx: 0.21073353
@@ -212,6 +214,7 @@ ports:
   physical_connector: c14
   category: power
   role: power
+  direction: input
   dx_mm: 412.7
   dy_mm: 25.0
   nx: 0.85515955

@@ -215,6 +215,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 100.0
     dy_mm: 19.5
     label: Analog / AES Audio L Out
@@ -228,6 +229,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 126.5
     dy_mm: 19.5
     label: Analog / AES Audio R / TC Out
@@ -315,6 +317,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 100.0
     dy_mm: 19.5
     label: Analog / AES Audio L In
@@ -328,6 +331,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 126.5
     dy_mm: 19.5
     label: Analog / AES Audio R / TC In
@@ -437,6 +441,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 100.5
     dy_mm: 21.5
     label: Analog / AES Audio L Out
@@ -450,6 +455,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 126.8
     dy_mm: 21.5
     label: Analog / AES Audio R / TC Out
@@ -558,6 +564,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 100.3
     dy_mm: 21.0
     label: Analog / AES Audio L In
@@ -571,6 +578,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 126.5
     dy_mm: 21.0
     label: Analog / AES Audio R / TC In
@@ -679,6 +687,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 100.0
     dy_mm: 19.5
     label: Analog / AES Audio L Out
@@ -692,6 +701,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 126.5
     dy_mm: 19.5
     label: Analog / AES Audio R / TC Out
@@ -800,6 +810,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 100.0
     dy_mm: 19.5
     label: Analog / AES Audio L In
@@ -813,6 +824,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 126.5
     dy_mm: 19.5
     label: Analog / AES Audio R / TC In
@@ -898,6 +910,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 100.5
     dy_mm: 21.5
     label: Analog / AES Audio L Out
@@ -911,6 +924,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 126.8
     dy_mm: 21.5
     label: Analog / AES Audio R / TC Out
@@ -996,6 +1010,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 100.5
     dy_mm: 21.5
     label: Analog / AES Audio L In
@@ -1009,6 +1024,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: input
+    gender: female
     dx_mm: 126.8
     dy_mm: 21.5
     label: Analog / AES Audio R / TC In
@@ -2222,6 +2238,7 @@ items:
     physical_connector: xlr-combo
     category: audio
     direction: input
+    gender: female
     dx_mm: 110.5
     dy_mm: 22.5
     label: Mic/Line In 1 (XLR/TRS Combo)
@@ -2235,6 +2252,7 @@ items:
     physical_connector: xlr-combo
     category: audio
     direction: input
+    gender: female
     dx_mm: 137.0
     dy_mm: 22.5
     label: Mic/Line In 2 (XLR/TRS Combo)
@@ -2248,6 +2266,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 163.5
     dy_mm: 22.5
     label: Line Out 1 (Balanced XLR)
@@ -2260,6 +2279,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 190.0
     dy_mm: 22.5
     label: Line Out 2 (Balanced XLR)
@@ -2557,6 +2577,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 99.5
     dy_mm: 25.5
     label: Balanced Audio L Out
@@ -2569,6 +2590,7 @@ items:
     physical_connector: xlr-3
     category: audio
     direction: output
+    gender: male
     dx_mm: 126.2
     dy_mm: 25.5
     label: Balanced Audio R Out
@@ -3706,6 +3728,7 @@ items:
     dy_mm: 22.0
     category: audio
     direction: bidirectional
+    gender: female
     label: Talkback
     supported_cables:
     - audio-xlr
@@ -4043,6 +4066,7 @@ items:
     dy_mm: 22.0
     category: audio
     direction: bidirectional
+    gender: female
     label: Talkback (XLR-5)
     supported_cables:
     - audio-xlr
@@ -4657,6 +4681,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12V DC In (XLR-4)
     supported_cables:
     - power-dc
@@ -4679,6 +4704,7 @@ items:
     dy_mm: 15.5
     category: data
     direction: output
+    gender: female
     label: RS-422 Remote Out
     supported_cables:
     - serial-rs422
@@ -4689,6 +4715,7 @@ items:
     dy_mm: 31.0
     category: data
     direction: input
+    gender: female
     label: RS-422 Remote In
     supported_cables:
     - serial-rs422
@@ -4699,6 +4726,7 @@ items:
     dy_mm: 28.0
     category: audio
     direction: output
+    gender: male
     label: Timecode Out
     supported_cables:
     - audio-xlr
@@ -4709,6 +4737,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Timecode In
     supported_cables:
     - audio-xlr
@@ -4719,6 +4748,7 @@ items:
     dy_mm: 28.0
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 1
     signal_level: line
     balanced: true
@@ -4731,6 +4761,7 @@ items:
     dy_mm: 28.0
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 2
     signal_level: line
     balanced: true
@@ -4743,6 +4774,7 @@ items:
     dy_mm: 28.0
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 3
     signal_level: line
     balanced: true
@@ -4755,6 +4787,7 @@ items:
     dy_mm: 28.0
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 4
     signal_level: line
     balanced: true
@@ -4767,6 +4800,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 1
     signal_level: line
     balanced: true
@@ -4779,6 +4813,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 2
     signal_level: line
     balanced: true
@@ -4791,6 +4826,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 3
     signal_level: line
     balanced: true
@@ -4803,6 +4839,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 4
     signal_level: line
     balanced: true
@@ -5042,6 +5079,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12V DC (XLR-4)
     supported_cables:
     - power-dc
@@ -5110,6 +5148,7 @@ items:
     dy_mm: 57.0
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 1
     supported_cables:
     - serial-rs422
@@ -5120,6 +5159,7 @@ items:
     dy_mm: 57.0
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 2
     supported_cables:
     - serial-rs422
@@ -5130,6 +5170,7 @@ items:
     dy_mm: 77.0
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 3
     supported_cables:
     - serial-rs422
@@ -5140,6 +5181,7 @@ items:
     dy_mm: 77.0
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 4
     supported_cables:
     - serial-rs422
@@ -5150,6 +5192,7 @@ items:
     dy_mm: 96.5
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 5
     supported_cables:
     - serial-rs422
@@ -5160,6 +5203,7 @@ items:
     dy_mm: 96.5
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 6
     supported_cables:
     - serial-rs422
@@ -5170,6 +5214,7 @@ items:
     dy_mm: 116.0
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 7
     supported_cables:
     - serial-rs422
@@ -5180,6 +5225,7 @@ items:
     dy_mm: 116.0
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote Out 8
     supported_cables:
     - serial-rs422
@@ -5210,6 +5256,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12V DC In (XLR-4)
     supported_cables:
     - power-dc
@@ -5232,6 +5279,7 @@ items:
     dy_mm: 12.5
     category: data
     direction: output
+    gender: female
     label: RS-422 Remote Out
     supported_cables:
     - serial-rs422
@@ -5242,6 +5290,7 @@ items:
     dy_mm: 30.8
     category: data
     direction: input
+    gender: female
     label: RS-422 Remote In
     supported_cables:
     - serial-rs422
@@ -5252,6 +5301,7 @@ items:
     dy_mm: 26.5
     category: data
     direction: output
+    gender: male
     label: Timecode Out
     supported_cables:
     - audio-xlr
@@ -5262,6 +5312,7 @@ items:
     dy_mm: 63.0
     category: data
     direction: input
+    gender: female
     label: Timecode In
     supported_cables:
     - audio-xlr
@@ -5272,6 +5323,7 @@ items:
     dy_mm: 26.5
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 1
     signal_level: line
     balanced: true
@@ -5284,6 +5336,7 @@ items:
     dy_mm: 26.5
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 2
     signal_level: line
     balanced: true
@@ -5296,6 +5349,7 @@ items:
     dy_mm: 26.5
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 3
     signal_level: line
     balanced: true
@@ -5308,6 +5362,7 @@ items:
     dy_mm: 26.5
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 4
     signal_level: line
     balanced: true
@@ -5320,6 +5375,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 1
     signal_level: line
     balanced: true
@@ -5332,6 +5388,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 2
     signal_level: line
     balanced: true
@@ -5344,6 +5401,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 3
     signal_level: line
     balanced: true
@@ -5356,6 +5414,7 @@ items:
     dy_mm: 63.0
     category: audio
     direction: input
+    gender: female
     label: Analog Audio In 4
     signal_level: line
     balanced: true
@@ -5588,6 +5647,7 @@ items:
     dy_mm: 11.5
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote In
     supported_cables:
     - serial-rs422
@@ -5746,6 +5806,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12-15V DC In (XLR-4)
     supported_cables:
     - power-dc
@@ -5756,6 +5817,7 @@ items:
     dy_mm: 11.2
     category: data
     direction: input
+    gender: female
     label: RS-422 Remote In
     supported_cables:
     - serial-rs422
@@ -5789,6 +5851,7 @@ items:
     dy_mm: 11.2
     category: data
     direction: output
+    gender: female
     label: RS-422 Remote Out
     supported_cables:
     - serial-rs422
@@ -5939,6 +6002,7 @@ items:
     dy_mm: 22.8
     category: audio
     direction: input
+    gender: female
     label: Mic In (48V)
     supported_cables:
     - audio-xlr
@@ -5974,6 +6038,7 @@ items:
     dy_mm: 11.8
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote
     supported_cables:
     - serial-rs422
@@ -6181,6 +6246,7 @@ items:
     dy_mm: 10.2
     category: data
     direction: bidirectional
+    gender: female
     label: RS-422 Remote
     supported_cables:
     - serial-rs422
@@ -6481,6 +6547,7 @@ items:
     physical_connector: db9
     category: data
     direction: bidirectional
+    gender: female
     dx_mm: 44.9
     dy_mm: 12.5
     label: GPIO
@@ -6702,6 +6769,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12V DC (XLR-4)
     supported_cables:
     - power-dc
@@ -6819,6 +6887,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12V DC (XLR-4)
     supported_cables:
     - power-dc
@@ -6936,6 +7005,7 @@ items:
     category: power
     role: power
     direction: input
+    gender: male
     label: 12V DC (XLR-4)
     supported_cables:
     - power-dc
@@ -7073,6 +7143,7 @@ items:
     dy_mm: 11.5
     category: data
     direction: bidirectional
+    gender: female
     label: Remote In (RS-422)
     supported_cables:
     - serial-rs422
@@ -7195,6 +7266,7 @@ items:
     dy_mm: 21.5
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 1
     supported_cables:
     - audio-xlr
@@ -7207,6 +7279,7 @@ items:
     dy_mm: 21.5
     category: audio
     direction: output
+    gender: male
     label: Analog Audio Out 2
     supported_cables:
     - audio-xlr

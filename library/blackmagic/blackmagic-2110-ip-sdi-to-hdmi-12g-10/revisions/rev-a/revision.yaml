@@ -71,6 +71,7 @@ ports:
   category: power
   role: interface
   direction: input
+  gender: male
   dx_mm: 81.0
   dy_mm: 22.22
   nx: 0.16784086
@@ -183,6 +184,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 199.5
   dy_mm: 23.0
   nx: 0.41338583
@@ -198,6 +200,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 225.5
   dy_mm: 23.0
   nx: 0.46726067
@@ -213,6 +216,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 251.5
   dy_mm: 23.0
   nx: 0.52113552
@@ -228,6 +232,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 277.5
   dy_mm: 23.0
   nx: 0.57501036
@@ -243,6 +248,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 303.5
   dy_mm: 23.0
   nx: 0.62888521
@@ -258,6 +264,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 329.5
   dy_mm: 23.0
   nx: 0.68276005
@@ -273,6 +280,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 355.5
   dy_mm: 23.0
   nx: 0.73663489
@@ -288,6 +296,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 381.5
   dy_mm: 23.0
   nx: 0.79050974
@@ -303,6 +312,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 407.5
   dy_mm: 23.0
   nx: 0.84438458
@@ -318,6 +328,7 @@ ports:
   category: audio
   role: interface
   direction: output
+  gender: male
   dx_mm: 433.5
   dy_mm: 23.0
   nx: 0.89825943
