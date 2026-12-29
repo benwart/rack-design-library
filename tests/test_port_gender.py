@@ -106,9 +106,7 @@ def test_ports_json_schema_version_and_gender_metadata() -> None:
 
 
 def test_resolve_port_gender_non_gendered_returns_none() -> None:
-    non_gendered = [
-        c for c in get_args(RackDesignPortConnector) if c not in GENDERED_DEFAULTS
-    ]
+    non_gendered = [c for c in get_args(RackDesignPortConnector) if c not in GENDERED_DEFAULTS]
     for conn in non_gendered:
         assert resolve_port_gender(conn) is None
         assert resolve_port_gender(conn, gender="male") is None
@@ -353,9 +351,7 @@ def test_sanitize_svg_rejects_invalid_data_gender_and_other_data_attrs() -> None
         sanitize_svg(bad_gender_svg)
 
     bad_attr_svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
-        '<g data-other="foo"/>'
-        "</svg>"
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g data-other="foo"/></svg>'
     )
     with pytest.raises(ValueError, match="Disallowed attribute"):
         sanitize_svg(bad_attr_svg)
