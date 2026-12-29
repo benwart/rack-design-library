@@ -6,6 +6,7 @@ EIA-310 19-inch rack hardware device library with multi-revision specifications,
 
 ## Quick Links
 
+- [Using with `rack-design`](using-with-rack-design.md) — Export bundles, load `DeviceRegistry`, and build a validated rack YAML from library hardware
 - [Device Catalog](devices/index.md) — Browse all rack hardware, enclosures, drives, PCIe cards, modules, shelf items, adapters, and cables by [Manufacturer](devices/manufacturers/index.md) or [Device Type](devices/types/index.md)
 - [Standards & Architecture](standards.md) — NetBox, Redfish, EIA-310-D, and copyright boundary
 - [CLI Reference](cli.md) — Recursive async `rack-lib` commands

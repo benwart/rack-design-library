@@ -9,6 +9,7 @@ site_dir = "site"
 
 nav = [
   { "Overview" = "index.md" },
+  { "Using with rack-design" = "using-with-rack-design.md" },
   { "Device Catalog" = [
     { "Browse Catalog" = "devices/index.md" },
     { "By Manufacturer" = [
