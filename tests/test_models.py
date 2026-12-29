@@ -1414,6 +1414,44 @@ def test_v1_17_m2_cards_32_port_caps_and_pro_av_connectors() -> None:
     with pytest.raises(ValidationError, match="slot_width"):
         AddInCardSpec(slug="bad-m2", name="Bad M.2", form_factor="m.2", slot_width=2)
 
+    # Mini PCIe add-in card & slot accept omitted height/slot_width
+    mini_slot = PcieSlotSpec(id="mini-1", form_factor="mini-pcie", lanes=1, pcie_gen=1)
+    assert mini_slot.form_factor == "mini-pcie"
+    assert mini_slot.height is None
+
+    mini_card = AddInCardSpec(
+        slug="test-mini-pcie-capture",
+        name="Test Mini PCIe Capture",
+        form_factor="mini-pcie",
+        lanes=1,
+        pcie_gen=1,
+        power_watts=3.0,
+        ports=[
+            PortSpec(
+                port_id="sdi-in",
+                face="front",
+                physical_connector="micro-bnc",
+                category="video",
+                sdi_standard="hd-sdi",
+                av_protocol="sdi",
+                supported_cables=["sdi-3g"],
+                dx_mm=12.0,
+                dy_mm=20.0,
+            )
+        ],
+    )
+    assert mini_card.form_factor == "mini-pcie"
+    assert mini_card.height is None
+    assert mini_card.slot_width is None
+
+    with pytest.raises(ValidationError, match="slot_width"):
+        AddInCardSpec(
+            slug="bad-mini-pcie",
+            name="Bad Mini PCIe",
+            form_factor="mini-pcie",
+            slot_width=2,
+        )
+
     with pytest.raises(ValidationError, match="height"):
         AddInCardSpec(slug="bad-pcie", name="Bad PCIe", slot_width=1)
 

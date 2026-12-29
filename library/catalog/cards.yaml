@@ -1233,7 +1233,7 @@ items:
     - hdmi
 - slug: blackmagic-decklink-micro-recorder
   name: Blackmagic DeckLink Micro Recorder
-  form_factor: m.2
+  form_factor: mini-pcie
   lanes: 1
   pcie_gen: 1
   power_watts: 3.0
@@ -1241,12 +1241,12 @@ items:
   rear_svg: assets/cards/blackmagic-decklink-micro-recorder/rear.svg
   ports:
   - port_id: sdi-in
-    face: rear
+    face: front
     physical_connector: micro-bnc
     category: video
     direction: input
-    dx_mm: 28.0
-    dy_mm: 11.0
+    dx_mm: 6.0
+    dy_mm: 17.5
     label: HD-SDI In
     sdi_standard: hd-sdi
     impedance_ohms: 75.0
@@ -1255,12 +1255,12 @@ items:
     supported_cables:
     - sdi-3g
   - port_id: hdmi-in
-    face: rear
+    face: front
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 54.0
-    dy_mm: 11.0
+    dx_mm: 9.0
+    dy_mm: 6.5
     label: HDMI In
     max_bandwidth_gbps: 4.95
     supported_cables:
@@ -1275,12 +1275,12 @@ items:
   rear_svg: assets/cards/blackmagic-decklink-sdi-micro/rear.svg
   ports:
   - port_id: sdi-in
-    face: rear
+    face: front
     physical_connector: micro-bnc
     category: video
     direction: input
-    dx_mm: 22.0
-    dy_mm: 11.0
+    dx_mm: 24.0
+    dy_mm: 17.5
     label: 3G-SDI In
     sdi_standard: 3g-sdi
     impedance_ohms: 75.0
@@ -1289,12 +1289,12 @@ items:
     supported_cables:
     - sdi-3g
   - port_id: sdi-out
-    face: rear
+    face: front
     physical_connector: micro-bnc
     category: video
     direction: output
-    dx_mm: 40.0
-    dy_mm: 11.0
+    dx_mm: 24.0
+    dy_mm: 9.5
     label: 3G-SDI Out
     sdi_standard: 3g-sdi
     impedance_ohms: 75.0
@@ -1303,12 +1303,12 @@ items:
     supported_cables:
     - sdi-3g
   - port_id: ref-in
-    face: rear
+    face: front
     physical_connector: micro-bnc
     category: video
     direction: input
-    dx_mm: 58.0
-    dy_mm: 11.0
+    dx_mm: 32.0
+    dy_mm: 4.5
     label: Reference Sync In
     impedance_ohms: 75.0
     supported_cables:

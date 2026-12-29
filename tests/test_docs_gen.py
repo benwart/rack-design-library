@@ -776,6 +776,18 @@ def test_docs_gen_v1_12_zero_u_pdu_multi_array_and_shelf_item_metadata(
     assert "<dt>Power</dt>" in unas_4_md
     assert "90W max" in unas_4_md
 
+    micro_rec_md = (
+        docs_dir / "devices" / "components" / "cards" / "blackmagic-decklink-micro-recorder.md"
+    ).read_text(encoding="utf-8")
+    assert "Mini PCIe Add-In Card" in micro_rec_md
+    assert "Mini PCIe (50.8 × 30 mm)" in micro_rec_md
+
+    sdi_micro_md = (
+        docs_dir / "devices" / "components" / "cards" / "blackmagic-decklink-sdi-micro.md"
+    ).read_text(encoding="utf-8")
+    assert "M.2 Add-In Card" in sdi_micro_md
+    assert "M.2 2280" in sdi_micro_md
+
 
 def test_docs_gen_pro_av_device_types_ports_and_cables(tmp_path: Path) -> None:
     import yaml

@@ -33,6 +33,9 @@ MAX_SHELF_ITEM_PORTS: int = 32
 M2_2280_LENGTH_MM: float = 80.0
 M2_2280_WIDTH_MM: float = 22.0
 M2_SLOT_PITCH_MM: float = 24.0
+MINI_PCIE_LENGTH_MM: float = 50.8
+MINI_PCIE_WIDTH_MM: float = 30.0
+MINI_PCIE_SLOT_PITCH_MM: float = 32.0
 MAX_SHELF_ITEM_DIMENSION_MM: float = 2000.0
 MAX_SHELF_DECK_THICKNESS_MM: float = 25.0
 MAX_SHELF_LOAD_KG: float = 500.0
@@ -230,7 +233,14 @@ DriveBayOrientation = Literal["horizontal", "vertical"]
 DriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata", "empty"]
 DriveInterface = Literal["sata", "sas", "nvme"]
 StorageDriveMediaType = Literal["hdd", "ssd", "nvme", "sas", "sata"]
-CardFormFactor = Literal["pcie", "m.2"]
+CardFormFactor = Literal["pcie", "m.2", "mini-pcie"]
+
+
+def is_bracketless_card_form_factor(form_factor: CardFormFactor) -> bool:
+    """Return True for PCB card form factors without a PCIe rear I/O bracket."""
+    return form_factor in ("m.2", "mini-pcie")
+
+
 PcieBracketHeight = Literal["full-height", "low-profile"]
 PcieSlotWidth = Literal[1, 2, 3, 4]
 PcieLanes = Literal[1, 2, 4, 8, 16]
@@ -1097,7 +1107,7 @@ class PcieSlotSpec(BaseModel):
 
     @model_validator(mode="after")
     def _check_coordinates(self) -> PcieSlotSpec:
-        if self.form_factor != "m.2" and self.height is None:
+        if not is_bracketless_card_form_factor(self.form_factor) and self.height is None:
             msg = f"PCIe slot {self.id!r} requires 'height' when form_factor is 'pcie'"
             raise ValueError(msg)
         has_x = self.dx_mm is not None or self.nx is not None
@@ -1147,9 +1157,10 @@ class AddInCardSpec(BaseModel):
 
     @model_validator(mode="after")
     def _check_ports(self) -> AddInCardSpec:
-        if self.form_factor == "m.2":
+        if is_bracketless_card_form_factor(self.form_factor):
             if self.slot_width is not None and self.slot_width > 1:
-                msg = f"M.2 add-in card {self.slug!r} cannot exceed slot_width=1"
+                label = "M.2" if self.form_factor == "m.2" else "Mini PCIe"
+                msg = f"{label} add-in card {self.slug!r} cannot exceed slot_width=1"
                 raise ValueError(msg)
         else:
             if self.height is None:

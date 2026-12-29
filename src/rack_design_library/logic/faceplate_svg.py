@@ -17,6 +17,8 @@ from rack_design_library.models import (
     IMAGE_VERTICAL_INSET_MM,
     M2_2280_LENGTH_MM,
     M2_2280_WIDTH_MM,
+    MINI_PCIE_LENGTH_MM,
+    MINI_PCIE_WIDTH_MM,
     MOUNTING_PITCH_MM,
     PANEL_WIDTH_MM,
     U_HEIGHT_MM,
@@ -512,6 +514,9 @@ def _draw_pcie_slots(parent: ET.Element, revision: DeviceRevision, face: ViewFac
         if slot.form_factor == "m.2":
             base_len = M2_2280_LENGTH_MM
             base_thick = M2_2280_WIDTH_MM
+        elif slot.form_factor == "mini-pcie":
+            base_len = MINI_PCIE_LENGTH_MM
+            base_thick = MINI_PCIE_WIDTH_MM
         else:
             base_len = 80.0 if slot.height == "low-profile" else 120.0
             base_thick = 18.0 * (slot.max_slot_width or 1)
@@ -1627,9 +1632,11 @@ def render_rack_profile_svg(rack: RackModelSpec) -> str:
 
 
 def card_bracket_dimensions_mm(card: AddInCardSpec) -> tuple[float, float]:
-    """Return standard PCIe bracket or M.2 2280 (width_mm, height_mm) matching rack-design."""
+    """Return standard PCIe bracket, M.2 2280, or Mini PCIe (width_mm, height_mm)."""
     if card.form_factor == "m.2":
         return (M2_2280_LENGTH_MM, M2_2280_WIDTH_MM)
+    if card.form_factor == "mini-pcie":
+        return (MINI_PCIE_LENGTH_MM, MINI_PCIE_WIDTH_MM)
     width_mm = 80.0 if card.height == "low-profile" else 120.0
     height_mm = 18.0 * (card.slot_width or 1)
     return (width_mm, height_mm)
@@ -2218,6 +2225,84 @@ def render_add_in_card_svg(card: AddInCardSpec, *, face: ViewFace = "rear") -> s
                     "fill": "#e2e8f0",
                 },
                 text=card.name[:32],
+            )
+    elif card.form_factor == "mini-pcie":
+        # Full-height Mini PCIe PCB (50.8 x 30 mm) with 52-pin keyed edge connector
+        # and dual corner mounting standoff holes
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": "0.5",
+                "y": "0.5",
+                "width": f"{width_mm - 1.0:.2f}",
+                "height": f"{height_mm - 1.0:.2f}",
+                "rx": "1.2",
+                "fill": "#0f2922",
+                "stroke": "#14b8a6",
+                "stroke-width": "0.7",
+            },
+        )
+        # 52-pin keyed gold edge connector pads on right edge (18-pin upper + notch + 8-pin lower)
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": f"{width_mm - 4.4:.2f}",
+                "y": "2.2",
+                "width": "3.4",
+                "height": "15.8",
+                "rx": "0.4",
+                "fill": "#eab308",
+            },
+        )
+        _el(
+            body_g,
+            "rect",
+            {
+                "x": f"{width_mm - 4.4:.2f}",
+                "y": "20.8",
+                "width": "3.4",
+                "height": "7.0",
+                "rx": "0.4",
+                "fill": "#eab308",
+            },
+        )
+        # Dual corner mounting standoff holes on left edge
+        for cy in (3.6, height_mm - 3.6):
+            _el(
+                body_g,
+                "circle",
+                {
+                    "cx": "3.8",
+                    "cy": f"{cy:.2f}",
+                    "r": "1.8",
+                    "fill": "#090d16",
+                    "stroke": "#94a3b8",
+                    "stroke-width": "0.6",
+                },
+            )
+        matching_ports = [p for p in card.ports if p.face == face]
+        if matching_ports:
+            ports_g = _el(root, "g", {"id": f"card-{face}-ports"})
+            for idx, port in enumerate(matching_ports):
+                px, py = _resolve_component_port_xy(
+                    port, idx, len(matching_ports), width_mm, height_mm
+                )
+                _draw_component_port(ports_g, port, x=px, y=py, compact=True)
+        else:
+            _el(
+                body_g,
+                "text",
+                {
+                    "x": f"{width_mm / 2.0:.2f}",
+                    "y": f"{height_mm / 2.0 + 1.4:.2f}",
+                    "text-anchor": "middle",
+                    "font-family": "sans-serif",
+                    "font-size": "3.4",
+                    "fill": "#e2e8f0",
+                },
+                text=card.name[:24],
             )
     elif face == "rear":
         # Metallic PCIe I/O bracket with left mounting flange

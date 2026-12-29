@@ -219,6 +219,8 @@ def _build_catalog_entries(
         mfr_slug, mfr_name = _resolve_component_manufacturer(card, known_mfrs)
         if card.form_factor == "m.2":
             bits = ["M.2 2280"]
+        elif card.form_factor == "mini-pcie":
+            bits = ["Mini PCIe"]
         else:
             bits = [card.height or "pcie", f"{card.slot_width}-slot"]
         if card.pcie_gen is not None:
@@ -797,7 +799,7 @@ def _compatible_cards_for_revision(
         for slot in rev.pcie_slots:
             if slot.form_factor != card.form_factor:
                 continue
-            if card.form_factor == "m.2":
+            if card.form_factor in ("m.2", "mini-pcie"):
                 matched.append(card)
                 break
             height_ok = slot.height == card.height or (
@@ -926,7 +928,12 @@ def _render_pcie_slots_table(rev: DeviceRevision, catalog: ComponentCatalog | No
             if slot.dx_mm is not None and slot.dy_mm is not None
             else "—"
         )
-        slot_height_label = "M.2 2280" if slot.form_factor == "m.2" else (slot.height or "—")
+        if slot.form_factor == "m.2":
+            slot_height_label = "M.2 2280"
+        elif slot.form_factor == "mini-pcie":
+            slot_height_label = "Mini PCIe"
+        else:
+            slot_height_label = slot.height or "—"
         rows_html.append(
             "<tr>"
             f"<td><code>{_esc(slot.id)}</code></td>"
@@ -1697,7 +1704,7 @@ def _render_card_detail_markdown(
             if any(
                 slot.form_factor == card.form_factor
                 and (
-                    card.form_factor == "m.2"
+                    card.form_factor in ("m.2", "mini-pcie")
                     or (
                         (
                             slot.height == card.height
@@ -1716,15 +1723,23 @@ def _render_card_detail_markdown(
         pcie_bits.append(f"Gen{card.pcie_gen}")
     if card.lanes is not None:
         pcie_bits.append(f"x{card.lanes}")
-    is_m2 = card.form_factor == "m.2"
+    if card.form_factor == "m.2":
+        kind_label = "M.2 Add-In Card"
+        height_key, height_val = "Form Factor", "M.2 2280"
+        slot_width_val = "M.2"
+    elif card.form_factor == "mini-pcie":
+        kind_label = "Mini PCIe Add-In Card"
+        height_key, height_val = "Form Factor", "Mini PCIe (50.8 × 30 mm)"
+        slot_width_val = "Mini PCIe"
+    else:
+        kind_label = "PCIe Add-In Card"
+        height_key, height_val = "Bracket Height", _esc(card.height or "—")
+        slot_width_val = f"{card.slot_width}-slot"
     specs: list[tuple[str, str]] = [
-        ("Catalog Kind", "M.2 Add-In Card" if is_m2 else "PCIe Add-In Card"),
+        ("Catalog Kind", kind_label),
         ("Slug", f"<code>{_esc(card.slug)}</code>"),
-        (
-            "Form Factor" if is_m2 else "Bracket Height",
-            "M.2 2280" if is_m2 else _esc(card.height or "—"),
-        ),
-        ("Slot Width", "M.2" if is_m2 else f"{card.slot_width}-slot"),
+        (height_key, height_val),
+        ("Slot Width", slot_width_val),
         ("PCIe Interface", _esc(" ".join(pcie_bits)) if pcie_bits else "—"),
         ("Power", f"{card.power_watts:g}W" if card.power_watts is not None else "—"),
         ("Ports", str(len(card.ports))),
@@ -2023,8 +2038,13 @@ def _render_component_type_page_markdown(
             )
             rel = f"../components/cards/{entry.asset_slug}.md"
             mfr_rel = f"../manufacturers/{entry.manufacturer_slug}.md"
-            height_label = "M.2 2280" if card.form_factor == "m.2" else (card.height or "—")
-            width_label = "M.2" if card.form_factor == "m.2" else f"{card.slot_width}-slot"
+            if card.form_factor == "m.2":
+                height_label, width_label = "M.2 2280", "M.2"
+            elif card.form_factor == "mini-pcie":
+                height_label, width_label = "Mini PCIe", "Mini PCIe"
+            else:
+                height_label = card.height or "—"
+                width_label = f"{card.slot_width}-slot"
             lines.append(
                 f"| {entry.thumb_html} | "
                 f"[{_esc_md(entry.manufacturer_name)}]({mfr_rel}) | "

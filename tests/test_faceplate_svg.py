@@ -520,14 +520,67 @@ def test_v1_11_component_faceplate_svg_renderers_and_png_rasterization(tmp_path:
 
     for card in catalog.cards:
         cw, ch = card_bracket_dimensions_mm(card)
-        assert cw in (80.0, 120.0)
         if card.form_factor == "m.2":
-            assert ch == 22.0
+            assert (cw, ch) == (80.0, 22.0)
+        elif card.form_factor == "mini-pcie":
+            assert (cw, ch) == (50.8, 30.0)
         else:
+            assert cw in (80.0, 120.0)
             assert card.slot_width is not None
             assert ch == 18.0 * card.slot_width
         assert sanitize_svg(render_add_in_card_svg(card, face="front")).startswith("<svg ")
         assert sanitize_svg(render_add_in_card_svg(card, face="rear")).startswith("<svg ")
+
+
+def test_mini_pcie_card_dimensions_and_svg_rendering() -> None:
+    from rack_design_library.logic.faceplate_svg import (
+        card_bracket_dimensions_mm,
+        render_add_in_card_svg,
+    )
+    from rack_design_library.models import (
+        MINI_PCIE_LENGTH_MM,
+        MINI_PCIE_WIDTH_MM,
+        AddInCardSpec,
+    )
+
+    card = AddInCardSpec(
+        slug="test-mini-pcie-card",
+        name="Test Mini PCIe Card",
+        form_factor="mini-pcie",
+        lanes=1,
+        pcie_gen=1,
+        power_watts=3.0,
+        ports=[
+            PortSpec(
+                port_id="sdi-in",
+                face="front",
+                physical_connector="micro-bnc",
+                category="video",
+                dx_mm=10.0,
+                dy_mm=20.0,
+            ),
+            PortSpec(
+                port_id="hdmi-in",
+                face="front",
+                physical_connector="hdmi",
+                category="video",
+                dx_mm=12.0,
+                dy_mm=8.0,
+            ),
+        ],
+    )
+    assert card_bracket_dimensions_mm(card) == (MINI_PCIE_LENGTH_MM, MINI_PCIE_WIDTH_MM)
+    assert card_bracket_dimensions_mm(card) == (50.8, 30.0)
+
+    front_svg = render_add_in_card_svg(card, face="front")
+    rear_svg = render_add_in_card_svg(card, face="rear")
+    assert 'viewBox="0 0 50.80 30.00"' in front_svg
+    assert 'width="50.80mm"' in front_svg
+    assert 'height="30.00mm"' in front_svg
+    assert 'id="port-sdi-in"' in front_svg
+    assert 'id="port-hdmi-in"' in front_svg
+    assert sanitize_svg(front_svg).startswith("<svg ")
+    assert sanitize_svg(rear_svg).startswith("<svg ")
 
 
 def test_v1_12_zero_u_pdu_and_ac_connector_icons() -> None:

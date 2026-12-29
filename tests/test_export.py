@@ -814,15 +814,17 @@ def test_export_v1_17_m2_cards_32_port_models_and_native_pro_av(tmp_path: Path) 
     cards_by_slug = {c["slug"]: c for c in cards}
 
     micro_rec = cards_by_slug["blackmagic-decklink-micro-recorder"]
-    assert micro_rec["formFactor"] == "m.2"
+    assert micro_rec["formFactor"] == "mini-pcie"
     assert "height" not in micro_rec
     assert "slotWidth" not in micro_rec
     assert micro_rec["ports"][0]["connector"] == "micro-bnc"
+    assert all(p["face"] == "front" for p in micro_rec["ports"])
 
     sdi_micro = cards_by_slug["blackmagic-decklink-sdi-micro"]
     assert sdi_micro["formFactor"] == "m.2"
     assert len(sdi_micro["ports"]) == 3
     assert all(p["connector"] == "micro-bnc" for p in sdi_micro["ports"])
+    assert all(p["face"] == "front" for p in sdi_micro["ports"])
 
     duo_mini = cards_by_slug["blackmagic-decklink-duo-2-mini"]
     assert all(p["connector"] == "din-1-0-2-3" for p in duo_mini["ports"])
