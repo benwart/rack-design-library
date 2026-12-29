@@ -527,7 +527,7 @@
         {
           "rev_id": "rev-a",
           "schema_version": "2.0.0",
-          "label": "Rev A — 3U 8-Bay 3.5-inch SATA + Dual 10GbE",
+          "label": "Rev A — 3U 8-Bay 3.5-inch SATA + Quad 10GbE",
           "u_height": 3,
           "depth_mm": 207.0,
           "is_full_depth": false,
@@ -667,7 +667,7 @@
         {
           "rev_id": "rev-a",
           "schema_version": "2.0.0",
-          "label": "Rev A — 1U 24TB Flash + Dual 100G QSFP28 + Quad 10GbE",
+          "label": "Rev A — 1U 24TB Flash + Dual 100G QSFP28 + 1G Management",
           "u_height": 1,
           "depth_mm": 230.0,
           "is_full_depth": false,
@@ -702,7 +702,7 @@
         {
           "rev_id": "rev-a",
           "schema_version": "2.0.0",
-          "label": "Rev A — 1U 48TB Flash + Dual 100G QSFP28 + Quad 10GbE",
+          "label": "Rev A — 1U 48TB Flash + Dual 100G QSFP28 + 1G Management",
           "u_height": 1,
           "depth_mm": 230.0,
           "is_full_depth": false,
@@ -914,7 +914,7 @@
         {
           "rev_id": "rev-a",
           "schema_version": "2.0.0",
-          "label": "Rev A — 1U 3G-SDI / HDMI 2.0 Broadcast Deck",
+          "label": "Rev A — 1U 6G-SDI / HDMI 2.0 Broadcast Deck",
           "u_height": 1,
           "depth_mm": 236.4,
           "is_full_depth": false,

@@ -28,10 +28,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 36.0
-  dy_mm: 31.0
-  nx: 0.07459594
-  ny: 0.69741282
+  dx_mm: 37.9
+  dy_mm: 33.0
+  nx: 0.07853295
+  ny: 0.7424072
   exit_dir: out
   label: Headphones (6.35mm)
   supported_cables:
@@ -43,10 +43,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 54.0
-  dy_mm: 31.0
-  nx: 0.11189391
-  ny: 0.69741282
+  dx_mm: 54.7
+  dy_mm: 30.2
+  nx: 0.11334438
+  ny: 0.67941507
   exit_dir: out
   label: USB-C Config
   supported_cables:
@@ -57,10 +57,10 @@ ports:
   category: power
   role: interface
   direction: input
-  dx_mm: 48.0
-  dy_mm: 22.22
-  nx: 0.09946125
-  ny: 0.49988751
+  dx_mm: 48.5
+  dy_mm: 17.0
+  nx: 0.10049731
+  ny: 0.38245219
   exit_dir: out
   label: AC Power Input 1
   supported_cables:
@@ -71,10 +71,10 @@ ports:
   category: power
   role: interface
   direction: input
-  dx_mm: 80.0
-  dy_mm: 22.22
-  nx: 0.16576875
-  ny: 0.49988751
+  dx_mm: 80.3
+  dy_mm: 17.0
+  nx: 0.16639039
+  ny: 0.38245219
   exit_dir: out
   label: AC Power Input 2
   supported_cables:
@@ -85,10 +85,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 112.0
-  dy_mm: 27.0
-  nx: 0.23207625
-  ny: 0.60742407
+  dx_mm: 113.3
+  dy_mm: 30.4
+  nx: 0.23476999
+  ny: 0.68391451
   exit_dir: out
   label: 1G Ethernet Config / NMOS
   supported_cables:
@@ -100,9 +100,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 139.0
-  dy_mm: 13.5
+  dy_mm: 13.3
   nx: 0.28802321
-  ny: 0.30371204
+  ny: 0.2992126
   exit_dir: out
   label: 12G-SDI PGM Loop Out
   supported_cables:
@@ -114,9 +114,9 @@ ports:
   role: interface
   direction: input
   dx_mm: 139.0
-  dy_mm: 31.0
+  dy_mm: 31.3
   nx: 0.28802321
-  ny: 0.69741282
+  ny: 0.70416198
   exit_dir: out
   label: 12G-SDI PGM In
   supported_cables:
@@ -127,10 +127,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 161.0
-  dy_mm: 13.5
-  nx: 0.33360961
-  ny: 0.30371204
+  dx_mm: 158.9
+  dy_mm: 13.3
+  nx: 0.32925818
+  ny: 0.2992126
   exit_dir: out
   label: 12G-SDI Out 1
   supported_cables:
@@ -141,10 +141,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 161.0
-  dy_mm: 31.0
-  nx: 0.33360961
-  ny: 0.69741282
+  dx_mm: 158.9
+  dy_mm: 31.3
+  nx: 0.32925818
+  ny: 0.70416198
   exit_dir: out
   label: 12G-SDI In 1
   supported_cables:
@@ -155,10 +155,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 179.0
-  dy_mm: 13.5
-  nx: 0.37090758
-  ny: 0.30371204
+  dx_mm: 176.7
+  dy_mm: 13.3
+  nx: 0.36614173
+  ny: 0.2992126
   exit_dir: out
   label: 12G-SDI Out 2
   supported_cables:
@@ -169,10 +169,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 179.0
-  dy_mm: 31.0
-  nx: 0.37090758
-  ny: 0.69741282
+  dx_mm: 176.7
+  dy_mm: 31.3
+  nx: 0.36614173
+  ny: 0.70416198
   exit_dir: out
   label: 12G-SDI In 2
   supported_cables:
@@ -183,10 +183,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 197.0
-  dy_mm: 13.5
-  nx: 0.40820555
-  ny: 0.30371204
+  dx_mm: 194.5
+  dy_mm: 13.3
+  nx: 0.40302528
+  ny: 0.2992126
   exit_dir: out
   label: 12G-SDI Out 3
   supported_cables:
@@ -197,10 +197,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 197.0
-  dy_mm: 31.0
-  nx: 0.40820555
-  ny: 0.69741282
+  dx_mm: 194.5
+  dy_mm: 31.4
+  nx: 0.40302528
+  ny: 0.7064117
   exit_dir: out
   label: 12G-SDI In 3
   supported_cables:
@@ -211,10 +211,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 215.0
-  dy_mm: 13.5
-  nx: 0.44550352
-  ny: 0.30371204
+  dx_mm: 212.5
+  dy_mm: 13.3
+  nx: 0.44032325
+  ny: 0.2992126
   exit_dir: out
   label: 12G-SDI Out 4
   supported_cables:
@@ -225,10 +225,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 215.0
-  dy_mm: 31.0
-  nx: 0.44550352
-  ny: 0.69741282
+  dx_mm: 212.5
+  dy_mm: 31.4
+  nx: 0.44032325
+  ny: 0.7064117
   exit_dir: out
   label: 12G-SDI In 4
   supported_cables:
@@ -239,10 +239,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 242.0
-  dy_mm: 22.22
-  nx: 0.50145048
-  ny: 0.49988751
+  dx_mm: 237.1
+  dy_mm: 21.5
+  nx: 0.49129714
+  ny: 0.48368954
   exit_dir: out
   label: SMPTE 2110 10G PoE++ 1
   supported_cables:
@@ -253,10 +253,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 262.0
-  dy_mm: 22.22
-  nx: 0.54289266
-  ny: 0.49988751
+  dx_mm: 257.2
+  dy_mm: 21.5
+  nx: 0.53294654
+  ny: 0.48368954
   exit_dir: out
   label: SMPTE 2110 10G PoE++ 2
   supported_cables:
@@ -267,10 +267,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 282.0
-  dy_mm: 22.22
-  nx: 0.58433485
-  ny: 0.49988751
+  dx_mm: 277.2
+  dy_mm: 21.5
+  nx: 0.57438873
+  ny: 0.48368954
   exit_dir: out
   label: SMPTE 2110 10G PoE++ 3
   supported_cables:
@@ -281,10 +281,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 302.0
-  dy_mm: 22.22
-  nx: 0.62577704
-  ny: 0.49988751
+  dx_mm: 297.3
+  dy_mm: 21.5
+  nx: 0.61603813
+  ny: 0.48368954
   exit_dir: out
   label: SMPTE 2110 10G PoE++ 4
   supported_cables:

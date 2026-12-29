@@ -830,18 +830,22 @@ def test_export_v1_17_m2_cards_32_port_models_and_native_pro_av(tmp_path: Path) 
     modules = json.loads((out_dir / "catalog" / "modules.json").read_text(encoding="utf-8"))
     mods_by_slug = {m["slug"]: m for m in modules}
     hd_8k = mods_by_slug["blackmagic-hyperdeck-extreme-8k-hdr"]
-    assert len(hd_8k["ports"]) == 26
+    assert len(hd_8k["ports"]) == 32
     hd_8k_ports = {p["portId"]: p for p in hd_8k["ports"]}
     assert hd_8k_ports["dc-in"]["connector"] == "xlr-4"
-    assert hd_8k_ports["rs422"]["supportedCables"] == ["serial-rs422"]
+    assert hd_8k_ports["remote-in"]["supportedCables"] == ["serial-rs422"]
+    assert hd_8k_ports["remote-out"]["supportedCables"] == ["serial-rs422"]
 
     shelf_items = json.loads((out_dir / "catalog" / "shelf-items.json").read_text(encoding="utf-8"))
     si_by_slug = {s["slug"]: s for s in shelf_items}
     g2 = si_by_slug["blackmagic-atem-mini-extreme-iso-g2"]
-    assert len(g2["ports"]) == 22
+    assert len(g2["ports"]) == 21
     g2_ports = {p["portId"]: p for p in g2["ports"]}
     assert g2_ports["madi-in"]["avProtocol"] == "madi"
-    assert g2_ports["tally-db25"]["supportedCables"] == ["gpi-tally-db25"]
+
+    gpi = si_by_slug["blackmagic-gpi-and-tally-interface"]
+    gpi_ports = {p["portId"]: p for p in gpi["ports"]}
+    assert gpi_ports["gpi-tally"]["supportedCables"] == ["gpi-tally-db25"]
 
     mini_ext = si_by_slug["blackmagic-atem-mini-extreme"]
     assert len(mini_ext["ports"]) == 17

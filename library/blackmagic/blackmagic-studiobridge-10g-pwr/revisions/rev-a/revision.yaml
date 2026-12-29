@@ -28,9 +28,9 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 38.0
+  dx_mm: 41.5
   dy_mm: 44.45
-  nx: 0.07874016
+  nx: 0.08599254
   ny: 0.5
   exit_dir: out
   label: USB-C Config
@@ -42,9 +42,9 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 58.0
+  dx_mm: 57.5
   dy_mm: 44.45
-  nx: 0.12018235
+  nx: 0.11914629
   ny: 0.5
   exit_dir: out
   label: 1/4-inch Headphone Out
@@ -56,10 +56,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 48.0
-  dy_mm: 68.0
-  nx: 0.09946125
-  ny: 0.76490439
+  dx_mm: 48.5
+  dy_mm: 61.0
+  nx: 0.10049731
+  ny: 0.68616423
   exit_dir: out
   label: AC Power Input 1
   supported_cables:
@@ -71,9 +71,9 @@ ports:
   role: power
   direction: input
   dx_mm: 80.0
-  dy_mm: 68.0
+  dy_mm: 61.0
   nx: 0.16576875
-  ny: 0.76490439
+  ny: 0.68616423
   exit_dir: out
   label: AC Power Input 2
   supported_cables:
@@ -85,9 +85,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 117.0
-  dy_mm: 73.0
+  dy_mm: 74.0
   nx: 0.2424368
-  ny: 0.82114736
+  ny: 0.83239595
   exit_dir: out
   label: 1G Control
   supported_cables:
@@ -101,10 +101,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 151.0
-  dy_mm: 73.0
-  nx: 0.31288852
-  ny: 0.82114736
+  dx_mm: 150.5
+  dy_mm: 76.0
+  nx: 0.31185247
+  ny: 0.85489314
   exit_dir: out
   label: 100G 2110 IP Network 1
   supported_cables:
@@ -119,10 +119,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 176.0
-  dy_mm: 73.0
-  nx: 0.36469126
-  ny: 0.82114736
+  dx_mm: 175.5
+  dy_mm: 76.0
+  nx: 0.3636552
+  ny: 0.85489314
   exit_dir: out
   label: 100G 2110 IP Network 2
   supported_cables:
@@ -137,10 +137,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 211.0
-  dy_mm: 73.0
-  nx: 0.43721508
-  ny: 0.82114736
+  dx_mm: 210.0
+  dy_mm: 74.0
+  nx: 0.43514298
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 1
   supported_cables:
@@ -154,10 +154,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 239.0
-  dy_mm: 73.0
-  nx: 0.49523415
-  ny: 0.82114736
+  dx_mm: 238.0
+  dy_mm: 74.0
+  nx: 0.49316204
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 2
   supported_cables:
@@ -171,10 +171,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 267.0
-  dy_mm: 73.0
-  nx: 0.55325321
-  ny: 0.82114736
+  dx_mm: 266.0
+  dy_mm: 74.0
+  nx: 0.5511811
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 3
   supported_cables:
@@ -188,10 +188,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 295.0
-  dy_mm: 73.0
-  nx: 0.61127228
-  ny: 0.82114736
+  dx_mm: 294.0
+  dy_mm: 74.0
+  nx: 0.60920017
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 4
   supported_cables:
@@ -205,10 +205,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 323.0
-  dy_mm: 73.0
-  nx: 0.66929134
-  ny: 0.82114736
+  dx_mm: 322.0
+  dy_mm: 74.0
+  nx: 0.66721923
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 5
   supported_cables:
@@ -222,10 +222,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 351.0
-  dy_mm: 73.0
-  nx: 0.7273104
-  ny: 0.82114736
+  dx_mm: 350.0
+  dy_mm: 74.0
+  nx: 0.72523829
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 6
   supported_cables:
@@ -239,10 +239,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 379.0
-  dy_mm: 73.0
-  nx: 0.78532947
-  ny: 0.82114736
+  dx_mm: 378.0
+  dy_mm: 74.0
+  nx: 0.78325736
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 7
   supported_cables:
@@ -256,10 +256,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 407.0
-  dy_mm: 73.0
-  nx: 0.84334853
-  ny: 0.82114736
+  dx_mm: 406.0
+  dy_mm: 74.0
+  nx: 0.84127642
+  ny: 0.83239595
   exit_dir: out
   label: 10G 2110 IP PoE++ 8
   supported_cables:

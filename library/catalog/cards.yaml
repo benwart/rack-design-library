@@ -141,31 +141,42 @@ items:
   slot_width: 1
   lanes: 4
   pcie_gen: 2
+  power_watts: 11.0
   front_svg: assets/cards/blackmagic-decklink-sdi-4k/front.svg
   rear_svg: assets/cards/blackmagic-decklink-sdi-4k/rear.svg
   ports:
-  - port_id: sdi-in
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    category: data
+    direction: bidirectional
+    dx_mm: 39.5
+    dy_mm: 9.0
+    label: RS-422 Deck Control
+    supported_cables:
+    - serial-rs422
+  - port_id: sdi-out
     face: rear
     physical_connector: bnc
     category: video
-    direction: input
-    dx_mm: 24.0
+    direction: output
+    dx_mm: 64.5
     dy_mm: 9.0
-    label: 6G-SDI In
+    label: 6G-SDI Out
     sdi_standard: 6g-sdi
     impedance_ohms: 75.0
     max_bandwidth_gbps: 6.0
     supported_cables:
     - sdi-12g
     - sdi-3g
-  - port_id: sdi-out
+  - port_id: sdi-in
     face: rear
     physical_connector: bnc
     category: video
-    direction: output
-    dx_mm: 48.0
+    direction: input
+    dx_mm: 80.5
     dy_mm: 9.0
-    label: 6G-SDI Out
+    label: 6G-SDI In
     sdi_standard: 6g-sdi
     impedance_ohms: 75.0
     max_bandwidth_gbps: 6.0
@@ -177,23 +188,13 @@ items:
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 72.0
+    dx_mm: 96.5
     dy_mm: 9.0
     label: Ref In
     impedance_ohms: 75.0
     supported_cables:
     - sync-coax
     - coax
-  - port_id: rs422
-    face: rear
-    physical_connector: db9
-    category: data
-    direction: bidirectional
-    dx_mm: 98.0
-    dy_mm: 9.0
-    label: RS-422 Remote
-    supported_cables:
-    - serial-rs422
 - slug: blackmagic-decklink-studio-4k
   name: Blackmagic DeckLink Studio 4K
   height: full-height
@@ -204,26 +205,24 @@ items:
   front_svg: assets/cards/blackmagic-decklink-studio-4k/front.svg
   rear_svg: assets/cards/blackmagic-decklink-studio-4k/rear.svg
   ports:
-  - port_id: sdi-in
+  - port_id: analog-breakout
     face: rear
-    physical_connector: bnc
+    physical_connector: db25
     category: video
-    direction: input
-    dx_mm: 16.0
+    direction: bidirectional
+    dx_mm: 38.0
     dy_mm: 9.0
-    label: 6G-SDI In
-    sdi_standard: 6g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 6.0
+    label: Breakout Cable (Analog Video/Audio/Sync/RS-422)
     supported_cables:
-    - sdi-12g
-    - sdi-3g
+    - audio-trs
+    - serial-rs422
+    - sync-coax
   - port_id: sdi-out
     face: rear
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 32.0
+    dx_mm: 78.0
     dy_mm: 9.0
     label: 6G-SDI Out
     sdi_standard: 6g-sdi
@@ -232,62 +231,42 @@ items:
     supported_cables:
     - sdi-12g
     - sdi-3g
-  - port_id: hdmi-in
+  - port_id: sdi-in
     face: rear
-    physical_connector: hdmi
+    physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 52.0
+    dx_mm: 94.5
     dy_mm: 9.0
-    label: HDMI In
-    max_bandwidth_gbps: 10.2
+    label: 6G-SDI In
+    sdi_standard: 6g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 6.0
     supported_cables:
-    - hdmi
+    - sdi-12g
+    - sdi-3g
   - port_id: hdmi-out
     face: rear
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 70.0
-    dy_mm: 9.0
+    dx_mm: 38.0
+    dy_mm: 27.0
     label: HDMI Out
     max_bandwidth_gbps: 10.2
     supported_cables:
     - hdmi
-  - port_id: audio-in
+  - port_id: hdmi-in
     face: rear
-    physical_connector: trs
-    category: audio
+    physical_connector: hdmi
+    category: video
     direction: input
-    dx_mm: 24.0
+    dx_mm: 89.0
     dy_mm: 27.0
-    label: Analog Audio In 1-4
-    signal_level: line
-    balanced: true
+    label: HDMI In
+    max_bandwidth_gbps: 10.2
     supported_cables:
-    - audio-trs
-  - port_id: audio-out
-    face: rear
-    physical_connector: trs
-    category: audio
-    direction: output
-    dx_mm: 44.0
-    dy_mm: 27.0
-    label: Analog Audio Out 1-4
-    signal_level: line
-    balanced: true
-    supported_cables:
-    - audio-trs
-  - port_id: rs422
-    face: rear
-    physical_connector: db9
-    category: data
-    direction: bidirectional
-    dx_mm: 98.0
-    dy_mm: 9.0
-    label: RS-422 Remote
-    supported_cables:
-    - serial-rs422
+    - hdmi
 - slug: blackmagic-decklink-4k-extreme-12g
   name: Blackmagic DeckLink 4K Extreme 12G
   height: full-height
@@ -298,117 +277,117 @@ items:
   front_svg: assets/cards/blackmagic-decklink-4k-extreme-12g/front.svg
   rear_svg: assets/cards/blackmagic-decklink-4k-extreme-12g/rear.svg
   ports:
-  - port_id: sdi-in-1
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: input
-    dx_mm: 15.0
-    dy_mm: 9.0
-    label: 12G-SDI In A
-    sdi_standard: 12g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 12.0
-    supported_cables:
-    - sdi-12g
-    - sdi-3g
-  - port_id: sdi-in-2
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: input
-    dx_mm: 30.5
-    dy_mm: 9.0
-    label: 12G-SDI In B
-    sdi_standard: 12g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 12.0
-    supported_cables:
-    - sdi-12g
-    - sdi-3g
-  - port_id: sdi-out-1
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: output
-    dx_mm: 46.0
-    dy_mm: 9.0
-    label: 12G-SDI Out A
-    sdi_standard: 12g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 12.0
-    supported_cables:
-    - sdi-12g
-    - sdi-3g
-  - port_id: sdi-out-2
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: output
-    dx_mm: 61.5
-    dy_mm: 9.0
-    label: 12G-SDI Out B
-    sdi_standard: 12g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 12.0
-    supported_cables:
-    - sdi-12g
-    - sdi-3g
-  - port_id: sfp-optical
+  - port_id: sfp-optical-a
     face: rear
     physical_connector: sfp
     category: video
     direction: bidirectional
-    dx_mm: 80.0
+    dx_mm: 26.0
     dy_mm: 9.0
-    label: Optical SDI SFP
+    label: Optical Fiber In/Out A (Optional)
     max_bandwidth_gbps: 12.0
     supported_cables:
     - fiber-os2
-  - port_id: rs422
+  - port_id: sfp-optical-b
     face: rear
-    physical_connector: db9
-    category: data
-    direction: bidirectional
-    dx_mm: 103.5
-    dy_mm: 9.0
-    label: RS-422 Remote
-    supported_cables:
-    - serial-rs422
-  - port_id: hdmi-in
-    face: rear
-    physical_connector: hdmi
+    physical_connector: sfp
     category: video
-    direction: input
-    dx_mm: 20.0
-    dy_mm: 27.0
-    label: HDMI 2.0 In
-    max_bandwidth_gbps: 18.0
+    direction: bidirectional
+    dx_mm: 44.0
+    dy_mm: 9.0
+    label: Optical Fiber In/Out B (Optional)
+    max_bandwidth_gbps: 12.0
     supported_cables:
-    - hdmi
+    - fiber-os2
   - port_id: hdmi-out
     face: rear
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 40.0
-    dy_mm: 27.0
+    dx_mm: 67.0
+    dy_mm: 9.0
     label: HDMI 2.0 Out
     max_bandwidth_gbps: 18.0
     supported_cables:
     - hdmi
-  - port_id: audio-breakout
+  - port_id: hdmi-in
     face: rear
-    physical_connector: db25
-    category: audio
+    physical_connector: hdmi
+    category: video
+    direction: input
+    dx_mm: 86.0
+    dy_mm: 9.0
+    label: HDMI 2.0 In
+    max_bandwidth_gbps: 18.0
+    supported_cables:
+    - hdmi
+  - port_id: analog-breakout
+    face: rear
+    physical_connector: vga
+    category: video
     direction: bidirectional
-    dx_mm: 84.0
+    dx_mm: 25.5
     dy_mm: 27.0
-    label: Breakout (XLR Audio In/Out)
-    signal_level: line
-    balanced: true
+    label: Analog Breakout (Video/Audio/RS-422)
     supported_cables:
     - audio-xlr
+    - serial-rs422
+  - port_id: sdi-out-a
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 51.0
+    dy_mm: 27.0
+    label: 12G-SDI Out Ch A
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    supported_cables:
+    - sdi-12g
+    - sdi-3g
+  - port_id: sdi-out-b
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: output
+    dx_mm: 67.5
+    dy_mm: 27.0
+    label: 12G-SDI Out Ch B
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    supported_cables:
+    - sdi-12g
+    - sdi-3g
+  - port_id: sdi-in-a
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 84.0
+    dy_mm: 27.0
+    label: 12G-SDI In Ch A
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    supported_cables:
+    - sdi-12g
+    - sdi-3g
+  - port_id: sdi-in-b
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: input
+    dx_mm: 100.5
+    dy_mm: 27.0
+    label: 12G-SDI In Ch B
+    sdi_standard: 12g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 12.0
+    supported_cables:
+    - sdi-12g
+    - sdi-3g
 - slug: blackmagic-decklink-quad-2
   name: Blackmagic DeckLink Quad 2
   height: full-height
@@ -615,15 +594,27 @@ items:
   slot_width: 1
   lanes: 4
   pcie_gen: 2
+  power_watts: 10.0
   front_svg: assets/cards/blackmagic-decklink-mini-monitor-4k/front.svg
   rear_svg: assets/cards/blackmagic-decklink-mini-monitor-4k/rear.svg
   ports:
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: output
+    dx_mm: 21.5
+    dy_mm: 9.0
+    label: HDMI 2.0a Out
+    max_bandwidth_gbps: 18.0
+    supported_cables:
+    - hdmi
   - port_id: sdi-out
     face: rear
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 28.0
+    dx_mm: 43.5
     dy_mm: 9.0
     label: 6G-SDI Out
     sdi_standard: 6g-sdi
@@ -632,17 +623,6 @@ items:
     supported_cables:
     - sdi-12g
     - sdi-3g
-  - port_id: hdmi-out
-    face: rear
-    physical_connector: hdmi
-    category: video
-    direction: output
-    dx_mm: 54.0
-    dy_mm: 9.0
-    label: HDMI 2.0a Out
-    max_bandwidth_gbps: 18.0
-    supported_cables:
-    - hdmi
 - slug: blackmagic-decklink-mini-recorder-4k
   name: Blackmagic DeckLink Mini Recorder 4K
   height: low-profile
@@ -653,12 +633,23 @@ items:
   front_svg: assets/cards/blackmagic-decklink-mini-recorder-4k/front.svg
   rear_svg: assets/cards/blackmagic-decklink-mini-recorder-4k/rear.svg
   ports:
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: input
+    dx_mm: 21.5
+    dy_mm: 9.0
+    label: HDMI 2.0a In
+    max_bandwidth_gbps: 18.0
+    supported_cables:
+    - hdmi
   - port_id: sdi-in
     face: rear
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 28.0
+    dx_mm: 43.5
     dy_mm: 9.0
     label: 6G-SDI In
     sdi_standard: 6g-sdi
@@ -667,17 +658,6 @@ items:
     supported_cables:
     - sdi-12g
     - sdi-3g
-  - port_id: hdmi-in
-    face: rear
-    physical_connector: hdmi
-    category: video
-    direction: input
-    dx_mm: 54.0
-    dy_mm: 9.0
-    label: HDMI 2.0a In
-    max_bandwidth_gbps: 18.0
-    supported_cables:
-    - hdmi
 - slug: blackmagic-decklink-quad-hdmi-recorder
   name: Blackmagic DeckLink Quad HDMI Recorder
   height: full-height
@@ -693,7 +673,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 24.0
+    dx_mm: 21.5
     dy_mm: 9.0
     label: HDMI In 1
     max_bandwidth_gbps: 18.0
@@ -704,7 +684,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 48.0
+    dx_mm: 43.0
     dy_mm: 9.0
     label: HDMI In 2
     max_bandwidth_gbps: 18.0
@@ -715,7 +695,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 72.0
+    dx_mm: 64.5
     dy_mm: 9.0
     label: HDMI In 3
     max_bandwidth_gbps: 18.0
@@ -726,7 +706,7 @@ items:
     physical_connector: hdmi
     category: video
     direction: input
-    dx_mm: 96.0
+    dx_mm: 86.0
     dy_mm: 9.0
     label: HDMI In 4
     max_bandwidth_gbps: 18.0
@@ -816,12 +796,23 @@ items:
   front_svg: assets/cards/blackmagic-decklink-mini-monitor-hd/front.svg
   rear_svg: assets/cards/blackmagic-decklink-mini-monitor-hd/rear.svg
   ports:
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: output
+    dx_mm: 21.5
+    dy_mm: 9.0
+    label: HDMI 2.0 Out
+    max_bandwidth_gbps: 4.95
+    supported_cables:
+    - hdmi
   - port_id: sdi-out
     face: rear
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 28.0
+    dx_mm: 44.5
     dy_mm: 9.0
     label: 3G-SDI Out
     sdi_standard: 3g-sdi
@@ -829,17 +820,6 @@ items:
     max_bandwidth_gbps: 3.0
     supported_cables:
     - sdi-3g
-  - port_id: hdmi-out
-    face: rear
-    physical_connector: hdmi
-    category: video
-    direction: output
-    dx_mm: 54.0
-    dy_mm: 9.0
-    label: HDMI Out
-    max_bandwidth_gbps: 4.95
-    supported_cables:
-    - hdmi
 - slug: blackmagic-decklink-mini-recorder-hd
   name: Blackmagic DeckLink Mini Recorder HD
   height: low-profile
@@ -850,12 +830,23 @@ items:
   front_svg: assets/cards/blackmagic-decklink-mini-recorder-hd/front.svg
   rear_svg: assets/cards/blackmagic-decklink-mini-recorder-hd/rear.svg
   ports:
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: input
+    dx_mm: 19.5
+    dy_mm: 9.0
+    label: HDMI In
+    max_bandwidth_gbps: 4.95
+    supported_cables:
+    - hdmi
   - port_id: sdi-in
     face: rear
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 28.0
+    dx_mm: 42.5
     dy_mm: 9.0
     label: 3G-SDI In
     sdi_standard: 3g-sdi
@@ -863,17 +854,6 @@ items:
     max_bandwidth_gbps: 3.0
     supported_cables:
     - sdi-3g
-  - port_id: hdmi-in
-    face: rear
-    physical_connector: hdmi
-    category: video
-    direction: input
-    dx_mm: 54.0
-    dy_mm: 9.0
-    label: HDMI In
-    max_bandwidth_gbps: 4.95
-    supported_cables:
-    - hdmi
 - slug: blackmagic-decklink-ip-sdi-hd
   name: Blackmagic DeckLink IP/SDI HD
   height: full-height
@@ -884,79 +864,54 @@ items:
   front_svg: assets/cards/blackmagic-decklink-ip-sdi-hd/front.svg
   rear_svg: assets/cards/blackmagic-decklink-ip-sdi-hd/rear.svg
   ports:
+  - port_id: sdi-1
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: bidirectional
+    dx_mm: 23.0
+    dy_mm: 9.0
+    label: 3G-SDI In/Out 1
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
+  - port_id: sdi-2
+    face: rear
+    physical_connector: bnc
+    category: video
+    direction: bidirectional
+    dx_mm: 40.5
+    dy_mm: 9.0
+    label: 3G-SDI In/Out 2
+    sdi_standard: 3g-sdi
+    impedance_ohms: 75.0
+    max_bandwidth_gbps: 3.0
+    supported_cables:
+    - sdi-3g
   - port_id: ip-2110
     face: rear
     physical_connector: 10gbase-t
     category: data
     direction: bidirectional
-    dx_mm: 20.0
+    dx_mm: 60.5
     dy_mm: 9.0
-    label: SMPTE 2110 10G
+    rotation_deg: 180.0
+    label: 10G Ethernet
     max_speed_gbps: 10.0
     supported_cables:
     - cat6a-shielded
     - cat6a-utp
     av_protocol: smpte-2110
-  - port_id: sdi-in-1
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: input
-    dx_mm: 38.0
-    dy_mm: 9.0
-    label: 3G-SDI In 1
-    sdi_standard: 3g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 3.0
-    supported_cables:
-    - sdi-3g
-  - port_id: sdi-in-2
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: input
-    dx_mm: 56.0
-    dy_mm: 9.0
-    label: 3G-SDI In 2
-    sdi_standard: 3g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 3.0
-    supported_cables:
-    - sdi-3g
-  - port_id: sdi-out-1
+  - port_id: ref-out
     face: rear
     physical_connector: bnc
     category: video
     direction: output
-    dx_mm: 74.0
+    dx_mm: 80.0
     dy_mm: 9.0
-    label: 3G-SDI Out 1
-    sdi_standard: 3g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 3.0
-    supported_cables:
-    - sdi-3g
-  - port_id: sdi-out-2
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: output
-    dx_mm: 92.0
-    dy_mm: 9.0
-    label: 3G-SDI Out 2
-    sdi_standard: 3g-sdi
-    impedance_ohms: 75.0
-    max_bandwidth_gbps: 3.0
-    supported_cables:
-    - sdi-3g
-  - port_id: ref-in
-    face: rear
-    physical_connector: bnc
-    category: video
-    direction: input
-    dx_mm: 108.0
-    dy_mm: 9.0
-    label: Ref In
+    label: REF Out
     impedance_ohms: 75.0
     supported_cables:
     - sync-coax
@@ -976,9 +931,10 @@ items:
     physical_connector: 10gbase-t
     category: data
     direction: bidirectional
-    dx_mm: 44.0
+    dx_mm: 23.0
     dy_mm: 9.0
-    label: SMPTE 2110 10G
+    rotation_deg: 180.0
+    label: 10G Ethernet
     max_speed_gbps: 10.0
     supported_cables:
     - cat6a-shielded
@@ -1096,13 +1052,45 @@ items:
   front_svg: assets/cards/blackmagic-decklink-8k-pro-g2/front.svg
   rear_svg: assets/cards/blackmagic-decklink-8k-pro-g2/rear.svg
   ports:
+  - port_id: rs422
+    face: rear
+    physical_connector: db9
+    category: data
+    direction: bidirectional
+    dx_mm: 28.5
+    dy_mm: 9.0
+    label: RS-422 Deck Control
+    supported_cables:
+    - serial-rs422
+  - port_id: hdmi-out
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: output
+    dx_mm: 59.0
+    dy_mm: 9.0
+    label: HDMI 2.1 Out
+    max_bandwidth_gbps: 48.0
+    supported_cables:
+    - hdmi
+  - port_id: hdmi-in
+    face: rear
+    physical_connector: hdmi
+    category: video
+    direction: input
+    dx_mm: 80.5
+    dy_mm: 9.0
+    label: HDMI 2.1 In
+    max_bandwidth_gbps: 48.0
+    supported_cables:
+    - hdmi
   - port_id: sdi-1
     face: rear
     physical_connector: bnc
     category: video
     direction: bidirectional
-    dx_mm: 16.0
-    dy_mm: 9.0
+    dx_mm: 19.0
+    dy_mm: 27.0
     label: 12G-SDI 1
     sdi_standard: 12g-sdi
     impedance_ohms: 75.0
@@ -1115,8 +1103,8 @@ items:
     physical_connector: bnc
     category: video
     direction: bidirectional
-    dx_mm: 33.0
-    dy_mm: 9.0
+    dx_mm: 35.0
+    dy_mm: 27.0
     label: 12G-SDI 2
     sdi_standard: 12g-sdi
     impedance_ohms: 75.0
@@ -1129,8 +1117,8 @@ items:
     physical_connector: bnc
     category: video
     direction: bidirectional
-    dx_mm: 50.0
-    dy_mm: 9.0
+    dx_mm: 51.0
+    dy_mm: 27.0
     label: 12G-SDI 3
     sdi_standard: 12g-sdi
     impedance_ohms: 75.0
@@ -1144,7 +1132,7 @@ items:
     category: video
     direction: bidirectional
     dx_mm: 67.0
-    dy_mm: 9.0
+    dy_mm: 27.0
     label: 12G-SDI 4
     sdi_standard: 12g-sdi
     impedance_ohms: 75.0
@@ -1152,35 +1140,13 @@ items:
     supported_cables:
     - sdi-12g
     - sdi-3g
-  - port_id: hdmi-in
-    face: rear
-    physical_connector: hdmi
-    category: video
-    direction: input
-    dx_mm: 30.0
-    dy_mm: 27.0
-    label: HDMI 2.1 In
-    max_bandwidth_gbps: 48.0
-    supported_cables:
-    - hdmi
-  - port_id: hdmi-out
-    face: rear
-    physical_connector: hdmi
-    category: video
-    direction: output
-    dx_mm: 52.0
-    dy_mm: 27.0
-    label: HDMI 2.1 Out
-    max_bandwidth_gbps: 48.0
-    supported_cables:
-    - hdmi
   - port_id: ref-in
     face: rear
     physical_connector: bnc
     category: video
     direction: input
-    dx_mm: 86.0
-    dy_mm: 9.0
+    dx_mm: 86.5
+    dy_mm: 27.0
     label: Ref In
     impedance_ohms: 75.0
     supported_cables:
@@ -1201,7 +1167,7 @@ items:
     physical_connector: qsfp28
     category: data
     direction: bidirectional
-    dx_mm: 40.0
+    dx_mm: 28.0
     dy_mm: 9.0
     label: SMPTE 2110 100G 1
     max_speed_gbps: 100.0
@@ -1215,7 +1181,7 @@ items:
     physical_connector: qsfp28
     category: data
     direction: bidirectional
-    dx_mm: 78.0
+    dx_mm: 62.5
     dy_mm: 9.0
     label: SMPTE 2110 100G 2
     max_speed_gbps: 100.0
@@ -1232,76 +1198,39 @@ items:
   front_svg: assets/cards/blackmagic-intensity-pro-4k/front.svg
   rear_svg: assets/cards/blackmagic-intensity-pro-4k/rear.svg
   ports:
-  - port_id: hdmi-in
+  - port_id: analog-breakout
     face: rear
-    physical_connector: hdmi
+    physical_connector: vga
     category: video
-    direction: input
-    dx_mm: 20.0
+    direction: bidirectional
+    dx_mm: 30.0
     dy_mm: 9.0
-    label: HDMI In
-    max_bandwidth_gbps: 10.2
+    label: Analog Breakout (Video/Audio)
     supported_cables:
-    - hdmi
+    - audio-unbalanced
+    - coax
   - port_id: hdmi-out
     face: rear
     physical_connector: hdmi
     category: video
     direction: output
-    dx_mm: 38.0
+    dx_mm: 60.0
     dy_mm: 9.0
     label: HDMI Out
     max_bandwidth_gbps: 10.2
     supported_cables:
     - hdmi
-  - port_id: audio-in-l
+  - port_id: hdmi-in
     face: rear
-    physical_connector: rca
-    category: audio
+    physical_connector: hdmi
+    category: video
     direction: input
-    dx_mm: 56.0
+    dx_mm: 81.5
     dy_mm: 9.0
-    label: RCA Audio In L
-    signal_level: line
-    balanced: false
+    label: HDMI In
+    max_bandwidth_gbps: 10.2
     supported_cables:
-    - audio-unbalanced
-  - port_id: audio-in-r
-    face: rear
-    physical_connector: rca
-    category: audio
-    direction: input
-    dx_mm: 72.0
-    dy_mm: 9.0
-    label: RCA Audio In R
-    signal_level: line
-    balanced: false
-    supported_cables:
-    - audio-unbalanced
-  - port_id: audio-out-l
-    face: rear
-    physical_connector: rca
-    category: audio
-    direction: output
-    dx_mm: 88.0
-    dy_mm: 9.0
-    label: RCA Audio Out L
-    signal_level: line
-    balanced: false
-    supported_cables:
-    - audio-unbalanced
-  - port_id: audio-out-r
-    face: rear
-    physical_connector: rca
-    category: audio
-    direction: output
-    dx_mm: 104.0
-    dy_mm: 9.0
-    label: RCA Audio Out R
-    signal_level: line
-    balanced: false
-    supported_cables:
-    - audio-unbalanced
+    - hdmi
 - slug: blackmagic-decklink-micro-recorder
   name: Blackmagic DeckLink Micro Recorder
   form_factor: m.2

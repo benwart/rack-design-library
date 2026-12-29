@@ -27,8 +27,8 @@ ports:
   label: AC Power Input
   face: rear
   physical_connector: c14
-  dx_mm: 46.0
-  dy_mm: 22.23
+  dx_mm: 45.8
+  dy_mm: 22.6
   category: power
   direction: input
   rotation_deg: 90
@@ -39,8 +39,8 @@ ports:
   label: 10G Ethernet 1
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 76.0
-  dy_mm: 26.0
+  dx_mm: 74.8
+  dy_mm: 29.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -51,8 +51,8 @@ ports:
   label: 10G Ethernet 2
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 97.0
-  dy_mm: 26.0
+  dx_mm: 96.3
+  dy_mm: 29.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -63,8 +63,8 @@ ports:
   label: 10G Ethernet 3
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 118.0
-  dy_mm: 26.0
+  dx_mm: 117.8
+  dy_mm: 29.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -75,8 +75,8 @@ ports:
   label: 10G Ethernet 4
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 139.0
-  dy_mm: 26.0
+  dx_mm: 139.2
+  dy_mm: 29.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -87,8 +87,8 @@ ports:
   label: Ethernet via USB-C
   face: rear
   physical_connector: usb-c
-  dx_mm: 165.0
-  dy_mm: 28.0
+  dx_mm: 164.7
+  dy_mm: 34.9
   category: data
   direction: bidirectional
   supported_cables:
@@ -98,8 +98,8 @@ ports:
   label: HDMI Monitor Out
   face: rear
   physical_connector: hdmi
-  dx_mm: 190.0
-  dy_mm: 27.0
+  dx_mm: 189.0
+  dy_mm: 33.1
   category: video
   direction: output
   supported_cables:
@@ -116,12 +116,13 @@ drive_bay_arrays:
   media: ssd
   supported_interfaces:
   - sata
+  - nvme
   max_speed_gbps: 6.0
   bbox:
-    x_mm: 48.0
-    y_mm: 12.0
-    w_mm: 386.6
-    h_mm: 24.0
+    x_mm: 41.2
+    y_mm: 7.35
+    w_mm: 400.2
+    h_mm: 29.75
   slots:
   - bay: 1
     populated: false

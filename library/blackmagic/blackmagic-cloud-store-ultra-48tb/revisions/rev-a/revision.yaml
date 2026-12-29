@@ -1,6 +1,6 @@
 schema_version: 2.0.0
 rev_id: rev-a
-label: Rev A — 1U 48TB Flash + Dual 100G QSFP28 + Quad 10GbE
+label: Rev A — 1U 48TB Flash + Dual 100G QSFP28 + 1G Management
 part_numbers:
 - W-CLD-16
 notes: 1U rackmount 48TB NVMe flash network storage appliance with front USB-C, dual
@@ -28,7 +28,7 @@ ports:
   label: USB-C
   face: front
   physical_connector: usb-c
-  dx_mm: 42.0
+  dx_mm: 41.5
   dy_mm: 22.23
   category: data
   direction: bidirectional
@@ -40,7 +40,7 @@ ports:
   face: rear
   physical_connector: c14
   dx_mm: 48.0
-  dy_mm: 22.23
+  dy_mm: 16.8
   category: power
   direction: input
   supported_cables:
@@ -50,7 +50,7 @@ ports:
   face: rear
   physical_connector: c14
   dx_mm: 80.0
-  dy_mm: 22.23
+  dy_mm: 16.8
   category: power
   direction: input
   supported_cables:
@@ -59,8 +59,8 @@ ports:
   label: 1G Management
   face: rear
   physical_connector: rj45
-  dx_mm: 111.0
-  dy_mm: 26.0
+  dx_mm: 111.5
+  dy_mm: 29.0
   category: data
   direction: bidirectional
   supported_cables:
@@ -71,7 +71,7 @@ ports:
   face: rear
   physical_connector: qsfp28
   dx_mm: 138.0
-  dy_mm: 28.0
+  dy_mm: 31.5
   category: data
   direction: bidirectional
   supported_cables:
@@ -82,8 +82,8 @@ ports:
   label: 100G Ethernet 2
   face: rear
   physical_connector: qsfp28
-  dx_mm: 162.0
-  dy_mm: 28.0
+  dx_mm: 163.0
+  dy_mm: 31.5
   category: data
   direction: bidirectional
   supported_cables:
@@ -94,8 +94,8 @@ ports:
   label: SDI Monitor Out 1
   face: rear
   physical_connector: bnc
-  dx_mm: 190.0
-  dy_mm: 26.0
+  dx_mm: 190.5
+  dy_mm: 31.0
   category: video
   direction: output
   supported_cables:
@@ -107,8 +107,8 @@ ports:
   label: SDI Monitor Out 2
   face: rear
   physical_connector: bnc
-  dx_mm: 208.0
-  dy_mm: 26.0
+  dx_mm: 208.5
+  dy_mm: 31.0
   category: video
   direction: output
   supported_cables:
@@ -121,7 +121,7 @@ ports:
   face: rear
   physical_connector: hdmi
   dx_mm: 231.0
-  dy_mm: 28.0
+  dy_mm: 32.5
   category: video
   direction: output
   supported_cables:

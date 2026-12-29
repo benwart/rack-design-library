@@ -28,10 +28,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 44.0
-  dy_mm: 22.2
-  nx: 0.09117
-  ny: 0.49944
+  dx_mm: 41.8
+  dy_mm: 15.5
+  nx: 0.08661
+  ny: 0.34871
   exit_dir: out
   label: AC IN
   supported_cables:
@@ -42,10 +42,10 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 74.0
-  dy_mm: 28.0
-  nx: 0.15334
-  ny: 0.62992
+  dx_mm: 71.1
+  dy_mm: 35.4
+  nx: 0.14733
+  ny: 0.79640
   exit_dir: out
   label: USB-C
   supported_cables:
@@ -56,10 +56,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 96.0
-  dy_mm: 24.0
-  nx: 0.19892
-  ny: 0.53993
+  dx_mm: 92.9
+  dy_mm: 30.2
+  nx: 0.19250
+  ny: 0.67942
   exit_dir: out
   label: Ethernet PoE+
   supported_cables:
@@ -72,10 +72,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 113.0
-  dy_mm: 24.0
-  nx: 0.23415
-  ny: 0.53993
+  dx_mm: 110.3
+  dy_mm: 30.2
+  nx: 0.22855
+  ny: 0.67942
   exit_dir: out
   label: Ethernet Loop Through
   supported_cables:
@@ -87,10 +87,10 @@ ports:
   category: data
   role: console
   direction: input
-  dx_mm: 145.0
-  dy_mm: 24.0
-  nx: 0.30046
-  ny: 0.53993
+  dx_mm: 142.6
+  dy_mm: 30.4
+  nx: 0.29548
+  ny: 0.68391
   exit_dir: out
   label: RS-422 IN
   supported_cables:
@@ -101,10 +101,10 @@ ports:
   category: data
   role: console
   direction: output
-  dx_mm: 185.0
-  dy_mm: 24.0
-  nx: 0.38334
-  ny: 0.53993
+  dx_mm: 184.0
+  dy_mm: 30.4
+  nx: 0.38127
+  ny: 0.68391
   exit_dir: out
   label: RS-422 OUT
   supported_cables:

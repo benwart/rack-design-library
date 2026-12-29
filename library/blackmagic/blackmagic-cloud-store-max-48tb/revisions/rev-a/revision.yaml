@@ -28,8 +28,8 @@ ports:
   label: USB-C
   face: front
   physical_connector: usb-c
-  dx_mm: 39.0
-  dy_mm: 30.0
+  dx_mm: 37.7
+  dy_mm: 31.0
   category: data
   direction: bidirectional
   supported_cables:
@@ -39,8 +39,8 @@ ports:
   label: AC Power Input
   face: rear
   physical_connector: c14
-  dx_mm: 48.0
-  dy_mm: 22.23
+  dx_mm: 48.7
+  dy_mm: 16.2
   category: power
   direction: input
   supported_cables:
@@ -50,8 +50,8 @@ ports:
   label: +12V DC Power Input
   face: rear
   physical_connector: xlr-4
-  dx_mm: 82.0
-  dy_mm: 22.23
+  dx_mm: 82.2
+  dy_mm: 21.9
   category: power
   direction: input
   supported_cables:
@@ -61,8 +61,8 @@ ports:
   label: 100G Ethernet
   face: rear
   physical_connector: qsfp28
-  dx_mm: 111.0
-  dy_mm: 28.0
+  dx_mm: 111.2
+  dy_mm: 30.6
   category: data
   direction: bidirectional
   supported_cables:
@@ -73,8 +73,8 @@ ports:
   label: 10G Ethernet 1
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 139.0
-  dy_mm: 26.0
+  dx_mm: 138.2
+  dy_mm: 28.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -85,8 +85,8 @@ ports:
   label: 10G Ethernet 2
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 160.0
-  dy_mm: 26.0
+  dx_mm: 159.7
+  dy_mm: 28.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -97,8 +97,8 @@ ports:
   label: 10G Ethernet 3
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 181.0
-  dy_mm: 26.0
+  dx_mm: 181.3
+  dy_mm: 28.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -109,8 +109,8 @@ ports:
   label: 10G Ethernet 4
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 202.0
-  dy_mm: 26.0
+  dx_mm: 202.9
+  dy_mm: 28.4
   category: data
   direction: bidirectional
   supported_cables:
@@ -121,8 +121,8 @@ ports:
   label: SDI Monitor Out
   face: rear
   physical_connector: bnc
-  dx_mm: 228.0
-  dy_mm: 26.0
+  dx_mm: 227.5
+  dy_mm: 29.0
   category: video
   direction: output
   supported_cables:
@@ -134,8 +134,8 @@ ports:
   label: HDMI Monitor Out
   face: rear
   physical_connector: hdmi
-  dx_mm: 251.0
-  dy_mm: 28.0
+  dx_mm: 251.1
+  dy_mm: 32.1
   category: video
   direction: output
   supported_cables:

@@ -30,10 +30,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 147.0
-  dy_mm: 92.0
-  nx: 0.30460008
-  ny: 0.68991376
+  dx_mm: 146.8
+  dy_mm: 94.5
+  nx: 0.30418566
+  ny: 0.70866142
   exit_dir: out
   label: Monitor 2 6G-SDI In
   supported_cables:
@@ -47,10 +47,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 166.0
-  dy_mm: 92.0
-  nx: 0.34397016
-  ny: 0.68991376
+  dx_mm: 165.8
+  dy_mm: 94.5
+  nx: 0.34355574
+  ny: 0.70866142
   exit_dir: out
   label: Monitor 2 6G-SDI Loop
   supported_cables:
@@ -64,10 +64,10 @@ ports:
   category: data
   role: interface
   direction: input
-  dx_mm: 196.0
-  dy_mm: 92.0
-  nx: 0.40613344
-  ny: 0.68991376
+  dx_mm: 196.3
+  dy_mm: 94.5
+  nx: 0.40675508
+  ny: 0.70866142
   exit_dir: out
   label: Tally In
 - port_id: eth-in
@@ -76,10 +76,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 230.0
-  dy_mm: 92.0
-  nx: 0.47658516
-  ny: 0.68991376
+  dx_mm: 230.2
+  dy_mm: 94.5
+  nx: 0.47699959
+  ny: 0.70866142
   exit_dir: out
   label: Ethernet In
   supported_cables:
@@ -92,10 +92,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 252.0
-  dy_mm: 92.0
-  nx: 0.52217157
-  ny: 0.68991376
+  dx_mm: 252.1
+  dy_mm: 94.5
+  nx: 0.52237878
+  ny: 0.70866142
   exit_dir: out
   label: Ethernet Loop
   supported_cables:
@@ -108,10 +108,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 276.0
-  dy_mm: 92.0
-  nx: 0.5719022
-  ny: 0.68991376
+  dx_mm: 276.7
+  dy_mm: 94.5
+  nx: 0.57335267
+  ny: 0.70866142
   exit_dir: out
   label: USB 2.0 Config
   supported_cables:
@@ -122,10 +122,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 298.0
-  dy_mm: 92.0
-  nx: 0.6174886
-  ny: 0.68991376
+  dx_mm: 297.8
+  dy_mm: 94.5
+  nx: 0.61707418
+  ny: 0.70866142
   exit_dir: out
   label: +12V DC In
   supported_cables:
@@ -137,10 +137,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 317.0
-  dy_mm: 92.0
-  nx: 0.65685868
-  ny: 0.68991376
+  dx_mm: 317.2
+  dy_mm: 94.5
+  nx: 0.6572731
+  ny: 0.70866142
   exit_dir: out
   label: Monitor 1 6G-SDI In
   supported_cables:
@@ -154,10 +154,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 336.0
-  dy_mm: 92.0
-  nx: 0.69622876
-  ny: 0.68991376
+  dx_mm: 336.1
+  dy_mm: 94.5
+  nx: 0.69643597
+  ny: 0.70866142
   exit_dir: out
   label: Monitor 1 6G-SDI Loop
   supported_cables:

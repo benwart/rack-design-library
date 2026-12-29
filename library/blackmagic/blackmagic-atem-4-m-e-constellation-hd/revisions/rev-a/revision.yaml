@@ -6,8 +6,7 @@ part_numbers:
 - W-APS-27
 - SWATEMSCN2/4ME4/HD
 notes: 2U 4 M/E HD switcher with 40x 3G-SDI inputs, 24x 3G-SDI outputs, 4x multiview, MADI in/out, balanced
-  TRS audio in/out, dual AC power inputs, Ethernet control, RJ45 talkback/remote, USB-C, and front XLR-5
-  talkback.
+  TRS audio in/out, dual AC power inputs, Ethernet control, RJ45 talkback/remote, USB-C, and front XLR-5 talkback.
 u_height: 2
 is_full_depth: false
 depth_mm: 231.3
@@ -32,10 +31,10 @@ ports:
   category: audio
   role: interface
   direction: bidirectional
-  dx_mm: 44.0
-  dy_mm: 64.0
-  nx: 0.09117281
-  ny: 0.71991001
+  dx_mm: 45.8
+  dy_mm: 68.5
+  nx: 0.09490261
+  ny: 0.77052868
   exit_dir: out
   label: Talkback (XLR-5)
   supported_cables:
@@ -46,10 +45,10 @@ ports:
   category: power
   role: interface
   direction: input
-  dx_mm: 42.0
-  dy_mm: 27.0
-  nx: 0.0870286
-  ny: 0.30371204
+  dx_mm: 50.5
+  dy_mm: 24.0
+  nx: 0.10464153
+  ny: 0.26996625
   exit_dir: out
   label: AC Power Input 1
   supported_cables:
@@ -60,10 +59,10 @@ ports:
   category: power
   role: interface
   direction: input
-  dx_mm: 42.0
-  dy_mm: 62.0
-  nx: 0.0870286
-  ny: 0.69741282
+  dx_mm: 50.5
+  dy_mm: 63.0
+  nx: 0.10464153
+  ny: 0.70866142
   exit_dir: out
   label: AC Power Input 2
   supported_cables:
@@ -74,10 +73,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 72.0
-  dy_mm: 16.0
-  nx: 0.14919188
-  ny: 0.1799775
+  dx_mm: 80.5
+  dy_mm: 19.0
+  nx: 0.16680481
+  ny: 0.21372328
   exit_dir: out
   label: MADI Audio Out 1
   supported_cables:
@@ -88,10 +87,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 92.0
-  dy_mm: 16.0
-  nx: 0.19063407
-  ny: 0.1799775
+  dx_mm: 101.0
+  dy_mm: 19.0
+  nx: 0.20928305
+  ny: 0.21372328
   exit_dir: out
   label: MADI Audio Out 2
   supported_cables:
@@ -102,10 +101,10 @@ ports:
   category: audio
   role: interface
   direction: bidirectional
-  dx_mm: 72.0
-  dy_mm: 35.0
-  nx: 0.14919188
-  ny: 0.39370079
+  dx_mm: 80.5
+  dy_mm: 38.0
+  nx: 0.16680481
+  ny: 0.42744657
   exit_dir: out
   label: Talkback (RJ45)
   supported_cables:
@@ -116,10 +115,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 92.0
-  dy_mm: 35.0
-  nx: 0.19063407
-  ny: 0.39370079
+  dx_mm: 101.0
+  dy_mm: 38.0
+  nx: 0.20928305
+  ny: 0.42744657
   exit_dir: out
   label: MADI Audio In
   supported_cables:
@@ -130,10 +129,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 72.0
-  dy_mm: 54.0
-  nx: 0.14919188
-  ny: 0.60742407
+  dx_mm: 80.5
+  dy_mm: 55.5
+  nx: 0.16680481
+  ny: 0.62429696
   exit_dir: out
   label: Ethernet Control
   supported_cables:
@@ -144,12 +143,12 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 92.0
-  dy_mm: 54.0
-  nx: 0.19063407
-  ny: 0.60742407
+  dx_mm: 101.0
+  dy_mm: 55.5
+  nx: 0.20928305
+  ny: 0.62429696
   exit_dir: out
-  label: Remote Control (RJ45)
+  label: Remote Control (RS-422)
   supported_cables:
   - cat6
 - port_id: usb-c
@@ -158,10 +157,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 72.0
-  dy_mm: 73.0
-  nx: 0.14919188
-  ny: 0.82114736
+  dx_mm: 80.5
+  dy_mm: 77.5
+  nx: 0.16680481
+  ny: 0.87176603
   exit_dir: out
   label: USB-C Webcam / Control
   supported_cables:
@@ -172,9 +171,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 92.0
+  dx_mm: 101.0
   dy_mm: 73.0
-  nx: 0.19063407
+  nx: 0.20928305
   ny: 0.82114736
   exit_dir: out
   label: Reference In
@@ -186,10 +185,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 114.0
-  dy_mm: 16.0
-  nx: 0.23622047
-  ny: 0.1799775
+  dx_mm: 123.5
+  dy_mm: 19.0
+  nx: 0.25590551
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 1
   supported_cables:
@@ -200,10 +199,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 114.0
-  dy_mm: 35.0
-  nx: 0.23622047
-  ny: 0.39370079
+  dx_mm: 123.5
+  dy_mm: 37.0
+  nx: 0.25590551
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 2
   supported_cables:
@@ -214,10 +213,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 114.0
-  dy_mm: 54.0
-  nx: 0.23622047
-  ny: 0.60742407
+  dx_mm: 123.5
+  dy_mm: 55.0
+  nx: 0.25590551
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 3
   supported_cables:
@@ -228,9 +227,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 114.0
+  dx_mm: 123.5
   dy_mm: 73.0
-  nx: 0.23622047
+  nx: 0.25590551
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 4
@@ -242,10 +241,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 131.5
-  dy_mm: 16.0
-  nx: 0.27248239
-  ny: 0.1799775
+  dx_mm: 141.3
+  dy_mm: 19.0
+  nx: 0.29278906
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 5
   supported_cables:
@@ -256,10 +255,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 131.5
-  dy_mm: 35.0
-  nx: 0.27248239
-  ny: 0.39370079
+  dx_mm: 141.3
+  dy_mm: 37.0
+  nx: 0.29278906
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 6
   supported_cables:
@@ -270,10 +269,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 131.5
-  dy_mm: 54.0
-  nx: 0.27248239
-  ny: 0.60742407
+  dx_mm: 141.3
+  dy_mm: 55.0
+  nx: 0.29278906
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 7
   supported_cables:
@@ -284,9 +283,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 131.5
+  dx_mm: 141.3
   dy_mm: 73.0
-  nx: 0.27248239
+  nx: 0.29278906
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 8
@@ -298,10 +297,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 149.0
-  dy_mm: 16.0
-  nx: 0.3087443
-  ny: 0.1799775
+  dx_mm: 159.1
+  dy_mm: 19.0
+  nx: 0.32967261
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 9
   supported_cables:
@@ -312,10 +311,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 149.0
-  dy_mm: 35.0
-  nx: 0.3087443
-  ny: 0.39370079
+  dx_mm: 159.1
+  dy_mm: 37.0
+  nx: 0.32967261
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 10
   supported_cables:
@@ -326,10 +325,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 149.0
-  dy_mm: 54.0
-  nx: 0.3087443
-  ny: 0.60742407
+  dx_mm: 159.1
+  dy_mm: 55.0
+  nx: 0.32967261
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 11
   supported_cables:
@@ -340,9 +339,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 149.0
+  dx_mm: 159.1
   dy_mm: 73.0
-  nx: 0.3087443
+  nx: 0.32967261
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 12
@@ -354,10 +353,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 166.5
-  dy_mm: 16.0
-  nx: 0.34500622
-  ny: 0.1799775
+  dx_mm: 176.9
+  dy_mm: 19.0
+  nx: 0.36655615
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 13
   supported_cables:
@@ -368,10 +367,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 166.5
-  dy_mm: 35.0
-  nx: 0.34500622
-  ny: 0.39370079
+  dx_mm: 176.9
+  dy_mm: 37.0
+  nx: 0.36655615
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 14
   supported_cables:
@@ -382,10 +381,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 166.5
-  dy_mm: 54.0
-  nx: 0.34500622
-  ny: 0.60742407
+  dx_mm: 176.9
+  dy_mm: 55.0
+  nx: 0.36655615
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 15
   supported_cables:
@@ -396,9 +395,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 166.5
+  dx_mm: 176.9
   dy_mm: 73.0
-  nx: 0.34500622
+  nx: 0.36655615
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 16
@@ -410,10 +409,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 184.0
-  dy_mm: 16.0
-  nx: 0.38126813
-  ny: 0.1799775
+  dx_mm: 194.7
+  dy_mm: 19.0
+  nx: 0.4034397
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 17
   supported_cables:
@@ -424,10 +423,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 184.0
-  dy_mm: 35.0
-  nx: 0.38126813
-  ny: 0.39370079
+  dx_mm: 194.7
+  dy_mm: 37.0
+  nx: 0.4034397
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 18
   supported_cables:
@@ -438,10 +437,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 184.0
-  dy_mm: 54.0
-  nx: 0.38126813
-  ny: 0.60742407
+  dx_mm: 194.7
+  dy_mm: 55.0
+  nx: 0.4034397
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 19
   supported_cables:
@@ -452,9 +451,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 184.0
+  dx_mm: 194.7
   dy_mm: 73.0
-  nx: 0.38126813
+  nx: 0.4034397
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 20
@@ -466,10 +465,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 201.5
-  dy_mm: 16.0
-  nx: 0.41753005
-  ny: 0.1799775
+  dx_mm: 212.5
+  dy_mm: 19.0
+  nx: 0.44032325
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 21
   supported_cables:
@@ -480,10 +479,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 201.5
-  dy_mm: 35.0
-  nx: 0.41753005
-  ny: 0.39370079
+  dx_mm: 212.5
+  dy_mm: 37.0
+  nx: 0.44032325
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 22
   supported_cables:
@@ -494,10 +493,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 201.5
-  dy_mm: 54.0
-  nx: 0.41753005
-  ny: 0.60742407
+  dx_mm: 212.5
+  dy_mm: 55.0
+  nx: 0.44032325
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 23
   supported_cables:
@@ -508,9 +507,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 201.5
+  dx_mm: 212.5
   dy_mm: 73.0
-  nx: 0.41753005
+  nx: 0.44032325
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 24
@@ -522,10 +521,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 219.0
-  dy_mm: 16.0
-  nx: 0.45379196
-  ny: 0.1799775
+  dx_mm: 230.3
+  dy_mm: 19.0
+  nx: 0.4772068
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 25
   supported_cables:
@@ -536,10 +535,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 219.0
-  dy_mm: 35.0
-  nx: 0.45379196
-  ny: 0.39370079
+  dx_mm: 230.3
+  dy_mm: 37.0
+  nx: 0.4772068
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 26
   supported_cables:
@@ -550,10 +549,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 219.0
-  dy_mm: 54.0
-  nx: 0.45379196
-  ny: 0.60742407
+  dx_mm: 230.3
+  dy_mm: 55.0
+  nx: 0.4772068
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 27
   supported_cables:
@@ -564,9 +563,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 219.0
+  dx_mm: 230.3
   dy_mm: 73.0
-  nx: 0.45379196
+  nx: 0.4772068
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 28
@@ -578,10 +577,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 236.5
-  dy_mm: 16.0
-  nx: 0.49005387
-  ny: 0.1799775
+  dx_mm: 248.1
+  dy_mm: 19.0
+  nx: 0.51409034
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 29
   supported_cables:
@@ -592,10 +591,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 236.5
-  dy_mm: 35.0
-  nx: 0.49005387
-  ny: 0.39370079
+  dx_mm: 248.1
+  dy_mm: 37.0
+  nx: 0.51409034
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 30
   supported_cables:
@@ -606,10 +605,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 236.5
-  dy_mm: 54.0
-  nx: 0.49005387
-  ny: 0.60742407
+  dx_mm: 248.1
+  dy_mm: 55.0
+  nx: 0.51409034
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 31
   supported_cables:
@@ -620,9 +619,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 236.5
+  dx_mm: 248.1
   dy_mm: 73.0
-  nx: 0.49005387
+  nx: 0.51409034
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 32
@@ -634,10 +633,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 254.0
-  dy_mm: 16.0
-  nx: 0.52631579
-  ny: 0.1799775
+  dx_mm: 265.9
+  dy_mm: 19.0
+  nx: 0.55097389
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 33
   supported_cables:
@@ -648,10 +647,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 254.0
-  dy_mm: 35.0
-  nx: 0.52631579
-  ny: 0.39370079
+  dx_mm: 265.9
+  dy_mm: 37.0
+  nx: 0.55097389
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 34
   supported_cables:
@@ -662,10 +661,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 254.0
-  dy_mm: 54.0
-  nx: 0.52631579
-  ny: 0.60742407
+  dx_mm: 265.9
+  dy_mm: 55.0
+  nx: 0.55097389
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 35
   supported_cables:
@@ -676,9 +675,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 254.0
+  dx_mm: 265.9
   dy_mm: 73.0
-  nx: 0.52631579
+  nx: 0.55097389
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 36
@@ -690,10 +689,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 271.5
-  dy_mm: 16.0
-  nx: 0.5625777
-  ny: 0.1799775
+  dx_mm: 283.7
+  dy_mm: 19.0
+  nx: 0.58785744
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI In 37
   supported_cables:
@@ -704,10 +703,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 271.5
-  dy_mm: 35.0
-  nx: 0.5625777
-  ny: 0.39370079
+  dx_mm: 283.7
+  dy_mm: 37.0
+  nx: 0.58785744
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI In 38
   supported_cables:
@@ -718,10 +717,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 271.5
-  dy_mm: 54.0
-  nx: 0.5625777
-  ny: 0.60742407
+  dx_mm: 283.7
+  dy_mm: 55.0
+  nx: 0.58785744
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI In 39
   supported_cables:
@@ -732,9 +731,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 271.5
+  dx_mm: 283.7
   dy_mm: 73.0
-  nx: 0.5625777
+  nx: 0.58785744
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI In 40
@@ -746,10 +745,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 294.0
-  dy_mm: 16.0
-  nx: 0.60920017
-  ny: 0.1799775
+  dx_mm: 306.5
+  dy_mm: 19.0
+  nx: 0.63510153
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Out 1
   supported_cables:
@@ -760,10 +759,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 294.0
-  dy_mm: 35.0
-  nx: 0.60920017
-  ny: 0.39370079
+  dx_mm: 306.5
+  dy_mm: 37.0
+  nx: 0.63510153
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Out 2
   supported_cables:
@@ -774,10 +773,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 294.0
-  dy_mm: 54.0
-  nx: 0.60920017
-  ny: 0.60742407
+  dx_mm: 306.5
+  dy_mm: 55.0
+  nx: 0.63510153
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Out 3
   supported_cables:
@@ -788,9 +787,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 294.0
+  dx_mm: 306.5
   dy_mm: 73.0
-  nx: 0.60920017
+  nx: 0.63510153
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Out 4
@@ -802,10 +801,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 311.5
-  dy_mm: 16.0
-  nx: 0.64546208
-  ny: 0.1799775
+  dx_mm: 324.3
+  dy_mm: 19.0
+  nx: 0.67198508
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Out 5
   supported_cables:
@@ -816,10 +815,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 311.5
-  dy_mm: 35.0
-  nx: 0.64546208
-  ny: 0.39370079
+  dx_mm: 324.3
+  dy_mm: 37.0
+  nx: 0.67198508
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Out 6
   supported_cables:
@@ -830,10 +829,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 311.5
-  dy_mm: 54.0
-  nx: 0.64546208
-  ny: 0.60742407
+  dx_mm: 324.3
+  dy_mm: 55.0
+  nx: 0.67198508
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Out 7
   supported_cables:
@@ -844,9 +843,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 311.5
+  dx_mm: 324.3
   dy_mm: 73.0
-  nx: 0.64546208
+  nx: 0.67198508
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Out 8
@@ -858,10 +857,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 329.0
-  dy_mm: 16.0
-  nx: 0.681724
-  ny: 0.1799775
+  dx_mm: 342.1
+  dy_mm: 19.0
+  nx: 0.70886863
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Out 9
   supported_cables:
@@ -872,10 +871,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 329.0
-  dy_mm: 35.0
-  nx: 0.681724
-  ny: 0.39370079
+  dx_mm: 342.1
+  dy_mm: 37.0
+  nx: 0.70886863
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Out 10
   supported_cables:
@@ -886,10 +885,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 329.0
-  dy_mm: 54.0
-  nx: 0.681724
-  ny: 0.60742407
+  dx_mm: 342.1
+  dy_mm: 55.0
+  nx: 0.70886863
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Out 11
   supported_cables:
@@ -900,9 +899,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 329.0
+  dx_mm: 342.1
   dy_mm: 73.0
-  nx: 0.681724
+  nx: 0.70886863
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Out 12
@@ -914,10 +913,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 346.5
-  dy_mm: 16.0
-  nx: 0.71798591
-  ny: 0.1799775
+  dx_mm: 359.9
+  dy_mm: 19.0
+  nx: 0.74575218
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Out 13
   supported_cables:
@@ -928,10 +927,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 346.5
-  dy_mm: 35.0
-  nx: 0.71798591
-  ny: 0.39370079
+  dx_mm: 359.9
+  dy_mm: 37.0
+  nx: 0.74575218
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Out 14
   supported_cables:
@@ -942,10 +941,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 346.5
-  dy_mm: 54.0
-  nx: 0.71798591
-  ny: 0.60742407
+  dx_mm: 359.9
+  dy_mm: 55.0
+  nx: 0.74575218
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Out 15
   supported_cables:
@@ -956,9 +955,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 346.5
+  dx_mm: 359.9
   dy_mm: 73.0
-  nx: 0.71798591
+  nx: 0.74575218
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Out 16
@@ -970,10 +969,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 364.0
-  dy_mm: 16.0
-  nx: 0.75424782
-  ny: 0.1799775
+  dx_mm: 377.7
+  dy_mm: 19.0
+  nx: 0.78263572
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Out 17
   supported_cables:
@@ -984,10 +983,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 364.0
-  dy_mm: 35.0
-  nx: 0.75424782
-  ny: 0.39370079
+  dx_mm: 377.7
+  dy_mm: 37.0
+  nx: 0.78263572
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Out 18
   supported_cables:
@@ -998,10 +997,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 364.0
-  dy_mm: 54.0
-  nx: 0.75424782
-  ny: 0.60742407
+  dx_mm: 377.7
+  dy_mm: 55.0
+  nx: 0.78263572
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Out 19
   supported_cables:
@@ -1012,9 +1011,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 364.0
+  dx_mm: 377.7
   dy_mm: 73.0
-  nx: 0.75424782
+  nx: 0.78263572
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Out 20
@@ -1026,10 +1025,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 381.5
-  dy_mm: 16.0
-  nx: 0.79050974
-  ny: 0.1799775
+  dx_mm: 395.5
+  dy_mm: 19.0
+  nx: 0.81951927
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Out 21
   supported_cables:
@@ -1040,10 +1039,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 381.5
-  dy_mm: 35.0
-  nx: 0.79050974
-  ny: 0.39370079
+  dx_mm: 395.5
+  dy_mm: 37.0
+  nx: 0.81951927
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Out 22
   supported_cables:
@@ -1054,10 +1053,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 381.5
-  dy_mm: 54.0
-  nx: 0.79050974
-  ny: 0.60742407
+  dx_mm: 395.5
+  dy_mm: 55.0
+  nx: 0.81951927
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Out 23
   supported_cables:
@@ -1068,9 +1067,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 381.5
+  dx_mm: 395.5
   dy_mm: 73.0
-  nx: 0.79050974
+  nx: 0.81951927
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Out 24
@@ -1082,10 +1081,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 404.0
-  dy_mm: 16.0
-  nx: 0.8371322
-  ny: 0.1799775
+  dx_mm: 417.5
+  dy_mm: 19.0
+  nx: 0.86510568
+  ny: 0.21372328
   exit_dir: out
   label: 3G-SDI Multi View 1
   supported_cables:
@@ -1096,10 +1095,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 404.0
-  dy_mm: 35.0
-  nx: 0.8371322
-  ny: 0.39370079
+  dx_mm: 417.5
+  dy_mm: 37.0
+  nx: 0.86510568
+  ny: 0.41619798
   exit_dir: out
   label: 3G-SDI Multi View 2
   supported_cables:
@@ -1110,10 +1109,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 404.0
-  dy_mm: 54.0
-  nx: 0.8371322
-  ny: 0.60742407
+  dx_mm: 417.5
+  dy_mm: 55.0
+  nx: 0.86510568
+  ny: 0.61867267
   exit_dir: out
   label: 3G-SDI Multi View 3
   supported_cables:
@@ -1124,9 +1123,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 404.0
+  dx_mm: 417.5
   dy_mm: 73.0
-  nx: 0.8371322
+  nx: 0.86510568
   ny: 0.82114736
   exit_dir: out
   label: 3G-SDI Multi View 4
@@ -1138,10 +1137,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 432.0
-  dy_mm: 16.0
-  nx: 0.89515126
-  ny: 0.1799775
+  dx_mm: 441.5
+  dy_mm: 19.0
+  nx: 0.9148363
+  ny: 0.21372328
   exit_dir: out
   label: Analog Audio In Ch 1
   supported_cables:
@@ -1153,10 +1152,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 432.0
-  dy_mm: 35.0
-  nx: 0.89515126
-  ny: 0.39370079
+  dx_mm: 441.5
+  dy_mm: 37.0
+  nx: 0.9148363
+  ny: 0.41619798
   exit_dir: out
   label: Analog Audio In Ch 2
   supported_cables:
@@ -1168,10 +1167,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 432.0
-  dy_mm: 54.0
-  nx: 0.89515126
-  ny: 0.60742407
+  dx_mm: 441.5
+  dy_mm: 55.0
+  nx: 0.9148363
+  ny: 0.61867267
   exit_dir: out
   label: Analog Audio Out Ch 1
   supported_cables:
@@ -1183,9 +1182,9 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 432.0
+  dx_mm: 441.5
   dy_mm: 73.0
-  nx: 0.89515126
+  nx: 0.9148363
   ny: 0.82114736
   exit_dir: out
   label: Analog Audio Out Ch 2

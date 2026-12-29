@@ -30,10 +30,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 48.0
-  dy_mm: 54.0
-  nx: 0.09946
-  ny: 0.60742
+  dx_mm: 47.0
+  dy_mm: 63.0
+  nx: 0.09739
+  ny: 0.70866
   exit_dir: out
   label: XLR Mic In
   supported_cables:
@@ -46,10 +46,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 104.0
-  dy_mm: 54.0
-  nx: 0.2155
-  ny: 0.60742
+  dx_mm: 103.5
+  dy_mm: 63.0
+  nx: 0.21446
+  ny: 0.70866
   exit_dir: out
   label: Headphones
   supported_cables:
@@ -60,10 +60,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 46.0
-  dy_mm: 24.0
-  nx: 0.09532
-  ny: 0.26997
+  dx_mm: 51.0
+  dy_mm: 19.0
+  nx: 0.10568
+  ny: 0.21372
   exit_dir: out
   label: AC IN 1
   supported_cables:
@@ -74,10 +74,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 46.0
-  dy_mm: 64.0
-  nx: 0.09532
-  ny: 0.71991
+  dx_mm: 51.0
+  dy_mm: 61.0
+  nx: 0.10568
+  ny: 0.68616
   exit_dir: out
   label: AC IN 2
   supported_cables:
@@ -88,10 +88,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 78.0
-  dy_mm: 53.0
-  nx: 0.16162
-  ny: 0.59618
+  dx_mm: 80.0
+  dy_mm: 47.0
+  nx: 0.16577
+  ny: 0.52868
   exit_dir: out
   label: REF IN
   supported_cables:
@@ -103,10 +103,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 78.0
-  dy_mm: 73.0
-  nx: 0.16162
-  ny: 0.82115
+  dx_mm: 80.0
+  dy_mm: 67.5
+  nx: 0.16577
+  ny: 0.75928
   exit_dir: out
   label: REF OUT
   supported_cables:
@@ -118,10 +118,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 114.0
-  dy_mm: 54.0
-  nx: 0.23622
-  ny: 0.60742
+  dx_mm: 125.0
+  dy_mm: 51.0
+  nx: 0.25901
+  ny: 0.57368
   exit_dir: out
   label: PCIe External
   supported_cables:
@@ -132,10 +132,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 102.0
-  dy_mm: 73.0
-  nx: 0.21136
-  ny: 0.82115
+  dx_mm: 103.5
+  dy_mm: 72.5
+  nx: 0.21446
+  ny: 0.81552
   exit_dir: out
   label: 'Thunderbolt 3 #1'
   supported_cables:
@@ -147,10 +147,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 124.0
-  dy_mm: 73.0
-  nx: 0.25694
-  ny: 0.82115
+  dx_mm: 127.0
+  dy_mm: 72.5
+  nx: 0.26316
+  ny: 0.81552
   exit_dir: out
   label: 'Thunderbolt 3 #2'
   supported_cables:
@@ -162,10 +162,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 144.0
-  dy_mm: 24.0
-  nx: 0.29838
-  ny: 0.26997
+  dx_mm: 149.5
+  dy_mm: 16.5
+  nx: 0.30978
+  ny: 0.1856
   exit_dir: out
   label: HDMI 2.0 Out
   supported_cables:
@@ -176,10 +176,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 144.0
-  dy_mm: 42.0
-  nx: 0.29838
-  ny: 0.47244
+  dx_mm: 149.5
+  dy_mm: 35.5
+  nx: 0.30978
+  ny: 0.39933
   exit_dir: out
   label: HDMI 2.0 In
   supported_cables:
@@ -190,10 +190,10 @@ ports:
   category: video
   role: interface
   direction: bidirectional
-  dx_mm: 144.0
-  dy_mm: 58.0
-  nx: 0.29838
-  ny: 0.65242
+  dx_mm: 149.5
+  dy_mm: 52.0
+  nx: 0.30978
+  ny: 0.58493
   exit_dir: out
   label: Optical B Out/In
   supported_cables:
@@ -204,10 +204,10 @@ ports:
   category: video
   role: interface
   direction: bidirectional
-  dx_mm: 144.0
-  dy_mm: 74.0
-  nx: 0.29838
-  ny: 0.8324
+  dx_mm: 149.5
+  dy_mm: 71.0
+  nx: 0.30978
+  ny: 0.79865
   exit_dir: out
   label: Optical A Out/In
   supported_cables:
@@ -218,10 +218,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 166.0
-  dy_mm: 20.0
-  nx: 0.34397
-  ny: 0.22497
+  dx_mm: 169.0
+  dy_mm: 12.5
+  nx: 0.35019
+  ny: 0.14061
   exit_dir: out
   label: NTSC/PAL Out
   supported_cables:
@@ -233,10 +233,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 166.0
-  dy_mm: 37.5
-  nx: 0.34397
-  ny: 0.42182
+  dx_mm: 169.0
+  dy_mm: 32.0
+  nx: 0.35019
+  ny: 0.35996
   exit_dir: out
   label: NTSC/PAL In
   supported_cables:
@@ -248,10 +248,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 183.0
-  dy_mm: 20.0
-  nx: 0.3792
-  ny: 0.22497
+  dx_mm: 187.0
+  dy_mm: 12.5
+  nx: 0.38748
+  ny: 0.14061
   exit_dir: out
   label: Y Out
   supported_cables:
@@ -263,10 +263,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 183.0
-  dy_mm: 37.5
-  nx: 0.3792
-  ny: 0.42182
+  dx_mm: 187.0
+  dy_mm: 32.0
+  nx: 0.38748
+  ny: 0.35996
   exit_dir: out
   label: Y In
   supported_cables:
@@ -278,10 +278,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 200.0
-  dy_mm: 20.0
-  nx: 0.41442
-  ny: 0.22497
+  dx_mm: 205.0
+  dy_mm: 12.5
+  nx: 0.42478
+  ny: 0.14061
   exit_dir: out
   label: B-Y Out
   supported_cables:
@@ -293,10 +293,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 200.0
-  dy_mm: 37.5
-  nx: 0.41442
-  ny: 0.42182
+  dx_mm: 205.0
+  dy_mm: 32.0
+  nx: 0.42478
+  ny: 0.35996
   exit_dir: out
   label: B-Y In
   supported_cables:
@@ -308,10 +308,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 217.0
-  dy_mm: 20.0
-  nx: 0.44965
-  ny: 0.22497
+  dx_mm: 223.0
+  dy_mm: 12.5
+  nx: 0.46208
+  ny: 0.14061
   exit_dir: out
   label: R-Y Out
   supported_cables:
@@ -323,10 +323,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 217.0
-  dy_mm: 37.5
-  nx: 0.44965
-  ny: 0.42182
+  dx_mm: 223.0
+  dy_mm: 32.0
+  nx: 0.46208
+  ny: 0.35996
   exit_dir: out
   label: R-Y In
   supported_cables:
@@ -338,10 +338,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 234.0
-  dy_mm: 20.0
-  nx: 0.48487
-  ny: 0.22497
+  dx_mm: 240.5
+  dy_mm: 12.5
+  nx: 0.49834
+  ny: 0.14061
   exit_dir: out
   label: AES/EBU Out
   supported_cables:
@@ -353,10 +353,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 234.0
-  dy_mm: 37.5
-  nx: 0.48487
-  ny: 0.42182
+  dx_mm: 240.5
+  dy_mm: 32.0
+  nx: 0.49834
+  ny: 0.35996
   exit_dir: out
   label: AES/EBU In
   supported_cables:
@@ -368,10 +368,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 166.0
-  dy_mm: 56.0
-  nx: 0.34397
-  ny: 0.62992
+  dx_mm: 169.0
+  dy_mm: 52.0
+  nx: 0.35019
+  ny: 0.58493
   exit_dir: out
   label: SDI In A
   supported_cables:
@@ -384,10 +384,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 166.0
-  dy_mm: 73.5
-  nx: 0.34397
-  ny: 0.82677
+  dx_mm: 169.0
+  dy_mm: 72.0
+  nx: 0.35019
+  ny: 0.8099
   exit_dir: out
   label: SDI Loop A
   supported_cables:
@@ -400,10 +400,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 183.0
-  dy_mm: 56.0
-  nx: 0.3792
-  ny: 0.62992
+  dx_mm: 187.0
+  dy_mm: 52.0
+  nx: 0.38748
+  ny: 0.58493
   exit_dir: out
   label: SDI In B
   supported_cables:
@@ -416,10 +416,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 183.0
-  dy_mm: 73.5
-  nx: 0.3792
-  ny: 0.82677
+  dx_mm: 187.0
+  dy_mm: 72.0
+  nx: 0.38748
+  ny: 0.8099
   exit_dir: out
   label: SDI Loop B
   supported_cables:
@@ -432,10 +432,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 200.0
-  dy_mm: 56.0
-  nx: 0.41442
-  ny: 0.62992
+  dx_mm: 205.0
+  dy_mm: 52.0
+  nx: 0.42478
+  ny: 0.58493
   exit_dir: out
   label: SDI In C
   supported_cables:
@@ -448,10 +448,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 200.0
-  dy_mm: 73.5
-  nx: 0.41442
-  ny: 0.82677
+  dx_mm: 205.0
+  dy_mm: 72.0
+  nx: 0.42478
+  ny: 0.8099
   exit_dir: out
   label: SDI Loop C
   supported_cables:
@@ -464,10 +464,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 217.0
-  dy_mm: 56.0
-  nx: 0.44965
-  ny: 0.62992
+  dx_mm: 223.0
+  dy_mm: 52.0
+  nx: 0.46208
+  ny: 0.58493
   exit_dir: out
   label: SDI In D
   supported_cables:
@@ -480,10 +480,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 217.0
-  dy_mm: 73.5
-  nx: 0.44965
-  ny: 0.82677
+  dx_mm: 223.0
+  dy_mm: 72.0
+  nx: 0.46208
+  ny: 0.8099
   exit_dir: out
   label: SDI Loop D
   supported_cables:
@@ -496,10 +496,10 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 276.5
-  dy_mm: 20.0
-  nx: 0.57294
-  ny: 0.22497
+  dx_mm: 273.0
+  dy_mm: 14.5
+  nx: 0.56569
+  ny: 0.1631
   exit_dir: out
   label: Remote 1 RS-422
   supported_cables:
@@ -510,10 +510,10 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 276.5
-  dy_mm: 37.5
-  nx: 0.57294
-  ny: 0.42182
+  dx_mm: 273.0
+  dy_mm: 34.0
+  nx: 0.56569
+  ny: 0.38245
   exit_dir: out
   label: Remote 2 RS-422
   supported_cables:
@@ -524,10 +524,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 251.0
-  dy_mm: 56.0
-  nx: 0.5201
-  ny: 0.62992
+  dx_mm: 240.5
+  dy_mm: 52.0
+  nx: 0.49834
+  ny: 0.58493
   exit_dir: out
   label: 'SDI Out A #1'
   supported_cables:
@@ -540,10 +540,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 251.0
-  dy_mm: 73.5
-  nx: 0.5201
-  ny: 0.82677
+  dx_mm: 240.5
+  dy_mm: 72.0
+  nx: 0.49834
+  ny: 0.8099
   exit_dir: out
   label: 'SDI Out A #2'
   supported_cables:
@@ -556,10 +556,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 268.0
-  dy_mm: 56.0
-  nx: 0.55533
-  ny: 0.62992
+  dx_mm: 258.5
+  dy_mm: 52.0
+  nx: 0.53564
+  ny: 0.58493
   exit_dir: out
   label: 'SDI Out B #1'
   supported_cables:
@@ -572,10 +572,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 268.0
-  dy_mm: 73.5
-  nx: 0.55533
-  ny: 0.82677
+  dx_mm: 258.5
+  dy_mm: 72.0
+  nx: 0.53564
+  ny: 0.8099
   exit_dir: out
   label: 'SDI Out B #2'
   supported_cables:
@@ -588,10 +588,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 285.0
-  dy_mm: 56.0
-  nx: 0.59055
-  ny: 0.62992
+  dx_mm: 276.5
+  dy_mm: 52.0
+  nx: 0.57294
+  ny: 0.58493
   exit_dir: out
   label: 'SDI Out C #1'
   supported_cables:
@@ -604,10 +604,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 285.0
-  dy_mm: 73.5
-  nx: 0.59055
-  ny: 0.82677
+  dx_mm: 276.5
+  dy_mm: 72.0
+  nx: 0.57294
+  ny: 0.8099
   exit_dir: out
   label: 'SDI Out C #2'
   supported_cables:
@@ -620,10 +620,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 302.0
-  dy_mm: 56.0
-  nx: 0.62578
-  ny: 0.62992
+  dx_mm: 294.5
+  dy_mm: 52.0
+  nx: 0.61024
+  ny: 0.58493
   exit_dir: out
   label: 'SDI Out D #1'
   supported_cables:
@@ -636,10 +636,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 302.0
-  dy_mm: 73.5
-  nx: 0.62578
-  ny: 0.82677
+  dx_mm: 294.5
+  dy_mm: 72.0
+  nx: 0.61024
+  ny: 0.8099
   exit_dir: out
   label: 'SDI Out D #2'
   supported_cables:
@@ -652,10 +652,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 320.0
-  dy_mm: 56.0
-  nx: 0.66308
-  ny: 0.62992
+  dx_mm: 313.5
+  dy_mm: 54.0
+  nx: 0.64961
+  ny: 0.60742
   exit_dir: out
   label: Stereo L In
   supported_cables:
@@ -666,10 +666,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 320.0
-  dy_mm: 73.5
-  nx: 0.66308
-  ny: 0.82677
+  dx_mm: 313.5
+  dy_mm: 68.5
+  nx: 0.64961
+  ny: 0.77053
   exit_dir: out
   label: Stereo R In
   supported_cables:
@@ -681,9 +681,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 342.0
-  dy_mm: 26.0
+  dy_mm: 24.0
   nx: 0.70866
-  ny: 0.29246
+  ny: 0.26997
   exit_dir: out
   label: Timecode Out
   supported_cables:
@@ -711,9 +711,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 369.0
-  dy_mm: 26.0
+  dy_mm: 24.0
   nx: 0.76461
-  ny: 0.29246
+  ny: 0.26997
   exit_dir: out
   label: Audio Out Ch 1
   supported_cables:
@@ -741,9 +741,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 396.0
-  dy_mm: 26.0
+  dy_mm: 24.0
   nx: 0.82056
-  ny: 0.29246
+  ny: 0.26997
   exit_dir: out
   label: Audio Out Ch 2
   supported_cables:
@@ -771,9 +771,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 423.0
-  dy_mm: 26.0
+  dy_mm: 24.0
   nx: 0.8765
-  ny: 0.29246
+  ny: 0.26997
   exit_dir: out
   label: Audio Out Ch 3
   supported_cables:
@@ -801,9 +801,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 450.0
-  dy_mm: 26.0
+  dy_mm: 24.0
   nx: 0.93245
-  ny: 0.29246
+  ny: 0.26997
   exit_dir: out
   label: Audio Out Ch 4
   supported_cables:
@@ -829,6 +829,6 @@ pcie_slots: []
 module_bays: []
 power:
   max_power_watts: 45.0
-  psu_count: 1
-  psu_redundant: false
+  psu_count: 2
+  psu_redundant: true
   psu_hot_swap: false

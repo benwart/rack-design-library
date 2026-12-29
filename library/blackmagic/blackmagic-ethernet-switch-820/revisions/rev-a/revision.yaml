@@ -28,9 +28,9 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 44.0
+  dx_mm: 41.5
   dy_mm: 22.225
-  nx: 0.09117281
+  nx: 0.08599254
   ny: 0.5
   exit_dir: out
   label: USB-C Config (Front)
@@ -42,9 +42,9 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 46.0
+  dx_mm: 48.1
   dy_mm: 22.225
-  nx: 0.09531703
+  nx: 0.09966846
   ny: 0.5
   exit_dir: out
   label: AC Power Input 1
@@ -56,9 +56,9 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 78.0
+  dx_mm: 80.2
   dy_mm: 22.225
-  nx: 0.16162453
+  nx: 0.16618317
   ny: 0.5
   exit_dir: out
   label: AC Power Input 2
@@ -70,9 +70,9 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 110.0
+  dx_mm: 111.0
   dy_mm: 13.5
-  nx: 0.22793203
+  nx: 0.23000414
   ny: 0.30371204
   exit_dir: out
   label: 1G Management
@@ -85,9 +85,9 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 131.0
+  dx_mm: 133.0
   dy_mm: 13.5
-  nx: 0.27144633
+  nx: 0.27559055
   ny: 0.30371204
   exit_dir: out
   label: 1G NMOS Control
@@ -100,10 +100,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 110.0
-  dy_mm: 30.5
-  nx: 0.22793203
-  ny: 0.68616423
+  dx_mm: 111.0
+  dy_mm: 30.8
+  nx: 0.23000414
+  ny: 0.69291339
   exit_dir: out
   label: 2110 PTP Clock 1
   supported_cables:
@@ -115,10 +115,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 131.0
-  dy_mm: 30.5
-  nx: 0.27144633
-  ny: 0.68616423
+  dx_mm: 133.0
+  dy_mm: 30.8
+  nx: 0.27559055
+  ny: 0.69291339
   exit_dir: out
   label: 2110 PTP Clock 2
   supported_cables:
@@ -130,10 +130,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 159.0
-  dy_mm: 30.5
-  nx: 0.3294654
-  ny: 0.68616423
+  dx_mm: 159.5
+  dy_mm: 30.8
+  nx: 0.33050145
+  ny: 0.69291339
   exit_dir: out
   label: 10G Ethernet 9
   supported_cables:
@@ -145,10 +145,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 180.0
-  dy_mm: 30.5
-  nx: 0.37297969
-  ny: 0.68616423
+  dx_mm: 181.0
+  dy_mm: 30.8
+  nx: 0.3750518
+  ny: 0.69291339
   exit_dir: out
   label: 10G Ethernet 10
   supported_cables:
@@ -160,10 +160,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 212.0
-  dy_mm: 30.5
-  nx: 0.43928719
-  ny: 0.68616423
+  dx_mm: 210.5
+  dy_mm: 31.2
+  nx: 0.43617903
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 1
   supported_cables:
@@ -177,10 +177,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 244.0
-  dy_mm: 30.5
-  nx: 0.5055947
-  ny: 0.68616423
+  dx_mm: 242.5
+  dy_mm: 31.2
+  nx: 0.50248653
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 2
   supported_cables:
@@ -194,10 +194,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 276.0
-  dy_mm: 30.5
-  nx: 0.5719022
-  ny: 0.68616423
+  dx_mm: 274.5
+  dy_mm: 31.2
+  nx: 0.56879403
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 3
   supported_cables:
@@ -211,10 +211,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 308.0
-  dy_mm: 30.5
-  nx: 0.6382097
-  ny: 0.68616423
+  dx_mm: 306.5
+  dy_mm: 31.2
+  nx: 0.63510153
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 4
   supported_cables:
@@ -228,10 +228,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 340.0
-  dy_mm: 30.5
-  nx: 0.7045172
-  ny: 0.68616423
+  dx_mm: 338.5
+  dy_mm: 31.2
+  nx: 0.70140903
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 5
   supported_cables:
@@ -245,10 +245,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 372.0
-  dy_mm: 30.5
-  nx: 0.7708247
-  ny: 0.68616423
+  dx_mm: 370.5
+  dy_mm: 31.2
+  nx: 0.76771654
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 6
   supported_cables:
@@ -262,10 +262,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 404.0
-  dy_mm: 30.5
-  nx: 0.8371322
-  ny: 0.68616423
+  dx_mm: 402.5
+  dy_mm: 31.2
+  nx: 0.83402404
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 7
   supported_cables:
@@ -279,10 +279,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 436.0
-  dy_mm: 30.5
-  nx: 0.9034397
-  ny: 0.68616423
+  dx_mm: 434.5
+  dy_mm: 31.2
+  nx: 0.90033154
+  ny: 0.70191226
   exit_dir: out
   label: 100G QSFP28 8
   supported_cables:

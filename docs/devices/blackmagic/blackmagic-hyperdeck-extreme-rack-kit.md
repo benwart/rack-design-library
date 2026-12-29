@@ -12,7 +12,40 @@
 <label class="rdl-rev-label" id="rev-label-blackmagic-hyperdeck-extreme-rack-kit">Hardware Revision</label>
 <div class="rdl-rev-control">
 <button type="button" class="rdl-rev-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rev-label-blackmagic-hyperdeck-extreme-rack-kit" aria-controls="rev-listbox-blackmagic-hyperdeck-extreme-rack-kit">
-<span class="rdl-rev-trigger-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-thumb-svg" focusable="false" aria-hidden="true"><title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - front (default)</title><g><rect x="0.000" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="129.35" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="26.16" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="131.16" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="246.44" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="351.44" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design HyperDeck Extreme Rack Kit [rev-a]</text></g><g /></svg></span>
+<span class="rdl-rev-trigger-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-thumb-svg" focusable="false" aria-hidden="true">
+  <title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - front (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="451.30" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+    <rect x="451.30" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+
+    <circle cx="7.94" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="7.94" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <circle cx="474.66" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="474.66" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="31.30" y="0.68" width="420.00" height="132.00" fill="#0d1117" stroke="#3b4454" stroke-width="0.5" />
+    <line x1="241.30" y1="0.68" x2="241.30" y2="132.68" stroke="#2c3442" stroke-width="0.6" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="33.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="136.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 1</text>
+        <text x="136.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">1/2 Rack (210 mm)</text>
+      </g>
+      <g>
+        <rect x="243.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="346.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 2</text>
+        <text x="346.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">1/2 Rack (210 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></span>
 <span class="rdl-rev-trigger-text">
 <span class="rdl-rev-trigger-title">Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)</span>
 <span class="rdl-rev-trigger-sub">rev-a · 3U · 352 mm (13.9 in) · 2 module bays</span>
@@ -20,7 +53,40 @@
 <span class="rdl-rev-chevron" aria-hidden="true">&#9662;</span>
 </button>
 <ul id="rev-listbox-blackmagic-hyperdeck-extreme-rack-kit" role="listbox" class="rdl-rev-listbox" tabindex="-1" aria-labelledby="rev-label-blackmagic-hyperdeck-extreme-rack-kit" hidden>
-<li id="rev-opt-blackmagic-hyperdeck-extreme-rack-kit-rev-a" role="option" class="rdl-rev-option" aria-selected="true" data-rev-id="rev-a" data-rev-label="Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)" data-rev-summary="3U · 352 mm (13.9 in) · 2 module bays"><span class="rdl-rev-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-thumb-svg" focusable="false" aria-hidden="true"><title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - front (default)</title><g><rect x="0.000" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="129.35" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="26.16" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="131.16" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="246.44" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="351.44" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design HyperDeck Extreme Rack Kit [rev-a]</text></g><g /></svg></span><span class="rdl-rev-option-meta"><span class="rdl-rev-option-title">Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays) <span class="rdl-badge rdl-badge--default">Default</span></span><span class="rdl-rev-option-sub"><code>rev-a</code> · 3U · 352 mm (13.9 in) · 2 module bays</span></span></li>
+<li id="rev-opt-blackmagic-hyperdeck-extreme-rack-kit-rev-a" role="option" class="rdl-rev-option" aria-selected="true" data-rev-id="rev-a" data-rev-label="Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays)" data-rev-summary="3U · 352 mm (13.9 in) · 2 module bays"><span class="rdl-rev-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-thumb-svg" focusable="false" aria-hidden="true">
+  <title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - front (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="451.30" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+    <rect x="451.30" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+
+    <circle cx="7.94" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="7.94" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <circle cx="474.66" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="474.66" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="31.30" y="0.68" width="420.00" height="132.00" fill="#0d1117" stroke="#3b4454" stroke-width="0.5" />
+    <line x1="241.30" y1="0.68" x2="241.30" y2="132.68" stroke="#2c3442" stroke-width="0.6" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="33.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="136.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 1</text>
+        <text x="136.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">1/2 Rack (210 mm)</text>
+      </g>
+      <g>
+        <rect x="243.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="346.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 2</text>
+        <text x="346.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">1/2 Rack (210 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></span><span class="rdl-rev-option-meta"><span class="rdl-rev-option-title">Rev A — 3U Dual Half-Width Carrier (2x 210 mm Bays) <span class="rdl-badge rdl-badge--default">Default</span></span><span class="rdl-rev-option-sub"><code>rev-a</code> · 3U · 352 mm (13.9 in) · 2 module bays</span></span></li>
 </ul>
 </div>
 </div>
@@ -46,13 +112,89 @@
 <div class="rdl-variant-card" data-face="front" data-variant="default">
 <div class="rdl-variant-header"><span class="rdl-variant-title">Front — Default</span><span class="rdl-badge">front</span></div>
 <div class="rdl-variant-body">
-<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-faceplate-svg" focusable="false" role="img"><title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - front (default)</title><g><rect x="0.000" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="129.35" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="26.16" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="131.16" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="246.44" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="351.44" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design HyperDeck Extreme Rack Kit [rev-a]</text></g><g /></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/front.svg</code>)</figcaption></figure>
+<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-faceplate-svg" focusable="false" role="img">
+  <title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - front (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="451.30" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+    <rect x="451.30" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+
+    <circle cx="7.94" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="7.94" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <circle cx="474.66" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="474.66" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="31.30" y="0.68" width="420.00" height="132.00" fill="#0d1117" stroke="#3b4454" stroke-width="0.5" />
+    <line x1="241.30" y1="0.68" x2="241.30" y2="132.68" stroke="#2c3442" stroke-width="0.6" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="33.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="136.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 1</text>
+        <text x="136.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">1/2 Rack (210 mm)</text>
+      </g>
+      <g>
+        <rect x="243.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="346.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 2</text>
+        <text x="346.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">1/2 Rack (210 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></div><figcaption>Clean-room SVG faceplate (<code>assets/front.svg</code>)</figcaption></figure>
 </div>
 </div>
 <div class="rdl-variant-card" data-face="rear" data-variant="default">
 <div class="rdl-variant-header"><span class="rdl-variant-title">Rear — Default</span><span class="rdl-badge">rear</span></div>
 <div class="rdl-variant-body">
-<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-faceplate-svg" focusable="false" role="img"><title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - rear (default)</title><g><rect x="0.000" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="133.35" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="48.800" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="64.675" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="80.550" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="93.250" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="109.125" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="125.000" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="129.35" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="26.16" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="131.16" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="246.44" y="3.00" width="210.00" height="127.35" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="351.44" y="68.48" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design HyperDeck Extreme Rack Kit [rev-a]</text></g><g /></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/rear.svg</code>)</figcaption></figure>
+<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 133.35" class="rdl-faceplate-svg" focusable="false" role="img">
+  <title>Blackmagic Design HyperDeck Extreme Rack Kit (rev-a) - rear (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="451.30" y="0.00" width="31.30" height="133.35" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+    <rect x="451.30" y="0.60" width="15.425" height="132.15" fill="#1b2029" stroke="#333c4a" stroke-width="0.45" />
+
+    <circle cx="7.94" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="7.94" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <circle cx="474.66" cy="8.50" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <circle cx="474.66" cy="124.85" r="3.20" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <circle cx="23.60" cy="22.00" r="1.40" fill="#0d1117" stroke="#475569" stroke-width="0.4" />
+    <circle cx="23.60" cy="66.68" r="1.40" fill="#0d1117" stroke="#475569" stroke-width="0.4" />
+    <circle cx="23.60" cy="111.35" r="1.40" fill="#0d1117" stroke="#475569" stroke-width="0.4" />
+    <circle cx="459.00" cy="22.00" r="1.40" fill="#0d1117" stroke="#475569" stroke-width="0.4" />
+    <circle cx="459.00" cy="66.68" r="1.40" fill="#0d1117" stroke="#475569" stroke-width="0.4" />
+    <circle cx="459.00" cy="111.35" r="1.40" fill="#0d1117" stroke="#475569" stroke-width="0.4" />
+
+    <rect x="31.30" y="0.68" width="420.00" height="132.00" fill="#0d1117" stroke="#3b4454" stroke-width="0.5" />
+    <line x1="241.30" y1="0.68" x2="241.30" y2="132.68" stroke="#2c3442" stroke-width="0.6" />
+
+    <rect x="234.30" y="0.68" width="14.00" height="2.40" fill="#252a33" stroke="#3b4454" stroke-width="0.35" />
+    <rect x="234.30" y="130.28" width="14.00" height="2.40" fill="#252a33" stroke="#3b4454" stroke-width="0.35" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="33.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="136.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 1</text>
+        <text x="136.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">Rear Access (210 mm)</text>
+      </g>
+      <g>
+        <rect x="243.30" y="2.68" width="206.00" height="128.00" rx="1.5" fill="#090d14" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3.0 2.0" />
+        <text x="346.30" y="63.50" text-anchor="middle" font-family="sans-serif" font-size="6.8" fill="#cbd5e1">Bay 2</text>
+        <text x="346.30" y="73.50" text-anchor="middle" font-family="sans-serif" font-size="4.4" fill="#64748b">Rear Access (210 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></div><figcaption>Clean-room SVG faceplate (<code>assets/rear.svg</code>)</figcaption></figure>
 </div>
 </div>
 <div class="rdl-variant-card" data-face="side" data-variant="depth-profile">

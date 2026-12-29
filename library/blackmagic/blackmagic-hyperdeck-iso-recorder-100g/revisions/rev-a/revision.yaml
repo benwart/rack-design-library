@@ -3,9 +3,10 @@ rev_id: rev-a
 label: Rev A — 2U Dual 100G QSFP28 SMPTE 2110 ISO Recorder
 part_numbers:
 - W-HYD-25
-notes: 2U rackmount multi-channel SMPTE 2110 IP video ISO recorder with dual 100G
-  QSFP28, dual 10GBASE-T, dual 12G-SDI outputs, Ref in/out, HDMI monitor out, USB-C
-  config, front 6.35mm headphone jack, and dual redundant AC PSUs.
+notes: 2U rackmount multi-channel SMPTE 2110 IP video ISO recorder with 4x 100G QSFP28
+  (2x 2110 IP Video + 2x 100G Ethernet), dual 10GBASE-T control, dual RJ45 2110 PTP
+  clock, 1G management, RS-422 remote in/out, dual 12G-SDI monitor outputs, HDMI monitor
+  out, front USB-C config, front 6.35mm headphone jack, and dual redundant AC PSUs.
 u_height: 2
 is_full_depth: false
 depth_mm: 240.0
@@ -89,9 +90,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 114.0
-  dy_mm: 68.0
+  dy_mm: 74.0
   nx: 0.23622047
-  ny: 0.76490439
+  ny: 0.83239595
   exit_dir: out
   label: 1G Management
   supported_cables:
@@ -103,10 +104,10 @@ ports:
   category: data
   role: console
   direction: input
-  dx_mm: 144.0
-  dy_mm: 46.0
-  nx: 0.29838375
-  ny: 0.51743532
+  dx_mm: 142.5
+  dy_mm: 55.5
+  nx: 0.29527559
+  ny: 0.62429696
   exit_dir: out
   label: RS-422 Remote In
   supported_cables:
@@ -117,10 +118,10 @@ ports:
   category: data
   role: console
   direction: output
-  dx_mm: 182.0
-  dy_mm: 46.0
-  nx: 0.37712391
-  ny: 0.51743532
+  dx_mm: 180.5
+  dy_mm: 55.5
+  nx: 0.37401575
+  ny: 0.62429696
   exit_dir: out
   label: RS-422 Remote Out
   supported_cables:
@@ -132,9 +133,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 140.0
-  dy_mm: 68.0
+  dy_mm: 74.0
   nx: 0.29009532
-  ny: 0.76490439
+  ny: 0.83239595
   exit_dir: out
   label: 2110 PTP Clock 1
   supported_cables:
@@ -147,9 +148,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 162.0
-  dy_mm: 68.0
+  dy_mm: 74.0
   nx: 0.33568172
-  ny: 0.76490439
+  ny: 0.83239595
   exit_dir: out
   label: 2110 PTP Clock 2
   supported_cables:
@@ -161,10 +162,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 188.0
-  dy_mm: 68.0
-  nx: 0.38955657
-  ny: 0.76490439
+  dx_mm: 187.5
+  dy_mm: 74.0
+  nx: 0.38852051
+  ny: 0.83239595
   exit_dir: out
   label: 10G Control 1
   supported_cables:
@@ -176,10 +177,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 210.0
-  dy_mm: 68.0
-  nx: 0.43514298
-  ny: 0.76490439
+  dx_mm: 209.5
+  dy_mm: 74.0
+  nx: 0.43410692
+  ny: 0.83239595
   exit_dir: out
   label: 10G Control 2
   supported_cables:
@@ -191,10 +192,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 238.0
-  dy_mm: 68.0
-  nx: 0.49316204
-  ny: 0.76490439
+  dx_mm: 238.5
+  dy_mm: 76.0
+  nx: 0.49419809
+  ny: 0.85489314
   exit_dir: out
   label: 100G 2110 IP Video 1
   supported_cables:
@@ -208,10 +209,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 264.0
-  dy_mm: 68.0
-  nx: 0.54703688
-  ny: 0.76490439
+  dx_mm: 263.5
+  dy_mm: 76.0
+  nx: 0.54600083
+  ny: 0.85489314
   exit_dir: out
   label: 100G 2110 IP Video 2
   supported_cables:
@@ -225,10 +226,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 296.0
-  dy_mm: 68.0
-  nx: 0.61334438
-  ny: 0.76490439
+  dx_mm: 295.5
+  dy_mm: 76.0
+  nx: 0.61230833
+  ny: 0.85489314
   exit_dir: out
   label: 100G Ethernet 1
   supported_cables:
@@ -242,10 +243,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 322.0
-  dy_mm: 68.0
-  nx: 0.66721923
-  ny: 0.76490439
+  dx_mm: 320.5
+  dy_mm: 76.0
+  nx: 0.66411107
+  ny: 0.85489314
   exit_dir: out
   label: 100G Ethernet 2
   supported_cables:
@@ -259,10 +260,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 348.0
-  dy_mm: 68.0
-  nx: 0.72109407
-  ny: 0.76490439
+  dx_mm: 347.5
+  dy_mm: 75.5
+  nx: 0.72005802
+  ny: 0.84926884
   exit_dir: out
   label: 12G-SDI Monitor Out 1
   supported_cables:
@@ -277,10 +278,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 366.0
-  dy_mm: 68.0
-  nx: 0.75839204
-  ny: 0.76490439
+  dx_mm: 365.5
+  dy_mm: 75.5
+  nx: 0.75735599
+  ny: 0.84926884
   exit_dir: out
   label: 12G-SDI Monitor Out 2
   supported_cables:
@@ -295,10 +296,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 388.0
-  dy_mm: 68.0
-  nx: 0.80397845
-  ny: 0.76490439
+  dx_mm: 388.5
+  dy_mm: 77.5
+  nx: 0.80501450
+  ny: 0.87176603
   exit_dir: out
   label: HDMI Monitor Out
   supported_cables:

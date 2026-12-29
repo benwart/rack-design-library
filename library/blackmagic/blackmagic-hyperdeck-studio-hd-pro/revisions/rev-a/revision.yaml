@@ -1,11 +1,11 @@
 schema_version: 2.0.0
 rev_id: rev-a
-label: Rev A — 1U 3G-SDI / HDMI 2.0 Broadcast Deck
+label: Rev A — 1U 6G-SDI / HDMI 2.0 Broadcast Deck
 part_numbers:
 - W-HYD-13
-notes: 1U rackmount broadcast recorder/player with dual SSD and dual SD slots, 3G-SDI
-  in/2x out/monitor out, HDMI 2.0 in/out, Ref in/out, XLR timecode in/out, RS-422
-  deck control, 1GbE, USB-C, 4-pin XLR 12V DC in, and internal AC PSU.
+notes: 1U rackmount broadcast recorder/player with dual SSD and dual SD slots, 6G-SDI
+  in/2x out/loop out, 3G-SDI monitor out, HDMI 2.0 in/out, Ref in/out, XLR timecode
+  in/out, RS-422 deck control, 1GbE, USB-C, 4-pin XLR 12V DC in, and internal AC PSU.
 u_height: 1
 is_full_depth: false
 depth_mm: 236.4
@@ -30,9 +30,9 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 38.0
+  dx_mm: 36.0
   dy_mm: 31.5
-  nx: 0.07874016
+  nx: 0.07459594
   ny: 0.70866142
   exit_dir: out
   label: Headphones 6.35mm
@@ -44,9 +44,9 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 44.0
+  dx_mm: 42.5
   dy_mm: 22.225
-  nx: 0.09117281
+  nx: 0.08806465
   ny: 0.5
   exit_dir: out
   label: AC Power In
@@ -60,9 +60,9 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 72.0
+  dx_mm: 69.5
   dy_mm: 22.225
-  nx: 0.14919188
+  nx: 0.1440116
   ny: 0.5
   exit_dir: out
   label: 12V DC In (XLR-4)
@@ -74,10 +74,10 @@ ports:
   category: data
   role: console
   direction: input
-  dx_mm: 104.0
-  dy_mm: 12.0
-  nx: 0.21549938
-  ny: 0.26996625
+  dx_mm: 99.0
+  dy_mm: 11.5
+  nx: 0.20513883
+  ny: 0.25871766
   exit_dir: out
   label: RS-422 Remote In
   supported_cables:
@@ -88,14 +88,15 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 100.0
-  dy_mm: 31.0
-  nx: 0.20721094
-  ny: 0.69741282
+  dx_mm: 99.0
+  dy_mm: 30.5
+  nx: 0.20513883
+  ny: 0.68616423
   exit_dir: out
   label: 1Gb Ethernet
   supported_cables:
   - cat6
+  rotation_deg: 180
   max_speed_gbps: 1.0
 - port_id: usb-c
   face: rear
@@ -103,9 +104,9 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 121.0
+  dx_mm: 118.0
   dy_mm: 33.5
-  nx: 0.25072524
+  nx: 0.24450891
   ny: 0.75365579
   exit_dir: out
   label: USB-C Ext Disk
@@ -118,10 +119,10 @@ ports:
   category: data
   role: console
   direction: output
-  dx_mm: 140.0
-  dy_mm: 12.0
-  nx: 0.29009532
-  ny: 0.26996625
+  dx_mm: 135.5
+  dy_mm: 11.5
+  nx: 0.28077082
+  ny: 0.25871766
   exit_dir: out
   label: RS-422 Remote Out
   supported_cables:
@@ -132,10 +133,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 139.0
-  dy_mm: 31.0
-  nx: 0.28802321
-  ny: 0.69741282
+  dx_mm: 135.5
+  dy_mm: 30.5
+  nx: 0.28077082
+  ny: 0.68616423
   exit_dir: out
   label: 3G-SDI Monitor Out
   supported_cables:
@@ -150,9 +151,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 167.0
+  dx_mm: 164.0
   dy_mm: 13.0
-  nx: 0.34604227
+  nx: 0.33982594
   ny: 0.29246344
   exit_dir: out
   label: Reference Out
@@ -165,9 +166,9 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 167.0
+  dx_mm: 164.0
   dy_mm: 31.0
-  nx: 0.34604227
+  nx: 0.33982594
   ny: 0.69741282
   exit_dir: out
   label: Reference In
@@ -180,9 +181,9 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 194.0
+  dx_mm: 191.0
   dy_mm: 22.225
-  nx: 0.40198923
+  nx: 0.3957729
   ny: 0.5
   exit_dir: out
   label: Timecode In (XLR-3)
@@ -194,9 +195,9 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 222.0
+  dx_mm: 218.5
   dy_mm: 22.225
-  nx: 0.46000829
+  nx: 0.45275591
   ny: 0.5
   exit_dir: out
   label: Timecode Out (XLR-3)
@@ -208,10 +209,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 251.0
-  dy_mm: 14.0
-  nx: 0.52009946
-  ny: 0.31496063
+  dx_mm: 247.0
+  dy_mm: 14.5
+  nx: 0.51181102
+  ny: 0.32620922
   exit_dir: out
   label: HDMI Out
   supported_cables:
@@ -222,10 +223,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 251.0
-  dy_mm: 30.0
-  nx: 0.52009946
-  ny: 0.67491564
+  dx_mm: 247.0
+  dy_mm: 30.5
+  nx: 0.51181102
+  ny: 0.68616423
   exit_dir: out
   label: HDMI In
   supported_cables:
@@ -236,17 +237,17 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 277.0
+  dx_mm: 272.5
   dy_mm: 13.0
-  nx: 0.57397431
+  nx: 0.56464981
   ny: 0.29246344
   exit_dir: out
-  label: 3G-SDI Out A
+  label: 6G-SDI Out A
   supported_cables:
-  - sdi-3g
-  max_speed_gbps: 3.0
+  - sdi-12g
+  max_speed_gbps: 6.0
   impedance_ohms: 75.0
-  sdi_standard: 3g-sdi
+  sdi_standard: 6g-sdi
   av_protocol: sdi
 - port_id: sdi-out-b
   face: rear
@@ -254,17 +255,17 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 295.0
+  dx_mm: 290.5
   dy_mm: 13.0
-  nx: 0.61127228
+  nx: 0.60194778
   ny: 0.29246344
   exit_dir: out
-  label: 3G-SDI Out B
+  label: 6G-SDI Out B
   supported_cables:
-  - sdi-3g
-  max_speed_gbps: 3.0
+  - sdi-12g
+  max_speed_gbps: 6.0
   impedance_ohms: 75.0
-  sdi_standard: 3g-sdi
+  sdi_standard: 6g-sdi
   av_protocol: sdi
 - port_id: sdi-in
   face: rear
@@ -272,17 +273,17 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 277.0
+  dx_mm: 272.5
   dy_mm: 31.0
-  nx: 0.57397431
+  nx: 0.56464981
   ny: 0.69741282
   exit_dir: out
-  label: 3G-SDI In
+  label: 6G-SDI In
   supported_cables:
-  - sdi-3g
-  max_speed_gbps: 3.0
+  - sdi-12g
+  max_speed_gbps: 6.0
   impedance_ohms: 75.0
-  sdi_standard: 3g-sdi
+  sdi_standard: 6g-sdi
   av_protocol: sdi
 - port_id: sdi-loop-out
   face: rear
@@ -290,17 +291,17 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 295.0
+  dx_mm: 290.5
   dy_mm: 31.0
-  nx: 0.61127228
+  nx: 0.60194778
   ny: 0.69741282
   exit_dir: out
-  label: 3G-SDI Loop Out
+  label: 6G-SDI Loop Out
   supported_cables:
-  - sdi-3g
-  max_speed_gbps: 3.0
+  - sdi-12g
+  max_speed_gbps: 6.0
   impedance_ohms: 75.0
-  sdi_standard: 3g-sdi
+  sdi_standard: 6g-sdi
   av_protocol: sdi
 drive_bay_arrays:
 - id: front-ssd-25
@@ -316,10 +317,10 @@ drive_bay_arrays:
   - sata
   max_speed_gbps: 6.0
   bbox:
-    x_mm: 30.0
-    y_mm: 12.0
-    w_mm: 90.0
-    h_mm: 20.0
+    x_mm: 48.0
+    y_mm: 6.5
+    w_mm: 185.5
+    h_mm: 31.5
   slots:
   - bay: 1
     populated: false

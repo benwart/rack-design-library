@@ -29,10 +29,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 48.0
-  dy_mm: 22.22
-  nx: 0.09946125
-  ny: 0.49988751
+  dx_mm: 47.2
+  dy_mm: 17.0
+  nx: 0.09780356
+  ny: 0.38245219
   exit_dir: out
   label: AC Power In
   supported_cables:
@@ -45,9 +45,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 75.0
-  dy_mm: 29.0
+  dy_mm: 31.5
   nx: 0.15540821
-  ny: 0.65241845
+  ny: 0.70866142
   exit_dir: out
   label: USB Config
   supported_cables:
@@ -58,10 +58,11 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 96.0
-  dy_mm: 28.0
-  nx: 0.1989225
-  ny: 0.62992126
+  dx_mm: 95.4
+  dy_mm: 30.0
+  nx: 0.19767924
+  ny: 0.67491564
+  rotation_deg: 180
   exit_dir: out
   label: Ethernet
   supported_cables:
@@ -74,10 +75,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 120.0
-  dy_mm: 28.0
-  nx: 0.24865313
-  ny: 0.62992126
+  dx_mm: 120.2
+  dy_mm: 29.0
+  nx: 0.24906755
+  ny: 0.65241845
   exit_dir: out
   label: Ref In
   supported_cables:
@@ -89,10 +90,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 138.0
-  dy_mm: 28.0
-  nx: 0.2859511
-  ny: 0.62992126
+  dx_mm: 137.7
+  dy_mm: 29.0
+  nx: 0.28532947
+  ny: 0.65241845
   exit_dir: out
   label: 12G-SDI In A
   supported_cables:
@@ -106,10 +107,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 156.0
-  dy_mm: 28.0
-  nx: 0.32324907
-  ny: 0.62992126
+  dx_mm: 155.6
+  dy_mm: 29.0
+  nx: 0.32242022
+  ny: 0.65241845
   exit_dir: out
   label: 6G-SDI In B
   supported_cables:
@@ -123,10 +124,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 174.0
-  dy_mm: 28.0
-  nx: 0.36054704
-  ny: 0.62992126
+  dx_mm: 174.2
+  dy_mm: 29.0
+  nx: 0.36096146
+  ny: 0.65241845
   exit_dir: out
   label: 12G-SDI Loop A
   supported_cables:
@@ -141,9 +142,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 192.0
-  dy_mm: 28.0
+  dy_mm: 29.0
   nx: 0.39784501
-  ny: 0.62992126
+  ny: 0.65241845
   exit_dir: out
   label: 6G-SDI Loop B
   supported_cables:
@@ -157,10 +158,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 210.0
-  dy_mm: 28.0
-  nx: 0.43514298
-  ny: 0.62992126
+  dx_mm: 209.9
+  dy_mm: 29.0
+  nx: 0.43493576
+  ny: 0.65241845
   exit_dir: out
   label: 12G-SDI Out A
   supported_cables:
@@ -174,10 +175,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 228.0
-  dy_mm: 28.0
-  nx: 0.47244094
-  ny: 0.62992126
+  dx_mm: 227.4
+  dy_mm: 29.0
+  nx: 0.47119768
+  ny: 0.65241845
   exit_dir: out
   label: 6G-SDI Out B
   supported_cables:
@@ -192,9 +193,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 250.0
-  dy_mm: 28.0
+  dy_mm: 29.0
   nx: 0.51802735
-  ny: 0.62992126
+  ny: 0.65241845
   exit_dir: out
   label: Optical 12G-SDI SFP
   supported_cables:

@@ -28,10 +28,10 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 40.0
-  dy_mm: 22.2
-  nx: 0.08288
-  ny: 0.49944
+  dx_mm: 42.5
+  dy_mm: 22.22
+  nx: 0.08806465
+  ny: 0.49988751
   exit_dir: out
   label: USB-C
   supported_cables:
@@ -42,10 +42,10 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 59.0
-  dy_mm: 22.2
-  nx: 0.12225
-  ny: 0.49944
+  dx_mm: 58.0
+  dy_mm: 22.22
+  nx: 0.12018235
+  ny: 0.49988751
   exit_dir: out
   label: Headphone
   supported_cables:
@@ -56,10 +56,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 44.0
-  dy_mm: 22.2
-  nx: 0.09117
-  ny: 0.49944
+  dx_mm: 48.0
+  dy_mm: 16.5
+  nx: 0.09946125
+  ny: 0.3712036
   exit_dir: out
   label: AC IN 1
   supported_cables:
@@ -70,10 +70,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 76.0
-  dy_mm: 22.2
-  nx: 0.15748
-  ny: 0.49944
+  dx_mm: 80.5
+  dy_mm: 16.5
+  nx: 0.16680481
+  ny: 0.3712036
   exit_dir: out
   label: AC IN 2
   supported_cables:
@@ -84,14 +84,16 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 114.0
-  dy_mm: 22.2
-  nx: 0.23622
-  ny: 0.49944
+  dx_mm: 116.0
+  dy_mm: 29.0
+  nx: 0.24036469
+  ny: 0.65241845
   exit_dir: out
   label: 1G Control
   supported_cables:
   - cat6
+  - cat6a-utp
+  - cat6a-shielded
   max_speed_gbps: 1.0
 - port_id: qsfp28-1
   face: rear
@@ -99,32 +101,36 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 148.0
-  dy_mm: 22.2
-  nx: 0.30667
-  ny: 0.49944
+  dx_mm: 150.5
+  dy_mm: 31.0
+  nx: 0.31185247
+  ny: 0.69741282
   exit_dir: out
   label: 100G 2110 Network 1
   supported_cables:
   - fiber-os2
+  - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 - port_id: qsfp28-2
   face: rear
   physical_connector: qsfp28
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 174.0
-  dy_mm: 22.2
-  nx: 0.36055
-  ny: 0.49944
+  dx_mm: 175.5
+  dy_mm: 31.0
+  nx: 0.3636552
+  ny: 0.69741282
   exit_dir: out
   label: 100G 2110 Network 2
   supported_cables:
   - fiber-os2
+  - fiber-om3-om4
   - dac-twinax
   max_speed_gbps: 100.0
+  av_protocol: smpte-2110
 drive_bay_arrays: []
 pcie_slots: []
 module_bays: []

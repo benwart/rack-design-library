@@ -23,7 +23,7 @@
 <div class="rdl-variant-card" data-face="rear" data-variant="default">
 <div class="rdl-variant-header"><span class="rdl-variant-title">External Bracket (Rear)</span><span class="rdl-badge">rear</span></div>
 <div class="rdl-variant-body">
-<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.00 18.00" class="rdl-component-svg" focusable="false" role="img"><title>Blackmagic DeckLink IP HD (blackmagic-decklink-ip-hd) - rear</title><g><rect x="0.5" y="0.5" width="79.00" height="17.00" rx="1.2" fill="#334155" stroke="#94a3b8" stroke-width="0.7" /><rect x="0.5" y="0.5" width="6.5" height="17.00" rx="1.0" fill="#475569" stroke="#94a3b8" stroke-width="0.5" /><circle cx="3.8" cy="9.00" r="1.6" fill="#090d16" stroke="#cbd5e1" stroke-width="0.4" /></g><g><g><path d="M 40.895 3.25 L 47.105 3.25 L 47.105 6.01 L 50.75 6.01 L 50.75 14.75 L 37.25 14.75 L 37.25 6.01 L 40.895 6.01 Z" fill="#090d16" stroke="#38bdf8" stroke-width="1" stroke-linejoin="round" /><line x1="39.45" y1="12.55" x2="48.55" y2="12.55" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="0.9 0.9" /></g></g></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/cards/blackmagic-decklink-ip-hd/rear.svg</code>)</figcaption></figure>
+<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.00 18.00" class="rdl-component-svg" focusable="false" role="img"><title>Blackmagic DeckLink IP HD (blackmagic-decklink-ip-hd) - rear</title><g><rect x="0.5" y="0.5" width="79.00" height="17.00" rx="1.2" fill="#334155" stroke="#94a3b8" stroke-width="0.7" /><rect x="0.5" y="0.5" width="6.5" height="17.00" rx="1.0" fill="#475569" stroke="#94a3b8" stroke-width="0.5" /><circle cx="3.8" cy="9.00" r="1.6" fill="#090d16" stroke="#cbd5e1" stroke-width="0.4" /></g><g><g transform="rotate(180 23 9)"><path d="M 19.895 3.25 L 26.105 3.25 L 26.105 6.01 L 29.75 6.01 L 29.75 14.75 L 16.25 14.75 L 16.25 6.01 L 19.895 6.01 Z" fill="#090d16" stroke="#38bdf8" stroke-width="1" stroke-linejoin="round" /><line x1="18.45" y1="12.55" x2="27.55" y2="12.55" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="0.9 0.9" /></g></g></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/cards/blackmagic-decklink-ip-hd/rear.svg</code>)</figcaption></figure>
 </div>
 </div>
 </div>
@@ -32,7 +32,7 @@
 <div class="rdl-table-wrap"><table>
 <thead><tr><th>Port ID</th><th>Face</th><th>Connector</th><th>rack-design</th><th>Role</th><th>Capabilities</th><th>dx (mm)</th><th>dy (mm)</th><th>Exit</th><th>Label</th></tr></thead>
 <tbody>
-<tr><td><code>ip-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded, cat6a-utp</td><td>44.0</td><td>9.0</td><td>out</td><td>SMPTE 2110 10G</td></tr>
+<tr><td><code>ip-2110</code></td><td>rear</td><td><code>10gbase-t</code></td><td><code>rj45</code></td><td>interface</td><td>bidirectional · 10 Gbps · smpte-2110 · cat6a-shielded, cat6a-utp</td><td>23.0</td><td>9.0</td><td>out</td><td>10G Ethernet</td></tr>
 </tbody>
 </table></div>
 

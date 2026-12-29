@@ -30,10 +30,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 48.0
-  dy_mm: 22.22
-  nx: 0.09946125
-  ny: 0.49988751
+  dx_mm: 47.0
+  dy_mm: 16.0
+  nx: 0.09738914
+  ny: 0.35995501
   exit_dir: out
   label: AC Power In
   supported_cables:
@@ -45,10 +45,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 76.0
-  dy_mm: 14.0
-  nx: 0.15748031
-  ny: 0.31496063
+  dx_mm: 75.5
+  dy_mm: 18.0
+  nx: 0.15644426
+  ny: 0.40494938
   exit_dir: out
   label: USB-C Config
   supported_cables:
@@ -60,10 +60,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 76.0
-  dy_mm: 30.0
-  nx: 0.15748031
-  ny: 0.67491564
+  dx_mm: 75.5
+  dy_mm: 30.5
+  nx: 0.15644426
+  ny: 0.68616423
   exit_dir: out
   label: 1G Ethernet
   supported_cables:
@@ -76,9 +76,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 98.0
+  dx_mm: 97.5
   dy_mm: 13.0
-  nx: 0.20306672
+  nx: 0.20203067
   ny: 0.29246344
   exit_dir: out
   label: Ref Out
@@ -91,10 +91,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 98.0
-  dy_mm: 31.0
-  nx: 0.20306672
-  ny: 0.69741282
+  dx_mm: 97.5
+  dy_mm: 32.0
+  nx: 0.20203067
+  ny: 0.71991001
   exit_dir: out
   label: Ref In
   supported_cables:
@@ -106,10 +106,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 122.0
-  dy_mm: 22.22
-  nx: 0.25279735
-  ny: 0.49988751
+  dx_mm: 120.5
+  dy_mm: 22.5
+  nx: 0.24968918
+  ny: 0.50618673
   exit_dir: out
   label: XLR / AES-EBU In 1
   supported_cables:
@@ -123,10 +123,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 149.0
-  dy_mm: 22.22
-  nx: 0.3087443
-  ny: 0.49988751
+  dx_mm: 147.5
+  dy_mm: 22.5
+  nx: 0.30563614
+  ny: 0.50618673
   exit_dir: out
   label: XLR / AES-EBU In 2
   supported_cables:
@@ -140,10 +140,10 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 171.0
-  dy_mm: 14.0
-  nx: 0.35433071
-  ny: 0.31496063
+  dx_mm: 168.0
+  dy_mm: 15.0
+  nx: 0.34811438
+  ny: 0.33745782
   exit_dir: out
   label: HiFi RCA In L
   supported_cables:
@@ -156,9 +156,9 @@ ports:
   category: audio
   role: interface
   direction: input
-  dx_mm: 171.0
+  dx_mm: 168.0
   dy_mm: 30.0
-  nx: 0.35433071
+  nx: 0.34811438
   ny: 0.67491564
   exit_dir: out
   label: HiFi RCA In R
@@ -172,10 +172,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 194.0
-  dy_mm: 12.0
-  nx: 0.40198923
-  ny: 0.26996625
+  dx_mm: 191.0
+  dy_mm: 16.5
+  nx: 0.3957729
+  ny: 0.3712036
   exit_dir: out
   label: HDMI 2.0 In
   supported_cables:
@@ -186,10 +186,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 230.0
-  dy_mm: 12.0
-  nx: 0.47658516
-  ny: 0.26996625
+  dx_mm: 228.5
+  dy_mm: 16.5
+  nx: 0.473477
+  ny: 0.3712036
   exit_dir: out
   label: HDMI 2.0 Loop
   supported_cables:
@@ -201,9 +201,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 289.0
-  dy_mm: 12.0
+  dy_mm: 16.5
   nx: 0.59883962
-  ny: 0.26996625
+  ny: 0.3712036
   exit_dir: out
   label: HDMI 2.0 Out
   supported_cables:
@@ -214,10 +214,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 194.0
-  dy_mm: 31.0
-  nx: 0.40198923
-  ny: 0.69741282
+  dx_mm: 191.0
+  dy_mm: 32.0
+  nx: 0.3957729
+  ny: 0.71991001
   exit_dir: out
   label: 12G-SDI In A
   supported_cables:
@@ -231,10 +231,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 212.0
-  dy_mm: 31.0
-  nx: 0.43928719
-  ny: 0.69741282
+  dx_mm: 209.5
+  dy_mm: 32.0
+  nx: 0.43410692
+  ny: 0.71991001
   exit_dir: out
   label: 12G-SDI In B
   supported_cables:
@@ -248,10 +248,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 230.0
-  dy_mm: 31.0
-  nx: 0.47658516
-  ny: 0.69741282
+  dx_mm: 228.5
+  dy_mm: 32.0
+  nx: 0.473477
+  ny: 0.71991001
   exit_dir: out
   label: 12G-SDI Loop A
   supported_cables:
@@ -265,10 +265,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 248.0
-  dy_mm: 31.0
-  nx: 0.51388313
-  ny: 0.69741282
+  dx_mm: 247.0
+  dy_mm: 32.0
+  nx: 0.51181102
+  ny: 0.71991001
   exit_dir: out
   label: 12G-SDI Loop B
   supported_cables:
@@ -282,9 +282,9 @@ ports:
   category: video
   role: interface
   direction: bidirectional
-  dx_mm: 269.0
+  dx_mm: 268.0
   dy_mm: 31.0
-  nx: 0.55739743
+  nx: 0.55532532
   ny: 0.69741282
   exit_dir: out
   label: Optical 12G-SDI SFP
@@ -298,9 +298,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 289.0
-  dy_mm: 31.0
+  dy_mm: 32.0
   nx: 0.59883962
-  ny: 0.69741282
+  ny: 0.71991001
   exit_dir: out
   label: 12G-SDI Out A
   supported_cables:
@@ -314,10 +314,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 307.0
-  dy_mm: 31.0
-  nx: 0.63613759
-  ny: 0.69741282
+  dx_mm: 307.5
+  dy_mm: 32.0
+  nx: 0.63717364
+  ny: 0.71991001
   exit_dir: out
   label: 12G-SDI Out B
   supported_cables:
@@ -331,9 +331,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 330.0
+  dx_mm: 327.0
   dy_mm: 13.0
-  nx: 0.6837961
+  nx: 0.67757978
   ny: 0.29246344
   exit_dir: out
   label: Quad 3G-SDI Out CH A
@@ -347,9 +347,9 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 348.0
+  dx_mm: 345.5
   dy_mm: 13.0
-  nx: 0.72109407
+  nx: 0.7159138
   ny: 0.29246344
   exit_dir: out
   label: Quad 3G-SDI Out CH B
@@ -363,10 +363,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 330.0
-  dy_mm: 31.0
-  nx: 0.6837961
-  ny: 0.69741282
+  dx_mm: 327.0
+  dy_mm: 32.0
+  nx: 0.67757978
+  ny: 0.71991001
   exit_dir: out
   label: Quad 3G-SDI Out CH C
   supported_cables:
@@ -379,10 +379,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 348.0
-  dy_mm: 31.0
-  nx: 0.72109407
-  ny: 0.69741282
+  dx_mm: 345.5
+  dy_mm: 32.0
+  nx: 0.7159138
+  ny: 0.71991001
   exit_dir: out
   label: Quad 3G-SDI Out CH D
   supported_cables:

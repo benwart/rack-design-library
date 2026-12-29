@@ -6,9 +6,9 @@ part_numbers:
 - W-APS-12
 - SWATEMSCN2/1ME4/8K
 notes: 4 M/E Ultra HD / 8K switcher with 40x 12G-SDI inputs, 24x 12G-SDI outputs,
-  4x MultiView 12G-SDI outputs, MADI digital audio (1 in / 2 out), balanced TRS I/O,
-  RJ45 talkback/control/remote, USB-C, XLR-5 front talkback, and dual 300W redundant
-  AC PSUs.
+  4x MultiView 12G-SDI outputs, MADI digital audio (1 in / 2 out), balanced 1/4-inch
+  TRS I/O, RJ45 talkback/control, RJ12 RS-422 remote, USB 2.0 (Type-B), XLR-5 front
+  talkback, and dual 300W redundant AC PSUs.
 u_height: 2
 is_full_depth: false
 depth_mm: 336.0
@@ -31,8 +31,8 @@ ports:
   label: Talkback Headset
   face: front
   physical_connector: xlr-5
-  dx_mm: 48.0
-  dy_mm: 66.5
+  dx_mm: 46.0
+  dy_mm: 67.5
   category: audio
   direction: bidirectional
   supported_cables:
@@ -43,8 +43,8 @@ ports:
   label: AC Power 1
   face: rear
   physical_connector: c14
-  dx_mm: 48.0
-  dy_mm: 24.0
+  dx_mm: 50.0
+  dy_mm: 22.0
   category: power
   direction: input
   supported_cables:
@@ -54,7 +54,7 @@ ports:
   label: AC Power 2
   face: rear
   physical_connector: c14
-  dx_mm: 48.0
+  dx_mm: 50.0
   dy_mm: 62.0
   category: power
   direction: input
@@ -65,8 +65,8 @@ ports:
   label: MADI Out 1
   face: rear
   physical_connector: bnc
-  dx_mm: 79.0
-  dy_mm: 17.0
+  dx_mm: 80.0
+  dy_mm: 18.5
   category: audio
   direction: output
   supported_cables:
@@ -77,8 +77,8 @@ ports:
   label: Talkback
   face: rear
   physical_connector: rj45
-  dx_mm: 79.0
-  dy_mm: 36.0
+  dx_mm: 80.0
+  dy_mm: 36.5
   category: audio
   direction: bidirectional
   supported_cables:
@@ -87,31 +87,30 @@ ports:
   label: Control
   face: rear
   physical_connector: rj45
-  dx_mm: 79.0
-  dy_mm: 55.0
+  dx_mm: 80.0
+  dy_mm: 54.5
   category: data
   direction: bidirectional
   supported_cables:
   - cat6
   max_speed_gbps: 1.0
 - port_id: usb-setup
-  label: USB
+  label: USB (Type-B)
   face: rear
-  physical_connector: usb-c
-  dx_mm: 79.0
-  dy_mm: 73.0
+  physical_connector: other
+  dx_mm: 80.0
+  dy_mm: 72.5
   category: data
   direction: bidirectional
-  rotation_deg: 90
   supported_cables:
   - usb
-  max_speed_gbps: 5.0
+  max_speed_gbps: 0.48
 - port_id: madi-out-2
   label: MADI Out 2
   face: rear
   physical_connector: bnc
-  dx_mm: 99.0
-  dy_mm: 17.0
+  dx_mm: 101.0
+  dy_mm: 18.5
   category: audio
   direction: output
   supported_cables:
@@ -122,8 +121,8 @@ ports:
   label: MADI In
   face: rear
   physical_connector: bnc
-  dx_mm: 99.0
-  dy_mm: 36.0
+  dx_mm: 101.0
+  dy_mm: 36.5
   category: audio
   direction: input
   supported_cables:
@@ -131,11 +130,11 @@ ports:
   impedance_ohms: 75
   av_protocol: madi
 - port_id: remote-rj45
-  label: Remote
+  label: Remote (RS-422)
   face: rear
   physical_connector: rj45
-  dx_mm: 99.0
-  dy_mm: 55.0
+  dx_mm: 101.0
+  dy_mm: 54.5
   category: data
   direction: bidirectional
   supported_cables:
@@ -144,8 +143,8 @@ ports:
   label: Ref In
   face: rear
   physical_connector: bnc
-  dx_mm: 99.0
-  dy_mm: 73.0
+  dx_mm: 101.0
+  dy_mm: 72.5
   category: video
   direction: input
   supported_cables:
@@ -155,8 +154,8 @@ ports:
   label: SDI In 1
   face: rear
   physical_connector: bnc
-  dx_mm: 123.0
-  dy_mm: 17.0
+  dx_mm: 123.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -168,8 +167,8 @@ ports:
   label: SDI In 2
   face: rear
   physical_connector: bnc
-  dx_mm: 123.0
-  dy_mm: 35.5
+  dx_mm: 123.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -181,8 +180,8 @@ ports:
   label: SDI In 3
   face: rear
   physical_connector: bnc
-  dx_mm: 123.0
-  dy_mm: 54.0
+  dx_mm: 123.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -194,7 +193,7 @@ ports:
   label: SDI In 4
   face: rear
   physical_connector: bnc
-  dx_mm: 123.0
+  dx_mm: 123.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -207,8 +206,8 @@ ports:
   label: SDI In 5
   face: rear
   physical_connector: bnc
-  dx_mm: 140.0
-  dy_mm: 17.0
+  dx_mm: 141.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -220,8 +219,8 @@ ports:
   label: SDI In 6
   face: rear
   physical_connector: bnc
-  dx_mm: 140.0
-  dy_mm: 35.5
+  dx_mm: 141.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -233,8 +232,8 @@ ports:
   label: SDI In 7
   face: rear
   physical_connector: bnc
-  dx_mm: 140.0
-  dy_mm: 54.0
+  dx_mm: 141.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -246,7 +245,7 @@ ports:
   label: SDI In 8
   face: rear
   physical_connector: bnc
-  dx_mm: 140.0
+  dx_mm: 141.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -259,8 +258,8 @@ ports:
   label: SDI In 9
   face: rear
   physical_connector: bnc
-  dx_mm: 157.0
-  dy_mm: 17.0
+  dx_mm: 159.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -272,8 +271,8 @@ ports:
   label: SDI In 10
   face: rear
   physical_connector: bnc
-  dx_mm: 157.0
-  dy_mm: 35.5
+  dx_mm: 159.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -285,8 +284,8 @@ ports:
   label: SDI In 11
   face: rear
   physical_connector: bnc
-  dx_mm: 157.0
-  dy_mm: 54.0
+  dx_mm: 159.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -298,7 +297,7 @@ ports:
   label: SDI In 12
   face: rear
   physical_connector: bnc
-  dx_mm: 157.0
+  dx_mm: 159.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -311,8 +310,8 @@ ports:
   label: SDI In 13
   face: rear
   physical_connector: bnc
-  dx_mm: 174.0
-  dy_mm: 17.0
+  dx_mm: 177.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -324,8 +323,8 @@ ports:
   label: SDI In 14
   face: rear
   physical_connector: bnc
-  dx_mm: 174.0
-  dy_mm: 35.5
+  dx_mm: 177.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -337,8 +336,8 @@ ports:
   label: SDI In 15
   face: rear
   physical_connector: bnc
-  dx_mm: 174.0
-  dy_mm: 54.0
+  dx_mm: 177.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -350,7 +349,7 @@ ports:
   label: SDI In 16
   face: rear
   physical_connector: bnc
-  dx_mm: 174.0
+  dx_mm: 177.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -363,8 +362,8 @@ ports:
   label: SDI In 17
   face: rear
   physical_connector: bnc
-  dx_mm: 191.0
-  dy_mm: 17.0
+  dx_mm: 195.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -376,8 +375,8 @@ ports:
   label: SDI In 18
   face: rear
   physical_connector: bnc
-  dx_mm: 191.0
-  dy_mm: 35.5
+  dx_mm: 195.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -389,8 +388,8 @@ ports:
   label: SDI In 19
   face: rear
   physical_connector: bnc
-  dx_mm: 191.0
-  dy_mm: 54.0
+  dx_mm: 195.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -402,7 +401,7 @@ ports:
   label: SDI In 20
   face: rear
   physical_connector: bnc
-  dx_mm: 191.0
+  dx_mm: 195.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -415,8 +414,8 @@ ports:
   label: SDI In 21
   face: rear
   physical_connector: bnc
-  dx_mm: 208.0
-  dy_mm: 17.0
+  dx_mm: 213.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -428,8 +427,8 @@ ports:
   label: SDI In 22
   face: rear
   physical_connector: bnc
-  dx_mm: 208.0
-  dy_mm: 35.5
+  dx_mm: 213.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -441,8 +440,8 @@ ports:
   label: SDI In 23
   face: rear
   physical_connector: bnc
-  dx_mm: 208.0
-  dy_mm: 54.0
+  dx_mm: 213.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -454,7 +453,7 @@ ports:
   label: SDI In 24
   face: rear
   physical_connector: bnc
-  dx_mm: 208.0
+  dx_mm: 213.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -467,8 +466,8 @@ ports:
   label: SDI In 25
   face: rear
   physical_connector: bnc
-  dx_mm: 225.0
-  dy_mm: 17.0
+  dx_mm: 231.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -480,8 +479,8 @@ ports:
   label: SDI In 26
   face: rear
   physical_connector: bnc
-  dx_mm: 225.0
-  dy_mm: 35.5
+  dx_mm: 231.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -493,8 +492,8 @@ ports:
   label: SDI In 27
   face: rear
   physical_connector: bnc
-  dx_mm: 225.0
-  dy_mm: 54.0
+  dx_mm: 231.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -506,7 +505,7 @@ ports:
   label: SDI In 28
   face: rear
   physical_connector: bnc
-  dx_mm: 225.0
+  dx_mm: 231.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -519,8 +518,8 @@ ports:
   label: SDI In 29
   face: rear
   physical_connector: bnc
-  dx_mm: 242.0
-  dy_mm: 17.0
+  dx_mm: 249.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -532,8 +531,8 @@ ports:
   label: SDI In 30
   face: rear
   physical_connector: bnc
-  dx_mm: 242.0
-  dy_mm: 35.5
+  dx_mm: 249.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -545,8 +544,8 @@ ports:
   label: SDI In 31
   face: rear
   physical_connector: bnc
-  dx_mm: 242.0
-  dy_mm: 54.0
+  dx_mm: 249.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -558,7 +557,7 @@ ports:
   label: SDI In 32
   face: rear
   physical_connector: bnc
-  dx_mm: 242.0
+  dx_mm: 249.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -571,8 +570,8 @@ ports:
   label: SDI In 33
   face: rear
   physical_connector: bnc
-  dx_mm: 259.0
-  dy_mm: 17.0
+  dx_mm: 267.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -584,8 +583,8 @@ ports:
   label: SDI In 34
   face: rear
   physical_connector: bnc
-  dx_mm: 259.0
-  dy_mm: 35.5
+  dx_mm: 267.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -597,8 +596,8 @@ ports:
   label: SDI In 35
   face: rear
   physical_connector: bnc
-  dx_mm: 259.0
-  dy_mm: 54.0
+  dx_mm: 267.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -610,7 +609,7 @@ ports:
   label: SDI In 36
   face: rear
   physical_connector: bnc
-  dx_mm: 259.0
+  dx_mm: 267.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -623,8 +622,8 @@ ports:
   label: SDI In 37
   face: rear
   physical_connector: bnc
-  dx_mm: 276.0
-  dy_mm: 17.0
+  dx_mm: 285.5
+  dy_mm: 18.5
   category: video
   direction: input
   supported_cables:
@@ -636,8 +635,8 @@ ports:
   label: SDI In 38
   face: rear
   physical_connector: bnc
-  dx_mm: 276.0
-  dy_mm: 35.5
+  dx_mm: 285.5
+  dy_mm: 36.5
   category: video
   direction: input
   supported_cables:
@@ -649,8 +648,8 @@ ports:
   label: SDI In 39
   face: rear
   physical_connector: bnc
-  dx_mm: 276.0
-  dy_mm: 54.0
+  dx_mm: 285.5
+  dy_mm: 54.5
   category: video
   direction: input
   supported_cables:
@@ -662,7 +661,7 @@ ports:
   label: SDI In 40
   face: rear
   physical_connector: bnc
-  dx_mm: 276.0
+  dx_mm: 285.5
   dy_mm: 72.5
   category: video
   direction: input
@@ -675,8 +674,8 @@ ports:
   label: SDI Out 1
   face: rear
   physical_connector: bnc
-  dx_mm: 300.0
-  dy_mm: 17.0
+  dx_mm: 307.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -688,8 +687,8 @@ ports:
   label: SDI Out 2
   face: rear
   physical_connector: bnc
-  dx_mm: 300.0
-  dy_mm: 35.5
+  dx_mm: 307.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -701,8 +700,8 @@ ports:
   label: SDI Out 3
   face: rear
   physical_connector: bnc
-  dx_mm: 300.0
-  dy_mm: 54.0
+  dx_mm: 307.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -714,7 +713,7 @@ ports:
   label: SDI Out 4
   face: rear
   physical_connector: bnc
-  dx_mm: 300.0
+  dx_mm: 307.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -727,8 +726,8 @@ ports:
   label: SDI Out 5
   face: rear
   physical_connector: bnc
-  dx_mm: 317.0
-  dy_mm: 17.0
+  dx_mm: 325.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -740,8 +739,8 @@ ports:
   label: SDI Out 6
   face: rear
   physical_connector: bnc
-  dx_mm: 317.0
-  dy_mm: 35.5
+  dx_mm: 325.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -753,8 +752,8 @@ ports:
   label: SDI Out 7
   face: rear
   physical_connector: bnc
-  dx_mm: 317.0
-  dy_mm: 54.0
+  dx_mm: 325.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -766,7 +765,7 @@ ports:
   label: SDI Out 8
   face: rear
   physical_connector: bnc
-  dx_mm: 317.0
+  dx_mm: 325.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -779,8 +778,8 @@ ports:
   label: SDI Out 9
   face: rear
   physical_connector: bnc
-  dx_mm: 334.0
-  dy_mm: 17.0
+  dx_mm: 343.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -792,8 +791,8 @@ ports:
   label: SDI Out 10
   face: rear
   physical_connector: bnc
-  dx_mm: 334.0
-  dy_mm: 35.5
+  dx_mm: 343.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -805,8 +804,8 @@ ports:
   label: SDI Out 11
   face: rear
   physical_connector: bnc
-  dx_mm: 334.0
-  dy_mm: 54.0
+  dx_mm: 343.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -818,7 +817,7 @@ ports:
   label: SDI Out 12
   face: rear
   physical_connector: bnc
-  dx_mm: 334.0
+  dx_mm: 343.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -831,8 +830,8 @@ ports:
   label: SDI Out 13
   face: rear
   physical_connector: bnc
-  dx_mm: 351.0
-  dy_mm: 17.0
+  dx_mm: 361.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -844,8 +843,8 @@ ports:
   label: SDI Out 14
   face: rear
   physical_connector: bnc
-  dx_mm: 351.0
-  dy_mm: 35.5
+  dx_mm: 361.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -857,8 +856,8 @@ ports:
   label: SDI Out 15
   face: rear
   physical_connector: bnc
-  dx_mm: 351.0
-  dy_mm: 54.0
+  dx_mm: 361.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -870,7 +869,7 @@ ports:
   label: SDI Out 16
   face: rear
   physical_connector: bnc
-  dx_mm: 351.0
+  dx_mm: 361.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -883,8 +882,8 @@ ports:
   label: SDI Out 17
   face: rear
   physical_connector: bnc
-  dx_mm: 368.0
-  dy_mm: 17.0
+  dx_mm: 379.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -896,8 +895,8 @@ ports:
   label: SDI Out 18
   face: rear
   physical_connector: bnc
-  dx_mm: 368.0
-  dy_mm: 35.5
+  dx_mm: 379.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -909,8 +908,8 @@ ports:
   label: SDI Out 19
   face: rear
   physical_connector: bnc
-  dx_mm: 368.0
-  dy_mm: 54.0
+  dx_mm: 379.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -922,7 +921,7 @@ ports:
   label: SDI Out 20
   face: rear
   physical_connector: bnc
-  dx_mm: 368.0
+  dx_mm: 379.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -935,8 +934,8 @@ ports:
   label: SDI Out 21
   face: rear
   physical_connector: bnc
-  dx_mm: 385.0
-  dy_mm: 17.0
+  dx_mm: 397.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -948,8 +947,8 @@ ports:
   label: SDI Out 22
   face: rear
   physical_connector: bnc
-  dx_mm: 385.0
-  dy_mm: 35.5
+  dx_mm: 397.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -961,8 +960,8 @@ ports:
   label: SDI Out 23
   face: rear
   physical_connector: bnc
-  dx_mm: 385.0
-  dy_mm: 54.0
+  dx_mm: 397.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -974,7 +973,7 @@ ports:
   label: SDI Out 24
   face: rear
   physical_connector: bnc
-  dx_mm: 385.0
+  dx_mm: 397.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -987,8 +986,8 @@ ports:
   label: MultiView 1
   face: rear
   physical_connector: bnc
-  dx_mm: 411.0
-  dy_mm: 17.0
+  dx_mm: 420.5
+  dy_mm: 18.5
   category: video
   direction: output
   supported_cables:
@@ -1000,8 +999,8 @@ ports:
   label: MultiView 2
   face: rear
   physical_connector: bnc
-  dx_mm: 411.0
-  dy_mm: 35.5
+  dx_mm: 420.5
+  dy_mm: 36.5
   category: video
   direction: output
   supported_cables:
@@ -1013,8 +1012,8 @@ ports:
   label: MultiView 3
   face: rear
   physical_connector: bnc
-  dx_mm: 411.0
-  dy_mm: 54.0
+  dx_mm: 420.5
+  dy_mm: 54.5
   category: video
   direction: output
   supported_cables:
@@ -1026,7 +1025,7 @@ ports:
   label: MultiView 4
   face: rear
   physical_connector: bnc
-  dx_mm: 411.0
+  dx_mm: 420.5
   dy_mm: 72.5
   category: video
   direction: output
@@ -1039,8 +1038,8 @@ ports:
   label: Analog Audio In Ch 1
   face: rear
   physical_connector: trs
-  dx_mm: 439.0
-  dy_mm: 17.0
+  dx_mm: 445.0
+  dy_mm: 18.5
   category: audio
   direction: input
   supported_cables:
@@ -1051,8 +1050,8 @@ ports:
   label: Analog Audio In Ch 2
   face: rear
   physical_connector: trs
-  dx_mm: 439.0
-  dy_mm: 35.5
+  dx_mm: 445.0
+  dy_mm: 36.5
   category: audio
   direction: input
   supported_cables:
@@ -1063,8 +1062,8 @@ ports:
   label: Analog Audio Out Ch 1
   face: rear
   physical_connector: trs
-  dx_mm: 439.0
-  dy_mm: 54.0
+  dx_mm: 445.0
+  dy_mm: 54.5
   category: audio
   direction: output
   supported_cables:
@@ -1075,7 +1074,7 @@ ports:
   label: Analog Audio Out Ch 2
   face: rear
   physical_connector: trs
-  dx_mm: 439.0
+  dx_mm: 445.0
   dy_mm: 72.5
   category: audio
   direction: output

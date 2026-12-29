@@ -4,8 +4,8 @@ label: Rev A — 2U 12G-SDI Real-Time 8K Compositor
 part_numbers:
 - W-ULTM-16
 notes: 2U rackmount real-time 8K keyer/compositor with 32x 12G-SDI inputs, 20x 12G-SDI
-  outputs, Ref in/out, 10GBASE-T Ethernet, USB-C config, and dual redundant 218W AC
-  PSUs.
+  outputs, 20x 12G-SDI loop outputs, Ref in/out, DE-15 GPIO, 10GBASE-T Ethernet, USB-C
+  config, and dual redundant 218W AC PSUs.
 u_height: 2
 is_full_depth: false
 depth_mm: 338.0
@@ -30,10 +30,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 42.0
-  dy_mm: 27.0
-  nx: 0.08703
-  ny: 0.30371
+  dx_mm: 47.4
+  dy_mm: 27.3
+  nx: 0.09822
+  ny: 0.30709
   exit_dir: out
   label: AC IN 1
   supported_cables:
@@ -44,10 +44,10 @@ ports:
   category: power
   role: power
   direction: input
-  dx_mm: 42.0
-  dy_mm: 62.0
-  nx: 0.08703
-  ny: 0.69741
+  dx_mm: 47.4
+  dy_mm: 66.9
+  nx: 0.09822
+  ny: 0.75253
   exit_dir: out
   label: AC IN 2
   supported_cables:
@@ -58,10 +58,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 73.0
-  dy_mm: 20.0
-  nx: 0.15126
-  ny: 0.22497
+  dx_mm: 75.3
+  dy_mm: 22.4
+  nx: 0.15603
+  ny: 0.25197
   exit_dir: out
   label: REF OUT
   supported_cables:
@@ -73,10 +73,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 73.0
-  dy_mm: 38.0
-  nx: 0.15126
-  ny: 0.42745
+  dx_mm: 75.3
+  dy_mm: 40.3
+  nx: 0.15603
+  ny: 0.45332
   exit_dir: out
   label: REF IN
   supported_cables:
@@ -88,10 +88,10 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 73.0
-  dy_mm: 73.0
-  nx: 0.15126
-  ny: 0.82115
+  dx_mm: 75.3
+  dy_mm: 79.8
+  nx: 0.15603
+  ny: 0.89764
   exit_dir: out
   label: USB-C
   supported_cables:
@@ -102,13 +102,13 @@ ports:
   category: data
   role: console
   direction: bidirectional
-  dx_mm: 94.0
-  dy_mm: 30.0
-  nx: 0.19478
-  ny: 0.33746
+  dx_mm: 95.3
+  dy_mm: 31.2
+  nx: 0.19747
+  ny: 0.35096
   exit_dir: out
   label: GPIO / Tally
-  rotation_deg: 90
+  rotation_deg: 270
   supported_cables:
   - gpi-tally-db25
 - port_id: eth-10g
@@ -117,25 +117,26 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 94.0
-  dy_mm: 71.0
-  nx: 0.19478
-  ny: 0.79865
+  dx_mm: 95.9
+  dy_mm: 75.8
+  nx: 0.19872
+  ny: 0.85264
   exit_dir: out
   label: 10G Ethernet
   supported_cables:
   - cat6
   max_speed_gbps: 10.0
+  rotation_deg: 180
 - port_id: bg-in-a
   face: rear
   physical_connector: bnc
   category: video
   role: interface
   direction: input
-  dx_mm: 118.0
-  dy_mm: 17.0
-  nx: 0.24451
-  ny: 0.19123
+  dx_mm: 117.2
+  dy_mm: 22.6
+  nx: 0.24285
+  ny: 0.25422
   exit_dir: out
   label: BG In A
   supported_cables:
@@ -148,10 +149,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 118.0
-  dy_mm: 35.0
-  nx: 0.24451
-  ny: 0.3937
+  dx_mm: 117.2
+  dy_mm: 40.4
+  nx: 0.24285
+  ny: 0.45444
   exit_dir: out
   label: BG In B
   supported_cables:
@@ -164,10 +165,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 118.0
-  dy_mm: 53.0
-  nx: 0.24451
-  ny: 0.59618
+  dx_mm: 117.2
+  dy_mm: 58.3
+  nx: 0.24285
+  ny: 0.65579
   exit_dir: out
   label: BG In C
   supported_cables:
@@ -180,10 +181,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 118.0
-  dy_mm: 71.0
-  nx: 0.24451
-  ny: 0.79865
+  dx_mm: 117.2
+  dy_mm: 76.2
+  nx: 0.24285
+  ny: 0.85714
   exit_dir: out
   label: BG In D
   supported_cables:
@@ -196,10 +197,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 136.0
-  dy_mm: 17.0
-  nx: 0.28181
-  ny: 0.19123
+  dx_mm: 135.1
+  dy_mm: 22.6
+  nx: 0.27994
+  ny: 0.25422
   exit_dir: out
   label: BG Matte In A
   supported_cables:
@@ -212,10 +213,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 136.0
-  dy_mm: 35.0
-  nx: 0.28181
-  ny: 0.3937
+  dx_mm: 135.1
+  dy_mm: 40.4
+  nx: 0.27994
+  ny: 0.45444
   exit_dir: out
   label: BG Matte In B
   supported_cables:
@@ -228,10 +229,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 136.0
-  dy_mm: 53.0
-  nx: 0.28181
-  ny: 0.59618
+  dx_mm: 135.1
+  dy_mm: 58.3
+  nx: 0.27994
+  ny: 0.65579
   exit_dir: out
   label: BG Matte In C
   supported_cables:
@@ -244,10 +245,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 136.0
-  dy_mm: 71.0
-  nx: 0.28181
-  ny: 0.79865
+  dx_mm: 135.1
+  dy_mm: 76.2
+  nx: 0.27994
+  ny: 0.85714
   exit_dir: out
   label: BG Matte In D
   supported_cables:
@@ -260,10 +261,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 154.0
-  dy_mm: 17.0
-  nx: 0.3191
-  ny: 0.19123
+  dx_mm: 154.7
+  dy_mm: 22.6
+  nx: 0.32056
+  ny: 0.25422
   exit_dir: out
   label: BG Loop A
   supported_cables:
@@ -276,10 +277,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 154.0
-  dy_mm: 35.0
-  nx: 0.3191
-  ny: 0.3937
+  dx_mm: 154.7
+  dy_mm: 40.4
+  nx: 0.32056
+  ny: 0.45444
   exit_dir: out
   label: BG Loop B
   supported_cables:
@@ -292,10 +293,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 154.0
-  dy_mm: 53.0
-  nx: 0.3191
-  ny: 0.59618
+  dx_mm: 154.7
+  dy_mm: 58.3
+  nx: 0.32056
+  ny: 0.65579
   exit_dir: out
   label: BG Loop C
   supported_cables:
@@ -308,10 +309,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 154.0
-  dy_mm: 71.0
-  nx: 0.3191
-  ny: 0.79865
+  dx_mm: 154.7
+  dy_mm: 76.2
+  nx: 0.32056
+  ny: 0.85714
   exit_dir: out
   label: BG Loop D
   supported_cables:
@@ -324,10 +325,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 172.0
-  dy_mm: 17.0
-  nx: 0.3564
-  ny: 0.19123
+  dx_mm: 172.6
+  dy_mm: 22.6
+  nx: 0.35765
+  ny: 0.25422
   exit_dir: out
   label: BG Matte Loop A
   supported_cables:
@@ -340,10 +341,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 172.0
-  dy_mm: 35.0
-  nx: 0.3564
-  ny: 0.3937
+  dx_mm: 172.6
+  dy_mm: 40.4
+  nx: 0.35765
+  ny: 0.45444
   exit_dir: out
   label: BG Matte Loop B
   supported_cables:
@@ -356,10 +357,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 172.0
-  dy_mm: 53.0
-  nx: 0.3564
-  ny: 0.59618
+  dx_mm: 172.6
+  dy_mm: 58.3
+  nx: 0.35765
+  ny: 0.65579
   exit_dir: out
   label: BG Matte Loop C
   supported_cables:
@@ -372,10 +373,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 172.0
-  dy_mm: 71.0
-  nx: 0.3564
-  ny: 0.79865
+  dx_mm: 172.6
+  dy_mm: 76.2
+  nx: 0.35765
+  ny: 0.85714
   exit_dir: out
   label: BG Matte Loop D
   supported_cables:
@@ -388,10 +389,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 190.0
-  dy_mm: 17.0
-  nx: 0.3937
-  ny: 0.19123
+  dx_mm: 191.9
+  dy_mm: 22.6
+  nx: 0.39764
+  ny: 0.25422
   exit_dir: out
   label: G Matte In A
   supported_cables:
@@ -404,10 +405,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 190.0
-  dy_mm: 35.0
-  nx: 0.3937
-  ny: 0.3937
+  dx_mm: 191.9
+  dy_mm: 40.4
+  nx: 0.39764
+  ny: 0.45444
   exit_dir: out
   label: G Matte In B
   supported_cables:
@@ -420,10 +421,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 190.0
-  dy_mm: 53.0
-  nx: 0.3937
-  ny: 0.59618
+  dx_mm: 191.9
+  dy_mm: 58.3
+  nx: 0.39764
+  ny: 0.65579
   exit_dir: out
   label: G Matte In C
   supported_cables:
@@ -436,10 +437,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 190.0
-  dy_mm: 71.0
-  nx: 0.3937
-  ny: 0.79865
+  dx_mm: 191.9
+  dy_mm: 76.2
+  nx: 0.39764
+  ny: 0.85714
   exit_dir: out
   label: G Matte In D
   supported_cables:
@@ -452,10 +453,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 208.0
-  dy_mm: 17.0
-  nx: 0.431
-  ny: 0.19123
+  dx_mm: 211.2
+  dy_mm: 22.6
+  nx: 0.43763
+  ny: 0.25422
   exit_dir: out
   label: FG In A
   supported_cables:
@@ -468,10 +469,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 208.0
-  dy_mm: 35.0
-  nx: 0.431
-  ny: 0.3937
+  dx_mm: 211.2
+  dy_mm: 40.4
+  nx: 0.43763
+  ny: 0.45444
   exit_dir: out
   label: FG In B
   supported_cables:
@@ -484,10 +485,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 208.0
-  dy_mm: 53.0
-  nx: 0.431
-  ny: 0.59618
+  dx_mm: 211.2
+  dy_mm: 58.3
+  nx: 0.43763
+  ny: 0.65579
   exit_dir: out
   label: FG In C
   supported_cables:
@@ -500,10 +501,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 208.0
-  dy_mm: 71.0
-  nx: 0.431
-  ny: 0.79865
+  dx_mm: 211.2
+  dy_mm: 76.2
+  nx: 0.43763
+  ny: 0.85714
   exit_dir: out
   label: FG In D
   supported_cables:
@@ -516,10 +517,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 226.0
-  dy_mm: 17.0
-  nx: 0.4683
-  ny: 0.19123
+  dx_mm: 230.6
+  dy_mm: 22.6
+  nx: 0.47783
+  ny: 0.25422
   exit_dir: out
   label: FG Loop A
   supported_cables:
@@ -532,10 +533,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 226.0
-  dy_mm: 35.0
-  nx: 0.4683
-  ny: 0.3937
+  dx_mm: 230.6
+  dy_mm: 40.4
+  nx: 0.47783
+  ny: 0.45444
   exit_dir: out
   label: FG Loop B
   supported_cables:
@@ -548,10 +549,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 226.0
-  dy_mm: 53.0
-  nx: 0.4683
-  ny: 0.59618
+  dx_mm: 230.6
+  dy_mm: 58.3
+  nx: 0.47783
+  ny: 0.65579
   exit_dir: out
   label: FG Loop C
   supported_cables:
@@ -564,10 +565,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 226.0
-  dy_mm: 71.0
-  nx: 0.4683
-  ny: 0.79865
+  dx_mm: 230.6
+  dy_mm: 76.2
+  nx: 0.47783
+  ny: 0.85714
   exit_dir: out
   label: FG Loop D
   supported_cables:
@@ -580,10 +581,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 244.0
-  dy_mm: 17.0
-  nx: 0.50559
-  ny: 0.19123
+  dx_mm: 249.9
+  dy_mm: 22.6
+  nx: 0.51782
+  ny: 0.25422
   exit_dir: out
   label: H Matte In A
   supported_cables:
@@ -596,10 +597,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 244.0
-  dy_mm: 35.0
-  nx: 0.50559
-  ny: 0.3937
+  dx_mm: 249.9
+  dy_mm: 40.4
+  nx: 0.51782
+  ny: 0.45444
   exit_dir: out
   label: H Matte In B
   supported_cables:
@@ -612,10 +613,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 244.0
-  dy_mm: 53.0
-  nx: 0.50559
-  ny: 0.59618
+  dx_mm: 249.9
+  dy_mm: 58.3
+  nx: 0.51782
+  ny: 0.65579
   exit_dir: out
   label: H Matte In C
   supported_cables:
@@ -628,10 +629,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 244.0
-  dy_mm: 71.0
-  nx: 0.50559
-  ny: 0.79865
+  dx_mm: 249.9
+  dy_mm: 76.2
+  nx: 0.51782
+  ny: 0.85714
   exit_dir: out
   label: H Matte In D
   supported_cables:
@@ -644,10 +645,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 262.0
-  dy_mm: 17.0
-  nx: 0.54289
-  ny: 0.19123
+  dx_mm: 269.2
+  dy_mm: 22.6
+  nx: 0.55781
+  ny: 0.25422
   exit_dir: out
   label: Layer In A
   supported_cables:
@@ -660,10 +661,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 262.0
-  dy_mm: 35.0
-  nx: 0.54289
-  ny: 0.3937
+  dx_mm: 269.2
+  dy_mm: 40.4
+  nx: 0.55781
+  ny: 0.45444
   exit_dir: out
   label: Layer In B
   supported_cables:
@@ -676,10 +677,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 262.0
-  dy_mm: 53.0
-  nx: 0.54289
-  ny: 0.59618
+  dx_mm: 269.2
+  dy_mm: 58.3
+  nx: 0.55781
+  ny: 0.65579
   exit_dir: out
   label: Layer In C
   supported_cables:
@@ -692,10 +693,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 262.0
-  dy_mm: 71.0
-  nx: 0.54289
-  ny: 0.79865
+  dx_mm: 269.2
+  dy_mm: 76.2
+  nx: 0.55781
+  ny: 0.85714
   exit_dir: out
   label: Layer In D
   supported_cables:
@@ -708,10 +709,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 280.0
-  dy_mm: 17.0
-  nx: 0.58019
-  ny: 0.19123
+  dx_mm: 287.0
+  dy_mm: 22.6
+  nx: 0.5947
+  ny: 0.25422
   exit_dir: out
   label: Layer Matte In A
   supported_cables:
@@ -724,10 +725,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 280.0
-  dy_mm: 35.0
-  nx: 0.58019
-  ny: 0.3937
+  dx_mm: 287.0
+  dy_mm: 40.4
+  nx: 0.5947
+  ny: 0.45444
   exit_dir: out
   label: Layer Matte In B
   supported_cables:
@@ -740,10 +741,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 280.0
-  dy_mm: 53.0
-  nx: 0.58019
-  ny: 0.59618
+  dx_mm: 287.0
+  dy_mm: 58.3
+  nx: 0.5947
+  ny: 0.65579
   exit_dir: out
   label: Layer Matte In C
   supported_cables:
@@ -756,10 +757,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 280.0
-  dy_mm: 71.0
-  nx: 0.58019
-  ny: 0.79865
+  dx_mm: 287.0
+  dy_mm: 76.2
+  nx: 0.5947
+  ny: 0.85714
   exit_dir: out
   label: Layer Matte In D
   supported_cables:
@@ -772,10 +773,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 298.0
-  dy_mm: 17.0
-  nx: 0.61749
-  ny: 0.19123
+  dx_mm: 306.7
+  dy_mm: 22.6
+  nx: 0.63552
+  ny: 0.25422
   exit_dir: out
   label: Layer Loop A
   supported_cables:
@@ -788,10 +789,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 298.0
-  dy_mm: 35.0
-  nx: 0.61749
-  ny: 0.3937
+  dx_mm: 306.7
+  dy_mm: 40.4
+  nx: 0.63552
+  ny: 0.45444
   exit_dir: out
   label: Layer Loop B
   supported_cables:
@@ -804,10 +805,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 298.0
-  dy_mm: 53.0
-  nx: 0.61749
-  ny: 0.59618
+  dx_mm: 306.7
+  dy_mm: 58.3
+  nx: 0.63552
+  ny: 0.65579
   exit_dir: out
   label: Layer Loop C
   supported_cables:
@@ -820,10 +821,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 298.0
-  dy_mm: 71.0
-  nx: 0.61749
-  ny: 0.79865
+  dx_mm: 306.7
+  dy_mm: 76.2
+  nx: 0.63552
+  ny: 0.85714
   exit_dir: out
   label: Layer Loop D
   supported_cables:
@@ -836,10 +837,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 316.0
-  dy_mm: 17.0
-  nx: 0.65479
-  ny: 0.19123
+  dx_mm: 324.6
+  dy_mm: 22.6
+  nx: 0.67261
+  ny: 0.25422
   exit_dir: out
   label: Layer Matte Loop A
   supported_cables:
@@ -852,10 +853,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 316.0
-  dy_mm: 35.0
-  nx: 0.65479
-  ny: 0.3937
+  dx_mm: 324.6
+  dy_mm: 40.4
+  nx: 0.67261
+  ny: 0.45444
   exit_dir: out
   label: Layer Matte Loop B
   supported_cables:
@@ -868,10 +869,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 316.0
-  dy_mm: 53.0
-  nx: 0.65479
-  ny: 0.59618
+  dx_mm: 324.6
+  dy_mm: 58.3
+  nx: 0.67261
+  ny: 0.65579
   exit_dir: out
   label: Layer Matte Loop C
   supported_cables:
@@ -884,10 +885,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 316.0
-  dy_mm: 71.0
-  nx: 0.65479
-  ny: 0.79865
+  dx_mm: 324.6
+  dy_mm: 76.2
+  nx: 0.67261
+  ny: 0.85714
   exit_dir: out
   label: Layer Matte Loop D
   supported_cables:
@@ -900,10 +901,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 340.0
-  dy_mm: 17.0
-  nx: 0.70452
-  ny: 0.19123
+  dx_mm: 345.4
+  dy_mm: 22.6
+  nx: 0.71571
+  ny: 0.25422
   exit_dir: out
   label: PGM Out A
   supported_cables:
@@ -916,10 +917,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 340.0
-  dy_mm: 35.0
-  nx: 0.70452
-  ny: 0.3937
+  dx_mm: 345.4
+  dy_mm: 40.4
+  nx: 0.71571
+  ny: 0.45444
   exit_dir: out
   label: PGM Out B
   supported_cables:
@@ -932,10 +933,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 340.0
-  dy_mm: 53.0
-  nx: 0.70452
-  ny: 0.59618
+  dx_mm: 345.4
+  dy_mm: 58.3
+  nx: 0.71571
+  ny: 0.65579
   exit_dir: out
   label: PGM Out C
   supported_cables:
@@ -948,10 +949,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 340.0
-  dy_mm: 71.0
-  nx: 0.70452
-  ny: 0.79865
+  dx_mm: 345.4
+  dy_mm: 76.2
+  nx: 0.71571
+  ny: 0.85714
   exit_dir: out
   label: PGM Out D
   supported_cables:
@@ -964,10 +965,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 358.0
-  dy_mm: 17.0
-  nx: 0.74182
-  ny: 0.19123
+  dx_mm: 364.7
+  dy_mm: 22.6
+  nx: 0.7557
+  ny: 0.25422
   exit_dir: out
   label: Fill Out A
   supported_cables:
@@ -980,10 +981,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 358.0
-  dy_mm: 35.0
-  nx: 0.74182
-  ny: 0.3937
+  dx_mm: 364.7
+  dy_mm: 40.4
+  nx: 0.7557
+  ny: 0.45444
   exit_dir: out
   label: Fill Out B
   supported_cables:
@@ -996,10 +997,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 358.0
-  dy_mm: 53.0
-  nx: 0.74182
-  ny: 0.59618
+  dx_mm: 364.7
+  dy_mm: 58.3
+  nx: 0.7557
+  ny: 0.65579
   exit_dir: out
   label: Fill Out C
   supported_cables:
@@ -1012,10 +1013,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 358.0
-  dy_mm: 71.0
-  nx: 0.74182
-  ny: 0.79865
+  dx_mm: 364.7
+  dy_mm: 76.2
+  nx: 0.7557
+  ny: 0.85714
   exit_dir: out
   label: Fill Out D
   supported_cables:
@@ -1028,10 +1029,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 376.0
-  dy_mm: 17.0
-  nx: 0.77911
-  ny: 0.19123
+  dx_mm: 382.5
+  dy_mm: 22.6
+  nx: 0.79258
+  ny: 0.25422
   exit_dir: out
   label: Matte Out A
   supported_cables:
@@ -1044,10 +1045,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 376.0
-  dy_mm: 35.0
-  nx: 0.77911
-  ny: 0.3937
+  dx_mm: 382.5
+  dy_mm: 40.4
+  nx: 0.79258
+  ny: 0.45444
   exit_dir: out
   label: Matte Out B
   supported_cables:
@@ -1060,10 +1061,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 376.0
-  dy_mm: 53.0
-  nx: 0.77911
-  ny: 0.59618
+  dx_mm: 382.5
+  dy_mm: 58.3
+  nx: 0.79258
+  ny: 0.65579
   exit_dir: out
   label: Matte Out C
   supported_cables:
@@ -1076,10 +1077,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 376.0
-  dy_mm: 71.0
-  nx: 0.77911
-  ny: 0.79865
+  dx_mm: 382.5
+  dy_mm: 76.2
+  nx: 0.79258
+  ny: 0.85714
   exit_dir: out
   label: Matte Out D
   supported_cables:
@@ -1092,10 +1093,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 394.0
-  dy_mm: 17.0
-  nx: 0.81641
-  ny: 0.19123
+  dx_mm: 401.9
+  dy_mm: 22.6
+  nx: 0.83278
+  ny: 0.25422
   exit_dir: out
   label: Talent Out A
   supported_cables:
@@ -1108,10 +1109,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 394.0
-  dy_mm: 35.0
-  nx: 0.81641
-  ny: 0.3937
+  dx_mm: 401.9
+  dy_mm: 40.4
+  nx: 0.83278
+  ny: 0.45444
   exit_dir: out
   label: Talent Out B
   supported_cables:
@@ -1124,10 +1125,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 394.0
-  dy_mm: 53.0
-  nx: 0.81641
-  ny: 0.59618
+  dx_mm: 401.9
+  dy_mm: 58.3
+  nx: 0.83278
+  ny: 0.65579
   exit_dir: out
   label: Talent Out C
   supported_cables:
@@ -1140,10 +1141,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 394.0
-  dy_mm: 71.0
-  nx: 0.81641
-  ny: 0.79865
+  dx_mm: 401.9
+  dy_mm: 76.2
+  nx: 0.83278
+  ny: 0.85714
   exit_dir: out
   label: Talent Out D
   supported_cables:
@@ -1156,10 +1157,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 418.0
-  dy_mm: 17.0
-  nx: 0.86614
-  ny: 0.19123
+  dx_mm: 422.6
+  dy_mm: 22.6
+  nx: 0.87567
+  ny: 0.25422
   exit_dir: out
   label: Monitor In A
   supported_cables:
@@ -1172,10 +1173,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 418.0
-  dy_mm: 35.0
-  nx: 0.86614
-  ny: 0.3937
+  dx_mm: 422.6
+  dy_mm: 40.4
+  nx: 0.87567
+  ny: 0.45444
   exit_dir: out
   label: Monitor In B
   supported_cables:
@@ -1188,10 +1189,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 418.0
-  dy_mm: 53.0
-  nx: 0.86614
-  ny: 0.59618
+  dx_mm: 422.6
+  dy_mm: 58.3
+  nx: 0.87567
+  ny: 0.65579
   exit_dir: out
   label: Monitor In C
   supported_cables:
@@ -1204,10 +1205,10 @@ ports:
   category: video
   role: interface
   direction: input
-  dx_mm: 418.0
-  dy_mm: 71.0
-  nx: 0.86614
-  ny: 0.79865
+  dx_mm: 422.6
+  dy_mm: 76.2
+  nx: 0.87567
+  ny: 0.85714
   exit_dir: out
   label: Monitor In D
   supported_cables:
@@ -1220,10 +1221,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 436.0
-  dy_mm: 17.0
-  nx: 0.90344
-  ny: 0.19123
+  dx_mm: 441.6
+  dy_mm: 22.6
+  nx: 0.91504
+  ny: 0.25422
   exit_dir: out
   label: Monitor Out A
   supported_cables:
@@ -1236,10 +1237,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 436.0
-  dy_mm: 35.0
-  nx: 0.90344
-  ny: 0.3937
+  dx_mm: 441.6
+  dy_mm: 40.4
+  nx: 0.91504
+  ny: 0.45444
   exit_dir: out
   label: Monitor Out B
   supported_cables:
@@ -1252,10 +1253,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 436.0
-  dy_mm: 53.0
-  nx: 0.90344
-  ny: 0.59618
+  dx_mm: 441.6
+  dy_mm: 58.3
+  nx: 0.91504
+  ny: 0.65579
   exit_dir: out
   label: Monitor Out C
   supported_cables:
@@ -1268,10 +1269,10 @@ ports:
   category: video
   role: interface
   direction: output
-  dx_mm: 436.0
-  dy_mm: 71.0
-  nx: 0.90344
-  ny: 0.79865
+  dx_mm: 441.6
+  dy_mm: 76.2
+  nx: 0.91504
+  ny: 0.85714
   exit_dir: out
   label: Monitor Out D
   supported_cables:

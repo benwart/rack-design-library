@@ -12,7 +12,55 @@
 <label class="rdl-rev-label" id="rev-label-blackmagic-teranex-mini-rack-shelf">Hardware Revision</label>
 <div class="rdl-rev-control">
 <button type="button" class="rdl-rev-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rev-label-blackmagic-teranex-mini-rack-shelf" aria-controls="rev-listbox-blackmagic-teranex-mini-rack-shelf">
-<span class="rdl-rev-trigger-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-thumb-svg" focusable="false" aria-hidden="true"><title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - front (default)</title><g><rect x="0.000" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="40.45" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="20.28" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="55.28" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="94.69" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="129.69" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g><g><rect x="169.10" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="204.10" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-3</text></g><g><rect x="243.50" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="278.50" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-4</text></g><g><rect x="317.91" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="352.91" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-5</text></g><g><rect x="392.32" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="427.32" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-6</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design Teranex Mini Rack Shelf [rev-a]</text></g><g /></svg></span>
+<span class="rdl-rev-trigger-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-thumb-svg" focusable="false" aria-hidden="true">
+  <title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - front (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="466.725" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+
+    <rect x="4.24" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="4.24" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="470.96" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="470.96" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="15.875" y="0.60" width="450.85" height="43.85" rx="1.0" fill="#0d1117" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+    <rect x="463.225" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+
+    <rect x="19.375" y="0.80" width="443.85" height="2.80" fill="#1b2029" stroke="#2c3442" stroke-width="0.35" />
+
+    <rect x="15.875" y="41.20" width="450.85" height="3.25" fill="#252a33" stroke="#3b4454" stroke-width="0.5" />
+
+    <circle cx="58.88" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="129.88" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="205.80" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="276.80" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="352.72" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="423.72" cy="42.82" r="0.65" fill="#090d14" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="23.38" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="94.38" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 1</text>
+        <text x="94.38" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+      <g>
+        <rect x="170.30" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="241.30" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 2</text>
+        <text x="241.30" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+      <g>
+        <rect x="317.22" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="388.22" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 3</text>
+        <text x="388.22" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></span>
 <span class="rdl-rev-trigger-text">
 <span class="rdl-rev-trigger-title">Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width)</span>
 <span class="rdl-rev-trigger-sub">rev-a · 1U · 213 mm (8.4 in) · 6 module bays</span>
@@ -20,7 +68,55 @@
 <span class="rdl-rev-chevron" aria-hidden="true">&#9662;</span>
 </button>
 <ul id="rev-listbox-blackmagic-teranex-mini-rack-shelf" role="listbox" class="rdl-rev-listbox" tabindex="-1" aria-labelledby="rev-label-blackmagic-teranex-mini-rack-shelf" hidden>
-<li id="rev-opt-blackmagic-teranex-mini-rack-shelf-rev-a" role="option" class="rdl-rev-option" aria-selected="true" data-rev-id="rev-a" data-rev-label="Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width)" data-rev-summary="1U · 213 mm (8.4 in) · 6 module bays"><span class="rdl-rev-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-thumb-svg" focusable="false" aria-hidden="true"><title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - front (default)</title><g><rect x="0.000" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="40.45" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="20.28" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="55.28" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="94.69" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="129.69" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g><g><rect x="169.10" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="204.10" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-3</text></g><g><rect x="243.50" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="278.50" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-4</text></g><g><rect x="317.91" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="352.91" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-5</text></g><g><rect x="392.32" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="427.32" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-6</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design Teranex Mini Rack Shelf [rev-a]</text></g><g /></svg></span><span class="rdl-rev-option-meta"><span class="rdl-rev-option-title">Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width) <span class="rdl-badge rdl-badge--default">Default</span></span><span class="rdl-rev-option-sub"><code>rev-a</code> · 1U · 213 mm (8.4 in) · 6 module bays</span></span></li>
+<li id="rev-opt-blackmagic-teranex-mini-rack-shelf-rev-a" role="option" class="rdl-rev-option" aria-selected="true" data-rev-id="rev-a" data-rev-label="Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width)" data-rev-summary="1U · 213 mm (8.4 in) · 6 module bays"><span class="rdl-rev-thumb" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-thumb-svg" focusable="false" aria-hidden="true">
+  <title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - front (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="466.725" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+
+    <rect x="4.24" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="4.24" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="470.96" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="470.96" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="15.875" y="0.60" width="450.85" height="43.85" rx="1.0" fill="#0d1117" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+    <rect x="463.225" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+
+    <rect x="19.375" y="0.80" width="443.85" height="2.80" fill="#1b2029" stroke="#2c3442" stroke-width="0.35" />
+
+    <rect x="15.875" y="41.20" width="450.85" height="3.25" fill="#252a33" stroke="#3b4454" stroke-width="0.5" />
+
+    <circle cx="58.88" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="129.88" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="205.80" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="276.80" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="352.72" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="423.72" cy="42.82" r="0.65" fill="#090d14" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="23.38" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="94.38" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 1</text>
+        <text x="94.38" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+      <g>
+        <rect x="170.30" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="241.30" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 2</text>
+        <text x="241.30" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+      <g>
+        <rect x="317.22" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="388.22" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 3</text>
+        <text x="388.22" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></span><span class="rdl-rev-option-meta"><span class="rdl-rev-option-title">Rev A — 1U 6-Sub-Bay Teranex Mini Shelf (3x 1/3 Width) <span class="rdl-badge rdl-badge--default">Default</span></span><span class="rdl-rev-option-sub"><code>rev-a</code> · 1U · 213 mm (8.4 in) · 6 module bays</span></span></li>
 </ul>
 </div>
 </div>
@@ -46,13 +142,108 @@
 <div class="rdl-variant-card" data-face="front" data-variant="default">
 <div class="rdl-variant-header"><span class="rdl-variant-title">Front — Default</span><span class="rdl-badge">front</span></div>
 <div class="rdl-variant-body">
-<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-faceplate-svg" focusable="false" role="img"><title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - front (default)</title><g><rect x="0.000" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="40.45" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="20.28" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="55.28" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="94.69" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="129.69" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g><g><rect x="169.10" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="204.10" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-3</text></g><g><rect x="243.50" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="278.50" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-4</text></g><g><rect x="317.91" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="352.91" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-5</text></g><g><rect x="392.32" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="427.32" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-6</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design Teranex Mini Rack Shelf [rev-a]</text></g><g /></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/front.svg</code>)</figcaption></figure>
+<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-faceplate-svg" focusable="false" role="img">
+  <title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - front (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="466.725" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+
+    <rect x="4.24" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="4.24" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="470.96" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="470.96" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="15.875" y="0.60" width="450.85" height="43.85" rx="1.0" fill="#0d1117" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+    <rect x="463.225" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+
+    <rect x="19.375" y="0.80" width="443.85" height="2.80" fill="#1b2029" stroke="#2c3442" stroke-width="0.35" />
+
+    <rect x="15.875" y="41.20" width="450.85" height="3.25" fill="#252a33" stroke="#3b4454" stroke-width="0.5" />
+
+    <circle cx="58.88" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="129.88" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="205.80" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="276.80" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="352.72" cy="42.82" r="0.65" fill="#090d14" />
+    <circle cx="423.72" cy="42.82" r="0.65" fill="#090d14" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="23.38" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="94.38" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 1</text>
+        <text x="94.38" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+      <g>
+        <rect x="170.30" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="241.30" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 2</text>
+        <text x="241.30" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+      <g>
+        <rect x="317.22" y="4.60" width="142.00" height="35.60" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="388.22" y="21.40" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 3</text>
+        <text x="388.22" y="28.00" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">1/3 Rack (140 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></div><figcaption>Clean-room SVG faceplate (<code>assets/front.svg</code>)</figcaption></figure>
 </div>
 </div>
 <div class="rdl-variant-card" data-face="rear" data-variant="default">
 <div class="rdl-variant-header"><span class="rdl-variant-title">Rear — Default</span><span class="rdl-badge">rear</span></div>
 <div class="rdl-variant-body">
-<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-faceplate-svg" focusable="false" role="img"><title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - rear (default)</title><g><rect x="0.000" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="466.725" y="0" width="15.875" height="44.45" fill="#334155" stroke="#475569" stroke-width="0.6" /><rect x="5.550" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="4.350" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="20.225" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="5.550" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="470.650" y="36.100" width="6.4" height="4.0" rx="1.6" fill="#020617" stroke="#64748b" stroke-width="0.4" /><rect x="15.875" y="2.00" width="450.85" height="40.45" rx="1.5" fill="#1e293b" stroke="#475569" stroke-width="0.7" /></g><g><g><g><rect x="20.28" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="55.28" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-1</text></g><g><rect x="94.69" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="129.69" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-2</text></g><g><rect x="169.10" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="204.10" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-3</text></g><g><rect x="243.50" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="278.50" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-4</text></g><g><rect x="317.91" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="352.91" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-5</text></g><g><rect x="392.32" y="3.00" width="70.00" height="38.45" rx="1.2" fill="#0b1120" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="2.5 2.0" /><text x="427.32" y="24.03" text-anchor="middle" font-family="sans-serif" font-size="5.0" fill="#94a3b8">bay-6</text></g></g><circle cx="21.38" cy="7.50" r="1.4" fill="#22c55e" /><text x="25.88" y="9.20" font-family="sans-serif" font-size="5.0" fill="#cbd5e1">Blackmagic Design Teranex Mini Rack Shelf [rev-a]</text></g><g /></svg></div><figcaption>Clean-room SVG faceplate (<code>assets/rear.svg</code>)</figcaption></figure>
+<figure class="rdl-figure"><div class="rdl-svg-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482.6 44.45" class="rdl-faceplate-svg" focusable="false" role="img">
+  <title>Blackmagic Design Teranex Mini Rack Shelf (rev-a) - rear (default)</title>
+  <g>
+
+    <rect x="0.00" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="466.725" y="0.00" width="15.875" height="44.45" rx="2.0" fill="#22262e" stroke="#3b4454" stroke-width="0.6" />
+
+    <rect x="4.24" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="4.24" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="470.96" y="5.20" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+    <rect x="470.96" y="34.05" width="7.40" height="5.20" rx="2.6" fill="#05080f" stroke="#525f73" stroke-width="0.45" />
+
+    <rect x="15.875" y="0.60" width="450.85" height="43.85" rx="1.0" fill="#0d1117" stroke="#3b4454" stroke-width="0.6" />
+    <rect x="15.875" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+    <rect x="463.225" y="0.60" width="3.50" height="40.60" fill="#252a33" stroke="#3b4454" stroke-width="0.4" />
+
+    <rect x="15.875" y="0.60" width="450.85" height="3.20" fill="#252a33" stroke="#3b4454" stroke-width="0.5" />
+    <rect x="52.00" y="1.40" width="12.00" height="1.40" rx="0.5" fill="#090d14" />
+    <rect x="124.00" y="1.40" width="12.00" height="1.40" rx="0.5" fill="#090d14" />
+    <rect x="199.00" y="1.40" width="12.00" height="1.40" rx="0.5" fill="#090d14" />
+    <rect x="271.00" y="1.40" width="12.00" height="1.40" rx="0.5" fill="#090d14" />
+    <rect x="346.00" y="1.40" width="12.00" height="1.40" rx="0.5" fill="#090d14" />
+    <rect x="418.00" y="1.40" width="12.00" height="1.40" rx="0.5" fill="#090d14" />
+
+    <rect x="15.875" y="41.20" width="450.85" height="3.25" fill="#252a33" stroke="#3b4454" stroke-width="0.5" />
+  </g>
+  <g>
+    <g>
+      <g>
+        <rect x="23.38" y="4.80" width="142.00" height="35.40" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="94.38" y="21.50" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 1</text>
+        <text x="94.38" y="28.10" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">Rear Access (140 mm)</text>
+      </g>
+      <g>
+        <rect x="170.30" y="4.80" width="142.00" height="35.40" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="241.30" y="21.50" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 2</text>
+        <text x="241.30" y="28.10" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">Rear Access (140 mm)</text>
+      </g>
+      <g>
+        <rect x="317.22" y="4.80" width="142.00" height="35.40" rx="1.2" fill="#090d14" stroke="#38bdf8" stroke-width="0.65" stroke-dasharray="2.8 2.0" />
+        <text x="388.22" y="21.50" text-anchor="middle" font-family="sans-serif" font-size="5.2" fill="#cbd5e1">Bay 3</text>
+        <text x="388.22" y="28.10" text-anchor="middle" font-family="sans-serif" font-size="3.4" fill="#64748b">Rear Access (140 mm)</text>
+      </g>
+    </g>
+  </g>
+  <g />
+</svg></div><figcaption>Clean-room SVG faceplate (<code>assets/rear.svg</code>)</figcaption></figure>
 </div>
 </div>
 <div class="rdl-variant-card" data-face="side" data-variant="depth-profile">

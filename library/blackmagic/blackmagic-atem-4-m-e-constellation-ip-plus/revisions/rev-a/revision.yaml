@@ -4,9 +4,8 @@ label: Rev A — 3U 64x64 SMPTE 2110 100G IP Switcher
 release_year: 2025
 part_numbers:
 - W-APS-51
-notes: 3U 4 M/E SMPTE ST 2110 IP switcher with 16x 100G QSFP28 IP video ports (8 redundant pairs), 1G
-  management, dual 2110 PTP clock, dual 10G control, front/rear USB-C, front 6.35mm headphones, and dual
-  AC power inputs.
+notes: 3U 4 M/E SMPTE ST 2110 IP switcher with 16x 100G QSFP28 IP video ports (8 redundant pairs), 1G management,
+  dual 2110 PTP clock, dual 10G control, front/rear USB-C, front 6.35mm headphones, and dual AC power inputs.
 u_height: 3
 is_full_depth: false
 depth_mm: 220.0
@@ -31,9 +30,9 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 42.0
+  dx_mm: 41.0
   dy_mm: 66.68
-  nx: 0.0870286
+  nx: 0.08495649
   ny: 0.5000375
   exit_dir: out
   label: Front USB-C
@@ -45,9 +44,9 @@ ports:
   category: audio
   role: interface
   direction: output
-  dx_mm: 58.0
+  dx_mm: 57.4
   dy_mm: 66.68
-  nx: 0.12018235
+  nx: 0.11893908
   ny: 0.5000375
   exit_dir: out
   label: Headphones (6.35mm)
@@ -60,10 +59,10 @@ ports:
   category: power
   role: interface
   direction: input
-  dx_mm: 48.0
-  dy_mm: 108.0
-  nx: 0.09946125
-  ny: 0.80989876
+  dx_mm: 48.2
+  dy_mm: 106.0
+  nx: 0.09987567
+  ny: 0.79490064
   exit_dir: out
   label: AC Power Input 1
   supported_cables:
@@ -74,10 +73,10 @@ ports:
   category: power
   role: interface
   direction: input
-  dx_mm: 80.0
-  dy_mm: 108.0
-  nx: 0.16576875
-  ny: 0.80989876
+  dx_mm: 81.0
+  dy_mm: 106.0
+  nx: 0.16784086
+  ny: 0.79490064
   exit_dir: out
   label: AC Power Input 2
   supported_cables:
@@ -88,25 +87,24 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 114.0
-  dy_mm: 113.0
-  nx: 0.23622047
-  ny: 0.84739408
+  dx_mm: 114.4
+  dy_mm: 117.5
+  nx: 0.23704932
+  ny: 0.88113986
   exit_dir: out
   label: Rear USB-C
   supported_cables:
   - usb
-  rotation_deg: 90
 - port_id: eth-mgmt
   face: rear
   physical_connector: rj45-mgmt
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 142.0
-  dy_mm: 110.0
-  nx: 0.29423954
-  ny: 0.82489689
+  dx_mm: 142.5
+  dy_mm: 115.5
+  nx: 0.29527559
+  ny: 0.86614173
   exit_dir: out
   label: 1G Management
   supported_cables:
@@ -117,10 +115,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 168.0
-  dy_mm: 110.0
-  nx: 0.34811438
-  ny: 0.82489689
+  dx_mm: 167.3
+  dy_mm: 115.5
+  nx: 0.3466639
+  ny: 0.86614173
   exit_dir: out
   label: 2110 PTP Clock 1
   supported_cables:
@@ -131,10 +129,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 188.0
-  dy_mm: 110.0
-  nx: 0.38955657
-  ny: 0.82489689
+  dx_mm: 189.1
+  dy_mm: 115.5
+  nx: 0.39183589
+  ny: 0.86614173
   exit_dir: out
   label: 2110 PTP Clock 2
   supported_cables:
@@ -145,10 +143,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 214.0
-  dy_mm: 110.0
-  nx: 0.44343141
-  ny: 0.82489689
+  dx_mm: 214.3
+  dy_mm: 115.5
+  nx: 0.44405305
+  ny: 0.86614173
   exit_dir: out
   label: 10G Control 1
   supported_cables:
@@ -159,10 +157,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 234.0
-  dy_mm: 110.0
-  nx: 0.4848736
-  ny: 0.82489689
+  dx_mm: 236.2
+  dy_mm: 115.5
+  nx: 0.48943224
+  ny: 0.86614173
   exit_dir: out
   label: 10G Control 2
   supported_cables:
@@ -173,10 +171,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 144.0
-  dy_mm: 36.0
-  nx: 0.29838375
-  ny: 0.26996625
+  dx_mm: 144.8
+  dy_mm: 35.4
+  nx: 0.30004144
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 1 Network 1
   supported_cables:
@@ -188,10 +186,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 168.0
-  dy_mm: 36.0
-  nx: 0.34811438
-  ny: 0.26996625
+  dx_mm: 169.3
+  dy_mm: 35.4
+  nx: 0.35080812
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 1 Network 2
   supported_cables:
@@ -203,10 +201,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 226.0
-  dy_mm: 36.0
-  nx: 0.46829673
-  ny: 0.26996625
+  dx_mm: 227.4
+  dy_mm: 35.4
+  nx: 0.47119768
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 2 Network 1
   supported_cables:
@@ -218,10 +216,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 250.0
-  dy_mm: 36.0
-  nx: 0.51802735
-  ny: 0.26996625
+  dx_mm: 251.9
+  dy_mm: 35.4
+  nx: 0.52196436
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 2 Network 2
   supported_cables:
@@ -233,10 +231,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 308.0
-  dy_mm: 36.0
-  nx: 0.6382097
-  ny: 0.26996625
+  dx_mm: 310.0
+  dy_mm: 35.4
+  nx: 0.64235392
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 3 Network 1
   supported_cables:
@@ -248,10 +246,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 332.0
-  dy_mm: 36.0
-  nx: 0.68794032
-  ny: 0.26996625
+  dx_mm: 334.5
+  dy_mm: 35.4
+  nx: 0.6931206
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 3 Network 2
   supported_cables:
@@ -263,10 +261,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 390.0
-  dy_mm: 36.0
-  nx: 0.80812267
-  ny: 0.26996625
+  dx_mm: 392.6
+  dy_mm: 35.4
+  nx: 0.81351015
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 4 Network 1
   supported_cables:
@@ -278,10 +276,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 414.0
-  dy_mm: 36.0
-  nx: 0.85785329
-  ny: 0.26996625
+  dx_mm: 417.1
+  dy_mm: 35.4
+  nx: 0.86427683
+  ny: 0.26546682
   exit_dir: out
   label: 100G 2110 IP Group 4 Network 2
   supported_cables:
@@ -293,10 +291,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 144.0
-  dy_mm: 74.0
-  nx: 0.29838375
-  ny: 0.55493063
+  dx_mm: 144.8
+  dy_mm: 76.0
+  nx: 0.30004144
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 5 Network 1
   supported_cables:
@@ -308,10 +306,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 168.0
-  dy_mm: 74.0
-  nx: 0.34811438
-  ny: 0.55493063
+  dx_mm: 169.3
+  dy_mm: 76.0
+  nx: 0.35080812
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 5 Network 2
   supported_cables:
@@ -323,10 +321,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 226.0
-  dy_mm: 74.0
-  nx: 0.46829673
-  ny: 0.55493063
+  dx_mm: 227.4
+  dy_mm: 76.0
+  nx: 0.47119768
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 6 Network 1
   supported_cables:
@@ -338,10 +336,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 250.0
-  dy_mm: 74.0
-  nx: 0.51802735
-  ny: 0.55493063
+  dx_mm: 251.9
+  dy_mm: 76.0
+  nx: 0.52196436
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 6 Network 2
   supported_cables:
@@ -353,10 +351,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 308.0
-  dy_mm: 74.0
-  nx: 0.6382097
-  ny: 0.55493063
+  dx_mm: 310.0
+  dy_mm: 76.0
+  nx: 0.64235392
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 7 Network 1
   supported_cables:
@@ -368,10 +366,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 332.0
-  dy_mm: 74.0
-  nx: 0.68794032
-  ny: 0.55493063
+  dx_mm: 334.5
+  dy_mm: 76.0
+  nx: 0.6931206
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 7 Network 2
   supported_cables:
@@ -383,10 +381,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 390.0
-  dy_mm: 74.0
-  nx: 0.80812267
-  ny: 0.55493063
+  dx_mm: 392.6
+  dy_mm: 76.0
+  nx: 0.81351015
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 8 Network 1
   supported_cables:
@@ -398,10 +396,10 @@ ports:
   category: data
   role: interface
   direction: bidirectional
-  dx_mm: 414.0
-  dy_mm: 74.0
-  nx: 0.85785329
-  ny: 0.55493063
+  dx_mm: 417.1
+  dy_mm: 76.0
+  nx: 0.86427683
+  ny: 0.56992876
   exit_dir: out
   label: 100G 2110 IP Group 8 Network 2
   supported_cables:

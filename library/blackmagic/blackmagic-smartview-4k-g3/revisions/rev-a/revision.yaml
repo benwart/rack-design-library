@@ -31,9 +31,9 @@ ports:
   role: interface
   direction: input
   dx_mm: 426.0
-  dy_mm: 40.0
+  dy_mm: 41.0
   nx: 0.88271861
-  ny: 0.14998125
+  ny: 0.15373078
   exit_dir: out
   label: Tally In
   rotation_deg: 90
@@ -44,9 +44,9 @@ ports:
   role: interface
   direction: output
   dx_mm: 426.0
-  dy_mm: 72.0
+  dy_mm: 70.0
   nx: 0.88271861
-  ny: 0.26996625
+  ny: 0.26246719
   exit_dir: out
   label: 12G-SDI Loop Out
   supported_cables:
@@ -61,9 +61,9 @@ ports:
   role: interface
   direction: input
   dx_mm: 426.0
-  dy_mm: 92.0
+  dy_mm: 88.0
   nx: 0.88271861
-  ny: 0.34495688
+  ny: 0.32995876
   exit_dir: out
   label: 12G-SDI In A
   supported_cables:
@@ -78,9 +78,9 @@ ports:
   role: interface
   direction: input
   dx_mm: 426.0
-  dy_mm: 112.0
+  dy_mm: 106.0
   nx: 0.88271861
-  ny: 0.41994751
+  ny: 0.39745032
   exit_dir: out
   label: 12G-SDI In B
   supported_cables:
@@ -95,11 +95,12 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 426.0
-  dy_mm: 136.0
+  dy_mm: 132.0
   nx: 0.88271861
-  ny: 0.50993626
+  ny: 0.49493813
   exit_dir: out
   label: 10G Ethernet 2110 IP In
+  rotation_deg: 270
   supported_cables:
   - cat6a-shielded
   max_speed_gbps: 10.0
@@ -111,9 +112,9 @@ ports:
   role: interface
   direction: input
   dx_mm: 426.0
-  dy_mm: 160.0
+  dy_mm: 158.0
   nx: 0.88271861
-  ny: 0.59992501
+  ny: 0.59242595
   exit_dir: out
   label: Optical Fiber 2110 IP In
   rotation_deg: 90
@@ -128,9 +129,9 @@ ports:
   role: interface
   direction: bidirectional
   dx_mm: 426.0
-  dy_mm: 182.0
+  dy_mm: 178.0
   nx: 0.88271861
-  ny: 0.6824147
+  ny: 0.66741657
   exit_dir: out
   label: USB-C Config
   rotation_deg: 90
@@ -144,9 +145,9 @@ ports:
   role: power
   direction: input
   dx_mm: 426.0
-  dy_mm: 200.0
+  dy_mm: 195.0
   nx: 0.88271861
-  ny: 0.74990626
+  ny: 0.73115861
   exit_dir: out
   label: +12V DC In
   supported_cables:
@@ -159,9 +160,9 @@ ports:
   role: power
   direction: input
   dx_mm: 426.0
-  dy_mm: 232.0
+  dy_mm: 221.0
   nx: 0.88271861
-  ny: 0.86989126
+  ny: 0.82864642
   exit_dir: out
   label: AC Power In
   supported_cables:

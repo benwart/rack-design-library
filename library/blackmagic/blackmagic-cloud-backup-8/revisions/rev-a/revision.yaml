@@ -1,6 +1,6 @@
 schema_version: 2.0.0
 rev_id: rev-a
-label: Rev A — 3U 8-Bay 3.5-inch SATA + Dual 10GbE
+label: Rev A — 3U 8-Bay 3.5-inch SATA + Quad 10GbE
 part_numbers:
 - W-CLD-13
 notes: 3U rackmount 8-bay 3.5-inch SATA HDD backup appliance with 4x 10GBASE-T Ethernet,
@@ -27,8 +27,8 @@ ports:
   label: AC Power Input
   face: rear
   physical_connector: c14
-  dx_mm: 50.0
-  dy_mm: 112.0
+  dx_mm: 50.1
+  dy_mm: 105.8
   category: power
   direction: input
   supported_cables:
@@ -38,8 +38,8 @@ ports:
   label: 10G Ethernet 1
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 84.0
-  dy_mm: 114.0
+  dx_mm: 83.4
+  dy_mm: 119.3
   category: data
   direction: bidirectional
   supported_cables:
@@ -51,7 +51,7 @@ ports:
   face: rear
   physical_connector: 10gbase-t
   dx_mm: 105.0
-  dy_mm: 114.0
+  dy_mm: 119.3
   category: data
   direction: bidirectional
   supported_cables:
@@ -62,8 +62,8 @@ ports:
   label: 10G Ethernet 3
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 126.0
-  dy_mm: 114.0
+  dx_mm: 126.6
+  dy_mm: 119.3
   category: data
   direction: bidirectional
   supported_cables:
@@ -74,8 +74,8 @@ ports:
   label: 10G Ethernet 4
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 147.0
-  dy_mm: 114.0
+  dx_mm: 148.2
+  dy_mm: 119.3
   category: data
   direction: bidirectional
   supported_cables:
@@ -86,8 +86,8 @@ ports:
   label: Ethernet via USB-C
   face: rear
   physical_connector: usb-c
-  dx_mm: 173.0
-  dy_mm: 116.0
+  dx_mm: 174.0
+  dy_mm: 124.8
   category: data
   direction: bidirectional
   supported_cables:
@@ -97,8 +97,8 @@ ports:
   label: HDMI Monitor Out
   face: rear
   physical_connector: hdmi
-  dx_mm: 197.0
-  dy_mm: 115.0
+  dx_mm: 198.7
+  dy_mm: 122.8
   category: video
   direction: output
   supported_cables:
@@ -117,10 +117,10 @@ drive_bay_arrays:
   - sata
   max_speed_gbps: 6.0
   bbox:
-    x_mm: 28.0
-    y_mm: 16.0
-    w_mm: 426.6
-    h_mm: 106.0
+    x_mm: 34.4
+    y_mm: 5.2
+    w_mm: 413.8
+    h_mm: 123.0
   slots:
   - bay: 1
     populated: false

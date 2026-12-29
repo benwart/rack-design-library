@@ -29,8 +29,8 @@ ports:
   label: Talkback Headset
   face: front
   physical_connector: xlr-5
-  dx_mm: 48.0
-  dy_mm: 66.5
+  dx_mm: 45.8
+  dy_mm: 65.5
   category: audio
   direction: bidirectional
   supported_cables:
@@ -42,7 +42,7 @@ ports:
   face: rear
   physical_connector: c14
   dx_mm: 48.0
-  dy_mm: 67.0
+  dy_mm: 61.5
   category: power
   direction: input
   supported_cables:
@@ -52,7 +52,7 @@ ports:
   face: rear
   physical_connector: c14
   dx_mm: 80.0
-  dy_mm: 67.0
+  dy_mm: 61.5
   category: power
   direction: input
   supported_cables:
@@ -61,8 +61,8 @@ ports:
   label: USB-C
   face: rear
   physical_connector: usb-c
-  dx_mm: 109.0
-  dy_mm: 73.0
+  dx_mm: 108.5
+  dy_mm: 79.8
   category: data
   direction: bidirectional
   supported_cables:
@@ -72,8 +72,8 @@ ports:
   label: 1G Control
   face: rear
   physical_connector: rj45
-  dx_mm: 128.0
-  dy_mm: 70.0
+  dx_mm: 127.3
+  dy_mm: 74.3
   category: data
   direction: bidirectional
   supported_cables:
@@ -83,8 +83,8 @@ ports:
   label: Network 1 (10G 2110 IP)
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 154.0
-  dy_mm: 70.0
+  dx_mm: 153.2
+  dy_mm: 74.3
   category: video
   direction: bidirectional
   supported_cables:
@@ -96,8 +96,8 @@ ports:
   label: Network 2 (10G 2110 IP)
   face: rear
   physical_connector: 10gbase-t
-  dx_mm: 175.0
-  dy_mm: 70.0
+  dx_mm: 174.7
+  dy_mm: 74.3
   category: video
   direction: bidirectional
   supported_cables:
@@ -109,8 +109,8 @@ ports:
   label: 12G-SDI Out 1
   face: rear
   physical_connector: bnc
-  dx_mm: 200.0
-  dy_mm: 70.0
+  dx_mm: 198.3
+  dy_mm: 75.0
   category: video
   direction: output
   supported_cables:
@@ -122,8 +122,8 @@ ports:
   label: 12G-SDI Out 2
   face: rear
   physical_connector: bnc
-  dx_mm: 218.0
-  dy_mm: 70.0
+  dx_mm: 217.0
+  dy_mm: 75.0
   category: video
   direction: output
   supported_cables:
@@ -135,8 +135,8 @@ ports:
   label: HDMI 4K Out
   face: rear
   physical_connector: hdmi
-  dx_mm: 242.0
-  dy_mm: 73.0
+  dx_mm: 240.4
+  dy_mm: 77.4
   category: video
   direction: output
   supported_cables:
