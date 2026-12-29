@@ -225,6 +225,7 @@ CableLengthUnit = Literal["metric", "imperial"]
 CableTermination = Literal["factory", "field"]
 ExternalExitEdge = Literal["top", "bottom", "left", "right", "rear"]
 PortDirection = Literal["input", "output", "bidirectional"]
+PortGender = Literal["male", "female"]
 PortRotationDeg = Literal[0, 90, 180, 270]
 ModuleBayKind = Literal["interface", "psu", "fan", "storage"]
 PortRole = Literal["interface", "power", "console", "front-port", "rear-port"]
@@ -900,6 +901,7 @@ class PortSpec(BaseModel):
     category: CableCategory | None = None
     role: PortRole = "interface"
     direction: PortDirection | None = None
+    gender: PortGender | None = None
     dx_mm: float | None = Field(default=None, ge=0.0, le=PANEL_WIDTH_MM)
     dy_mm: float | None = Field(default=None, ge=0.0)
     nx: float | None = Field(default=None, ge=0.0, le=1.0)

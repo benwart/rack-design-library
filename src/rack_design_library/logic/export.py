@@ -160,6 +160,8 @@ def _attach_port_capabilities(entry: dict[str, Any], port: PortSpec) -> None:
         entry["rotationDeg"] = port.rotation_deg
     if port.direction is not None:
         entry["direction"] = port.direction
+    if port.gender is not None:
+        entry["gender"] = port.gender
     if port.supported_cables:
         entry["supportedCables"] = list(port.supported_cables)
     if port.max_speed_gbps is not None:

@@ -66,6 +66,7 @@ ALLOWED_SVG_ATTRIBUTES: frozenset[str] = frozenset(
         "cx",
         "cy",
         "d",
+        "data-gender",
         "dominant-baseline",
         "dx",
         "dy",
@@ -136,6 +137,9 @@ def _validate_attribute(attr_name: str, attr_value: str) -> None:
         raise ValueError(msg)
     if local not in ALLOWED_SVG_ATTRIBUTES:
         msg = f"Disallowed attribute in SVG: {attr_name!r}"
+        raise ValueError(msg)
+    if local == "data-gender" and attr_value not in ("male", "female"):
+        msg = f"Invalid data-gender attribute value in SVG: {attr_value!r}"
         raise ValueError(msg)
     if "\\" in attr_value:
         msg = f"Disallowed backslash escape in SVG attribute {attr_name!r}"
@@ -826,6 +830,10 @@ def _draw_port(
         rotation_deg=port.rotation_deg,
         port_id=f"port-{port.port_id}",
         category=port.category,
+        gender=port.gender,
+        direction=port.direction,
+        signal_level=port.signal_level,
+        av_protocol=port.av_protocol,
     )
 
 
@@ -1682,6 +1690,10 @@ def _draw_component_port(
         rotation_deg=port.rotation_deg,
         port_id=f"port-{port.port_id}",
         category=port.category,
+        gender=port.gender,
+        direction=port.direction,
+        signal_level=port.signal_level,
+        av_protocol=port.av_protocol,
     )
 
 

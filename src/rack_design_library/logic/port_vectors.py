@@ -1,8 +1,9 @@
-"""Unified v2.0.0 mm-accurate SVG vector glyphs for all 50 standard PortConnectors.
+"""Unified v2.2.0 mm-accurate SVG vector glyphs for all 50 standard PortConnectors.
 
-Ported directly from ``rack-design/packages/core/src/render/port-icons.ts`` (v2.0.0)
+Ported directly from ``rack-design/packages/core/src/render/port-icons.ts`` (v2.3.0+)
 using concrete hex colors (safe for ``resvg_py`` rasterization) and strict
-``ALLOWED_SVG_TAGS`` / ``ALLOWED_SVG_ATTRIBUTES`` (no ``data-*`` attributes, no CSS vars).
+``ALLOWED_SVG_TAGS`` / ``ALLOWED_SVG_ATTRIBUTES`` (only ``data-gender`` for gendered
+connectors; no CSS vars).
 """
 
 from __future__ import annotations
@@ -10,8 +11,13 @@ from __future__ import annotations
 import math
 import xml.etree.ElementTree as ET
 
-from rack_design_library.logic.port_standards import get_port_standard
+from rack_design_library.logic.port_standards import get_port_standard, resolve_port_gender
 from rack_design_library.models import (
+    AudioSignalLevel,
+    AvProtocol,
+    CableCategory,
+    PortDirection,
+    PortGender,
     PortRotationDeg,
     default_cable_category,
     downcast_connector,
@@ -97,6 +103,22 @@ def _draw_d_series_flange(
             "fill": "none",
             "stroke": stroke,
             "stroke-width": "0.75",
+        },
+    )
+
+
+def _draw_d_series_release_latch(parent: ET.Element, cx: float, cy: float, stroke: str) -> None:
+    """Upper-right push-release latch tab on female Neutrik D-series (clears diagonal screws)."""
+    _el(
+        parent,
+        "rect",
+        {
+            "x": _fmt(cx + 4.8),
+            "y": _fmt(cy - 13.6),
+            "width": "4.4",
+            "height": "5.2",
+            "rx": "0.9",
+            "fill": stroke,
         },
     )
 
@@ -560,6 +582,7 @@ def _draw_vga(
     cutout_w: float,
     stroke: str,
     fill: str,
+    gender: PortGender = "female",
 ) -> None:
     sh_top = cutout_w / 2.0
     sh_bot = sh_top - 1.6
@@ -584,20 +607,39 @@ def _draw_vga(
             "stroke-linejoin": "round",
         },
     )
-    for dy, pad in ((-2.1, 2.0), (0.0, 2.4), (2.1, 2.0)):
-        _el(
-            parent,
-            "line",
-            {
-                "x1": _fmt(cx - sh_bot + pad),
-                "y1": _fmt(cy + dy),
-                "x2": _fmt(cx + sh_bot - pad),
-                "y2": _fmt(cy + dy),
-                "stroke": stroke,
-                "stroke-width": "0.9",
-                "stroke-dasharray": "1.0 1.4",
-            },
-        )
+    is_female = gender == "female"
+    outer_row_offsets = (-5.2, -2.6, 0.0, 2.6, 5.2)
+    mid_row_offsets = (-4.55, -1.95, 0.65, 3.25, 5.85)
+    for dy, offsets in (
+        (-2.1, outer_row_offsets),
+        (0.0, mid_row_offsets),
+        (2.1, outer_row_offsets),
+    ):
+        for dx in offsets:
+            if is_female:
+                _el(
+                    parent,
+                    "circle",
+                    {
+                        "cx": _fmt(cx + dx),
+                        "cy": _fmt(cy + dy),
+                        "r": "0.6",
+                        "fill": fill,
+                        "stroke": stroke,
+                        "stroke-width": "0.55",
+                    },
+                )
+            else:
+                _el(
+                    parent,
+                    "circle",
+                    {
+                        "cx": _fmt(cx + dx),
+                        "cy": _fmt(cy + dy),
+                        "r": "0.5",
+                        "fill": stroke,
+                    },
+                )
 
 
 def _draw_db9(
@@ -609,6 +651,7 @@ def _draw_db9(
     cutout_w: float,
     stroke: str,
     fill: str,
+    gender: PortGender = "male",
 ) -> None:
     sh_top = cutout_w / 2.0
     sh_bot = sh_top - 1.6
@@ -633,18 +676,62 @@ def _draw_db9(
             "stroke-linejoin": "round",
         },
     )
-    for dx in (-5.4, -2.7, 0.0, 2.7, 5.4):
-        _el(
-            parent,
-            "circle",
-            {"cx": _fmt(cx + dx), "cy": _fmt(cy - 1.6), "r": "0.65", "fill": stroke},
-        )
-    for dx in (-4.05, -1.35, 1.35, 4.05):
-        _el(
-            parent,
-            "circle",
-            {"cx": _fmt(cx + dx), "cy": _fmt(cy + 1.6), "r": "0.65", "fill": stroke},
-        )
+    is_female = gender == "female"
+    for dy, offsets in (
+        (-1.6, (-5.4, -2.7, 0.0, 2.7, 5.4)),
+        (1.6, (-4.05, -1.35, 1.35, 4.05)),
+    ):
+        for dx in offsets:
+            if is_female:
+                _el(
+                    parent,
+                    "circle",
+                    {
+                        "cx": _fmt(cx + dx),
+                        "cy": _fmt(cy + dy),
+                        "r": "0.8",
+                        "fill": fill,
+                        "stroke": stroke,
+                        "stroke-width": "0.65",
+                    },
+                )
+            else:
+                _el(
+                    parent,
+                    "circle",
+                    {"cx": _fmt(cx + dx), "cy": _fmt(cy + dy), "r": "0.65", "fill": stroke},
+                )
+
+
+_DB25_TOP_OFFSETS: tuple[float, ...] = (
+    -16.5,
+    -13.75,
+    -11.0,
+    -8.25,
+    -5.5,
+    -2.75,
+    0.0,
+    2.75,
+    5.5,
+    8.25,
+    11.0,
+    13.75,
+    16.5,
+)
+_DB25_BOTTOM_OFFSETS: tuple[float, ...] = (
+    -15.125,
+    -12.375,
+    -9.625,
+    -6.875,
+    -4.125,
+    -1.375,
+    1.375,
+    4.125,
+    6.875,
+    9.625,
+    12.375,
+    15.125,
+)
 
 
 def _draw_db25(
@@ -656,6 +743,7 @@ def _draw_db25(
     cutout_w: float,
     stroke: str,
     fill: str,
+    gender: PortGender = "female",
 ) -> None:
     sh_top = cutout_w / 2.0
     sh_bot = sh_top - 1.8
@@ -680,20 +768,28 @@ def _draw_db25(
             "stroke-linejoin": "round",
         },
     )
-    for dy, pad in ((-1.6, 2.4), (1.6, 3.2)):
-        _el(
-            parent,
-            "line",
-            {
-                "x1": _fmt(cx - sh_bot + pad),
-                "y1": _fmt(cy + dy),
-                "x2": _fmt(cx + sh_bot - pad),
-                "y2": _fmt(cy + dy),
-                "stroke": stroke,
-                "stroke-width": "0.95",
-                "stroke-dasharray": "1.1 1.6",
-            },
-        )
+    is_female = gender == "female"
+    for dy, offsets in ((-1.6, _DB25_TOP_OFFSETS), (1.6, _DB25_BOTTOM_OFFSETS)):
+        for dx in offsets:
+            if is_female:
+                _el(
+                    parent,
+                    "circle",
+                    {
+                        "cx": _fmt(cx + dx),
+                        "cy": _fmt(cy + dy),
+                        "r": "0.7",
+                        "fill": fill,
+                        "stroke": stroke,
+                        "stroke-width": "0.6",
+                    },
+                )
+            else:
+                _el(
+                    parent,
+                    "circle",
+                    {"cx": _fmt(cx + dx), "cy": _fmt(cy + dy), "r": "0.55", "fill": stroke},
+                )
 
 
 def _draw_usb_a(
@@ -1324,7 +1420,15 @@ def _draw_dc_terminal(
         )
 
 
-def _draw_sma(parent: ET.Element, cx: float, cy: float, w: float, stroke: str, fill: str) -> None:
+def _draw_sma(
+    parent: ET.Element,
+    cx: float,
+    cy: float,
+    w: float,
+    stroke: str,
+    fill: str,
+    gender: PortGender = "female",
+) -> None:
     r = w / 2.0
     hex_pts = " ".join(
         f"{_fmt(cx + r * math.cos(math.pi / 3.0 * i))},{_fmt(cy + r * math.sin(math.pi / 3.0 * i))}"
@@ -1353,7 +1457,21 @@ def _draw_sma(parent: ET.Element, cx: float, cy: float, w: float, stroke: str, f
             "stroke-width": "0.8",
         },
     )
-    _el(parent, "circle", {"cx": _fmt(cx), "cy": _fmt(cy), "r": "0.95", "fill": stroke})
+    if gender == "female":
+        _el(
+            parent,
+            "circle",
+            {
+                "cx": _fmt(cx),
+                "cy": _fmt(cy),
+                "r": "1.15",
+                "fill": fill,
+                "stroke": stroke,
+                "stroke-width": "0.8",
+            },
+        )
+    else:
+        _el(parent, "circle", {"cx": _fmt(cx), "cy": _fmt(cy), "r": "1.05", "fill": stroke})
 
 
 def _draw_bnc(parent: ET.Element, cx: float, cy: float, w: float, stroke: str, fill: str) -> None:
@@ -1525,6 +1643,7 @@ def _draw_smpte_311m(
     cutout_diameter_mm: float,
     stroke: str,
     fill: str,
+    gender: PortGender = "female",
 ) -> None:
     screw = w / 2.0 - 4.0
     barrel_r = cutout_diameter_mm / 2.0
@@ -1568,25 +1687,58 @@ def _draw_smpte_311m(
             "stroke-width": "1.05",
         },
     )
-    for dx in (-3.6, 3.6):
-        _el(
-            parent,
-            "circle",
-            {"cx": _fmt(cx + dx), "cy": _fmt(cy - 3.0), "r": "1.8", "fill": stroke},
-        )
-    for dx in (-3.4, 3.4):
+    if gender == "female":
+        for dx in (-3.6, 3.6):
+            _el(
+                parent,
+                "circle",
+                {
+                    "cx": _fmt(cx + dx),
+                    "cy": _fmt(cy - 3.0),
+                    "r": "1.8",
+                    "fill": fill,
+                    "stroke": stroke,
+                    "stroke-width": "0.95",
+                },
+            )
+        for dx in (-3.4, 3.4):
+            _el(
+                parent,
+                "circle",
+                {
+                    "cx": _fmt(cx + dx),
+                    "cy": _fmt(cy + 3.8),
+                    "r": "1.5",
+                    "fill": fill,
+                    "stroke": stroke,
+                    "stroke-width": "0.9",
+                },
+            )
+    else:
         _el(
             parent,
             "circle",
             {
-                "cx": _fmt(cx + dx),
-                "cy": _fmt(cy + 3.8),
-                "r": "1.5",
+                "cx": _fmt(cx),
+                "cy": _fmt(cy),
+                "r": "8.6",
                 "fill": "none",
                 "stroke": stroke,
-                "stroke-width": "0.9",
+                "stroke-width": "0.75",
             },
         )
+        for dx in (-3.6, 3.6):
+            _el(
+                parent,
+                "circle",
+                {"cx": _fmt(cx + dx), "cy": _fmt(cy - 3.0), "r": "1.7", "fill": stroke},
+            )
+        for dx in (-3.4, 3.4):
+            _el(
+                parent,
+                "circle",
+                {"cx": _fmt(cx + dx), "cy": _fmt(cy + 3.8), "r": "1.4", "fill": stroke},
+            )
 
 
 def _draw_opticalcon(
@@ -1623,9 +1775,19 @@ def _draw_opticalcon(
 
 
 def _draw_xlr3(
-    parent: ET.Element, cx: float, cy: float, w: float, h: float, stroke: str, fill: str
+    parent: ET.Element,
+    cx: float,
+    cy: float,
+    w: float,
+    h: float,
+    stroke: str,
+    fill: str,
+    gender: PortGender = "female",
 ) -> None:
+    is_female = gender == "female"
     _draw_d_series_flange(parent, cx, cy, w, h, stroke, fill)
+    if is_female:
+        _draw_d_series_release_latch(parent, cx, cy, stroke)
     _el(
         parent,
         "circle",
@@ -1638,80 +1800,194 @@ def _draw_xlr3(
             "stroke-width": "1.05",
         },
     )
-    _el(
-        parent,
-        "rect",
-        {"x": _fmt(cx - 2.0), "y": _fmt(cy - 10.8), "width": "4", "height": "2.2", "fill": stroke},
-    )
-    for dx, dy in ((-4.2, -1.6), (4.2, -1.6), (0.0, 4.4)):
-        _el(
-            parent, "circle", {"cx": _fmt(cx + dx), "cy": _fmt(cy + dy), "r": "1.5", "fill": stroke}
-        )
-
-
-def _draw_xlr4(
-    parent: ET.Element, cx: float, cy: float, w: float, h: float, stroke: str, fill: str
-) -> None:
-    _draw_d_series_flange(parent, cx, cy, w, h, stroke, fill)
-    _el(
-        parent,
-        "circle",
-        {
-            "cx": _fmt(cx),
-            "cy": _fmt(cy),
-            "r": "10.6",
-            "fill": fill,
-            "stroke": stroke,
-            "stroke-width": "1.05",
-        },
-    )
-    _el(
-        parent,
-        "rect",
-        {"x": _fmt(cx - 2.0), "y": _fmt(cy - 10.8), "width": "4", "height": "2.2", "fill": stroke},
-    )
-    for dx, dy in ((-4.4, -2.0), (4.4, -2.0), (-2.8, 4.0), (2.8, 4.0)):
-        _el(
-            parent,
-            "circle",
-            {"cx": _fmt(cx + dx), "cy": _fmt(cy + dy), "r": "1.35", "fill": stroke},
-        )
-
-
-def _draw_xlr5(
-    parent: ET.Element, cx: float, cy: float, w: float, h: float, stroke: str, fill: str
-) -> None:
-    _draw_d_series_flange(parent, cx, cy, w, h, stroke, fill)
-    _el(
-        parent,
-        "circle",
-        {
-            "cx": _fmt(cx),
-            "cy": _fmt(cy),
-            "r": "10.6",
-            "fill": fill,
-            "stroke": stroke,
-            "stroke-width": "1.05",
-        },
-    )
-    _el(
-        parent,
-        "rect",
-        {"x": _fmt(cx - 2.0), "y": _fmt(cy - 10.8), "width": "4", "height": "2.2", "fill": stroke},
-    )
-    pin_r = 5.4
-    for deg in (165.0, 130.0, 90.0, 50.0, 15.0):
-        rad = math.radians(deg)
+    if not is_female:
         _el(
             parent,
             "circle",
             {
-                "cx": _fmt(cx + pin_r * math.cos(rad)),
-                "cy": _fmt(cy + pin_r * math.sin(rad) - 0.4),
-                "r": "1.15",
-                "fill": stroke,
+                "cx": _fmt(cx),
+                "cy": _fmt(cy),
+                "r": "8.4",
+                "fill": "none",
+                "stroke": stroke,
+                "stroke-width": "0.7",
             },
         )
+    _el(
+        parent,
+        "rect",
+        {
+            "x": _fmt(cx - 1.8),
+            "y": _fmt(cy - 10.8),
+            "width": "3.6",
+            "height": "2",
+            "fill": stroke,
+        },
+    )
+    for dx, dy in ((-4.2, -1.6), (4.2, -1.6), (0.0, 4.4)):
+        if is_female:
+            _el(
+                parent,
+                "circle",
+                {
+                    "cx": _fmt(cx + dx),
+                    "cy": _fmt(cy + dy),
+                    "r": "1.8",
+                    "fill": fill,
+                    "stroke": stroke,
+                    "stroke-width": "1",
+                },
+            )
+        else:
+            _el(
+                parent,
+                "circle",
+                {"cx": _fmt(cx + dx), "cy": _fmt(cy + dy), "r": "1.45", "fill": stroke},
+            )
+
+
+def _draw_xlr4(
+    parent: ET.Element,
+    cx: float,
+    cy: float,
+    w: float,
+    h: float,
+    stroke: str,
+    fill: str,
+    gender: PortGender = "male",
+) -> None:
+    is_female = gender == "female"
+    _draw_d_series_flange(parent, cx, cy, w, h, stroke, fill)
+    if is_female:
+        _draw_d_series_release_latch(parent, cx, cy, stroke)
+    _el(
+        parent,
+        "circle",
+        {
+            "cx": _fmt(cx),
+            "cy": _fmt(cy),
+            "r": "10.6",
+            "fill": fill,
+            "stroke": stroke,
+            "stroke-width": "1.05",
+        },
+    )
+    if not is_female:
+        _el(
+            parent,
+            "circle",
+            {
+                "cx": _fmt(cx),
+                "cy": _fmt(cy),
+                "r": "8.4",
+                "fill": "none",
+                "stroke": stroke,
+                "stroke-width": "0.7",
+            },
+        )
+    _el(
+        parent,
+        "rect",
+        {
+            "x": _fmt(cx - 1.8),
+            "y": _fmt(cy - 10.8),
+            "width": "3.6",
+            "height": "2",
+            "fill": stroke,
+        },
+    )
+    for dx, dy in ((-4.4, -2.0), (4.4, -2.0), (-2.8, 4.0), (2.8, 4.0)):
+        if is_female:
+            _el(
+                parent,
+                "circle",
+                {
+                    "cx": _fmt(cx + dx),
+                    "cy": _fmt(cy + dy),
+                    "r": "1.55",
+                    "fill": fill,
+                    "stroke": stroke,
+                    "stroke-width": "0.95",
+                },
+            )
+        else:
+            _el(
+                parent,
+                "circle",
+                {"cx": _fmt(cx + dx), "cy": _fmt(cy + dy), "r": "1.3", "fill": stroke},
+            )
+
+
+def _draw_xlr5(
+    parent: ET.Element,
+    cx: float,
+    cy: float,
+    w: float,
+    h: float,
+    stroke: str,
+    fill: str,
+    gender: PortGender = "female",
+) -> None:
+    is_female = gender == "female"
+    _draw_d_series_flange(parent, cx, cy, w, h, stroke, fill)
+    if is_female:
+        _draw_d_series_release_latch(parent, cx, cy, stroke)
+    _el(
+        parent,
+        "circle",
+        {
+            "cx": _fmt(cx),
+            "cy": _fmt(cy),
+            "r": "10.6",
+            "fill": fill,
+            "stroke": stroke,
+            "stroke-width": "1.05",
+        },
+    )
+    if not is_female:
+        _el(
+            parent,
+            "circle",
+            {
+                "cx": _fmt(cx),
+                "cy": _fmt(cy),
+                "r": "8.4",
+                "fill": "none",
+                "stroke": stroke,
+                "stroke-width": "0.7",
+            },
+        )
+    _el(
+        parent,
+        "rect",
+        {
+            "x": _fmt(cx - 1.8),
+            "y": _fmt(cy - 10.8),
+            "width": "3.6",
+            "height": "2",
+            "fill": stroke,
+        },
+    )
+    pin_r = 5.4
+    for deg in (165.0, 130.0, 90.0, 50.0, 15.0):
+        rad = math.radians(deg)
+        px = _fmt(cx + pin_r * math.cos(rad))
+        py = _fmt(cy + pin_r * math.sin(rad) - 0.4)
+        if is_female:
+            _el(
+                parent,
+                "circle",
+                {
+                    "cx": px,
+                    "cy": py,
+                    "r": "1.3",
+                    "fill": fill,
+                    "stroke": stroke,
+                    "stroke-width": "0.85",
+                },
+            )
+        else:
+            _el(parent, "circle", {"cx": px, "cy": py, "r": "1.1", "fill": stroke})
 
 
 def _draw_trs(parent: ET.Element, cx: float, cy: float, w: float, stroke: str, fill: str) -> None:
@@ -2026,9 +2302,19 @@ def _draw_powercon_20a(
 
 
 def _draw_powercon_true1(
-    parent: ET.Element, cx: float, cy: float, w: float, h: float, stroke: str, fill: str
+    parent: ET.Element,
+    cx: float,
+    cy: float,
+    w: float,
+    h: float,
+    stroke: str,
+    fill: str,
+    gender: PortGender = "male",
 ) -> None:
+    is_female = gender == "female"
     _draw_d_series_flange(parent, cx, cy, w, h, stroke, fill)
+    if is_female:
+        _draw_d_series_release_latch(parent, cx, cy, stroke)
     _el(
         parent,
         "rect",
@@ -2043,25 +2329,40 @@ def _draw_powercon_true1(
             "stroke-width": "1.05",
         },
     )
-    lines = (
-        (cx, cy - 5.4, cx, cy - 1.2),
-        (cx - 5.6, cy + 3.2, cx - 1.4, cy + 3.2),
-        (cx + 1.4, cy + 3.2, cx + 5.6, cy + 3.2),
+    blades = (
+        (-1.1, -5.6, 2.2, 4.4),
+        (-6.0, 2.1, 4.4, 2.2),
+        (1.6, 2.1, 4.4, 2.2),
     )
-    for x1, y1, x2, y2 in lines:
-        _el(
-            parent,
-            "line",
-            {
-                "x1": _fmt(x1),
-                "y1": _fmt(y1),
-                "x2": _fmt(x2),
-                "y2": _fmt(y2),
-                "stroke": stroke,
-                "stroke-width": "1.1",
-                "stroke-linecap": "round",
-            },
-        )
+    for dx, dy, bw, bh in blades:
+        if is_female:
+            _el(
+                parent,
+                "rect",
+                {
+                    "x": _fmt(cx + dx),
+                    "y": _fmt(cy + dy),
+                    "width": _fmt(bw),
+                    "height": _fmt(bh),
+                    "rx": "0.4",
+                    "fill": fill,
+                    "stroke": stroke,
+                    "stroke-width": "0.9",
+                },
+            )
+        else:
+            _el(
+                parent,
+                "rect",
+                {
+                    "x": _fmt(cx + dx),
+                    "y": _fmt(cy + dy),
+                    "width": _fmt(bw),
+                    "height": _fmt(bh),
+                    "rx": "0.4",
+                    "fill": stroke,
+                },
+            )
 
 
 def _draw_connector_geometry(
@@ -2071,10 +2372,12 @@ def _draw_connector_geometry(
     cy: float,
     stroke: str,
     fill: str,
+    gender: PortGender | None = None,
 ) -> None:
     canonical = downcast_connector(connector)
     spec = get_port_standard(canonical)
     w, h = spec.width_mm, spec.height_mm
+    eff_gender: PortGender | None = gender or spec.default_gender
 
     if canonical in ("rj45", "console"):
         _draw_rj45(parent, cx, cy, w, h, stroke, fill)
@@ -2097,15 +2400,55 @@ def _draw_connector_geometry(
     elif canonical == "displayport":
         _draw_displayport(parent, cx, cy, w, h, stroke, fill)
     elif canonical == "smpte-311m":
-        _draw_smpte_311m(parent, cx, cy, w, h, spec.cutout_diameter_mm or 22.2, stroke, fill)
+        _draw_smpte_311m(
+            parent,
+            cx,
+            cy,
+            w,
+            h,
+            spec.cutout_diameter_mm or 22.2,
+            stroke,
+            fill,
+            eff_gender or "female",
+        )
     elif canonical == "opticalcon":
         _draw_opticalcon(parent, cx, cy, w, h, stroke, fill)
     elif canonical == "vga":
-        _draw_vga(parent, cx, cy, w, h, spec.cutout_width_mm or 20.5, stroke, fill)
+        _draw_vga(
+            parent,
+            cx,
+            cy,
+            w,
+            h,
+            spec.cutout_width_mm or 20.5,
+            stroke,
+            fill,
+            eff_gender or "female",
+        )
     elif canonical == "db9":
-        _draw_db9(parent, cx, cy, w, h, spec.cutout_width_mm or 20.5, stroke, fill)
+        _draw_db9(
+            parent,
+            cx,
+            cy,
+            w,
+            h,
+            spec.cutout_width_mm or 20.5,
+            stroke,
+            fill,
+            eff_gender or "male",
+        )
     elif canonical == "db25":
-        _draw_db25(parent, cx, cy, w, h, spec.cutout_width_mm or 41.3, stroke, fill)
+        _draw_db25(
+            parent,
+            cx,
+            cy,
+            w,
+            h,
+            spec.cutout_width_mm or 41.3,
+            stroke,
+            fill,
+            eff_gender or "female",
+        )
     elif canonical == "usb-a":
         _draw_usb_a(parent, cx, cy, w, h, stroke, fill)
     elif canonical == "usb-c":
@@ -2115,11 +2458,11 @@ def _draw_connector_geometry(
     elif canonical == "mini-sas":
         _draw_mini_sas(parent, cx, cy, w, h, stroke, fill)
     elif canonical == "xlr-3":
-        _draw_xlr3(parent, cx, cy, w, h, stroke, fill)
+        _draw_xlr3(parent, cx, cy, w, h, stroke, fill, eff_gender or "female")
     elif canonical == "xlr-4":
-        _draw_xlr4(parent, cx, cy, w, h, stroke, fill)
+        _draw_xlr4(parent, cx, cy, w, h, stroke, fill, eff_gender or "male")
     elif canonical == "xlr-5":
-        _draw_xlr5(parent, cx, cy, w, h, stroke, fill)
+        _draw_xlr5(parent, cx, cy, w, h, stroke, fill, eff_gender or "female")
     elif canonical == "trs":
         _draw_trs(parent, cx, cy, w, stroke, fill)
     elif canonical == "trs-3-5":
@@ -2137,7 +2480,7 @@ def _draw_connector_geometry(
     elif canonical == "powercon-20a":
         _draw_powercon_20a(parent, cx, cy, w, h, stroke, fill)
     elif canonical == "powercon-true1":
-        _draw_powercon_true1(parent, cx, cy, w, h, stroke, fill)
+        _draw_powercon_true1(parent, cx, cy, w, h, stroke, fill, eff_gender or "male")
     elif canonical == "c8":
         _draw_iec_c8(parent, cx, cy, w, h, stroke, fill)
     elif canonical in ("c13", "c14"):
@@ -2157,7 +2500,7 @@ def _draw_connector_geometry(
     elif canonical == "dc-terminal":
         _draw_dc_terminal(parent, cx, cy, w, h, stroke, fill)
     elif canonical == "sma":
-        _draw_sma(parent, cx, cy, w, stroke, fill)
+        _draw_sma(parent, cx, cy, w, stroke, fill, eff_gender or "female")
     elif canonical == "bnc":
         _draw_bnc(parent, cx, cy, w, stroke, fill)
     elif canonical == "micro-bnc":
@@ -2191,20 +2534,36 @@ def draw_standard_port(
     port_id: str | None = None,
     stroke: str | None = None,
     fill: str | None = None,
-    category: str | None = None,
+    category: CableCategory | None = None,
+    gender: PortGender | None = None,
+    direction: PortDirection | None = None,
+    signal_level: AudioSignalLevel | None = None,
+    av_protocol: AvProtocol | None = None,
 ) -> ET.Element:
-    """Draw a v2.0.0 mm-accurate standard port glyph into ``parent`` and return its ``<g>``."""
+    """Draw a v2.2.0 mm-accurate standard port glyph into ``parent`` and return its ``<g>``."""
     canonical = downcast_connector(connector)
     rot = rotation_deg if rotation_deg in _VALID_ROTATIONS else 0
     resolved_stroke = stroke or _default_stroke_for_connector(canonical, category)
     resolved_fill = fill or _DEFAULT_FILL
+    resolved_gender = resolve_port_gender(
+        canonical,
+        gender=gender,
+        direction=direction,
+        category=category,
+        signal_level=signal_level,
+        av_protocol=av_protocol,
+    )
 
     group_attrib: dict[str, str] = {}
     if port_id is not None:
         group_attrib["id"] = port_id
+    if resolved_gender is not None:
+        group_attrib["data-gender"] = resolved_gender
     if rot != 0:
         group_attrib["transform"] = f"rotate({rot} {_fmt(x)} {_fmt(y)})"
 
     port_g = _el(parent, "g", group_attrib)
-    _draw_connector_geometry(port_g, canonical, x, y, resolved_stroke, resolved_fill)
+    _draw_connector_geometry(
+        port_g, canonical, x, y, resolved_stroke, resolved_fill, resolved_gender
+    )
     return port_g

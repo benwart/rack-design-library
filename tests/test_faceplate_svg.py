@@ -755,7 +755,7 @@ def test_port_standards_all_50_connectors_and_effective_dimensions() -> None:
     )
     from rack_design_library.models import RackDesignPortConnector
 
-    assert PORT_STANDARDS_SCHEMA_VERSION == "2.0.0"
+    assert PORT_STANDARDS_SCHEMA_VERSION == "2.2.0"
     standards = load_port_standards()
     expected_connectors = set(get_args(RackDesignPortConnector))
     assert len(expected_connectors) == 50
@@ -810,7 +810,10 @@ def test_draw_standard_port_all_50_connectors_sanitized_and_rotated() -> None:
     raw = ET.tostring(root, encoding="unicode")
     sanitized = sanitize_svg(raw)
     assert sanitized.startswith("<svg ")
-    assert "data-" not in sanitized
+    assert "data-gender=" in sanitized
+    assert "data-" not in sanitized.replace('data-gender="male"', "").replace(
+        'data-gender="female"', ""
+    )
     assert "var(--" not in sanitized
     for idx, conn in enumerate(all_connectors):
         assert f'id="port-{conn}"' in sanitized

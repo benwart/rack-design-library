@@ -21,6 +21,7 @@ from rack_design_library.logic.faceplate_svg import (
     sanitize_svg,
 )
 from rack_design_library.logic.library import list_devices, load_catalog, resolve_contained_path
+from rack_design_library.logic.port_standards import resolve_port_gender
 from rack_design_library.models import (
     AddInCardSpec,
     AssetRef,
@@ -726,6 +727,16 @@ def _render_variant_cards(
 
 def _format_port_capabilities(port: PortSpec) -> str:
     bits: list[str] = []
+    resolved_gender = resolve_port_gender(
+        port.physical_connector,
+        gender=port.gender,
+        direction=port.direction,
+        category=port.category,
+        signal_level=port.signal_level,
+        av_protocol=port.av_protocol,
+    )
+    if resolved_gender is not None:
+        bits.append(resolved_gender)
     if port.direction is not None:
         bits.append(port.direction)
     if port.max_speed_gbps is not None:
